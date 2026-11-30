@@ -1310,7 +1310,10 @@ _MIXED_CLEANUP_REPLACEMENTS = (
 def _replacement_rule(replacements: tuple[tuple[str, str], ...]):
     ordered = tuple(sorted(replacements, key=lambda row: len(row[0]), reverse=True))
     mapping = {source.casefold(): target for source, target in ordered}
-        # Use Unicode-aware letter boundaries. The ASCII-only guard treated the ``as`` in\r\n    # an already-correct Spanish word such as ``Categorías`` as a standalone\r\n    # English token, producing the corrupted ``Categorícomo`` title.\r\n    pattern = re.compile(r"(?<![^\\W\\d_])(?:" + "|".join(re.escape(source) for source, _ in ordered) + r")(?![^\\W\\d_])", flags=re.I)
+    # Use Unicode-aware letter boundaries. The ASCII-only guard treated the ``as`` in
+    # an already-correct Spanish word such as ``Categorías`` as a standalone
+    # English token, producing the corrupted ``Categorícomo`` title.
+    pattern = re.compile(r"(?<![^\W\d_])(?:" + "|".join(re.escape(source) for source, _ in ordered) + r")(?![^\W\d_])", flags=re.I)
     return pattern, mapping
 
 
