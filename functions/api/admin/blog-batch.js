@@ -186,7 +186,7 @@ async function publishMouldBatch(db, payload) {
     if (existing && existing.status === "retired") {
       throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
     }
-    const promotableExisting = Boolean(existing && existing.status !== "published" && promoteDrafts);
+    const promotableExisting = Boolean(existing && existing.status !== "retired" && promoteDrafts);
     if (!existing) newPostStatements.push(db.prepare("INSERT INTO xuyi_blog_posts(slug,status,content_json,published_at) VALUES(?,'published',?,?)").bind(item.slug, content, item.publishedAt || new Date().toISOString()));
     else if (existing.content_json !== content && !promotableExisting) throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
     else if (promotableExisting) newPostStatements.push(db.prepare("UPDATE xuyi_blog_posts SET status='published',content_json=?,published_at=COALESCE(published_at,?),updated_at=CURRENT_TIMESTAMP WHERE slug=? AND status<> 'published'").bind(content, item.publishedAt || new Date().toISOString(), item.slug));
