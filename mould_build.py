@@ -2476,6 +2476,22 @@ def generate() -> dict:
                 answer = html.unescape(re.sub(r"<[^>]+>", " ", match.group(2))).strip()
                 if question and answer:
                     faq_pairs.append({"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}})
+            # The published D1 FAQ snapshot predates the native <details>
+            # renderer and uses a button/answer pair inside .faq-item. Keep
+            # that owner-authored markup intact and derive the same schema
+            # from it instead of silently replacing the page with a static
+            # fallback.
+            if not faq_pairs:
+                for match in re.finditer(r'<(?:div|article)[^>]*class=["\'][^"\']*faq-item[^"\']*["\'][^>]*>(.*?)</(?:div|article)>', final_body, flags=re.S | re.I):
+                    item_html = match.group(1)
+                    question_match = re.search(r'<(?:button|p|summary)[^>]*class=["\'][^"\']*(?:faq-question|faq-q)[^"\']*["\'][^>]*>(.*?)</(?:button|p|summary)>', item_html, flags=re.S | re.I)
+                    answer_match = re.search(r'<(?:div|p)[^>]*class=["\'][^"\']*(?:faq-answer|faq-a)[^"\']*["\'][^>]*>(.*?)</(?:div|p)>', item_html, flags=re.S | re.I)
+                    if not question_match or not answer_match:
+                        continue
+                    question = html.unescape(re.sub(r"<[^>]+>", " ", question_match.group(1))).strip()
+                    answer = html.unescape(re.sub(r"<[^>]+>", " ", answer_match.group(1))).strip()
+                    if question and answer:
+                        faq_pairs.append({"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}})
             if faq_pairs:
                 faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_pairs}
                 final_body += '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
