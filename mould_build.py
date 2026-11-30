@@ -1943,7 +1943,13 @@ def effective_news_items(category: str = "news") -> list[dict]:
         editorial_cover = str((d1_editorial or {}).get("cover") or reviewed_editorial.get("cover") or "").strip()
         if editorial_cover and (slug in EDITORIAL_BY_SLUG or image_src.startswith("/media/page/") or image_src.endswith("mould-news-placeholder.svg")):
             image_src = editorial_cover
-        d1_category = str((editorial or {}).get("category") or row.get("category") or "news")
+        d1_category = str((d1_editorial or {}).get("category") or row.get("category") or "").strip().lower()
+        # Preserve the reviewed machine/news classification for legacy rows
+        # whose D1 content omitted the category field.
+        if not d1_category and reviewed_editorial:
+            d1_category = str(reviewed_editorial.get("category") or "news").strip().lower()
+        if not d1_category:
+            d1_category = "news"
         if d1_category != category:
             continue
         if not editorial:
@@ -1986,7 +1992,8 @@ def ensure_d1_news_items(items: list[dict], category: str) -> list[dict]:
             continue
         slug = str(row.get("slug") or "").strip()
         editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else {}
-        row_category = str(editorial.get("category") or row.get("category") or "news").strip().lower()
+        reviewed_editorial = EDITORIAL_BY_SLUG.get(slug) if isinstance(EDITORIAL_BY_SLUG.get(slug), dict) else {}
+        row_category = str(editorial.get("category") or row.get("category") or reviewed_editorial.get("category") or "news").strip().lower()
         title = str(row.get("title") or "").strip()
         summary = str(row.get("summary") or row.get("description") or "").strip()
         eligible = (row_category == category) if category != "news" else (row_category not in {"machine", "machines", "cap-machine", "bottle-cap-machine"})
