@@ -28,6 +28,7 @@ export async function onRequestPost(context) {
   let payload;
   try { payload = await context.request.json(); } catch { return reply({ error: "Invalid JSON" }, 400); }
   if (!Array.isArray(payload?.media) || payload.media.length < 1 || payload.media.length > 12) return reply({ error: "A reviewed Blog media batch is required" }, 400);
+  const replaceExisting = payload.replaceExisting === true;
   const seen = new Set();
   const items = [];
   try {
@@ -38,18 +39,19 @@ export async function onRequestPost(context) {
       items.push(item);
     }
     const uploaded = [];
+    const replaced = [];
     const kept = [];
     for (const item of items) {
       const existing = await context.env.LEYA_ASSETS.head(item.key);
-      if (existing) {
+      if (existing && !replaceExisting) {
         if (existing.httpMetadata?.contentType && existing.httpMetadata.contentType !== item.contentType) throw Error("Existing Blog cover has a different content type: " + item.path);
         kept.push(item.path);
         continue;
       }
       await context.env.LEYA_ASSETS.put(item.key, item.bytes, { httpMetadata: { contentType: item.contentType }, customMetadata: { source: "leya-reviewed-blog-batch" } });
-      uploaded.push(item.key);
+      (existing ? replaced : uploaded).push(item.key);
     }
-    return reply({ success: true, uploaded, kept, count: items.length });
+    return reply({ success: true, uploaded, replaced, kept, count: items.length });
   } catch (error) {
     return reply({ error: "R2 Blog media batch failed: " + String(error?.message || "unknown error").slice(0, 240) }, 500);
   }
