@@ -135,7 +135,7 @@ jobs:
       - name: Verify complete D1 SEO and multilingual content
         run: python scripts/test_mould_d1_completeness.py
       - name: Build mould source release
-        # Rebuild static mould routes from the latest reviewed D1 snapshot (including reviewed photo paths).
+        # Rebuild static mould routes from the latest reviewed D1 snapshot (including the latest cache-busting photo paths).
         run: python scripts/build_release.py
       - name: Bundle Pages Functions into the production artifact
         run: |
