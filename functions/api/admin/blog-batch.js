@@ -215,13 +215,20 @@ async function publishMouldBatch(db, payload) {
       throw Error("LEYA mould translation content is incomplete: " + match[1]);
     }
     const existing = await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale=?").bind("page:" + canonicalRoute, locale).first();
-    if (existing && existing.translated_json !== translated) {
+    if (existing && existing.translated_json !== translated && !promoteDrafts) {
       throw Error("Existing D1 mould translation was changed; batch preserved the owner edit: page:" + canonicalRoute + "|" + locale);
     }
-    if (!existing) mouldTranslationStatements.push(
-      db.prepare("INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json,reviewed_at) VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(resource_id,locale) DO NOTHING")
-        .bind("page:" + canonicalRoute, locale, translated)
-    );
+    if (!existing) {
+      mouldTranslationStatements.push(
+        db.prepare("INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json,reviewed_at) VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(resource_id,locale) DO NOTHING")
+          .bind("page:" + canonicalRoute, locale, translated)
+      );
+    } else if (existing.translated_json !== translated && promoteDrafts) {
+      mouldTranslationStatements.push(
+        db.prepare("UPDATE xuyi_translation_overrides SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id=? AND locale=?")
+          .bind(translated, "page:" + canonicalRoute, locale)
+      );
+    }
     seenMouldTranslations.add(match[1]);
   }
   if (seenMouldTranslations.size !== slugs.length) throw Error("Each LEYA mould article requires one reviewed Spanish translation");
