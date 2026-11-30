@@ -1967,6 +1967,19 @@ def effective_news_items(category: str = "news") -> list[dict]:
             "alt": str(row.get("alt") or title), "altEs": str(row.get("altEs") or row.get("alt_es") or title),
             "editorial": editorial,
         })
+    if STRICT_D1:
+        # A published D1 row may omit its legacy rich editorial payload. Keep
+        # that row visible by merging the reviewed registry fields only when
+        # the same slug is present in the D1 snapshot; new D1-only posts stay
+        # fully data-driven through the mapping above.
+        snapshot_slugs = {str(row.get("slug") or "") for row in rows if isinstance(row, dict)}
+        mapped_slugs = {str(row.get("slug") or "") for row in mapped}
+        reviewed_items = MACHINE_NEWS_ITEMS if category == "machine" else NEWS_ITEMS
+        for base in reviewed_items:
+            base_slug = str(base.get("slug") or "")
+            if base_slug in snapshot_slugs and base_slug not in mapped_slugs:
+                mapped.append(dict(base))
+                mapped_slugs.add(base_slug)
     if reviewed:
         # Keep the full 24-article registry in the archive. A partial D1
         # snapshot may contain owner-edited rows for only some slugs; those
