@@ -137,6 +137,10 @@ es_products = (DIST / "es" / "products" / "index.html").read_text(encoding="utf-
 es_catalog = (DIST / "es" / "Plastic-cap-mold.html").read_text(encoding="utf-8")
 assert '<title>Categor\u00edas de moldes de pl\u00e1stico | LEYA MOULD</title>' in es_products
 assert '<title>Fabricante de moldes para tapas de pl\u00e1stico | LEYA MOULD</title>' in es_catalog
+home_title = head_value(home, r"<title>([^<]+)</title>").lower()
+home_description = head_value(home, r'<meta name="description" content="([^"]*)"').lower()
+assert "mold maker" in home_title and "mold" in home_title
+assert all(term in home_description for term in ("mold maker", "plastic mold", "injection mold"))
 for route in product_routes:
     assert route in home
 assert "/collections/" not in home
