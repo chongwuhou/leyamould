@@ -2471,7 +2471,7 @@ def generate() -> dict:
             # question/answer pairs so the page remains eligible without
             # inventing any content.
             faq_pairs = []
-            for match in re.finditer(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>.*?<p[^>]*>(.*?)</p>.*?</details>", final_body, flags=re.S | re.I):
+            for match in re.finditer(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", final_body, flags=re.S | re.I):
                 question = html.unescape(re.sub(r"<[^>]+>", " ", match.group(1))).strip()
                 answer = html.unescape(re.sub(r"<[^>]+>", " ", match.group(2))).strip()
                 if question and answer:
