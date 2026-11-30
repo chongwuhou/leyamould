@@ -1218,6 +1218,7 @@ _MIXED_CLEANUP_REPLACEMENTS = (
     ("Your Trusted", "Su fabricante de confianza"),
     ("Mineral Water Cap Mould", "Molde de tapas de agua mineral"),
     ("Beverage Bottle Cap Mould", "Molde de tapas para botellas de bebidas"),
+    ("specifications", "especificaciones"), ("Specifications", "Especificaciones"),
     ("specification", "especificación"), ("Specification", "Especificación"),
     ("processing", "procesamiento"), ("Processing", "Procesamiento"),
     ("variability", "variabilidad"), ("Variability", "Variabilidad"),
