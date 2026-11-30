@@ -2265,6 +2265,10 @@ def generate() -> dict:
             # promise. Remove that whole module at the shared render boundary
             # until D1 contains explicitly published, source-backed reviews.
             final_body = re.sub(r'<section class="section testimonial-section testimonial-section--empty">.*?</section>', "", final_body, flags=re.S)
+            if locale == "en":
+                # Keep the production D1 homepage body aligned with the
+                # reviewed SEO H1 even when an older page-body snapshot wins.
+                final_body = re.sub(r"Your Trusted(?:\s+China)?\s*<span>Plastic Cap Mould</span> Manufacturer", "Your Trusted China <span>Plastic Cap Mould</span> Manufacturer", final_body, count=1)
         if locale == "es":
             # Apply one last visible-text pass to the selected body as well.
             # This covers legacy D1 fragments and source-rendered sections that
