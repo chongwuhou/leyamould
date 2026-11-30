@@ -2244,9 +2244,9 @@ def generate() -> dict:
     news_items = ensure_d1_news_items(effective_news_items("news"), "news")
     # Keep the reviewed machine archive visible while its D1 rows are being
     # normalised; D1 entries with the same slug override these cards below.
-    machine_seed = list(MACHINE_NEWS_ITEMS)
+    machine_seed = list(effective_news_items("machine"))
     machine_seed_slugs = {str(item.get("slug") or "") for item in machine_seed}
-    machine_seed.extend(item for item in effective_news_items("machine") if str(item.get("slug") or "") not in machine_seed_slugs)
+    machine_seed.extend(item for item in MACHINE_NEWS_ITEMS if str(item.get("slug") or "") not in machine_seed_slugs)
     machine_news_items = ensure_d1_news_items(machine_seed, "machine")
     def add(locale: str, route: str, title: str, description: str, body: str) -> None:
         localized = route_for(locale, route)
