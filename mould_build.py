@@ -2513,6 +2513,16 @@ def generate() -> dict:
             category = "news" if detail_match.group(1) == "news" else "machine"
             detail_item = next((row for row in effective_news_items(category) if str(row.get("slug") or "") == detail_match.group(2)), None)
             if detail_item:
+                # D1 article-body overrides intentionally contain the body
+                # fragment only; the old snapshot omitted the shared detail
+                # cover. Reattach the published row's reviewed image at the
+                # render boundary so localized detail pages cannot lose their
+                # natural cover when an owner edits the body.
+                if 'class="news-detail-image"' not in final_body and 'news-detail-image--pending' not in final_body:
+                    cover_src = str(detail_item.get("image") or "").strip()
+                    cover_alt = str(detail_item.get("altEs" if locale == "es" else "alt") or localized_item_text(detail_item, locale, "title")).strip()
+                    if cover_src:
+                        final_body = '<img class="news-detail-image" src="' + esc(cover_src) + '" alt="' + esc(cover_alt) + '" loading="eager" decoding="async">' + final_body
                 # Capture visible FAQ pairs before replacing any stale D1
                 # JSON-LD block. The published body remains the source for
                 # the questions and answers; only the machine-readable wrapper
