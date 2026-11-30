@@ -1,0 +1,1574 @@
+{
+  "posts": [
+    {
+      "slug": "cap-mould-quotation-brief-checklist",
+      "post": {
+        "slug": "cap-mould-quotation-brief-checklist",
+        "date": "2026/11/30",
+        "category": "news",
+        "title": "Cap Mould Quotation Brief: 10 Inputs Buyers Should Send",
+        "description": "A practical cap mould quotation checklist covering drawings, resin, press data, cavity targets, trial evidence and change boundaries.",
+        "intro": "A strong quotation is a controlled engineering brief, not a guessed number. This guide shows which inputs help LEYA MOULD return a comparable, reviewable scope.",
+        "intent": "cap mould quotation checklist",
+        "audience": "packaging buyers, tooling engineers and sourcing teams",
+        "focus": "inputs that make a cap mould quotation comparable",
+        "inputs": "drawing revision, resin, press sheet, cavity target and trial criteria",
+        "decisionBoundary": "A planning guide; final scope follows the approved drawing, trial and project confirmation record.",
+        "primaryKeyword": "cap mould quotation checklist",
+        "secondaryKeywords": [
+          "cap mould RFQ",
+          "closure mould brief",
+          "cap mould buyer inputs"
+        ],
+        "coveredQuestions": [
+          "What should a cap mould RFQ include?",
+          "Which machine data affect a quotation?",
+          "How should trial acceptance be defined?"
+        ],
+        "evidenceSources": [
+          "ISO standards catalogue: https://www.iso.org/standards.html",
+          "EU food-contact legislation overview: https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials/legislation_en"
+        ],
+        "canonicalRole": "independent technical buying guide",
+        "lastReviewed": "2026-11-30",
+        "cover": "/media/blog/cap-mould-quotation-brief-checklist.webp",
+        "image": "/media/blog/cap-mould-quotation-brief-checklist.webp",
+        "alt": {
+          "en": "Illustrative cap mould quotation checklist with tooling cross-section",
+          "es": "Ilustración de checklist para cotizar un molde de tapas con sección de herramienta"
+        },
+        "sections": [
+          {
+            "heading": "Start with the closure brief, not a guessed price",
+            "paragraph": "A useful cap mould quotation starts with the part that will be produced and the line that will run it. Send the latest closure drawing, neck finish reference, thread or snap geometry, sealing concept, cosmetic surfaces and any controlled dimensions. State whether the part is a mineral-water closure, edible-oil closure, flip-top, functional combination or another family. A supplier can then separate a standard starting point from a genuinely custom requirement. Do not ask a quotation to assume an unknown cap diameter, liner architecture or tamper feature. If the drawing is still changing, identify the revision and list the open decisions. The quotation should remain conditional until the drawing, material, press interface and trial acceptance points are confirmed. This keeps a low initial price from becoming a high change-order risk later."
+          },
+          {
+            "heading": "Describe the performance the closure must deliver",
+            "paragraph": "The buyer should explain the job of the closure in measurable language rather than relying on a product name. Useful inputs include application pressure, opening and resealing expectations, torque or removal behaviour, leak or seal checks, appearance limits, tamper evidence and any downstream capping or lining operation. These are not universal mould specifications; they are questions that determine where the tool needs control. For a linerless design, the sealing lip, plug and thread relationship may need different attention than a liner-based cap. For a flip-top, hinge movement, living-hinge area and open position can change the tooling brief. Record which properties are release criteria and which are development targets. A quotation can then identify what must be proven in the trial rather than implying that a catalogue family automatically meets every application."
+          },
+          {
+            "heading": "Make resin and process assumptions visible",
+            "paragraph": "Resin family, grade or approved alternatives should be written into the request, together with whether the part will run in PP, HDPE, PCR-containing resin or another confirmed material. If recycled content is planned, describe the target range and the known variation instead of promising a fixed result. Include colour, additive, drying or conditioning requirements when they affect filling, cooling, ejection or appearance. Also state the injection process, machine family, expected melt window if already approved and whether the buyer expects a hot-runner or another runner arrangement. These details do not lock the final design by themselves. They give the engineering review a controlled starting point and show which assumptions still need a sample, material sheet or process trial. The final steel, gate, vent and cooling decisions remain subject to the approved drawing and trial evidence."
+          },
+          {
+            "heading": "Give a capacity target that can be checked against the press",
+            "paragraph": "A cavity request should be accompanied by a real demand range, not only a large number chosen for negotiation. Share expected pieces per hour or per shift, operating days, planned line growth, available press tonnage, tie-bar spacing, shot size, injection unit and the number of machines that can host the mould. If a second machine is required for resilience, say so. Cavity count affects output, balance, cooling load, maintenance exposure and the consequences of one blocked or worn cavity. The supplier should be able to explain whether the requested count fits the machine interface and whether an alternative count creates a more controllable project. When the machine data are incomplete, a responsible quote should mark the capacity as provisional. It should not present an unverified cycle time or output as a guaranteed production figure."
+          },
+          {
+            "heading": "Ask what the tool architecture includes",
+            "paragraph": "A useful offer identifies the mould scope in plain language: mould base, cavity and core arrangement, runner and gate concept, cooling circuits, venting, ejection, thread or unscrewing elements, liner handling where applicable, sensors or monitoring points, spare wear parts and documentation. The buyer should ask which parts are considered routine service items, how they are identified, and whether a replacement drawing or inspection dimension will be supplied. This is particularly important for high-cavity tools, integrated liner designs and closures with functional threads or hinges. Do not infer steel grade, heat treatment, component brand or service life from a marketing phrase. Request the actual component list and the boundaries of the quotation. Engineering decisions should be traceable to the approved part geometry, machine interface, material and trial plan."
+          },
+          {
+            "heading": "Define trial evidence before comparing offers",
+            "paragraph": "The quotation should state what the trial is expected to demonstrate and how evidence will be recorded. Typical categories include cavity fill balance, short-shot or flash checks, critical dimensions, thread or snap fit, sealing surfaces, visual defects, part weight, ejection behaviour, cooling stability and the agreed sample quantity. The buyer should identify who supplies the resin, who owns the dimensional report, whether samples are labelled by cavity and how open actions are closed. A trial is a development gate, not an automatic acceptance certificate. If a requirement is not measurable yet, describe the decision owner and the date by which it will be fixed. This prevents two offers from being compared on different assumptions and gives the project team a shared basis for a later acceptance record."
+          },
+          {
+            "heading": "Compare the quotation by assumptions and next actions",
+            "paragraph": "Put every offer into a simple comparison that separates included scope, excluded scope, buyer inputs, engineering assumptions, trial deliverables, documentation and commercial conditions. The lowest number is not necessarily the lowest project risk if it omits cavity identification, spare wear parts, sample reports or a defined change process. Ask the supplier to list the items that would change the price after drawing approval and which decisions can still be revised without reworking steel. LEYA MOULD can review a controlled brief, map the requested closure to an applicable product family, and return questions before a formal quotation. Send the drawing revision, resin information, machine sheet, cavity target and acceptance points first. Final scope, material, steel, cycle, output and acceptance remain subject to the drawing, trial and project confirmation record."
+          }
+        ],
+        "checklist": [
+          "Latest closure drawing and revision",
+          "Neck finish and thread or snap details",
+          "Sealing and tamper-evidence concept",
+          "Resin family, grade and recycled-content range",
+          "Colour, additives and conditioning constraints",
+          "Press, shot-size and tie-bar data",
+          "Demand range and cavity target",
+          "Required mould scope and service parts",
+          "Trial samples, measurements and acceptance owner",
+          "Open decisions, exclusions and change rules"
+        ],
+        "matrix": {
+          "headers": {
+            "en": [
+              "Input",
+              "Why it changes the quote",
+              "Evidence to request"
+            ],
+            "es": [
+              "Dato",
+              "Por qué cambia la oferta",
+              "Evidencia que se debe pedir"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Drawing revision",
+                "Controls geometry and change risk",
+                "Marked revision and open-point list"
+              ],
+              [
+                "Resin and process",
+                "Affects fill, cooling and ejection review",
+                "Material sheet and process assumptions"
+              ],
+              [
+                "Cavity / press",
+                "Checks output against interface limits",
+                "Machine sheet and provisional capacity"
+              ],
+              [
+                "Trial criteria",
+                "Defines what acceptance means",
+                "Sample plan and measurement record"
+              ]
+            ],
+            "es": [
+              [
+                "Revisión del plano",
+                "Controla la geometría y el riesgo de cambios",
+                "Revisión marcada y lista de puntos abiertos"
+              ],
+              [
+                "Resina y proceso",
+                "Afecta llenado, refrigeración y expulsión",
+                "Ficha de material e hipótesis de proceso"
+              ],
+              [
+                "Cavidades / prensa",
+                "Comprueba producción e interfaz",
+                "Ficha de máquina y capacidad provisional"
+              ],
+              [
+                "Criterios de prueba",
+                "Define qué significa aceptar",
+                "Plan de muestras y registro de medición"
+              ]
+            ]
+          }
+        },
+        "faqs": [
+          {
+            "question": "Can I request a price before the closure drawing is final?",
+            "answer": "Yes, but label it as a budgetary discussion. A formal scope should wait for the controlled drawing revision, material, machine interface and trial criteria."
+          },
+          {
+            "question": "Should a high cavity count always be preferred?",
+            "answer": "No. Cavity count must be checked against demand, press limits, balance, cooling, maintenance and the cost of a blocked cavity."
+          },
+          {
+            "question": "Do you guarantee a cycle time in the quotation?",
+            "answer": "A cycle target can be reviewed as an engineering assumption. Final cycle and output require the approved tool, material, machine and trial evidence."
+          },
+          {
+            "question": "What should I send for a first review?",
+            "answer": "Send the latest drawing, resin and process notes, machine sheet, cavity target, required delivery scope and the acceptance questions that matter to your line."
+          }
+        ],
+        "products": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "A starting family for controlled closure geometry and sealing inputs.",
+              "es": "Familia de partida para revisar geometría y datos de sellado."
+            }
+          },
+          {
+            "route": "/product/Flip-top-caps-mould.html",
+            "label": {
+              "en": "Flip-top cap moulds",
+              "es": "Moldes para tapas abatibles"
+            },
+            "reason": {
+              "en": "Useful when hinge, open-position and closure function belong in the brief.",
+              "es": "Útil cuando la bisagra, la posición abierta y la función forman parte del brief."
+            }
+          },
+          {
+            "route": "/product/Functional-Cap-Mould.html",
+            "label": {
+              "en": "Functional cap moulds",
+              "es": "Moldes para tapas funcionales"
+            },
+            "reason": {
+              "en": "A reference for closures with additional functional features.",
+              "es": "Referencia para cierres con funciones adicionales."
+            }
+          }
+        ],
+        "related": [
+          "cap-mold-demand-growth-global-markets",
+          "global-bottle-cap-mould-market-outlook",
+          "case-study-cap-line-expansion-southeast-asia"
+        ],
+        "cta": {
+          "en": "Send your controlled quotation brief",
+          "es": "Envíe su brief controlado para cotización"
+        },
+        "imageDisclosure": {
+          "en": "Original LEYA MOULD schematic created for this guide; it is illustrative and not a production photograph or customer proof.",
+          "es": "Esquema original de LEYA MOULD creado para esta guía; es ilustrativo y no es una fotografía de producción ni una prueba de cliente."
+        },
+        "titleEs": "Brief para cotizar un molde de tapas: 10 datos que debe enviar el comprador",
+        "descriptionEs": "Lista práctica para cotizar un molde de tapas: planos, resina, prensa, cavidades, pruebas y límites de cambio.",
+        "summary": "A practical cap mould quotation checklist covering drawings, resin, press data, cavity targets, trial evidence and change boundaries.",
+        "summaryEs": "Lista práctica para cotizar un molde de tapas: planos, resina, prensa, cavidades, pruebas y límites de cambio.",
+        "product_notes": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": "Mineral water closure cap moulds",
+            "reason": "A starting family for controlled closure geometry and sealing inputs."
+          },
+          {
+            "route": "/product/Flip-top-caps-mould.html",
+            "label": "Flip-top cap moulds",
+            "reason": "Useful when hinge, open-position and closure function belong in the brief."
+          },
+          {
+            "route": "/product/Functional-Cap-Mould.html",
+            "label": "Functional cap moulds",
+            "reason": "A reference for closures with additional functional features."
+          }
+        ],
+        "publishedAt": "2026-11-30T00:00:00.000Z",
+        "editorial": {
+          "slug": "cap-mould-quotation-brief-checklist",
+          "date": "2026/11/30",
+          "category": "news",
+          "title": {
+            "en": "Cap Mould Quotation Brief: 10 Inputs Buyers Should Send",
+            "es": "Brief para cotizar un molde de tapas: 10 datos que debe enviar el comprador"
+          },
+          "description": {
+            "en": "A practical cap mould quotation checklist covering drawings, resin, press data, cavity targets, trial evidence and change boundaries.",
+            "es": "Lista práctica para cotizar un molde de tapas: planos, resina, prensa, cavidades, pruebas y límites de cambio."
+          },
+          "intro": {
+            "en": "A strong quotation is a controlled engineering brief, not a guessed number. This guide shows which inputs help LEYA MOULD return a comparable, reviewable scope.",
+            "es": "Una buena cotización es un brief de ingeniería controlado, no un número supuesto. Esta guía muestra qué datos ayudan a LEYA MOULD a devolver un alcance comparable y revisable."
+          },
+          "intent": "cap mould quotation checklist",
+          "audience": "packaging buyers, tooling engineers and sourcing teams",
+          "focus": "inputs that make a cap mould quotation comparable",
+          "inputs": "drawing revision, resin, press sheet, cavity target and trial criteria",
+          "decisionBoundary": "A planning guide; final scope follows the approved drawing, trial and project confirmation record.",
+          "primaryKeyword": "cap mould quotation checklist",
+          "secondaryKeywords": [
+            "cap mould RFQ",
+            "closure mould brief",
+            "cap mould buyer inputs"
+          ],
+          "coveredQuestions": [
+            "What should a cap mould RFQ include?",
+            "Which machine data affect a quotation?",
+            "How should trial acceptance be defined?"
+          ],
+          "evidenceSources": [
+            "ISO standards catalogue: https://www.iso.org/standards.html",
+            "EU food-contact legislation overview: https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials/legislation_en"
+          ],
+          "canonicalRole": "independent technical buying guide",
+          "lastReviewed": "2026-11-30",
+          "cover": "/media/blog/cap-mould-quotation-brief-checklist.webp",
+          "image": "/media/blog/cap-mould-quotation-brief-checklist.webp",
+          "alt": {
+            "en": "Illustrative cap mould quotation checklist with tooling cross-section",
+            "es": "Ilustración de checklist para cotizar un molde de tapas con sección de herramienta"
+          },
+          "sections": {
+            "en": [
+              {
+                "heading": "Start with the closure brief, not a guessed price",
+                "paragraph": "A useful cap mould quotation starts with the part that will be produced and the line that will run it. Send the latest closure drawing, neck finish reference, thread or snap geometry, sealing concept, cosmetic surfaces and any controlled dimensions. State whether the part is a mineral-water closure, edible-oil closure, flip-top, functional combination or another family. A supplier can then separate a standard starting point from a genuinely custom requirement. Do not ask a quotation to assume an unknown cap diameter, liner architecture or tamper feature. If the drawing is still changing, identify the revision and list the open decisions. The quotation should remain conditional until the drawing, material, press interface and trial acceptance points are confirmed. This keeps a low initial price from becoming a high change-order risk later."
+              },
+              {
+                "heading": "Describe the performance the closure must deliver",
+                "paragraph": "The buyer should explain the job of the closure in measurable language rather than relying on a product name. Useful inputs include application pressure, opening and resealing expectations, torque or removal behaviour, leak or seal checks, appearance limits, tamper evidence and any downstream capping or lining operation. These are not universal mould specifications; they are questions that determine where the tool needs control. For a linerless design, the sealing lip, plug and thread relationship may need different attention than a liner-based cap. For a flip-top, hinge movement, living-hinge area and open position can change the tooling brief. Record which properties are release criteria and which are development targets. A quotation can then identify what must be proven in the trial rather than implying that a catalogue family automatically meets every application."
+              },
+              {
+                "heading": "Make resin and process assumptions visible",
+                "paragraph": "Resin family, grade or approved alternatives should be written into the request, together with whether the part will run in PP, HDPE, PCR-containing resin or another confirmed material. If recycled content is planned, describe the target range and the known variation instead of promising a fixed result. Include colour, additive, drying or conditioning requirements when they affect filling, cooling, ejection or appearance. Also state the injection process, machine family, expected melt window if already approved and whether the buyer expects a hot-runner or another runner arrangement. These details do not lock the final design by themselves. They give the engineering review a controlled starting point and show which assumptions still need a sample, material sheet or process trial. The final steel, gate, vent and cooling decisions remain subject to the approved drawing and trial evidence."
+              },
+              {
+                "heading": "Give a capacity target that can be checked against the press",
+                "paragraph": "A cavity request should be accompanied by a real demand range, not only a large number chosen for negotiation. Share expected pieces per hour or per shift, operating days, planned line growth, available press tonnage, tie-bar spacing, shot size, injection unit and the number of machines that can host the mould. If a second machine is required for resilience, say so. Cavity count affects output, balance, cooling load, maintenance exposure and the consequences of one blocked or worn cavity. The supplier should be able to explain whether the requested count fits the machine interface and whether an alternative count creates a more controllable project. When the machine data are incomplete, a responsible quote should mark the capacity as provisional. It should not present an unverified cycle time or output as a guaranteed production figure."
+              },
+              {
+                "heading": "Ask what the tool architecture includes",
+                "paragraph": "A useful offer identifies the mould scope in plain language: mould base, cavity and core arrangement, runner and gate concept, cooling circuits, venting, ejection, thread or unscrewing elements, liner handling where applicable, sensors or monitoring points, spare wear parts and documentation. The buyer should ask which parts are considered routine service items, how they are identified, and whether a replacement drawing or inspection dimension will be supplied. This is particularly important for high-cavity tools, integrated liner designs and closures with functional threads or hinges. Do not infer steel grade, heat treatment, component brand or service life from a marketing phrase. Request the actual component list and the boundaries of the quotation. Engineering decisions should be traceable to the approved part geometry, machine interface, material and trial plan."
+              },
+              {
+                "heading": "Define trial evidence before comparing offers",
+                "paragraph": "The quotation should state what the trial is expected to demonstrate and how evidence will be recorded. Typical categories include cavity fill balance, short-shot or flash checks, critical dimensions, thread or snap fit, sealing surfaces, visual defects, part weight, ejection behaviour, cooling stability and the agreed sample quantity. The buyer should identify who supplies the resin, who owns the dimensional report, whether samples are labelled by cavity and how open actions are closed. A trial is a development gate, not an automatic acceptance certificate. If a requirement is not measurable yet, describe the decision owner and the date by which it will be fixed. This prevents two offers from being compared on different assumptions and gives the project team a shared basis for a later acceptance record."
+              },
+              {
+                "heading": "Compare the quotation by assumptions and next actions",
+                "paragraph": "Put every offer into a simple comparison that separates included scope, excluded scope, buyer inputs, engineering assumptions, trial deliverables, documentation and commercial conditions. The lowest number is not necessarily the lowest project risk if it omits cavity identification, spare wear parts, sample reports or a defined change process. Ask the supplier to list the items that would change the price after drawing approval and which decisions can still be revised without reworking steel. LEYA MOULD can review a controlled brief, map the requested closure to an applicable product family, and return questions before a formal quotation. Send the drawing revision, resin information, machine sheet, cavity target and acceptance points first. Final scope, material, steel, cycle, output and acceptance remain subject to the drawing, trial and project confirmation record."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Empiece por el cierre, no por un precio supuesto",
+                "paragraph": "Una cotización útil de un molde de tapas comienza con la pieza que se fabricará y la línea que la utilizará. Envíe el plano vigente del cierre, la referencia del acabado de cuello, la geometría de rosca o encaje, el concepto de sellado, las superficies cosméticas y las cotas controladas. Indique si se trata de una tapa para agua mineral, aceite comestible, tapa abatible, combinación funcional u otra familia. Así el proveedor puede separar una base estándar de un requisito realmente personalizado. No pida que la cotización suponga un diámetro, una arquitectura de liner o un sistema de seguridad que aún no está definido. Si el plano cambia, identifique la revisión y las decisiones abiertas. La cotización debe seguir siendo condicional hasta confirmar plano, material, interfaz de máquina y criterios de prueba. Esto evita que un precio inicial bajo se convierta después en un riesgo de cambios costosos."
+              },
+              {
+                "heading": "Describa el rendimiento que debe entregar el cierre",
+                "paragraph": "El comprador debe explicar la función del cierre con lenguaje verificable y no solo con el nombre del producto. Conviene incluir presión de aplicación, apertura y resellado, par de apertura o comportamiento de extracción, comprobaciones de fuga o sellado, límites visuales, evidencia de manipulación y la operación posterior de taponado o colocación del liner. No son especificaciones universales del molde; son preguntas que determinan dónde debe existir control. En un diseño sin liner, la relación entre labio, tapón y rosca puede requerir una revisión distinta que en una tapa con liner. En una tapa abatible, el movimiento de la bisagra y su posición abierta pueden cambiar el planteamiento. Registre qué propiedades son criterios de liberación y cuáles son objetivos de desarrollo. Así la cotización puede indicar qué se demostrará en la prueba, sin dar por hecho que una familia de catálogo cumple cualquier aplicación."
+              },
+              {
+                "heading": "Haga visibles las hipótesis de resina y proceso",
+                "paragraph": "Escriba la familia, el grado o las alternativas aprobadas de resina, indicando si la pieza se fabricará en PP, HDPE, resina con PCR u otro material confirmado. Si se prevé contenido reciclado, describa el rango objetivo y la variación conocida en lugar de prometer un resultado fijo. Incluya color, aditivos, secado o acondicionamiento cuando puedan afectar llenado, refrigeración, expulsión o apariencia. Indique también el proceso de inyección, la familia de máquina, la ventana de fusión ya aprobada y si se espera un sistema de canal caliente u otra disposición. Estos datos no fijan por sí solos el diseño final. Dan a la revisión de ingeniería un punto de partida controlado y muestran qué hipótesis aún necesitan una ficha de material, una muestra o una prueba de proceso. Las decisiones finales de acero, entrada, venteo y refrigeración dependen del plano y de la evidencia de prueba."
+              },
+              {
+                "heading": "Aporte un objetivo de capacidad que pueda comprobarse en la prensa",
+                "paragraph": "Una solicitud de cavidades debe ir acompañada de una demanda realista, no solo de un número grande elegido para negociar. Comparta piezas por hora o por turno, días previstos de operación, crecimiento de la línea, tonelaje disponible, distancia entre columnas, tamaño de disparo, unidad de inyección y número de máquinas compatibles. Si se necesita una segunda máquina para resiliencia, indíquelo. El número de cavidades afecta producción, equilibrado, carga de refrigeración, mantenimiento y el impacto de una cavidad bloqueada o desgastada. El proveedor debe explicar si el número solicitado encaja con la interfaz de máquina y si otra cantidad ofrece un proyecto más controlable. Cuando faltan datos de máquina, una cotización responsable debe marcar la capacidad como provisional. No debe presentar un ciclo o una producción no verificados como garantía."
+              },
+              {
+                "heading": "Pregunte qué incluye realmente la arquitectura del molde",
+                "paragraph": "Una oferta útil identifica el alcance con palabras claras: base, disposición de cavidades y machos, concepto de canales y entradas, circuitos de refrigeración, venteo, expulsión, elementos de rosca, desatornillado, manejo del liner cuando proceda, sensores o puntos de control, repuestos de desgaste y documentación. El comprador debe preguntar qué piezas se consideran de servicio, cómo se identifican y si se entregará un plano de sustitución o una cota de inspección. Esto es especialmente importante en herramientas de muchas cavidades, diseños con liner integrado y cierres con roscas o bisagras funcionales. No deduzca el acero, tratamiento térmico, marca de componentes o vida útil a partir de una frase comercial. Solicite la lista real de componentes y los límites de la oferta. Las decisiones deben poder relacionarse con geometría, interfaz de máquina, material y plan de prueba aprobados."
+              },
+              {
+                "heading": "Defina la evidencia de prueba antes de comparar ofertas",
+                "paragraph": "La cotización debe indicar qué tiene que demostrar la prueba y cómo se guardará la evidencia. Las categorías habituales incluyen equilibrio de llenado, cortos o rebabas, cotas críticas, rosca o encaje, superficies de sellado, defectos visuales, peso, expulsión, estabilidad de refrigeración y cantidad de muestras acordada. El comprador debe definir quién suministra la resina, quién prepara el informe dimensional, si las muestras se identifican por cavidad y cómo se cierran las acciones abiertas. Una prueba es una puerta de desarrollo, no un certificado automático de aceptación. Si aún no se puede medir un requisito, indique el responsable y la fecha para fijarlo. Así dos ofertas se comparan con las mismas hipótesis y el equipo dispone de una base común para el acta de aceptación posterior."
+              },
+              {
+                "heading": "Compare la oferta por hipótesis y siguientes acciones",
+                "paragraph": "Coloque cada oferta en una comparación sencilla que separe alcance incluido, exclusiones, datos del comprador, hipótesis de ingeniería, entregables de prueba, documentación y condiciones comerciales. El número más bajo no siempre implica el menor riesgo si no incluye identificación de cavidades, repuestos de desgaste, informes de muestra o un proceso de cambios. Pida al proveedor que enumere qué decisiones modificarían el precio después de aprobar el plano y cuáles aún pueden cambiarse sin rehacer acero. LEYA MOULD puede revisar un brief controlado, asociar el cierre con una familia de producto y devolver preguntas antes de una cotización formal. Envíe primero revisión del plano, resina, ficha de máquina, objetivo de cavidades y criterios de aceptación. El alcance, material, acero, ciclo, producción y aceptación finales dependen del plano, la prueba y el registro de confirmación del proyecto."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Latest closure drawing and revision",
+              "Neck finish and thread or snap details",
+              "Sealing and tamper-evidence concept",
+              "Resin family, grade and recycled-content range",
+              "Colour, additives and conditioning constraints",
+              "Press, shot-size and tie-bar data",
+              "Demand range and cavity target",
+              "Required mould scope and service parts",
+              "Trial samples, measurements and acceptance owner",
+              "Open decisions, exclusions and change rules"
+            ],
+            "es": [
+              "Plano vigente del cierre y su revisión",
+              "Acabado de cuello y detalles de rosca o encaje",
+              "Concepto de sellado y evidencia de manipulación",
+              "Familia, grado y rango de contenido reciclado",
+              "Color, aditivos y condiciones de acondicionamiento",
+              "Datos de prensa, disparo y distancia entre columnas",
+              "Rango de demanda y objetivo de cavidades",
+              "Alcance del molde y repuestos de servicio",
+              "Muestras, mediciones y responsable de aceptación",
+              "Decisiones abiertas, exclusiones y reglas de cambio"
+            ]
+          },
+          "matrix": {
+            "headers": {
+              "en": [
+                "Input",
+                "Why it changes the quote",
+                "Evidence to request"
+              ],
+              "es": [
+                "Dato",
+                "Por qué cambia la oferta",
+                "Evidencia que se debe pedir"
+              ]
+            },
+            "rows": {
+              "en": [
+                [
+                  "Drawing revision",
+                  "Controls geometry and change risk",
+                  "Marked revision and open-point list"
+                ],
+                [
+                  "Resin and process",
+                  "Affects fill, cooling and ejection review",
+                  "Material sheet and process assumptions"
+                ],
+                [
+                  "Cavity / press",
+                  "Checks output against interface limits",
+                  "Machine sheet and provisional capacity"
+                ],
+                [
+                  "Trial criteria",
+                  "Defines what acceptance means",
+                  "Sample plan and measurement record"
+                ]
+              ],
+              "es": [
+                [
+                  "Revisión del plano",
+                  "Controla la geometría y el riesgo de cambios",
+                  "Revisión marcada y lista de puntos abiertos"
+                ],
+                [
+                  "Resina y proceso",
+                  "Afecta llenado, refrigeración y expulsión",
+                  "Ficha de material e hipótesis de proceso"
+                ],
+                [
+                  "Cavidades / prensa",
+                  "Comprueba producción e interfaz",
+                  "Ficha de máquina y capacidad provisional"
+                ],
+                [
+                  "Criterios de prueba",
+                  "Define qué significa aceptar",
+                  "Plan de muestras y registro de medición"
+                ]
+              ]
+            }
+          },
+          "faqs": {
+            "en": [
+              {
+                "question": "Can I request a price before the closure drawing is final?",
+                "answer": "Yes, but label it as a budgetary discussion. A formal scope should wait for the controlled drawing revision, material, machine interface and trial criteria."
+              },
+              {
+                "question": "Should a high cavity count always be preferred?",
+                "answer": "No. Cavity count must be checked against demand, press limits, balance, cooling, maintenance and the cost of a blocked cavity."
+              },
+              {
+                "question": "Do you guarantee a cycle time in the quotation?",
+                "answer": "A cycle target can be reviewed as an engineering assumption. Final cycle and output require the approved tool, material, machine and trial evidence."
+              },
+              {
+                "question": "What should I send for a first review?",
+                "answer": "Send the latest drawing, resin and process notes, machine sheet, cavity target, required delivery scope and the acceptance questions that matter to your line."
+              }
+            ],
+            "es": [
+              {
+                "question": "¿Puedo pedir un precio antes de cerrar el plano del cierre?",
+                "answer": "Sí, pero debe marcarse como conversación presupuestaria. El alcance formal requiere la revisión controlada del plano, material, interfaz de máquina y criterios de prueba."
+              },
+              {
+                "question": "¿Siempre conviene elegir muchas cavidades?",
+                "answer": "No. Las cavidades deben comprobarse frente a demanda, prensa, equilibrado, refrigeración, mantenimiento y coste de una cavidad bloqueada."
+              },
+              {
+                "question": "¿Garantizan un tiempo de ciclo en la cotización?",
+                "answer": "El ciclo puede revisarse como hipótesis de ingeniería. El ciclo y la producción finales requieren herramienta, material, máquina y evidencia de prueba aprobados."
+              },
+              {
+                "question": "¿Qué debo enviar para una primera revisión?",
+                "answer": "Envíe el plano vigente, notas de resina y proceso, ficha de máquina, objetivo de cavidades, alcance solicitado y las preguntas de aceptación de su línea."
+              }
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "A starting family for controlled closure geometry and sealing inputs.",
+                "es": "Familia de partida para revisar geometría y datos de sellado."
+              }
+            },
+            {
+              "route": "/product/Flip-top-caps-mould.html",
+              "label": {
+                "en": "Flip-top cap moulds",
+                "es": "Moldes para tapas abatibles"
+              },
+              "reason": {
+                "en": "Useful when hinge, open-position and closure function belong in the brief.",
+                "es": "Útil cuando la bisagra, la posición abierta y la función forman parte del brief."
+              }
+            },
+            {
+              "route": "/product/Functional-Cap-Mould.html",
+              "label": {
+                "en": "Functional cap moulds",
+                "es": "Moldes para tapas funcionales"
+              },
+              "reason": {
+                "en": "A reference for closures with additional functional features.",
+                "es": "Referencia para cierres con funciones adicionales."
+              }
+            }
+          ],
+          "related": [
+            "cap-mold-demand-growth-global-markets",
+            "global-bottle-cap-mould-market-outlook",
+            "case-study-cap-line-expansion-southeast-asia"
+          ],
+          "cta": {
+            "en": "Send your controlled quotation brief",
+            "es": "Envíe su brief controlado para cotización"
+          },
+          "imageDisclosure": {
+            "en": "Original LEYA MOULD schematic created for this guide; it is illustrative and not a production photograph or customer proof.",
+            "es": "Esquema original de LEYA MOULD creado para esta guía; es ilustrativo y no es una fotografía de producción ni una prueba de cliente."
+          }
+        },
+        "_englishPreviewHtml": "<section class=\"page-intro\"><div class=\"blog-meta\">LEYA MOULD · BUYER RESOURCE</div><h1>Cap Mould Quotation Brief: 10 Inputs Buyers Should Send</h1><p>A practical cap mould quotation checklist covering drawings, resin, press data, cavity targets, trial evidence and change boundaries.</p></section><section class=\"section blog-editorial\"><div class=\"blog-detail__cover\"><img src=\"/media/blog/illustrative-cover.webp\" alt=\"LEYA MOULD technical illustration\"></div><article class=\"blog-editorial__body\"><p class=\"blog-editorial__intro\">A strong quotation is a controlled engineering brief, not a guessed number. This guide shows which inputs help LEYA MOULD return a comparable, reviewable scope.</p><section class=\"blog-section\"><h2>Start with the closure brief, not a guessed price</h2><p>A useful cap mould quotation starts with the part that will be produced and the line that will run it. Send the latest closure drawing, neck finish reference, thread or snap geometry, sealing concept, cosmetic surfaces and any controlled dimensions. State whether the part is a mineral-water closure, edible-oil closure, flip-top, functional combination or another family. A supplier can then separate a standard starting point from a genuinely custom requirement. Do not ask a quotation to assume an unknown cap diameter, liner architecture or tamper feature. If the drawing is still changing, identify the revision and list the open decisions. The quotation should remain conditional until the drawing, material, press interface and trial acceptance points are confirmed. This keeps a low initial price from becoming a high change-order risk later.</p></section><section class=\"blog-section\"><h2>Describe the performance the closure must deliver</h2><p>The buyer should explain the job of the closure in measurable language rather than relying on a product name. Useful inputs include application pressure, opening and resealing expectations, torque or removal behaviour, leak or seal checks, appearance limits, tamper evidence and any downstream capping or lining operation. These are not universal mould specifications; they are questions that determine where the tool needs control. For a linerless design, the sealing lip, plug and thread relationship may need different attention than a liner-based cap. For a flip-top, hinge movement, living-hinge area and open position can change the tooling brief. Record which properties are release criteria and which are development targets. A quotation can then identify what must be proven in the trial rather than implying that a catalogue family automatically meets every application.</p></section><section class=\"blog-section\"><h2>Make resin and process assumptions visible</h2><p>Resin family, grade or approved alternatives should be written into the request, together with whether the part will run in PP, HDPE, PCR-containing resin or another confirmed material. If recycled content is planned, describe the target range and the known variation instead of promising a fixed result. Include colour, additive, drying or conditioning requirements when they affect filling, cooling, ejection or appearance. Also state the injection process, machine family, expected melt window if already approved and whether the buyer expects a hot-runner or another runner arrangement. These details do not lock the final design by themselves. They give the engineering review a controlled starting point and show which assumptions still need a sample, material sheet or process trial. The final steel, gate, vent and cooling decisions remain subject to the approved drawing and trial evidence.</p></section><section class=\"blog-section\"><h2>Give a capacity target that can be checked against the press</h2><p>A cavity request should be accompanied by a real demand range, not only a large number chosen for negotiation. Share expected pieces per hour or per shift, operating days, planned line growth, available press tonnage, tie-bar spacing, shot size, injection unit and the number of machines that can host the mould. If a second machine is required for resilience, say so. Cavity count affects output, balance, cooling load, maintenance exposure and the consequences of one blocked or worn cavity. The supplier should be able to explain whether the requested count fits the machine interface and whether an alternative count creates a more controllable project. When the machine data are incomplete, a responsible quote should mark the capacity as provisional. It should not present an unverified cycle time or output as a guaranteed production figure.</p></section><section class=\"blog-section\"><h2>Ask what the tool architecture includes</h2><p>A useful offer identifies the mould scope in plain language: mould base, cavity and core arrangement, runner and gate concept, cooling circuits, venting, ejection, thread or unscrewing elements, liner handling where applicable, sensors or monitoring points, spare wear parts and documentation. The buyer should ask which parts are considered routine service items, how they are identified, and whether a replacement drawing or inspection dimension will be supplied. This is particularly important for high-cavity tools, integrated liner designs and closures with functional threads or hinges. Do not infer steel grade, heat treatment, component brand or service life from a marketing phrase. Request the actual component list and the boundaries of the quotation. Engineering decisions should be traceable to the approved part geometry, machine interface, material and trial plan.</p></section><section class=\"blog-section\"><h2>Define trial evidence before comparing offers</h2><p>The quotation should state what the trial is expected to demonstrate and how evidence will be recorded. Typical categories include cavity fill balance, short-shot or flash checks, critical dimensions, thread or snap fit, sealing surfaces, visual defects, part weight, ejection behaviour, cooling stability and the agreed sample quantity. The buyer should identify who supplies the resin, who owns the dimensional report, whether samples are labelled by cavity and how open actions are closed. A trial is a development gate, not an automatic acceptance certificate. If a requirement is not measurable yet, describe the decision owner and the date by which it will be fixed. This prevents two offers from being compared on different assumptions and gives the project team a shared basis for a later acceptance record.</p></section><section class=\"blog-section\"><h2>Compare the quotation by assumptions and next actions</h2><p>Put every offer into a simple comparison that separates included scope, excluded scope, buyer inputs, engineering assumptions, trial deliverables, documentation and commercial conditions. The lowest number is not necessarily the lowest project risk if it omits cavity identification, spare wear parts, sample reports or a defined change process. Ask the supplier to list the items that would change the price after drawing approval and which decisions can still be revised without reworking steel. LEYA MOULD can review a controlled brief, map the requested closure to an applicable product family, and return questions before a formal quotation. Send the drawing revision, resin information, machine sheet, cavity target and acceptance points first. Final scope, material, steel, cycle, output and acceptance remain subject to the drawing, trial and project confirmation record.</p></section><section class=\"blog-checklist\"><h2>Buyer checklist</h2><ul><li>Latest closure drawing and revision</li><li>Neck finish and thread or snap details</li><li>Sealing and tamper-evidence concept</li><li>Resin family, grade and recycled-content range</li><li>Colour, additives and conditioning constraints</li><li>Press, shot-size and tie-bar data</li><li>Demand range and cavity target</li><li>Required mould scope and service parts</li><li>Trial samples, measurements and acceptance owner</li><li>Open decisions, exclusions and change rules</li></ul></section><div class=\"blog-buyer-matrix\"><table><thead><tr><th>Input</th><th>Why it changes the quote</th><th>Evidence to request</th></tr></thead><tbody><tr><td>Drawing revision</td><td>Controls geometry and change risk</td><td>Marked revision and open-point list</td></tr><tr><td>Resin and process</td><td>Affects fill, cooling and ejection review</td><td>Material sheet and process assumptions</td></tr><tr><td>Cavity / press</td><td>Checks output against interface limits</td><td>Machine sheet and provisional capacity</td></tr><tr><td>Trial criteria</td><td>Defines what acceptance means</td><td>Sample plan and measurement record</td></tr></tbody></table></div><section class=\"blog-faq\"><h2>FAQ</h2><details><summary>Can I request a price before the closure drawing is final?</summary><p>Yes, but label it as a budgetary discussion. A formal scope should wait for the controlled drawing revision, material, machine interface and trial criteria.</p></details><details><summary>Should a high cavity count always be preferred?</summary><p>No. Cavity count must be checked against demand, press limits, balance, cooling, maintenance and the cost of a blocked cavity.</p></details><details><summary>Do you guarantee a cycle time in the quotation?</summary><p>A cycle target can be reviewed as an engineering assumption. Final cycle and output require the approved tool, material, machine and trial evidence.</p></details><details><summary>What should I send for a first review?</summary><p>Send the latest drawing, resin and process notes, machine sheet, cavity target, required delivery scope and the acceptance questions that matter to your line.</p></details></section><section id=\"primary-sources\"><h2>Sources and boundary</h2><p>Use the listed standards as references; final requirements follow the drawing, trial and project confirmation record.</p></section><section class=\"blog-products\"><h2>Relevant product families</h2><a class=\"blog-editorial__product-link\" href=\"/product/Mineral-Water-Closure-cap-Molds.html\"><strong>{'en': 'Mineral water closure cap moulds', 'es': 'Moldes para tapas de agua mineral'}</strong><span>{'en': 'A starting family for controlled closure geometry and sealing inputs.', 'es': 'Familia de partida para revisar geometría y datos de sellado.'}</span></a><a class=\"blog-editorial__product-link\" href=\"/product/Flip-top-caps-mould.html\"><strong>{'en': 'Flip-top cap moulds', 'es': 'Moldes para tapas abatibles'}</strong><span>{'en': 'Useful when hinge, open-position and closure function belong in the brief.', 'es': 'Útil cuando la bisagra, la posición abierta y la función forman parte del brief.'}</span></a><a class=\"blog-editorial__product-link\" href=\"/product/Functional-Cap-Mould.html\"><strong>{'en': 'Functional cap moulds', 'es': 'Moldes para tapas funcionales'}</strong><span>{'en': 'A reference for closures with additional functional features.', 'es': 'Referencia para cierres con funciones adicionales.'}</span></a></section><section class=\"blog-related\"><h2>Related reading</h2><a class=\"blog-related__item\" href=\"/blog/cap-mold-demand-growth-global-markets/\">cap-mold-demand-growth-global-markets</a><a class=\"blog-related__item\" href=\"/blog/global-bottle-cap-mould-market-outlook/\">global-bottle-cap-mould-market-outlook</a><a class=\"blog-related__item\" href=\"/blog/case-study-cap-line-expansion-southeast-asia/\">case-study-cap-line-expansion-southeast-asia</a></section><p class=\"blog-editorial__cta\"><a class=\"button\" href=\"/contact/#inquiry\">Send your controlled quotation brief →</a></p></article></section>"
+      },
+      "publishedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "slug": "choosing-cap-mould-cavity-count",
+      "post": {
+        "slug": "choosing-cap-mould-cavity-count",
+        "date": "2026/11/30",
+        "category": "news",
+        "title": "How to Choose Cap Mould Cavity Count Without Overbuying",
+        "description": "A buyer-focused method for choosing cap mould cavity count from demand, press limits, quality risk, service exposure and trial evidence.",
+        "intro": "Cavity count is a system decision. Compare demand, press fit, quality evidence and service exposure before treating output as a promise.",
+        "intent": "cap mould cavity count decision",
+        "audience": "packaging engineering, production and sourcing teams",
+        "focus": "a documented cavity-count decision rule",
+        "inputs": "demand range, press sheet, closure drawing, resin and trial plan",
+        "decisionBoundary": "A decision framework; final count and output follow the approved drawing, trial and project confirmation record.",
+        "primaryKeyword": "cap mould cavity count",
+        "secondaryKeywords": [
+          "high cavity cap mould",
+          "cap mould output planning",
+          "cavity balance"
+        ],
+        "coveredQuestions": [
+          "How many cavities should a cap mould have?",
+          "What press data affect cavity count?",
+          "How should high-cavity risk be validated?"
+        ],
+        "evidenceSources": [
+          "ISO standards catalogue: https://www.iso.org/standards.html",
+          "ISO plastics technical committee: https://www.iso.org/committee/54996.html"
+        ],
+        "canonicalRole": "independent technical buying guide",
+        "lastReviewed": "2026-11-30",
+        "cover": "/media/blog/choosing-cap-mould-cavity-count.webp",
+        "image": "/media/blog/choosing-cap-mould-cavity-count.webp",
+        "alt": {
+          "en": "Illustrative cavity-count comparison for a cap mould",
+          "es": "Comparación ilustrativa del número de cavidades de un molde de tapas"
+        },
+        "sections": [
+          {
+            "heading": "Translate demand into a range, not a single headline number",
+            "paragraph": "Cavity count should begin with the demand range the line must cover, including the normal case, the peak case and the ramp-up period. A buyer should distinguish current volume from the output that may be needed after a new customer, a new market or a second shift. If the target is only expressed as pieces per year, also provide operating days, expected hours, planned downtime and the acceptable production buffer. A larger mould may look efficient on a spreadsheet but can create a more demanding balance, cooling and maintenance project. A smaller mould may be easier to validate but require more machines or a later duplication. The correct decision is the count that meets the documented range with a risk profile the team can support. Final output still depends on the approved part, material, machine and trial record."
+          },
+          {
+            "heading": "Check the press before the cavity proposal becomes a promise",
+            "paragraph": "The available injection press is a hard boundary for a cavity decision. Record tie-bar spacing, platen dimensions, mould height range, injection unit and shot size, available clamp force, ejection arrangement, nozzle position and controller or hot-runner interfaces. The part volume and runner concept must be checked against the shot capacity; the projected mould footprint must fit the platen; and the required clamp force must be treated as an engineering calculation rather than a sales assumption. If several press models are possible, identify the common interface and the outlier. A cavity count that only fits one uncertain machine may create a launch bottleneck. The buyer should ask for the machine assumptions and for the conditions under which they would change. No unverified press fit should be presented as a production guarantee."
+          },
+          {
+            "heading": "Balance quality, cycle and output together",
+            "paragraph": "More cavities do not automatically deliver more good parts. The tool must fill, cool and eject consistently across the layout, and the process must hold critical dimensions and sealing features within the agreed window. Ask how the engineering review will look at runner balance, gate position, venting, cooling circuit balance, warpage or shrinkage risk and cavity identification. For thin-wall or high-speed closures, a higher count can amplify small differences in filling or temperature. For recycled or variable resin, the approved process window may need additional validation. A sensible proposal separates an output target from a quality acceptance target and describes which measurements will be captured at trial. The final cavity count should be chosen after reviewing both, not by dividing an annual volume by an assumed cycle time."
+          },
+          {
+            "heading": "Price the exposure that comes with each additional cavity",
+            "paragraph": "Cavity count changes more than the steel quantity. It changes the number of inserts, cooling paths, gates, ejection elements, sensors, wear parts and inspection points. It also changes the effect of one blocked cavity, a damaged insert or an out-of-balance circuit. Ask for a simple service and risk map: which parts are common, which are cavity-specific, what is kept as a spare, and how a cavity is isolated during maintenance. A quote that only shows the initial tool price can hide the operating cost of identification, cleaning, replacement and trial time. This does not mean a lower count is always better. It means the buyer can compare output against the evidence and maintenance burden that makes output usable."
+          },
+          {
+            "heading": "Include changeover and maintenance in the count decision",
+            "paragraph": "A mould is part of an operating system. Consider how the production team will access wear parts, clean cooling circuits, check vents, record cavity results and restart after a maintenance intervention. If a product family may change dimensions, liner architecture, resin or colour, state which changes are expected and which are prohibited. A count that looks optimal for one closure can become difficult if the line needs frequent changeover or if parts must be segregated by cavity. Ask for cavity numbering, inspection references, a spare-parts list and the proposed maintenance evidence. These details do not replace a factory maintenance plan, but they make the tooling decision less dependent on an unspoken assumption that the press and team will always run under ideal conditions."
+          },
+          {
+            "heading": "Use a trial to test the count, not only the sample appearance",
+            "paragraph": "A cavity decision needs a trial plan that can show whether the proposed layout behaves as a system. Agree the resin, machine, process window, sample size and cavity labels before the run. Check fill balance, part weight, critical dimensions, thread or snap fit, sealing surfaces, visual limits, cooling stability and ejection behaviour. Record exceptions by cavity instead of reporting only an average. If the results show a repeatable issue, the team can decide whether to correct the tool, adjust the process, reduce the operating window or revisit the cavity choice. A trial is evidence for a project decision; it is not a claim that every future resin, machine or product change will behave identically."
+          },
+          {
+            "heading": "Choose the count with a documented decision rule",
+            "paragraph": "A practical decision table can score each candidate count against demand coverage, press fit, quality risk, service exposure, expansion path and evidence required. The score is not a substitute for engineering judgement; it makes the judgement visible to procurement, production and quality. Ask the supplier to state the recommendation, the assumptions behind it and the trigger that would make another count more suitable. LEYA MOULD can review the demand range, press sheet, closure drawing and trial criteria before a formal scope is fixed. The final cavity count, cycle, output, service life and acceptance remain subject to the drawing, trial and project confirmation record."
+          }
+        ],
+        "checklist": [
+          "Normal, peak and ramp-up demand",
+          "Operating days, hours and planned downtime",
+          "Tie-bar, platen and mould-height limits",
+          "Shot size, injection unit and clamp-force basis",
+          "Runner, gate, cooling and cavity-balance review",
+          "Critical dimensions and sealing features",
+          "Cavity identification and exception reporting",
+          "Wear parts, spares and service access",
+          "Trial resin, sample size and process window",
+          "Decision trigger for choosing another cavity count"
+        ],
+        "matrix": {
+          "headers": {
+            "en": [
+              "Candidate count",
+              "Best evidence",
+              "Main question"
+            ],
+            "es": [
+              "Cantidad candidata",
+              "Mejor evidencia",
+              "Pregunta principal"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Lower count",
+                "Fast validation and service access",
+                "Can the line add a machine or duplicate later?"
+              ],
+              [
+                "Middle count",
+                "Balanced demand and press fit",
+                "Does the trial hold the quality window?"
+              ],
+              [
+                "Higher count",
+                "Documented peak demand and interface",
+                "Can maintenance isolate and restore a cavity?"
+              ],
+              [
+                "Any count",
+                "Approved drawing and samples",
+                "What would make the decision change?"
+              ]
+            ],
+            "es": [
+              [
+                "Cantidad baja",
+                "Validación y acceso de servicio",
+                "¿La línea puede añadir otra máquina o duplicar después?"
+              ],
+              [
+                "Cantidad media",
+                "Demanda equilibrada y encaje",
+                "¿La prueba mantiene la ventana de calidad?"
+              ],
+              [
+                "Cantidad alta",
+                "Pico documentado e interfaz",
+                "¿El mantenimiento puede aislar y recuperar una cavidad?"
+              ],
+              [
+                "Cualquier cantidad",
+                "Plano y muestras aprobados",
+                "¿Qué haría cambiar la decisión?"
+              ]
+            ]
+          }
+        },
+        "faqs": [
+          {
+            "question": "Is the highest cavity count the fastest route to output?",
+            "answer": "Not necessarily. Output is useful only when the press, balance, cooling, quality window and service plan can support it."
+          },
+          {
+            "question": "What press information is essential?",
+            "answer": "Tie-bar spacing, platen size, mould-height range, shot size, injection unit, clamp-force basis, ejection and controller interfaces are a practical starting set."
+          },
+          {
+            "question": "Can cavity count be changed after design starts?",
+            "answer": "It can be reviewed, but a change may affect layout, cooling, runner balance, steel and cost. Freeze the decision at the agreed design gate."
+          },
+          {
+            "question": "Should recycled resin automatically reduce the cavity count?",
+            "answer": "No automatic rule applies. The resin range and process window should be validated against filling, cooling, dimensions and sealing evidence."
+          }
+        ],
+        "products": [
+          {
+            "route": "/product/Engine-Oil-Cap-Mould.html",
+            "label": {
+              "en": "Engine oil cap moulds",
+              "es": "Moldes para tapas de aceite de motor"
+            },
+            "reason": {
+              "en": "A family where output, fit and functional geometry need a defined press review.",
+              "es": "Familia donde la producción, el encaje y la geometría funcional requieren revisar la prensa."
+            }
+          },
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": {
+              "en": "Food packaging cap moulds",
+              "es": "Moldes para tapas de envases alimentarios"
+            },
+            "reason": {
+              "en": "Useful for comparing cavity balance and quality evidence in packaging closures.",
+              "es": "Útil para comparar equilibrio de cavidades y evidencia de calidad en cierres."
+            }
+          },
+          {
+            "route": "/product/PET-Preform-Mould.html",
+            "label": {
+              "en": "PET preform moulds",
+              "es": "Moldes de preformas PET"
+            },
+            "reason": {
+              "en": "A related family where press interface and cavity planning also matter.",
+              "es": "Familia relacionada donde también importan la interfaz de prensa y las cavidades."
+            }
+          }
+        ],
+        "related": [
+          "ultra-thin-wall-cap-molding",
+          "micro-conformal-cooling-lightweight-caps",
+          "managing-cap-shrinkage"
+        ],
+        "cta": {
+          "en": "Discuss your cavity-count brief",
+          "es": "Consulte su brief de cavidades"
+        },
+        "imageDisclosure": {
+          "en": "Original LEYA MOULD schematic created for this guide; cavity numbers are illustrative and not a production promise.",
+          "es": "Esquema original de LEYA MOULD creado para esta guía; los números de cavidad son ilustrativos y no constituyen una promesa de producción."
+        },
+        "titleEs": "Cómo elegir el número de cavidades de un molde de tapas sin sobredimensionar",
+        "descriptionEs": "Método para elegir cavidades según demanda, prensa, riesgo de calidad, servicio y evidencia de prueba.",
+        "summary": "A buyer-focused method for choosing cap mould cavity count from demand, press limits, quality risk, service exposure and trial evidence.",
+        "summaryEs": "Método para elegir cavidades según demanda, prensa, riesgo de calidad, servicio y evidencia de prueba.",
+        "product_notes": [
+          {
+            "route": "/product/Engine-Oil-Cap-Mould.html",
+            "label": "Engine oil cap moulds",
+            "reason": "A family where output, fit and functional geometry need a defined press review."
+          },
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": "Food packaging cap moulds",
+            "reason": "Useful for comparing cavity balance and quality evidence in packaging closures."
+          },
+          {
+            "route": "/product/PET-Preform-Mould.html",
+            "label": "PET preform moulds",
+            "reason": "A related family where press interface and cavity planning also matter."
+          }
+        ],
+        "publishedAt": "2026-11-30T00:00:00.000Z",
+        "editorial": {
+          "slug": "choosing-cap-mould-cavity-count",
+          "date": "2026/11/30",
+          "category": "news",
+          "title": {
+            "en": "How to Choose Cap Mould Cavity Count Without Overbuying",
+            "es": "Cómo elegir el número de cavidades de un molde de tapas sin sobredimensionar"
+          },
+          "description": {
+            "en": "A buyer-focused method for choosing cap mould cavity count from demand, press limits, quality risk, service exposure and trial evidence.",
+            "es": "Método para elegir cavidades según demanda, prensa, riesgo de calidad, servicio y evidencia de prueba."
+          },
+          "intro": {
+            "en": "Cavity count is a system decision. Compare demand, press fit, quality evidence and service exposure before treating output as a promise.",
+            "es": "Las cavidades son una decisión de sistema. Compare demanda, prensa, evidencia de calidad y servicio antes de convertir la producción en una promesa."
+          },
+          "intent": "cap mould cavity count decision",
+          "audience": "packaging engineering, production and sourcing teams",
+          "focus": "a documented cavity-count decision rule",
+          "inputs": "demand range, press sheet, closure drawing, resin and trial plan",
+          "decisionBoundary": "A decision framework; final count and output follow the approved drawing, trial and project confirmation record.",
+          "primaryKeyword": "cap mould cavity count",
+          "secondaryKeywords": [
+            "high cavity cap mould",
+            "cap mould output planning",
+            "cavity balance"
+          ],
+          "coveredQuestions": [
+            "How many cavities should a cap mould have?",
+            "What press data affect cavity count?",
+            "How should high-cavity risk be validated?"
+          ],
+          "evidenceSources": [
+            "ISO standards catalogue: https://www.iso.org/standards.html",
+            "ISO plastics technical committee: https://www.iso.org/committee/54996.html"
+          ],
+          "canonicalRole": "independent technical buying guide",
+          "lastReviewed": "2026-11-30",
+          "cover": "/media/blog/choosing-cap-mould-cavity-count.webp",
+          "image": "/media/blog/choosing-cap-mould-cavity-count.webp",
+          "alt": {
+            "en": "Illustrative cavity-count comparison for a cap mould",
+            "es": "Comparación ilustrativa del número de cavidades de un molde de tapas"
+          },
+          "sections": {
+            "en": [
+              {
+                "heading": "Translate demand into a range, not a single headline number",
+                "paragraph": "Cavity count should begin with the demand range the line must cover, including the normal case, the peak case and the ramp-up period. A buyer should distinguish current volume from the output that may be needed after a new customer, a new market or a second shift. If the target is only expressed as pieces per year, also provide operating days, expected hours, planned downtime and the acceptable production buffer. A larger mould may look efficient on a spreadsheet but can create a more demanding balance, cooling and maintenance project. A smaller mould may be easier to validate but require more machines or a later duplication. The correct decision is the count that meets the documented range with a risk profile the team can support. Final output still depends on the approved part, material, machine and trial record."
+              },
+              {
+                "heading": "Check the press before the cavity proposal becomes a promise",
+                "paragraph": "The available injection press is a hard boundary for a cavity decision. Record tie-bar spacing, platen dimensions, mould height range, injection unit and shot size, available clamp force, ejection arrangement, nozzle position and controller or hot-runner interfaces. The part volume and runner concept must be checked against the shot capacity; the projected mould footprint must fit the platen; and the required clamp force must be treated as an engineering calculation rather than a sales assumption. If several press models are possible, identify the common interface and the outlier. A cavity count that only fits one uncertain machine may create a launch bottleneck. The buyer should ask for the machine assumptions and for the conditions under which they would change. No unverified press fit should be presented as a production guarantee."
+              },
+              {
+                "heading": "Balance quality, cycle and output together",
+                "paragraph": "More cavities do not automatically deliver more good parts. The tool must fill, cool and eject consistently across the layout, and the process must hold critical dimensions and sealing features within the agreed window. Ask how the engineering review will look at runner balance, gate position, venting, cooling circuit balance, warpage or shrinkage risk and cavity identification. For thin-wall or high-speed closures, a higher count can amplify small differences in filling or temperature. For recycled or variable resin, the approved process window may need additional validation. A sensible proposal separates an output target from a quality acceptance target and describes which measurements will be captured at trial. The final cavity count should be chosen after reviewing both, not by dividing an annual volume by an assumed cycle time."
+              },
+              {
+                "heading": "Price the exposure that comes with each additional cavity",
+                "paragraph": "Cavity count changes more than the steel quantity. It changes the number of inserts, cooling paths, gates, ejection elements, sensors, wear parts and inspection points. It also changes the effect of one blocked cavity, a damaged insert or an out-of-balance circuit. Ask for a simple service and risk map: which parts are common, which are cavity-specific, what is kept as a spare, and how a cavity is isolated during maintenance. A quote that only shows the initial tool price can hide the operating cost of identification, cleaning, replacement and trial time. This does not mean a lower count is always better. It means the buyer can compare output against the evidence and maintenance burden that makes output usable."
+              },
+              {
+                "heading": "Include changeover and maintenance in the count decision",
+                "paragraph": "A mould is part of an operating system. Consider how the production team will access wear parts, clean cooling circuits, check vents, record cavity results and restart after a maintenance intervention. If a product family may change dimensions, liner architecture, resin or colour, state which changes are expected and which are prohibited. A count that looks optimal for one closure can become difficult if the line needs frequent changeover or if parts must be segregated by cavity. Ask for cavity numbering, inspection references, a spare-parts list and the proposed maintenance evidence. These details do not replace a factory maintenance plan, but they make the tooling decision less dependent on an unspoken assumption that the press and team will always run under ideal conditions."
+              },
+              {
+                "heading": "Use a trial to test the count, not only the sample appearance",
+                "paragraph": "A cavity decision needs a trial plan that can show whether the proposed layout behaves as a system. Agree the resin, machine, process window, sample size and cavity labels before the run. Check fill balance, part weight, critical dimensions, thread or snap fit, sealing surfaces, visual limits, cooling stability and ejection behaviour. Record exceptions by cavity instead of reporting only an average. If the results show a repeatable issue, the team can decide whether to correct the tool, adjust the process, reduce the operating window or revisit the cavity choice. A trial is evidence for a project decision; it is not a claim that every future resin, machine or product change will behave identically."
+              },
+              {
+                "heading": "Choose the count with a documented decision rule",
+                "paragraph": "A practical decision table can score each candidate count against demand coverage, press fit, quality risk, service exposure, expansion path and evidence required. The score is not a substitute for engineering judgement; it makes the judgement visible to procurement, production and quality. Ask the supplier to state the recommendation, the assumptions behind it and the trigger that would make another count more suitable. LEYA MOULD can review the demand range, press sheet, closure drawing and trial criteria before a formal scope is fixed. The final cavity count, cycle, output, service life and acceptance remain subject to the drawing, trial and project confirmation record."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Convierta la demanda en un rango, no en un único número",
+                "paragraph": "El número de cavidades debe comenzar con el rango de demanda que la línea debe cubrir, incluyendo el caso normal, el pico y el periodo de puesta en marcha. El comprador debe separar el volumen actual de la producción que podría necesitarse tras un cliente nuevo, un mercado nuevo o un segundo turno. Si el objetivo solo está expresado en piezas anuales, aporte días de operación, horas previstas, paradas planificadas y margen aceptable. Un molde grande puede parecer eficiente en una hoja de cálculo, pero puede exigir más equilibrado, refrigeración y mantenimiento. Un molde pequeño puede validarse con más facilidad, pero exigir más máquinas o una duplicación posterior. La decisión correcta es la cantidad que cubre el rango documentado con un perfil de riesgo que el equipo puede sostener. La producción final depende del plano, material, máquina y acta de prueba aprobados."
+              },
+              {
+                "heading": "Compruebe la prensa antes de convertir las cavidades en promesa",
+                "paragraph": "La prensa disponible es un límite real para decidir las cavidades. Registre distancia entre columnas, dimensiones de platos, altura de molde, unidad de inyección, tamaño de disparo, fuerza de cierre disponible, expulsión, posición de boquilla e interfaces de controlador o canal caliente. El volumen de pieza y el sistema de canales deben compararse con la capacidad de disparo; la huella debe caber en el plato; y la fuerza de cierre debe tratarse como cálculo de ingeniería, no como hipótesis comercial. Si hay varios modelos posibles, indique la interfaz común y la excepción. Un número de cavidades que solo encaja en una máquina incierta puede crear un cuello de botella. Pida las hipótesis de máquina y las condiciones que las cambiarían. Un encaje de prensa no verificado no debe presentarse como garantía de producción."
+              },
+              {
+                "heading": "Equilibre calidad, ciclo y producción en la misma revisión",
+                "paragraph": "Más cavidades no significa automáticamente más piezas buenas. La herramienta debe llenar, refrigerar y expulsar de forma consistente, y el proceso debe mantener las cotas críticas y las superficies de sellado dentro de la ventana acordada. Pregunte cómo se revisarán el equilibrado de canales, la posición de entrada, el venteo, los circuitos de refrigeración, el riesgo de deformación o contracción y la identificación de cavidades. En cierres de pared fina o alta velocidad, una cantidad mayor puede amplificar pequeñas diferencias de llenado o temperatura. Con resina reciclada o variable, la ventana aprobada puede requerir validación adicional. Una propuesta sensata separa el objetivo de producción del objetivo de calidad y explica qué mediciones se capturarán en la prueba. El número final debe elegirse después de revisar ambos, no dividiendo el volumen anual por un ciclo supuesto."
+              },
+              {
+                "heading": "Ponga precio a la exposición que trae cada cavidad adicional",
+                "paragraph": "El número de cavidades cambia más que la cantidad de acero. Cambia insertos, circuitos de refrigeración, entradas, elementos de expulsión, sensores, piezas de desgaste y puntos de inspección. También cambia el efecto de una cavidad bloqueada, un inserto dañado o un circuito desequilibrado. Pida un mapa sencillo de servicio y riesgo: qué piezas son comunes, cuáles son específicas, qué repuestos se conservan y cómo se aísla una cavidad durante el mantenimiento. Una oferta que solo muestra el precio inicial puede ocultar el coste operativo de identificación, limpieza, sustitución y tiempo de prueba. Esto no significa que menos cavidades siempre sea mejor. Significa que el comprador puede comparar la producción con la evidencia y la carga de mantenimiento que hacen utilizable esa producción."
+              },
+              {
+                "heading": "Incluya cambios y mantenimiento en la decisión",
+                "paragraph": "El molde forma parte de un sistema de operación. Considere cómo el equipo accederá a piezas de desgaste, limpiará circuitos, comprobará venteos, registrará resultados por cavidad y reiniciará después de una intervención. Si la familia puede cambiar dimensiones, liner, resina o color, indique qué cambios se esperan y cuáles están prohibidos. Un número que parece óptimo para un cierre puede complicarse si la línea cambia con frecuencia o si las piezas deben separarse por cavidad. Solicite numeración, referencias de inspección, lista de repuestos y evidencia de mantenimiento propuesta. Estos datos no reemplazan un plan de fábrica, pero hacen que la decisión dependa menos de la suposición de que la prensa y el equipo trabajarán siempre en condiciones ideales."
+              },
+              {
+                "heading": "Use la prueba para comprobar la cantidad, no solo el aspecto",
+                "paragraph": "La decisión de cavidades necesita un plan de prueba que muestre si la disposición funciona como sistema. Acuerde resina, máquina, ventana de proceso, cantidad de muestras y etiquetas de cavidad antes de la prueba. Compruebe equilibrio de llenado, peso, cotas críticas, rosca o encaje, superficies de sellado, límites visuales, estabilidad de refrigeración y expulsión. Registre excepciones por cavidad y no solo un promedio. Si aparece un problema repetible, el equipo puede decidir corregir el molde, ajustar el proceso, reducir la ventana operativa o revisar la cantidad. La prueba es evidencia para una decisión de proyecto; no demuestra que otra resina, máquina o cambio de producto se comporte igual."
+              },
+              {
+                "heading": "Elija la cantidad con una regla de decisión documentada",
+                "paragraph": "Una tabla práctica puede puntuar cada cantidad candidata por cobertura de demanda, encaje en prensa, riesgo de calidad, exposición de servicio, posibilidad de ampliación y evidencia necesaria. La puntuación no sustituye el criterio de ingeniería; hace visible el criterio para compras, producción y calidad. Pida al proveedor que indique su recomendación, las hipótesis y el disparador que haría más conveniente otra cantidad. LEYA MOULD puede revisar rango de demanda, ficha de prensa, plano del cierre y criterios de prueba antes de fijar el alcance formal. La cantidad final, ciclo, producción, vida útil y aceptación dependen del plano, la prueba y el registro de confirmación del proyecto."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Normal, peak and ramp-up demand",
+              "Operating days, hours and planned downtime",
+              "Tie-bar, platen and mould-height limits",
+              "Shot size, injection unit and clamp-force basis",
+              "Runner, gate, cooling and cavity-balance review",
+              "Critical dimensions and sealing features",
+              "Cavity identification and exception reporting",
+              "Wear parts, spares and service access",
+              "Trial resin, sample size and process window",
+              "Decision trigger for choosing another cavity count"
+            ],
+            "es": [
+              "Demanda normal, pico y puesta en marcha",
+              "Días, horas y paradas planificadas",
+              "Límites de columnas, platos y altura",
+              "Tamaño de disparo, unidad y base de fuerza de cierre",
+              "Revisión de canales, entradas, refrigeración y equilibrio",
+              "Cotas críticas y superficies de sellado",
+              "Identificación de cavidades y registro de excepciones",
+              "Piezas de desgaste, repuestos y acceso",
+              "Resina, cantidad de muestras y ventana de proceso",
+              "Criterio para elegir otra cantidad de cavidades"
+            ]
+          },
+          "matrix": {
+            "headers": {
+              "en": [
+                "Candidate count",
+                "Best evidence",
+                "Main question"
+              ],
+              "es": [
+                "Cantidad candidata",
+                "Mejor evidencia",
+                "Pregunta principal"
+              ]
+            },
+            "rows": {
+              "en": [
+                [
+                  "Lower count",
+                  "Fast validation and service access",
+                  "Can the line add a machine or duplicate later?"
+                ],
+                [
+                  "Middle count",
+                  "Balanced demand and press fit",
+                  "Does the trial hold the quality window?"
+                ],
+                [
+                  "Higher count",
+                  "Documented peak demand and interface",
+                  "Can maintenance isolate and restore a cavity?"
+                ],
+                [
+                  "Any count",
+                  "Approved drawing and samples",
+                  "What would make the decision change?"
+                ]
+              ],
+              "es": [
+                [
+                  "Cantidad baja",
+                  "Validación y acceso de servicio",
+                  "¿La línea puede añadir otra máquina o duplicar después?"
+                ],
+                [
+                  "Cantidad media",
+                  "Demanda equilibrada y encaje",
+                  "¿La prueba mantiene la ventana de calidad?"
+                ],
+                [
+                  "Cantidad alta",
+                  "Pico documentado e interfaz",
+                  "¿El mantenimiento puede aislar y recuperar una cavidad?"
+                ],
+                [
+                  "Cualquier cantidad",
+                  "Plano y muestras aprobados",
+                  "¿Qué haría cambiar la decisión?"
+                ]
+              ]
+            }
+          },
+          "faqs": {
+            "en": [
+              {
+                "question": "Is the highest cavity count the fastest route to output?",
+                "answer": "Not necessarily. Output is useful only when the press, balance, cooling, quality window and service plan can support it."
+              },
+              {
+                "question": "What press information is essential?",
+                "answer": "Tie-bar spacing, platen size, mould-height range, shot size, injection unit, clamp-force basis, ejection and controller interfaces are a practical starting set."
+              },
+              {
+                "question": "Can cavity count be changed after design starts?",
+                "answer": "It can be reviewed, but a change may affect layout, cooling, runner balance, steel and cost. Freeze the decision at the agreed design gate."
+              },
+              {
+                "question": "Should recycled resin automatically reduce the cavity count?",
+                "answer": "No automatic rule applies. The resin range and process window should be validated against filling, cooling, dimensions and sealing evidence."
+              }
+            ],
+            "es": [
+              {
+                "question": "¿La mayor cantidad de cavidades es siempre la vía más rápida?",
+                "answer": "No necesariamente. La producción solo es útil si prensa, equilibrado, refrigeración, calidad y servicio pueden sostenerla."
+              },
+              {
+                "question": "¿Qué datos de prensa son esenciales?",
+                "answer": "Distancia entre columnas, plato, altura, disparo, unidad de inyección, base de fuerza de cierre, expulsión e interfaces son un buen inicio."
+              },
+              {
+                "question": "¿Se puede cambiar la cantidad después de iniciar el diseño?",
+                "answer": "Se puede revisar, pero puede afectar disposición, refrigeración, canales, acero y coste. Fije la decisión en el punto de diseño acordado."
+              },
+              {
+                "question": "¿La resina reciclada obliga a reducir cavidades?",
+                "answer": "No existe una regla automática. El rango y la ventana de proceso deben validarse con evidencia de llenado, refrigeración, cotas y sellado."
+              }
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Engine-Oil-Cap-Mould.html",
+              "label": {
+                "en": "Engine oil cap moulds",
+                "es": "Moldes para tapas de aceite de motor"
+              },
+              "reason": {
+                "en": "A family where output, fit and functional geometry need a defined press review.",
+                "es": "Familia donde la producción, el encaje y la geometría funcional requieren revisar la prensa."
+              }
+            },
+            {
+              "route": "/product/Food-Packaging-Cap-Mould.html",
+              "label": {
+                "en": "Food packaging cap moulds",
+                "es": "Moldes para tapas de envases alimentarios"
+              },
+              "reason": {
+                "en": "Useful for comparing cavity balance and quality evidence in packaging closures.",
+                "es": "Útil para comparar equilibrio de cavidades y evidencia de calidad en cierres."
+              }
+            },
+            {
+              "route": "/product/PET-Preform-Mould.html",
+              "label": {
+                "en": "PET preform moulds",
+                "es": "Moldes de preformas PET"
+              },
+              "reason": {
+                "en": "A related family where press interface and cavity planning also matter.",
+                "es": "Familia relacionada donde también importan la interfaz de prensa y las cavidades."
+              }
+            }
+          ],
+          "related": [
+            "ultra-thin-wall-cap-molding",
+            "micro-conformal-cooling-lightweight-caps",
+            "managing-cap-shrinkage"
+          ],
+          "cta": {
+            "en": "Discuss your cavity-count brief",
+            "es": "Consulte su brief de cavidades"
+          },
+          "imageDisclosure": {
+            "en": "Original LEYA MOULD schematic created for this guide; cavity numbers are illustrative and not a production promise.",
+            "es": "Esquema original de LEYA MOULD creado para esta guía; los números de cavidad son ilustrativos y no constituyen una promesa de producción."
+          }
+        },
+        "_englishPreviewHtml": "<section class=\"page-intro\"><div class=\"blog-meta\">LEYA MOULD · BUYER RESOURCE</div><h1>How to Choose Cap Mould Cavity Count Without Overbuying</h1><p>A buyer-focused method for choosing cap mould cavity count from demand, press limits, quality risk, service exposure and trial evidence.</p></section><section class=\"section blog-editorial\"><div class=\"blog-detail__cover\"><img src=\"/media/blog/illustrative-cover.webp\" alt=\"LEYA MOULD technical illustration\"></div><article class=\"blog-editorial__body\"><p class=\"blog-editorial__intro\">Cavity count is a system decision. Compare demand, press fit, quality evidence and service exposure before treating output as a promise.</p><section class=\"blog-section\"><h2>Translate demand into a range, not a single headline number</h2><p>Cavity count should begin with the demand range the line must cover, including the normal case, the peak case and the ramp-up period. A buyer should distinguish current volume from the output that may be needed after a new customer, a new market or a second shift. If the target is only expressed as pieces per year, also provide operating days, expected hours, planned downtime and the acceptable production buffer. A larger mould may look efficient on a spreadsheet but can create a more demanding balance, cooling and maintenance project. A smaller mould may be easier to validate but require more machines or a later duplication. The correct decision is the count that meets the documented range with a risk profile the team can support. Final output still depends on the approved part, material, machine and trial record.</p></section><section class=\"blog-section\"><h2>Check the press before the cavity proposal becomes a promise</h2><p>The available injection press is a hard boundary for a cavity decision. Record tie-bar spacing, platen dimensions, mould height range, injection unit and shot size, available clamp force, ejection arrangement, nozzle position and controller or hot-runner interfaces. The part volume and runner concept must be checked against the shot capacity; the projected mould footprint must fit the platen; and the required clamp force must be treated as an engineering calculation rather than a sales assumption. If several press models are possible, identify the common interface and the outlier. A cavity count that only fits one uncertain machine may create a launch bottleneck. The buyer should ask for the machine assumptions and for the conditions under which they would change. No unverified press fit should be presented as a production guarantee.</p></section><section class=\"blog-section\"><h2>Balance quality, cycle and output together</h2><p>More cavities do not automatically deliver more good parts. The tool must fill, cool and eject consistently across the layout, and the process must hold critical dimensions and sealing features within the agreed window. Ask how the engineering review will look at runner balance, gate position, venting, cooling circuit balance, warpage or shrinkage risk and cavity identification. For thin-wall or high-speed closures, a higher count can amplify small differences in filling or temperature. For recycled or variable resin, the approved process window may need additional validation. A sensible proposal separates an output target from a quality acceptance target and describes which measurements will be captured at trial. The final cavity count should be chosen after reviewing both, not by dividing an annual volume by an assumed cycle time.</p></section><section class=\"blog-section\"><h2>Price the exposure that comes with each additional cavity</h2><p>Cavity count changes more than the steel quantity. It changes the number of inserts, cooling paths, gates, ejection elements, sensors, wear parts and inspection points. It also changes the effect of one blocked cavity, a damaged insert or an out-of-balance circuit. Ask for a simple service and risk map: which parts are common, which are cavity-specific, what is kept as a spare, and how a cavity is isolated during maintenance. A quote that only shows the initial tool price can hide the operating cost of identification, cleaning, replacement and trial time. This does not mean a lower count is always better. It means the buyer can compare output against the evidence and maintenance burden that makes output usable.</p></section><section class=\"blog-section\"><h2>Include changeover and maintenance in the count decision</h2><p>A mould is part of an operating system. Consider how the production team will access wear parts, clean cooling circuits, check vents, record cavity results and restart after a maintenance intervention. If a product family may change dimensions, liner architecture, resin or colour, state which changes are expected and which are prohibited. A count that looks optimal for one closure can become difficult if the line needs frequent changeover or if parts must be segregated by cavity. Ask for cavity numbering, inspection references, a spare-parts list and the proposed maintenance evidence. These details do not replace a factory maintenance plan, but they make the tooling decision less dependent on an unspoken assumption that the press and team will always run under ideal conditions.</p></section><section class=\"blog-section\"><h2>Use a trial to test the count, not only the sample appearance</h2><p>A cavity decision needs a trial plan that can show whether the proposed layout behaves as a system. Agree the resin, machine, process window, sample size and cavity labels before the run. Check fill balance, part weight, critical dimensions, thread or snap fit, sealing surfaces, visual limits, cooling stability and ejection behaviour. Record exceptions by cavity instead of reporting only an average. If the results show a repeatable issue, the team can decide whether to correct the tool, adjust the process, reduce the operating window or revisit the cavity choice. A trial is evidence for a project decision; it is not a claim that every future resin, machine or product change will behave identically.</p></section><section class=\"blog-section\"><h2>Choose the count with a documented decision rule</h2><p>A practical decision table can score each candidate count against demand coverage, press fit, quality risk, service exposure, expansion path and evidence required. The score is not a substitute for engineering judgement; it makes the judgement visible to procurement, production and quality. Ask the supplier to state the recommendation, the assumptions behind it and the trigger that would make another count more suitable. LEYA MOULD can review the demand range, press sheet, closure drawing and trial criteria before a formal scope is fixed. The final cavity count, cycle, output, service life and acceptance remain subject to the drawing, trial and project confirmation record.</p></section><section class=\"blog-checklist\"><h2>Buyer checklist</h2><ul><li>Normal, peak and ramp-up demand</li><li>Operating days, hours and planned downtime</li><li>Tie-bar, platen and mould-height limits</li><li>Shot size, injection unit and clamp-force basis</li><li>Runner, gate, cooling and cavity-balance review</li><li>Critical dimensions and sealing features</li><li>Cavity identification and exception reporting</li><li>Wear parts, spares and service access</li><li>Trial resin, sample size and process window</li><li>Decision trigger for choosing another cavity count</li></ul></section><div class=\"blog-buyer-matrix\"><table><thead><tr><th>Candidate count</th><th>Best evidence</th><th>Main question</th></tr></thead><tbody><tr><td>Lower count</td><td>Fast validation and service access</td><td>Can the line add a machine or duplicate later?</td></tr><tr><td>Middle count</td><td>Balanced demand and press fit</td><td>Does the trial hold the quality window?</td></tr><tr><td>Higher count</td><td>Documented peak demand and interface</td><td>Can maintenance isolate and restore a cavity?</td></tr><tr><td>Any count</td><td>Approved drawing and samples</td><td>What would make the decision change?</td></tr></tbody></table></div><section class=\"blog-faq\"><h2>FAQ</h2><details><summary>Is the highest cavity count the fastest route to output?</summary><p>Not necessarily. Output is useful only when the press, balance, cooling, quality window and service plan can support it.</p></details><details><summary>What press information is essential?</summary><p>Tie-bar spacing, platen size, mould-height range, shot size, injection unit, clamp-force basis, ejection and controller interfaces are a practical starting set.</p></details><details><summary>Can cavity count be changed after design starts?</summary><p>It can be reviewed, but a change may affect layout, cooling, runner balance, steel and cost. Freeze the decision at the agreed design gate.</p></details><details><summary>Should recycled resin automatically reduce the cavity count?</summary><p>No automatic rule applies. The resin range and process window should be validated against filling, cooling, dimensions and sealing evidence.</p></details></section><section id=\"primary-sources\"><h2>Sources and boundary</h2><p>Use the listed standards as references; final requirements follow the drawing, trial and project confirmation record.</p></section><section class=\"blog-products\"><h2>Relevant product families</h2><a class=\"blog-editorial__product-link\" href=\"/product/Engine-Oil-Cap-Mould.html\"><strong>{'en': 'Engine oil cap moulds', 'es': 'Moldes para tapas de aceite de motor'}</strong><span>{'en': 'A family where output, fit and functional geometry need a defined press review.', 'es': 'Familia donde la producción, el encaje y la geometría funcional requieren revisar la prensa.'}</span></a><a class=\"blog-editorial__product-link\" href=\"/product/Food-Packaging-Cap-Mould.html\"><strong>{'en': 'Food packaging cap moulds', 'es': 'Moldes para tapas de envases alimentarios'}</strong><span>{'en': 'Useful for comparing cavity balance and quality evidence in packaging closures.', 'es': 'Útil para comparar equilibrio de cavidades y evidencia de calidad en cierres.'}</span></a><a class=\"blog-editorial__product-link\" href=\"/product/PET-Preform-Mould.html\"><strong>{'en': 'PET preform moulds', 'es': 'Moldes de preformas PET'}</strong><span>{'en': 'A related family where press interface and cavity planning also matter.', 'es': 'Familia relacionada donde también importan la interfaz de prensa y las cavidades.'}</span></a></section><section class=\"blog-related\"><h2>Related reading</h2><a class=\"blog-related__item\" href=\"/blog/ultra-thin-wall-cap-molding/\">ultra-thin-wall-cap-molding</a><a class=\"blog-related__item\" href=\"/blog/micro-conformal-cooling-lightweight-caps/\">micro-conformal-cooling-lightweight-caps</a><a class=\"blog-related__item\" href=\"/blog/managing-cap-shrinkage/\">managing-cap-shrinkage</a></section><p class=\"blog-editorial__cta\"><a class=\"button\" href=\"/contact/#inquiry\">Discuss your cavity-count brief →</a></p></article></section>"
+      },
+      "publishedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "slug": "cap-mould-trial-acceptance-records",
+      "post": {
+        "slug": "cap-mould-trial-acceptance-records",
+        "date": "2026/11/30",
+        "category": "news",
+        "title": "Cap Mould Trial Acceptance: Records Buyers Should Keep",
+        "description": "A practical trial-acceptance framework for cap mould buyers: samples, cavity identity, dimensions, sealing tests, actions and handover evidence.",
+        "intro": "A trial becomes useful when every decision can be traced to a drawing, sample, test condition and named action. This guide turns that principle into a buyer-ready record.",
+        "intent": "cap mould trial acceptance records",
+        "audience": "quality, production, tooling and sourcing teams",
+        "focus": "evidence that makes a mould trial auditable",
+        "inputs": "drawing revision, sample plan, machine and resin identifiers, tests and open actions",
+        "decisionBoundary": "An acceptance framework; production readiness follows the approved drawing, trial evidence and project confirmation record.",
+        "primaryKeyword": "cap mould trial acceptance",
+        "secondaryKeywords": [
+          "mould trial report",
+          "cap mould handover",
+          "cavity inspection record"
+        ],
+        "coveredQuestions": [
+          "What should a cap mould trial report include?",
+          "How should cavities and samples be identified?",
+          "What evidence supports production readiness?"
+        ],
+        "evidenceSources": [
+          "FDA food-contact substances reference: https://www.fda.gov/food/packaging-food-contact-substances-fcs",
+          "EU food-contact legislation overview: https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials/legislation_en"
+        ],
+        "canonicalRole": "independent technical buying guide",
+        "lastReviewed": "2026-11-30",
+        "cover": "/media/blog/cap-mould-trial-acceptance-records.webp",
+        "image": "/media/blog/cap-mould-trial-acceptance-records.webp",
+        "alt": {
+          "en": "Illustrative cap mould trial acceptance record with sample and checklist",
+          "es": "Ilustración de registro de aceptación de prueba de molde con muestra y checklist"
+        },
+        "sections": [
+          {
+            "heading": "Define acceptance before the first sample run",
+            "paragraph": "A mould trial is easier to close when the buyer and supplier agree what acceptance means before the machine starts. Link the controlled part drawing to a trial revision, resin identification, machine and process window, sample quantity, cavity labels and the people who can accept or reject a result. Separate release criteria from observations that only guide optimisation. For example, a critical sealing surface may need a dimensional or functional check, while a minor cosmetic point may require a defined visual limit and sample reference. Do not write a vague instruction such as ‘good quality’. Write the feature, method, sample size, tolerance or decision rule. The final acceptance should point back to the drawing, trial record and project confirmation rather than to a sales statement."
+          },
+          {
+            "heading": "Preserve sample identity and process context",
+            "paragraph": "The same part can look different when the resin lot, colour, machine, temperature, speed, pressure or cooling condition changes. Record the material supplier and grade or approved range, lot or batch reference where available, machine identifier, mould revision, cavity number and the main process settings used for the sample. If the buyer supplied a master sample, retain its identifier and compare it with the agreed drawing. Samples should be packed so that cavities and trial conditions remain traceable. This does not require a universal process recipe; it creates enough context for the team to tell a tool issue from a material or process issue. A photograph without identity is not a substitute for a sample record."
+          },
+          {
+            "heading": "Measure the features that affect fit and sealing",
+            "paragraph": "The acceptance record should list the critical dimensions and the method used to measure them. Depending on the closure, the list may include thread profile and lead, finish diameter, plug or liner land, tamper band geometry, hinge or snap features, wall thickness, part weight and visible sealing surfaces. State whether measurements are taken on every cavity, a defined sample per cavity or a statistically agreed subset. Functional checks such as capping, removal torque, leak, pressure or line fit should name the equipment and condition used. A mean value alone can hide a cavity-specific problem. Record out-of-tolerance results, measurement uncertainty or test limitations openly. Final limits must come from the approved drawing, application requirement and project confirmation."
+          },
+          {
+            "heading": "Record visual and process behaviour without overclaiming",
+            "paragraph": "Visual review should have a reference: lighting, sample orientation, approved limit sample or defect catalogue. Note short shots, flash, weld lines, sink, burns, drag, scratches, gate marks, deformation and contamination by cavity. Also record process behaviour that may explain the appearance, such as unstable filling, uneven cooling, difficult ejection or a circuit that needs cleaning. The goal is not to promise a perfect surface from one run. The goal is to show which observations are repeatable, which were corrected during the trial and which remain open. If a requirement is not supported by the current evidence, label it as pending. This protects both sides from turning a development sample into an unsupported production claim."
+          },
+          {
+            "heading": "Turn open actions into a controlled correction loop",
+            "paragraph": "When a trial finds an issue, write the symptom, cavity or location, suspected cause, containment, proposed correction, owner, due date and verification method. A change to gate, vent, cooling, ejection, thread element or process setting should be tied to a new revision so that the next run can be compared. Avoid deleting an unfavourable result from the history; mark it superseded and retain the reason. Buyers should ask which changes require steel rework, a new sample or a new approval. Suppliers should state what was actually changed and what remains an assumption. A short correction log is often more valuable than a long narrative because it lets production, quality and procurement see the same state of the project."
+          },
+          {
+            "heading": "Build the handover pack around evidence",
+            "paragraph": "Before handover, assemble the approved drawing revision, trial report, cavity map, dimensional and functional results, sample identification, open-action status, maintenance and spare-parts information, and the agreed final files. Include photos or PDFs only when they are linked to a sample, revision or inspection point. If food-contact, customer or regional requirements apply, record the applicable requirement and the responsible party rather than claiming a certification that has not been verified. The pack should make it possible for a new engineer to understand what was accepted, what was conditional and what still needs monitoring. It should also show that the final result is based on the project record, not on an invented performance number."
+          },
+          {
+            "heading": "Use the record to decide production readiness",
+            "paragraph": "A clear handover does not remove the need for line confirmation. Review whether every release criterion is closed, whether open actions have a named owner and whether the production team has the samples, settings and inspection method it needs. If a result is conditional, write the condition and the next check instead of hiding it. LEYA MOULD can organise the trial brief, identify the relevant cap mould family and return a structured list of evidence to collect. The final decision on production readiness, cycle, output, service life and acceptance belongs to the approved drawing, trial evidence and project confirmation record. That boundary is the most useful protection against a polished but unsupported handover."
+          }
+        ],
+        "checklist": [
+          "Controlled drawing revision and acceptance owner",
+          "Resin grade, lot and material range",
+          "Machine, mould and process identifiers",
+          "Sample quantity and cavity labels",
+          "Critical dimensions and measurement method",
+          "Functional sealing or fit test condition",
+          "Visual reference and defect limits",
+          "Open action owner, due date and verification",
+          "Handover files, spare parts and maintenance evidence",
+          "Production readiness decision and conditions"
+        ],
+        "matrix": {
+          "headers": {
+            "en": [
+              "Record",
+              "Minimum link",
+              "Why it matters"
+            ],
+            "es": [
+              "Registro",
+              "Enlace mínimo",
+              "Por qué importa"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Drawing",
+                "Revision + critical features",
+                "Prevents acceptance drift"
+              ],
+              [
+                "Sample",
+                "Cavity + material + run",
+                "Makes results traceable"
+              ],
+              [
+                "Test",
+                "Method + condition + result",
+                "Shows what was actually proven"
+              ],
+              [
+                "Action",
+                "Owner + due date + verification",
+                "Controls remaining risk"
+              ]
+            ],
+            "es": [
+              [
+                "Plano",
+                "Revisión + características críticas",
+                "Evita cambiar la aceptación"
+              ],
+              [
+                "Muestra",
+                "Cavidad + material + prueba",
+                "Hace trazables los resultados"
+              ],
+              [
+                "Ensayo",
+                "Método + condición + resultado",
+                "Muestra lo que se comprobó"
+              ],
+              [
+                "Acción",
+                "Responsable + fecha + verificación",
+                "Controla el riesgo pendiente"
+              ]
+            ]
+          }
+        },
+        "faqs": [
+          {
+            "question": "Is a trial report enough to accept a cap mould?",
+            "answer": "Only when it links the agreed criteria to identifiable samples, measurements, functional results and closed or controlled open actions."
+          },
+          {
+            "question": "Should every cavity be measured?",
+            "answer": "The sampling rule should follow the criticality and the agreed plan. Any exception must be identified by cavity rather than hidden in an average."
+          },
+          {
+            "question": "What if the buyer has no approved limit sample?",
+            "answer": "Record the current visual condition as provisional, assign an owner and set the date or event for approving the reference."
+          },
+          {
+            "question": "Can a supplier claim production readiness from one trial?",
+            "answer": "A single run may support a decision only within its documented material, machine, process and acceptance boundary; it is not a universal guarantee."
+          }
+        ],
+        "products": [
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": {
+              "en": "Food packaging cap moulds",
+              "es": "Moldes para tapas de envases alimentarios"
+            },
+            "reason": {
+              "en": "A relevant family when fit, sealing and visual evidence must be documented.",
+              "es": "Familia relevante cuando hay que documentar encaje, sellado y apariencia."
+            }
+          },
+          {
+            "route": "/product/Medical-Cap-Mould.html",
+            "label": {
+              "en": "Medical cap moulds",
+              "es": "Moldes para tapas médicas"
+            },
+            "reason": {
+              "en": "Useful when traceable inspection and application boundaries need extra care.",
+              "es": "Útil cuando la inspección trazable y los límites de aplicación requieren especial cuidado."
+            }
+          },
+          {
+            "route": "/product/Personal-Care-Cap-Mould.html",
+            "label": {
+              "en": "Personal care cap moulds",
+              "es": "Moldes para tapas de cuidado personal"
+            },
+            "reason": {
+              "en": "A reference for closures where appearance and functional fit are both visible.",
+              "es": "Referencia para cierres donde el aspecto y el encaje funcional son visibles."
+            }
+          }
+        ],
+        "related": [
+          "zero-defect-cap-production-quality-system",
+          "zero-defect-cap-sealing-surfaces",
+          "cap-mold-service-life-maintenance"
+        ],
+        "cta": {
+          "en": "Prepare a trial acceptance brief",
+          "es": "Prepare su brief de aceptación de prueba"
+        },
+        "imageDisclosure": {
+          "en": "Original LEYA MOULD schematic created for this guide; it illustrates an evidence workflow and is not a production result.",
+          "es": "Esquema original de LEYA MOULD creado para esta guía; ilustra un flujo de evidencia y no es un resultado de producción."
+        },
+        "titleEs": "Aceptación de pruebas de moldes de tapas: registros que debe conservar el comprador",
+        "descriptionEs": "Marco práctico para aceptar pruebas: muestras, cavidades, cotas, sellado, acciones y evidencia de entrega.",
+        "summary": "A practical trial-acceptance framework for cap mould buyers: samples, cavity identity, dimensions, sealing tests, actions and handover evidence.",
+        "summaryEs": "Marco práctico para aceptar pruebas: muestras, cavidades, cotas, sellado, acciones y evidencia de entrega.",
+        "product_notes": [
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": "Food packaging cap moulds",
+            "reason": "A relevant family when fit, sealing and visual evidence must be documented."
+          },
+          {
+            "route": "/product/Medical-Cap-Mould.html",
+            "label": "Medical cap moulds",
+            "reason": "Useful when traceable inspection and application boundaries need extra care."
+          },
+          {
+            "route": "/product/Personal-Care-Cap-Mould.html",
+            "label": "Personal care cap moulds",
+            "reason": "A reference for closures where appearance and functional fit are both visible."
+          }
+        ],
+        "publishedAt": "2026-11-30T00:00:00.000Z",
+        "editorial": {
+          "slug": "cap-mould-trial-acceptance-records",
+          "date": "2026/11/30",
+          "category": "news",
+          "title": {
+            "en": "Cap Mould Trial Acceptance: Records Buyers Should Keep",
+            "es": "Aceptación de pruebas de moldes de tapas: registros que debe conservar el comprador"
+          },
+          "description": {
+            "en": "A practical trial-acceptance framework for cap mould buyers: samples, cavity identity, dimensions, sealing tests, actions and handover evidence.",
+            "es": "Marco práctico para aceptar pruebas: muestras, cavidades, cotas, sellado, acciones y evidencia de entrega."
+          },
+          "intro": {
+            "en": "A trial becomes useful when every decision can be traced to a drawing, sample, test condition and named action. This guide turns that principle into a buyer-ready record.",
+            "es": "Una prueba es útil cuando cada decisión se puede rastrear a un plano, muestra, condición y acción responsable. Esta guía lo convierte en un registro práctico."
+          },
+          "intent": "cap mould trial acceptance records",
+          "audience": "quality, production, tooling and sourcing teams",
+          "focus": "evidence that makes a mould trial auditable",
+          "inputs": "drawing revision, sample plan, machine and resin identifiers, tests and open actions",
+          "decisionBoundary": "An acceptance framework; production readiness follows the approved drawing, trial evidence and project confirmation record.",
+          "primaryKeyword": "cap mould trial acceptance",
+          "secondaryKeywords": [
+            "mould trial report",
+            "cap mould handover",
+            "cavity inspection record"
+          ],
+          "coveredQuestions": [
+            "What should a cap mould trial report include?",
+            "How should cavities and samples be identified?",
+            "What evidence supports production readiness?"
+          ],
+          "evidenceSources": [
+            "FDA food-contact substances reference: https://www.fda.gov/food/packaging-food-contact-substances-fcs",
+            "EU food-contact legislation overview: https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials/legislation_en"
+          ],
+          "canonicalRole": "independent technical buying guide",
+          "lastReviewed": "2026-11-30",
+          "cover": "/media/blog/cap-mould-trial-acceptance-records.webp",
+          "image": "/media/blog/cap-mould-trial-acceptance-records.webp",
+          "alt": {
+            "en": "Illustrative cap mould trial acceptance record with sample and checklist",
+            "es": "Ilustración de registro de aceptación de prueba de molde con muestra y checklist"
+          },
+          "sections": {
+            "en": [
+              {
+                "heading": "Define acceptance before the first sample run",
+                "paragraph": "A mould trial is easier to close when the buyer and supplier agree what acceptance means before the machine starts. Link the controlled part drawing to a trial revision, resin identification, machine and process window, sample quantity, cavity labels and the people who can accept or reject a result. Separate release criteria from observations that only guide optimisation. For example, a critical sealing surface may need a dimensional or functional check, while a minor cosmetic point may require a defined visual limit and sample reference. Do not write a vague instruction such as ‘good quality’. Write the feature, method, sample size, tolerance or decision rule. The final acceptance should point back to the drawing, trial record and project confirmation rather than to a sales statement."
+              },
+              {
+                "heading": "Preserve sample identity and process context",
+                "paragraph": "The same part can look different when the resin lot, colour, machine, temperature, speed, pressure or cooling condition changes. Record the material supplier and grade or approved range, lot or batch reference where available, machine identifier, mould revision, cavity number and the main process settings used for the sample. If the buyer supplied a master sample, retain its identifier and compare it with the agreed drawing. Samples should be packed so that cavities and trial conditions remain traceable. This does not require a universal process recipe; it creates enough context for the team to tell a tool issue from a material or process issue. A photograph without identity is not a substitute for a sample record."
+              },
+              {
+                "heading": "Measure the features that affect fit and sealing",
+                "paragraph": "The acceptance record should list the critical dimensions and the method used to measure them. Depending on the closure, the list may include thread profile and lead, finish diameter, plug or liner land, tamper band geometry, hinge or snap features, wall thickness, part weight and visible sealing surfaces. State whether measurements are taken on every cavity, a defined sample per cavity or a statistically agreed subset. Functional checks such as capping, removal torque, leak, pressure or line fit should name the equipment and condition used. A mean value alone can hide a cavity-specific problem. Record out-of-tolerance results, measurement uncertainty or test limitations openly. Final limits must come from the approved drawing, application requirement and project confirmation."
+              },
+              {
+                "heading": "Record visual and process behaviour without overclaiming",
+                "paragraph": "Visual review should have a reference: lighting, sample orientation, approved limit sample or defect catalogue. Note short shots, flash, weld lines, sink, burns, drag, scratches, gate marks, deformation and contamination by cavity. Also record process behaviour that may explain the appearance, such as unstable filling, uneven cooling, difficult ejection or a circuit that needs cleaning. The goal is not to promise a perfect surface from one run. The goal is to show which observations are repeatable, which were corrected during the trial and which remain open. If a requirement is not supported by the current evidence, label it as pending. This protects both sides from turning a development sample into an unsupported production claim."
+              },
+              {
+                "heading": "Turn open actions into a controlled correction loop",
+                "paragraph": "When a trial finds an issue, write the symptom, cavity or location, suspected cause, containment, proposed correction, owner, due date and verification method. A change to gate, vent, cooling, ejection, thread element or process setting should be tied to a new revision so that the next run can be compared. Avoid deleting an unfavourable result from the history; mark it superseded and retain the reason. Buyers should ask which changes require steel rework, a new sample or a new approval. Suppliers should state what was actually changed and what remains an assumption. A short correction log is often more valuable than a long narrative because it lets production, quality and procurement see the same state of the project."
+              },
+              {
+                "heading": "Build the handover pack around evidence",
+                "paragraph": "Before handover, assemble the approved drawing revision, trial report, cavity map, dimensional and functional results, sample identification, open-action status, maintenance and spare-parts information, and the agreed final files. Include photos or PDFs only when they are linked to a sample, revision or inspection point. If food-contact, customer or regional requirements apply, record the applicable requirement and the responsible party rather than claiming a certification that has not been verified. The pack should make it possible for a new engineer to understand what was accepted, what was conditional and what still needs monitoring. It should also show that the final result is based on the project record, not on an invented performance number."
+              },
+              {
+                "heading": "Use the record to decide production readiness",
+                "paragraph": "A clear handover does not remove the need for line confirmation. Review whether every release criterion is closed, whether open actions have a named owner and whether the production team has the samples, settings and inspection method it needs. If a result is conditional, write the condition and the next check instead of hiding it. LEYA MOULD can organise the trial brief, identify the relevant cap mould family and return a structured list of evidence to collect. The final decision on production readiness, cycle, output, service life and acceptance belongs to the approved drawing, trial evidence and project confirmation record. That boundary is the most useful protection against a polished but unsupported handover."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Defina la aceptación antes de la primera prueba",
+                "paragraph": "Una prueba de molde se cierra con más facilidad cuando comprador y proveedor acuerdan qué significa aceptar antes de arrancar la máquina. Relacione el plano controlado con una revisión de prueba, identificación de resina, máquina y ventana de proceso, cantidad de muestras, etiquetas de cavidad y responsables de aceptar o rechazar. Separe criterios de liberación de observaciones que solo sirven para optimizar. Una superficie de sellado crítica puede necesitar una comprobación dimensional o funcional, mientras que un punto cosmético menor necesita un límite visual y una muestra de referencia. No escriba solamente ‘buena calidad’. Especifique característica, método, tamaño de muestra, tolerancia o regla de decisión. La aceptación final debe volver al plano, al acta de prueba y al registro del proyecto, no a una frase comercial."
+              },
+              {
+                "heading": "Conserve la identidad de las muestras y su contexto",
+                "paragraph": "La misma pieza puede verse distinta cuando cambian lote de resina, color, máquina, temperatura, velocidad, presión o refrigeración. Registre proveedor y grado o rango aprobado, lote cuando esté disponible, máquina, revisión del molde, número de cavidad y ajustes principales usados en la muestra. Si el comprador aporta una muestra maestra, conserve su identificador y compárela con el plano acordado. Embale las muestras de forma que cavidad y condición de prueba sigan siendo trazables. No hace falta una receta universal; hace falta contexto suficiente para distinguir un problema de herramienta de uno de material o proceso. Una fotografía sin identidad no sustituye un registro de muestra."
+              },
+              {
+                "heading": "Mida las características que afectan encaje y sellado",
+                "paragraph": "El acta debe enumerar las cotas críticas y el método de medición. Según el cierre, pueden incluir perfil y avance de rosca, diámetro de acabado, zona de tapón o liner, banda de manipulación, bisagra o encaje, espesor de pared, peso y superficies visibles de sellado. Indique si se mide cada cavidad, una muestra definida por cavidad o un subconjunto estadístico acordado. Las pruebas funcionales de taponado, par, fuga, presión o encaje en línea deben indicar equipo y condición. Un promedio puede ocultar un problema de una cavidad. Registre resultados fuera de tolerancia, incertidumbre o limitaciones. Los límites finales deben proceder del plano, la aplicación y la confirmación del proyecto."
+              },
+              {
+                "heading": "Registre apariencia y comportamiento sin exagerar",
+                "paragraph": "La revisión visual debe tener una referencia: iluminación, orientación, muestra límite aprobada o catálogo de defectos. Anote cortos, rebabas, líneas de soldadura, hundimientos, quemados, arrastre, arañazos, marcas de entrada, deformación y contaminación por cavidad. Registre también el comportamiento que puede explicar el defecto, como llenado inestable, refrigeración desigual, expulsión difícil o un circuito que requiere limpieza. El objetivo no es prometer una superficie perfecta en una sola prueba. Es mostrar qué observaciones se repiten, cuáles se corrigieron y cuáles siguen abiertas. Si un requisito no está respaldado por la evidencia actual, márquelo como pendiente. Así una muestra de desarrollo no se convierte en una afirmación de producción sin respaldo."
+              },
+              {
+                "heading": "Convierta las acciones abiertas en un ciclo controlado",
+                "paragraph": "Cuando la prueba detecta un problema, escriba síntoma, cavidad o zona, causa sospechada, contención, corrección propuesta, responsable, fecha y método de verificación. Un cambio en entrada, venteo, refrigeración, expulsión, elemento de rosca o ajuste debe relacionarse con una nueva revisión para comparar la siguiente prueba. No borre un resultado desfavorable; márquelo como sustituido y conserve el motivo. El comprador debe preguntar qué cambios requieren rehacer acero, nueva muestra o nueva aprobación. El proveedor debe indicar qué cambió realmente y qué sigue siendo una hipótesis. Un registro breve de correcciones suele ser más útil que una narración larga porque producción, calidad y compras ven el mismo estado."
+              },
+              {
+                "heading": "Construya el paquete de entrega alrededor de evidencia",
+                "paragraph": "Antes de entregar, reúna revisión aprobada del plano, informe de prueba, mapa de cavidades, resultados dimensionales y funcionales, identificación de muestras, estado de acciones, información de mantenimiento y repuestos, y archivos finales acordados. Incluya fotos o PDF solo cuando estén relacionados con muestra, revisión o punto de inspección. Si aplican requisitos de contacto alimentario, cliente o región, registre el requisito y el responsable en lugar de afirmar una certificación no verificada. El paquete debe permitir que un nuevo ingeniero entienda qué se aceptó, qué era condicional y qué debe vigilarse. También debe demostrar que el resultado procede del expediente del proyecto y no de una cifra de rendimiento inventada."
+              },
+              {
+                "heading": "Use el expediente para decidir la preparación de producción",
+                "paragraph": "Una entrega clara no elimina la confirmación en línea. Compruebe que cada criterio de liberación esté cerrado, que las acciones abiertas tengan responsable y que producción disponga de muestras, ajustes y método de inspección. Si un resultado es condicional, escriba la condición y la siguiente comprobación en lugar de ocultarla. LEYA MOULD puede organizar el brief de prueba, asociarlo con la familia de moldes adecuada y devolver una lista estructurada de evidencias. La decisión final sobre preparación, ciclo, producción, vida útil y aceptación pertenece al plano aprobado, la evidencia de prueba y el registro de confirmación. Ese límite protege contra una entrega pulida pero sin respaldo."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Controlled drawing revision and acceptance owner",
+              "Resin grade, lot and material range",
+              "Machine, mould and process identifiers",
+              "Sample quantity and cavity labels",
+              "Critical dimensions and measurement method",
+              "Functional sealing or fit test condition",
+              "Visual reference and defect limits",
+              "Open action owner, due date and verification",
+              "Handover files, spare parts and maintenance evidence",
+              "Production readiness decision and conditions"
+            ],
+            "es": [
+              "Revisión controlada y responsable de aceptación",
+              "Grado, lote y rango de material",
+              "Identificadores de máquina, molde y proceso",
+              "Cantidad de muestras y etiquetas de cavidad",
+              "Cotas críticas y método de medición",
+              "Condición de prueba funcional de sellado o encaje",
+              "Referencia visual y límites de defectos",
+              "Responsable, fecha y verificación de acciones",
+              "Archivos de entrega, repuestos y mantenimiento",
+              "Decisión y condiciones para producción"
+            ]
+          },
+          "matrix": {
+            "headers": {
+              "en": [
+                "Record",
+                "Minimum link",
+                "Why it matters"
+              ],
+              "es": [
+                "Registro",
+                "Enlace mínimo",
+                "Por qué importa"
+              ]
+            },
+            "rows": {
+              "en": [
+                [
+                  "Drawing",
+                  "Revision + critical features",
+                  "Prevents acceptance drift"
+                ],
+                [
+                  "Sample",
+                  "Cavity + material + run",
+                  "Makes results traceable"
+                ],
+                [
+                  "Test",
+                  "Method + condition + result",
+                  "Shows what was actually proven"
+                ],
+                [
+                  "Action",
+                  "Owner + due date + verification",
+                  "Controls remaining risk"
+                ]
+              ],
+              "es": [
+                [
+                  "Plano",
+                  "Revisión + características críticas",
+                  "Evita cambiar la aceptación"
+                ],
+                [
+                  "Muestra",
+                  "Cavidad + material + prueba",
+                  "Hace trazables los resultados"
+                ],
+                [
+                  "Ensayo",
+                  "Método + condición + resultado",
+                  "Muestra lo que se comprobó"
+                ],
+                [
+                  "Acción",
+                  "Responsable + fecha + verificación",
+                  "Controla el riesgo pendiente"
+                ]
+              ]
+            }
+          },
+          "faqs": {
+            "en": [
+              {
+                "question": "Is a trial report enough to accept a cap mould?",
+                "answer": "Only when it links the agreed criteria to identifiable samples, measurements, functional results and closed or controlled open actions."
+              },
+              {
+                "question": "Should every cavity be measured?",
+                "answer": "The sampling rule should follow the criticality and the agreed plan. Any exception must be identified by cavity rather than hidden in an average."
+              },
+              {
+                "question": "What if the buyer has no approved limit sample?",
+                "answer": "Record the current visual condition as provisional, assign an owner and set the date or event for approving the reference."
+              },
+              {
+                "question": "Can a supplier claim production readiness from one trial?",
+                "answer": "A single run may support a decision only within its documented material, machine, process and acceptance boundary; it is not a universal guarantee."
+              }
+            ],
+            "es": [
+              {
+                "question": "¿Un informe de prueba basta para aceptar un molde?",
+                "answer": "Solo si relaciona criterios acordados con muestras identificables, mediciones, resultados funcionales y acciones cerradas o controladas."
+              },
+              {
+                "question": "¿Hay que medir todas las cavidades?",
+                "answer": "La regla de muestreo debe seguir la criticidad y el plan acordado. Cada excepción debe identificarse por cavidad, no esconderse en un promedio."
+              },
+              {
+                "question": "¿Qué ocurre si no existe una muestra límite aprobada?",
+                "answer": "Registre el aspecto actual como provisional, asigne un responsable y fije cuándo se aprobará la referencia."
+              },
+              {
+                "question": "¿Puede un proveedor declarar producción lista tras una sola prueba?",
+                "answer": "Una prueba puede apoyar una decisión solo dentro de su material, máquina, proceso y límite documentados; no es una garantía universal."
+              }
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Food-Packaging-Cap-Mould.html",
+              "label": {
+                "en": "Food packaging cap moulds",
+                "es": "Moldes para tapas de envases alimentarios"
+              },
+              "reason": {
+                "en": "A relevant family when fit, sealing and visual evidence must be documented.",
+                "es": "Familia relevante cuando hay que documentar encaje, sellado y apariencia."
+              }
+            },
+            {
+              "route": "/product/Medical-Cap-Mould.html",
+              "label": {
+                "en": "Medical cap moulds",
+                "es": "Moldes para tapas médicas"
+              },
+              "reason": {
+                "en": "Useful when traceable inspection and application boundaries need extra care.",
+                "es": "Útil cuando la inspección trazable y los límites de aplicación requieren especial cuidado."
+              }
+            },
+            {
+              "route": "/product/Personal-Care-Cap-Mould.html",
+              "label": {
+                "en": "Personal care cap moulds",
+                "es": "Moldes para tapas de cuidado personal"
+              },
+              "reason": {
+                "en": "A reference for closures where appearance and functional fit are both visible.",
+                "es": "Referencia para cierres donde el aspecto y el encaje funcional son visibles."
+              }
+            }
+          ],
+          "related": [
+            "zero-defect-cap-production-quality-system",
+            "zero-defect-cap-sealing-surfaces",
+            "cap-mold-service-life-maintenance"
+          ],
+          "cta": {
+            "en": "Prepare a trial acceptance brief",
+            "es": "Prepare su brief de aceptación de prueba"
+          },
+          "imageDisclosure": {
+            "en": "Original LEYA MOULD schematic created for this guide; it illustrates an evidence workflow and is not a production result.",
+            "es": "Esquema original de LEYA MOULD creado para esta guía; ilustra un flujo de evidencia y no es un resultado de producción."
+          }
+        },
+        "_englishPreviewHtml": "<section class=\"page-intro\"><div class=\"blog-meta\">LEYA MOULD · BUYER RESOURCE</div><h1>Cap Mould Trial Acceptance: Records Buyers Should Keep</h1><p>A practical trial-acceptance framework for cap mould buyers: samples, cavity identity, dimensions, sealing tests, actions and handover evidence.</p></section><section class=\"section blog-editorial\"><div class=\"blog-detail__cover\"><img src=\"/media/blog/illustrative-cover.webp\" alt=\"LEYA MOULD technical illustration\"></div><article class=\"blog-editorial__body\"><p class=\"blog-editorial__intro\">A trial becomes useful when every decision can be traced to a drawing, sample, test condition and named action. This guide turns that principle into a buyer-ready record.</p><section class=\"blog-section\"><h2>Define acceptance before the first sample run</h2><p>A mould trial is easier to close when the buyer and supplier agree what acceptance means before the machine starts. Link the controlled part drawing to a trial revision, resin identification, machine and process window, sample quantity, cavity labels and the people who can accept or reject a result. Separate release criteria from observations that only guide optimisation. For example, a critical sealing surface may need a dimensional or functional check, while a minor cosmetic point may require a defined visual limit and sample reference. Do not write a vague instruction such as ‘good quality’. Write the feature, method, sample size, tolerance or decision rule. The final acceptance should point back to the drawing, trial record and project confirmation rather than to a sales statement.</p></section><section class=\"blog-section\"><h2>Preserve sample identity and process context</h2><p>The same part can look different when the resin lot, colour, machine, temperature, speed, pressure or cooling condition changes. Record the material supplier and grade or approved range, lot or batch reference where available, machine identifier, mould revision, cavity number and the main process settings used for the sample. If the buyer supplied a master sample, retain its identifier and compare it with the agreed drawing. Samples should be packed so that cavities and trial conditions remain traceable. This does not require a universal process recipe; it creates enough context for the team to tell a tool issue from a material or process issue. A photograph without identity is not a substitute for a sample record.</p></section><section class=\"blog-section\"><h2>Measure the features that affect fit and sealing</h2><p>The acceptance record should list the critical dimensions and the method used to measure them. Depending on the closure, the list may include thread profile and lead, finish diameter, plug or liner land, tamper band geometry, hinge or snap features, wall thickness, part weight and visible sealing surfaces. State whether measurements are taken on every cavity, a defined sample per cavity or a statistically agreed subset. Functional checks such as capping, removal torque, leak, pressure or line fit should name the equipment and condition used. A mean value alone can hide a cavity-specific problem. Record out-of-tolerance results, measurement uncertainty or test limitations openly. Final limits must come from the approved drawing, application requirement and project confirmation.</p></section><section class=\"blog-section\"><h2>Record visual and process behaviour without overclaiming</h2><p>Visual review should have a reference: lighting, sample orientation, approved limit sample or defect catalogue. Note short shots, flash, weld lines, sink, burns, drag, scratches, gate marks, deformation and contamination by cavity. Also record process behaviour that may explain the appearance, such as unstable filling, uneven cooling, difficult ejection or a circuit that needs cleaning. The goal is not to promise a perfect surface from one run. The goal is to show which observations are repeatable, which were corrected during the trial and which remain open. If a requirement is not supported by the current evidence, label it as pending. This protects both sides from turning a development sample into an unsupported production claim.</p></section><section class=\"blog-section\"><h2>Turn open actions into a controlled correction loop</h2><p>When a trial finds an issue, write the symptom, cavity or location, suspected cause, containment, proposed correction, owner, due date and verification method. A change to gate, vent, cooling, ejection, thread element or process setting should be tied to a new revision so that the next run can be compared. Avoid deleting an unfavourable result from the history; mark it superseded and retain the reason. Buyers should ask which changes require steel rework, a new sample or a new approval. Suppliers should state what was actually changed and what remains an assumption. A short correction log is often more valuable than a long narrative because it lets production, quality and procurement see the same state of the project.</p></section><section class=\"blog-section\"><h2>Build the handover pack around evidence</h2><p>Before handover, assemble the approved drawing revision, trial report, cavity map, dimensional and functional results, sample identification, open-action status, maintenance and spare-parts information, and the agreed final files. Include photos or PDFs only when they are linked to a sample, revision or inspection point. If food-contact, customer or regional requirements apply, record the applicable requirement and the responsible party rather than claiming a certification that has not been verified. The pack should make it possible for a new engineer to understand what was accepted, what was conditional and what still needs monitoring. It should also show that the final result is based on the project record, not on an invented performance number.</p></section><section class=\"blog-section\"><h2>Use the record to decide production readiness</h2><p>A clear handover does not remove the need for line confirmation. Review whether every release criterion is closed, whether open actions have a named owner and whether the production team has the samples, settings and inspection method it needs. If a result is conditional, write the condition and the next check instead of hiding it. LEYA MOULD can organise the trial brief, identify the relevant cap mould family and return a structured list of evidence to collect. The final decision on production readiness, cycle, output, service life and acceptance belongs to the approved drawing, trial evidence and project confirmation record. That boundary is the most useful protection against a polished but unsupported handover.</p></section><section class=\"blog-checklist\"><h2>Buyer checklist</h2><ul><li>Controlled drawing revision and acceptance owner</li><li>Resin grade, lot and material range</li><li>Machine, mould and process identifiers</li><li>Sample quantity and cavity labels</li><li>Critical dimensions and measurement method</li><li>Functional sealing or fit test condition</li><li>Visual reference and defect limits</li><li>Open action owner, due date and verification</li><li>Handover files, spare parts and maintenance evidence</li><li>Production readiness decision and conditions</li></ul></section><div class=\"blog-buyer-matrix\"><table><thead><tr><th>Record</th><th>Minimum link</th><th>Why it matters</th></tr></thead><tbody><tr><td>Drawing</td><td>Revision + critical features</td><td>Prevents acceptance drift</td></tr><tr><td>Sample</td><td>Cavity + material + run</td><td>Makes results traceable</td></tr><tr><td>Test</td><td>Method + condition + result</td><td>Shows what was actually proven</td></tr><tr><td>Action</td><td>Owner + due date + verification</td><td>Controls remaining risk</td></tr></tbody></table></div><section class=\"blog-faq\"><h2>FAQ</h2><details><summary>Is a trial report enough to accept a cap mould?</summary><p>Only when it links the agreed criteria to identifiable samples, measurements, functional results and closed or controlled open actions.</p></details><details><summary>Should every cavity be measured?</summary><p>The sampling rule should follow the criticality and the agreed plan. Any exception must be identified by cavity rather than hidden in an average.</p></details><details><summary>What if the buyer has no approved limit sample?</summary><p>Record the current visual condition as provisional, assign an owner and set the date or event for approving the reference.</p></details><details><summary>Can a supplier claim production readiness from one trial?</summary><p>A single run may support a decision only within its documented material, machine, process and acceptance boundary; it is not a universal guarantee.</p></details></section><section id=\"primary-sources\"><h2>Sources and boundary</h2><p>Use the listed standards as references; final requirements follow the drawing, trial and project confirmation record.</p></section><section class=\"blog-products\"><h2>Relevant product families</h2><a class=\"blog-editorial__product-link\" href=\"/product/Food-Packaging-Cap-Mould.html\"><strong>{'en': 'Food packaging cap moulds', 'es': 'Moldes para tapas de envases alimentarios'}</strong><span>{'en': 'A relevant family when fit, sealing and visual evidence must be documented.', 'es': 'Familia relevante cuando hay que documentar encaje, sellado y apariencia.'}</span></a><a class=\"blog-editorial__product-link\" href=\"/product/Medical-Cap-Mould.html\"><strong>{'en': 'Medical cap moulds', 'es': 'Moldes para tapas médicas'}</strong><span>{'en': 'Useful when traceable inspection and application boundaries need extra care.', 'es': 'Útil cuando la inspección trazable y los límites de aplicación requieren especial cuidado.'}</span></a><a class=\"blog-editorial__product-link\" href=\"/product/Personal-Care-Cap-Mould.html\"><strong>{'en': 'Personal care cap moulds', 'es': 'Moldes para tapas de cuidado personal'}</strong><span>{'en': 'A reference for closures where appearance and functional fit are both visible.', 'es': 'Referencia para cierres donde el aspecto y el encaje funcional son visibles.'}</span></a></section><section class=\"blog-related\"><h2>Related reading</h2><a class=\"blog-related__item\" href=\"/blog/zero-defect-cap-production-quality-system/\">zero-defect-cap-production-quality-system</a><a class=\"blog-related__item\" href=\"/blog/zero-defect-cap-sealing-surfaces/\">zero-defect-cap-sealing-surfaces</a><a class=\"blog-related__item\" href=\"/blog/cap-mold-service-life-maintenance/\">cap-mold-service-life-maintenance</a></section><p class=\"blog-editorial__cta\"><a class=\"button\" href=\"/contact/#inquiry\">Prepare a trial acceptance brief →</a></p></article></section>"
+      },
+      "publishedAt": "2026-11-30T00:00:00.000Z"
+    }
+  ],
+  "translations": [
+    {
+      "route": "/blog/cap-mould-quotation-brief-checklist/",
+      "locale": "es",
+      "title": "Brief para cotizar un molde de tapas: 10 datos que debe enviar el comprador",
+      "description": "Lista práctica para cotizar un molde de tapas: planos, resina, prensa, cavidades, pruebas y límites de cambio.",
+      "mainHtml": "<section class=\"page-intro\"><div class=\"blog-meta\">LEYA MOULD · BUYER RESOURCE</div><h1>Brief para cotizar un molde de tapas: 10 datos que debe enviar el comprador</h1><p>Lista práctica para cotizar un molde de tapas: planos, resina, prensa, cavidades, pruebas y límites de cambio.</p></section><section class=\"section blog-editorial\"><div class=\"blog-detail__cover\"><img src=\"/media/blog/illustrative-cover.webp\" alt=\"LEYA MOULD technical illustration\"></div><article class=\"blog-editorial__body\"><p class=\"blog-editorial__intro\">Una buena cotización es un brief de ingeniería controlado, no un número supuesto. Esta guía muestra qué datos ayudan a LEYA MOULD a devolver un alcance comparable y revisable.</p><section class=\"blog-section\"><h2>Empiece por el cierre, no por un precio supuesto</h2><p>Una cotización útil de un molde de tapas comienza con la pieza que se fabricará y la línea que la utilizará. Envíe el plano vigente del cierre, la referencia del acabado de cuello, la geometría de rosca o encaje, el concepto de sellado, las superficies cosméticas y las cotas controladas. Indique si se trata de una tapa para agua mineral, aceite comestible, tapa abatible, combinación funcional u otra familia. Así el proveedor puede separar una base estándar de un requisito realmente personalizado. No pida que la cotización suponga un diámetro, una arquitectura de liner o un sistema de seguridad que aún no está definido. Si el plano cambia, identifique la revisión y las decisiones abiertas. La cotización debe seguir siendo condicional hasta confirmar plano, material, interfaz de máquina y criterios de prueba. Esto evita que un precio inicial bajo se convierta después en un riesgo de cambios costosos.</p></section><section class=\"blog-section\"><h2>Describa el rendimiento que debe entregar el cierre</h2><p>El comprador debe explicar la función del cierre con lenguaje verificable y no solo con el nombre del producto. Conviene incluir presión de aplicación, apertura y resellado, par de apertura o comportamiento de extracción, comprobaciones de fuga o sellado, límites visuales, evidencia de manipulación y la operación posterior de taponado o colocación del liner. No son especificaciones universales del molde; son preguntas que determinan dónde debe existir control. En un diseño sin liner, la relación entre labio, tapón y rosca puede requerir una revisión distinta que en una tapa con liner. En una tapa abatible, el movimiento de la bisagra y su posición abierta pueden cambiar el planteamiento. Registre qué propiedades son criterios de liberación y cuáles son objetivos de desarrollo. Así la cotización puede indicar qué se demostrará en la prueba, sin dar por hecho que una familia de catálogo cumple cualquier aplicación.</p></section><section class=\"blog-section\"><h2>Haga visibles las hipótesis de resina y proceso</h2><p>Escriba la familia, el grado o las alternativas aprobadas de resina, indicando si la pieza se fabricará en PP, HDPE, resina con PCR u otro material confirmado. Si se prevé contenido reciclado, describa el rango objetivo y la variación conocida en lugar de prometer un resultado fijo. Incluya color, aditivos, secado o acondicionamiento cuando puedan afectar llenado, refrigeración, expulsión o apariencia. Indique también el proceso de inyección, la familia de máquina, la ventana de fusión ya aprobada y si se espera un sistema de canal caliente u otra disposición. Estos datos no fijan por sí solos el diseño final. Dan a la revisión de ingeniería un punto de partida controlado y muestran qué hipótesis aún necesitan una ficha de material, una muestra o una prueba de proceso. Las decisiones finales de acero, entrada, venteo y refrigeración dependen del plano y de la evidencia de prueba.</p></section><section class=\"blog-section\"><h2>Aporte un objetivo de capacidad que pueda comprobarse en la prensa</h2><p>Una solicitud de cavidades debe ir acompañada de una demanda realista, no solo de un número grande elegido para negociar. Comparta piezas por hora o por turno, días previstos de operación, crecimiento de la línea, tonelaje disponible, distancia entre columnas, tamaño de disparo, unidad de inyección y número de máquinas compatibles. Si se necesita una segunda máquina para resiliencia, indíquelo. El número de cavidades afecta producción, equilibrado, carga de refrigeración, mantenimiento y el impacto de una cavidad bloqueada o desgastada. El proveedor debe explicar si el número solicitado encaja con la interfaz de máquina y si otra cantidad ofrece un proyecto más controlable. Cuando faltan datos de máquina, una cotización responsable debe marcar la capacidad como provisional. No debe presentar un ciclo o una producción no verificados como garantía.</p></section><section class=\"blog-section\"><h2>Pregunte qué incluye realmente la arquitectura del molde</h2><p>Una oferta útil identifica el alcance con palabras claras: base, disposición de cavidades y machos, concepto de canales y entradas, circuitos de refrigeración, venteo, expulsión, elementos de rosca, desatornillado, manejo del liner cuando proceda, sensores o puntos de control, repuestos de desgaste y documentación. El comprador debe preguntar qué piezas se consideran de servicio, cómo se identifican y si se entregará un plano de sustitución o una cota de inspección. Esto es especialmente importante en herramientas de muchas cavidades, diseños con liner integrado y cierres con roscas o bisagras funcionales. No deduzca el acero, tratamiento térmico, marca de componentes o vida útil a partir de una frase comercial. Solicite la lista real de componentes y los límites de la oferta. Las decisiones deben poder relacionarse con geometría, interfaz de máquina, material y plan de prueba aprobados.</p></section><section class=\"blog-section\"><h2>Defina la evidencia de prueba antes de comparar ofertas</h2><p>La cotización debe indicar qué tiene que demostrar la prueba y cómo se guardará la evidencia. Las categorías habituales incluyen equilibrio de llenado, cortos o rebabas, cotas críticas, rosca o encaje, superficies de sellado, defectos visuales, peso, expulsión, estabilidad de refrigeración y cantidad de muestras acordada. El comprador debe definir quién suministra la resina, quién prepara el informe dimensional, si las muestras se identifican por cavidad y cómo se cierran las acciones abiertas. Una prueba es una puerta de desarrollo, no un certificado automático de aceptación. Si aún no se puede medir un requisito, indique el responsable y la fecha para fijarlo. Así dos ofertas se comparan con las mismas hipótesis y el equipo dispone de una base común para el acta de aceptación posterior.</p></section><section class=\"blog-section\"><h2>Compare la oferta por hipótesis y siguientes acciones</h2><p>Coloque cada oferta en una comparación sencilla que separe alcance incluido, exclusiones, datos del comprador, hipótesis de ingeniería, entregables de prueba, documentación y condiciones comerciales. El número más bajo no siempre implica el menor riesgo si no incluye identificación de cavidades, repuestos de desgaste, informes de muestra o un proceso de cambios. Pida al proveedor que enumere qué decisiones modificarían el precio después de aprobar el plano y cuáles aún pueden cambiarse sin rehacer acero. LEYA MOULD puede revisar un brief controlado, asociar el cierre con una familia de producto y devolver preguntas antes de una cotización formal. Envíe primero revisión del plano, resina, ficha de máquina, objetivo de cavidades y criterios de aceptación. El alcance, material, acero, ciclo, producción y aceptación finales dependen del plano, la prueba y el registro de confirmación del proyecto.</p></section><section class=\"blog-checklist\"><h2>Lista de comprobación del comprador</h2><ul><li>Plano vigente del cierre y su revisión</li><li>Acabado de cuello y detalles de rosca o encaje</li><li>Concepto de sellado y evidencia de manipulación</li><li>Familia, grado y rango de contenido reciclado</li><li>Color, aditivos y condiciones de acondicionamiento</li><li>Datos de prensa, disparo y distancia entre columnas</li><li>Rango de demanda y objetivo de cavidades</li><li>Alcance del molde y repuestos de servicio</li><li>Muestras, mediciones y responsable de aceptación</li><li>Decisiones abiertas, exclusiones y reglas de cambio</li></ul></section><div class=\"blog-buyer-matrix\"><table><thead><tr><th>Dato</th><th>Por qué cambia la oferta</th><th>Evidencia que se debe pedir</th></tr></thead><tbody><tr><td>Revisión del plano</td><td>Controla la geometría y el riesgo de cambios</td><td>Revisión marcada y lista de puntos abiertos</td></tr><tr><td>Resina y proceso</td><td>Afecta llenado, refrigeración y expulsión</td><td>Ficha de material e hipótesis de proceso</td></tr><tr><td>Cavidades / prensa</td><td>Comprueba producción e interfaz</td><td>Ficha de máquina y capacidad provisional</td></tr><tr><td>Criterios de prueba</td><td>Define qué significa aceptar</td><td>Plan de muestras y registro de medición</td></tr></tbody></table></div><section class=\"blog-faq\"><h2>FAQ</h2><details><summary>¿Puedo pedir un precio antes de cerrar el plano del cierre?</summary><p>Sí, pero debe marcarse como conversación presupuestaria. El alcance formal requiere la revisión controlada del plano, material, interfaz de máquina y criterios de prueba.</p></details><details><summary>¿Siempre conviene elegir muchas cavidades?</summary><p>No. Las cavidades deben comprobarse frente a demanda, prensa, equilibrado, refrigeración, mantenimiento y coste de una cavidad bloqueada.</p></details><details><summary>¿Garantizan un tiempo de ciclo en la cotización?</summary><p>El ciclo puede revisarse como hipótesis de ingeniería. El ciclo y la producción finales requieren herramienta, material, máquina y evidencia de prueba aprobados.</p></details><details><summary>¿Qué debo enviar para una primera revisión?</summary><p>Envíe el plano vigente, notas de resina y proceso, ficha de máquina, objetivo de cavidades, alcance solicitado y las preguntas de aceptación de su línea.</p></details></section><section id=\"primary-sources\"><h2>Fuentes y límites</h2><p>Use las normas indicadas como referencias; los requisitos finales dependen del plano, la prueba y el registro de confirmación del proyecto.</p></section><section class=\"blog-products\"><h2>Familias de producto relacionadas</h2><a class=\"blog-editorial__product-link\" href=\"/product/Mineral-Water-Closure-cap-Molds.html\"><strong>Moldes para tapas de agua mineral</strong><span>Familia de partida para revisar geometría y datos de sellado.</span></a><a class=\"blog-editorial__product-link\" href=\"/product/Flip-top-caps-mould.html\"><strong>Moldes para tapas abatibles</strong><span>Útil cuando la bisagra, la posición abierta y la función forman parte del brief.</span></a><a class=\"blog-editorial__product-link\" href=\"/product/Functional-Cap-Mould.html\"><strong>Moldes para tapas funcionales</strong><span>Referencia para cierres con funciones adicionales.</span></a></section><section class=\"blog-related\"><h2>Lecturas relacionadas</h2><a class=\"blog-related__item\" href=\"/blog/cap-mold-demand-growth-global-markets/\">cap-mold-demand-growth-global-markets</a><a class=\"blog-related__item\" href=\"/blog/global-bottle-cap-mould-market-outlook/\">global-bottle-cap-mould-market-outlook</a><a class=\"blog-related__item\" href=\"/blog/case-study-cap-line-expansion-southeast-asia/\">case-study-cap-line-expansion-southeast-asia</a></section><p class=\"blog-editorial__cta\"><a class=\"button\" href=\"/contact/#inquiry\">Envíe su brief controlado para cotización →</a></p></article></section>"
+    },
+    {
+      "route": "/blog/choosing-cap-mould-cavity-count/",
+      "locale": "es",
+      "title": "Cómo elegir el número de cavidades de un molde de tapas sin sobredimensionar",
+      "description": "Método para elegir cavidades según demanda, prensa, riesgo de calidad, servicio y evidencia de prueba.",
+      "mainHtml": "<section class=\"page-intro\"><div class=\"blog-meta\">LEYA MOULD · BUYER RESOURCE</div><h1>Cómo elegir el número de cavidades de un molde de tapas sin sobredimensionar</h1><p>Método para elegir cavidades según demanda, prensa, riesgo de calidad, servicio y evidencia de prueba.</p></section><section class=\"section blog-editorial\"><div class=\"blog-detail__cover\"><img src=\"/media/blog/illustrative-cover.webp\" alt=\"LEYA MOULD technical illustration\"></div><article class=\"blog-editorial__body\"><p class=\"blog-editorial__intro\">Las cavidades son una decisión de sistema. Compare demanda, prensa, evidencia de calidad y servicio antes de convertir la producción en una promesa.</p><section class=\"blog-section\"><h2>Convierta la demanda en un rango, no en un único número</h2><p>El número de cavidades debe comenzar con el rango de demanda que la línea debe cubrir, incluyendo el caso normal, el pico y el periodo de puesta en marcha. El comprador debe separar el volumen actual de la producción que podría necesitarse tras un cliente nuevo, un mercado nuevo o un segundo turno. Si el objetivo solo está expresado en piezas anuales, aporte días de operación, horas previstas, paradas planificadas y margen aceptable. Un molde grande puede parecer eficiente en una hoja de cálculo, pero puede exigir más equilibrado, refrigeración y mantenimiento. Un molde pequeño puede validarse con más facilidad, pero exigir más máquinas o una duplicación posterior. La decisión correcta es la cantidad que cubre el rango documentado con un perfil de riesgo que el equipo puede sostener. La producción final depende del plano, material, máquina y acta de prueba aprobados.</p></section><section class=\"blog-section\"><h2>Compruebe la prensa antes de convertir las cavidades en promesa</h2><p>La prensa disponible es un límite real para decidir las cavidades. Registre distancia entre columnas, dimensiones de platos, altura de molde, unidad de inyección, tamaño de disparo, fuerza de cierre disponible, expulsión, posición de boquilla e interfaces de controlador o canal caliente. El volumen de pieza y el sistema de canales deben compararse con la capacidad de disparo; la huella debe caber en el plato; y la fuerza de cierre debe tratarse como cálculo de ingeniería, no como hipótesis comercial. Si hay varios modelos posibles, indique la interfaz común y la excepción. Un número de cavidades que solo encaja en una máquina incierta puede crear un cuello de botella. Pida las hipótesis de máquina y las condiciones que las cambiarían. Un encaje de prensa no verificado no debe presentarse como garantía de producción.</p></section><section class=\"blog-section\"><h2>Equilibre calidad, ciclo y producción en la misma revisión</h2><p>Más cavidades no significa automáticamente más piezas buenas. La herramienta debe llenar, refrigerar y expulsar de forma consistente, y el proceso debe mantener las cotas críticas y las superficies de sellado dentro de la ventana acordada. Pregunte cómo se revisarán el equilibrado de canales, la posición de entrada, el venteo, los circuitos de refrigeración, el riesgo de deformación o contracción y la identificación de cavidades. En cierres de pared fina o alta velocidad, una cantidad mayor puede amplificar pequeñas diferencias de llenado o temperatura. Con resina reciclada o variable, la ventana aprobada puede requerir validación adicional. Una propuesta sensata separa el objetivo de producción del objetivo de calidad y explica qué mediciones se capturarán en la prueba. El número final debe elegirse después de revisar ambos, no dividiendo el volumen anual por un ciclo supuesto.</p></section><section class=\"blog-section\"><h2>Ponga precio a la exposición que trae cada cavidad adicional</h2><p>El número de cavidades cambia más que la cantidad de acero. Cambia insertos, circuitos de refrigeración, entradas, elementos de expulsión, sensores, piezas de desgaste y puntos de inspección. También cambia el efecto de una cavidad bloqueada, un inserto dañado o un circuito desequilibrado. Pida un mapa sencillo de servicio y riesgo: qué piezas son comunes, cuáles son específicas, qué repuestos se conservan y cómo se aísla una cavidad durante el mantenimiento. Una oferta que solo muestra el precio inicial puede ocultar el coste operativo de identificación, limpieza, sustitución y tiempo de prueba. Esto no significa que menos cavidades siempre sea mejor. Significa que el comprador puede comparar la producción con la evidencia y la carga de mantenimiento que hacen utilizable esa producción.</p></section><section class=\"blog-section\"><h2>Incluya cambios y mantenimiento en la decisión</h2><p>El molde forma parte de un sistema de operación. Considere cómo el equipo accederá a piezas de desgaste, limpiará circuitos, comprobará venteos, registrará resultados por cavidad y reiniciará después de una intervención. Si la familia puede cambiar dimensiones, liner, resina o color, indique qué cambios se esperan y cuáles están prohibidos. Un número que parece óptimo para un cierre puede complicarse si la línea cambia con frecuencia o si las piezas deben separarse por cavidad. Solicite numeración, referencias de inspección, lista de repuestos y evidencia de mantenimiento propuesta. Estos datos no reemplazan un plan de fábrica, pero hacen que la decisión dependa menos de la suposición de que la prensa y el equipo trabajarán siempre en condiciones ideales.</p></section><section class=\"blog-section\"><h2>Use la prueba para comprobar la cantidad, no solo el aspecto</h2><p>La decisión de cavidades necesita un plan de prueba que muestre si la disposición funciona como sistema. Acuerde resina, máquina, ventana de proceso, cantidad de muestras y etiquetas de cavidad antes de la prueba. Compruebe equilibrio de llenado, peso, cotas críticas, rosca o encaje, superficies de sellado, límites visuales, estabilidad de refrigeración y expulsión. Registre excepciones por cavidad y no solo un promedio. Si aparece un problema repetible, el equipo puede decidir corregir el molde, ajustar el proceso, reducir la ventana operativa o revisar la cantidad. La prueba es evidencia para una decisión de proyecto; no demuestra que otra resina, máquina o cambio de producto se comporte igual.</p></section><section class=\"blog-section\"><h2>Elija la cantidad con una regla de decisión documentada</h2><p>Una tabla práctica puede puntuar cada cantidad candidata por cobertura de demanda, encaje en prensa, riesgo de calidad, exposición de servicio, posibilidad de ampliación y evidencia necesaria. La puntuación no sustituye el criterio de ingeniería; hace visible el criterio para compras, producción y calidad. Pida al proveedor que indique su recomendación, las hipótesis y el disparador que haría más conveniente otra cantidad. LEYA MOULD puede revisar rango de demanda, ficha de prensa, plano del cierre y criterios de prueba antes de fijar el alcance formal. La cantidad final, ciclo, producción, vida útil y aceptación dependen del plano, la prueba y el registro de confirmación del proyecto.</p></section><section class=\"blog-checklist\"><h2>Lista de comprobación del comprador</h2><ul><li>Demanda normal, pico y puesta en marcha</li><li>Días, horas y paradas planificadas</li><li>Límites de columnas, platos y altura</li><li>Tamaño de disparo, unidad y base de fuerza de cierre</li><li>Revisión de canales, entradas, refrigeración y equilibrio</li><li>Cotas críticas y superficies de sellado</li><li>Identificación de cavidades y registro de excepciones</li><li>Piezas de desgaste, repuestos y acceso</li><li>Resina, cantidad de muestras y ventana de proceso</li><li>Criterio para elegir otra cantidad de cavidades</li></ul></section><div class=\"blog-buyer-matrix\"><table><thead><tr><th>Cantidad candidata</th><th>Mejor evidencia</th><th>Pregunta principal</th></tr></thead><tbody><tr><td>Cantidad baja</td><td>Validación y acceso de servicio</td><td>¿La línea puede añadir otra máquina o duplicar después?</td></tr><tr><td>Cantidad media</td><td>Demanda equilibrada y encaje</td><td>¿La prueba mantiene la ventana de calidad?</td></tr><tr><td>Cantidad alta</td><td>Pico documentado e interfaz</td><td>¿El mantenimiento puede aislar y recuperar una cavidad?</td></tr><tr><td>Cualquier cantidad</td><td>Plano y muestras aprobados</td><td>¿Qué haría cambiar la decisión?</td></tr></tbody></table></div><section class=\"blog-faq\"><h2>FAQ</h2><details><summary>¿La mayor cantidad de cavidades es siempre la vía más rápida?</summary><p>No necesariamente. La producción solo es útil si prensa, equilibrado, refrigeración, calidad y servicio pueden sostenerla.</p></details><details><summary>¿Qué datos de prensa son esenciales?</summary><p>Distancia entre columnas, plato, altura, disparo, unidad de inyección, base de fuerza de cierre, expulsión e interfaces son un buen inicio.</p></details><details><summary>¿Se puede cambiar la cantidad después de iniciar el diseño?</summary><p>Se puede revisar, pero puede afectar disposición, refrigeración, canales, acero y coste. Fije la decisión en el punto de diseño acordado.</p></details><details><summary>¿La resina reciclada obliga a reducir cavidades?</summary><p>No existe una regla automática. El rango y la ventana de proceso deben validarse con evidencia de llenado, refrigeración, cotas y sellado.</p></details></section><section id=\"primary-sources\"><h2>Fuentes y límites</h2><p>Use las normas indicadas como referencias; los requisitos finales dependen del plano, la prueba y el registro de confirmación del proyecto.</p></section><section class=\"blog-products\"><h2>Familias de producto relacionadas</h2><a class=\"blog-editorial__product-link\" href=\"/product/Engine-Oil-Cap-Mould.html\"><strong>Moldes para tapas de aceite de motor</strong><span>Familia donde la producción, el encaje y la geometría funcional requieren revisar la prensa.</span></a><a class=\"blog-editorial__product-link\" href=\"/product/Food-Packaging-Cap-Mould.html\"><strong>Moldes para tapas de envases alimentarios</strong><span>Útil para comparar equilibrio de cavidades y evidencia de calidad en cierres.</span></a><a class=\"blog-editorial__product-link\" href=\"/product/PET-Preform-Mould.html\"><strong>Moldes de preformas PET</strong><span>Familia relacionada donde también importan la interfaz de prensa y las cavidades.</span></a></section><section class=\"blog-related\"><h2>Lecturas relacionadas</h2><a class=\"blog-related__item\" href=\"/blog/ultra-thin-wall-cap-molding/\">ultra-thin-wall-cap-molding</a><a class=\"blog-related__item\" href=\"/blog/micro-conformal-cooling-lightweight-caps/\">micro-conformal-cooling-lightweight-caps</a><a class=\"blog-related__item\" href=\"/blog/managing-cap-shrinkage/\">managing-cap-shrinkage</a></section><p class=\"blog-editorial__cta\"><a class=\"button\" href=\"/contact/#inquiry\">Consulte su brief de cavidades →</a></p></article></section>"
+    },
+    {
+      "route": "/blog/cap-mould-trial-acceptance-records/",
+      "locale": "es",
+      "title": "Aceptación de pruebas de moldes de tapas: registros que debe conservar el comprador",
+      "description": "Marco práctico para aceptar pruebas: muestras, cavidades, cotas, sellado, acciones y evidencia de entrega.",
+      "mainHtml": "<section class=\"page-intro\"><div class=\"blog-meta\">LEYA MOULD · BUYER RESOURCE</div><h1>Aceptación de pruebas de moldes de tapas: registros que debe conservar el comprador</h1><p>Marco práctico para aceptar pruebas: muestras, cavidades, cotas, sellado, acciones y evidencia de entrega.</p></section><section class=\"section blog-editorial\"><div class=\"blog-detail__cover\"><img src=\"/media/blog/illustrative-cover.webp\" alt=\"LEYA MOULD technical illustration\"></div><article class=\"blog-editorial__body\"><p class=\"blog-editorial__intro\">Una prueba es útil cuando cada decisión se puede rastrear a un plano, muestra, condición y acción responsable. Esta guía lo convierte en un registro práctico.</p><section class=\"blog-section\"><h2>Defina la aceptación antes de la primera prueba</h2><p>Una prueba de molde se cierra con más facilidad cuando comprador y proveedor acuerdan qué significa aceptar antes de arrancar la máquina. Relacione el plano controlado con una revisión de prueba, identificación de resina, máquina y ventana de proceso, cantidad de muestras, etiquetas de cavidad y responsables de aceptar o rechazar. Separe criterios de liberación de observaciones que solo sirven para optimizar. Una superficie de sellado crítica puede necesitar una comprobación dimensional o funcional, mientras que un punto cosmético menor necesita un límite visual y una muestra de referencia. No escriba solamente ‘buena calidad’. Especifique característica, método, tamaño de muestra, tolerancia o regla de decisión. La aceptación final debe volver al plano, al acta de prueba y al registro del proyecto, no a una frase comercial.</p></section><section class=\"blog-section\"><h2>Conserve la identidad de las muestras y su contexto</h2><p>La misma pieza puede verse distinta cuando cambian lote de resina, color, máquina, temperatura, velocidad, presión o refrigeración. Registre proveedor y grado o rango aprobado, lote cuando esté disponible, máquina, revisión del molde, número de cavidad y ajustes principales usados en la muestra. Si el comprador aporta una muestra maestra, conserve su identificador y compárela con el plano acordado. Embale las muestras de forma que cavidad y condición de prueba sigan siendo trazables. No hace falta una receta universal; hace falta contexto suficiente para distinguir un problema de herramienta de uno de material o proceso. Una fotografía sin identidad no sustituye un registro de muestra.</p></section><section class=\"blog-section\"><h2>Mida las características que afectan encaje y sellado</h2><p>El acta debe enumerar las cotas críticas y el método de medición. Según el cierre, pueden incluir perfil y avance de rosca, diámetro de acabado, zona de tapón o liner, banda de manipulación, bisagra o encaje, espesor de pared, peso y superficies visibles de sellado. Indique si se mide cada cavidad, una muestra definida por cavidad o un subconjunto estadístico acordado. Las pruebas funcionales de taponado, par, fuga, presión o encaje en línea deben indicar equipo y condición. Un promedio puede ocultar un problema de una cavidad. Registre resultados fuera de tolerancia, incertidumbre o limitaciones. Los límites finales deben proceder del plano, la aplicación y la confirmación del proyecto.</p></section><section class=\"blog-section\"><h2>Registre apariencia y comportamiento sin exagerar</h2><p>La revisión visual debe tener una referencia: iluminación, orientación, muestra límite aprobada o catálogo de defectos. Anote cortos, rebabas, líneas de soldadura, hundimientos, quemados, arrastre, arañazos, marcas de entrada, deformación y contaminación por cavidad. Registre también el comportamiento que puede explicar el defecto, como llenado inestable, refrigeración desigual, expulsión difícil o un circuito que requiere limpieza. El objetivo no es prometer una superficie perfecta en una sola prueba. Es mostrar qué observaciones se repiten, cuáles se corrigieron y cuáles siguen abiertas. Si un requisito no está respaldado por la evidencia actual, márquelo como pendiente. Así una muestra de desarrollo no se convierte en una afirmación de producción sin respaldo.</p></section><section class=\"blog-section\"><h2>Convierta las acciones abiertas en un ciclo controlado</h2><p>Cuando la prueba detecta un problema, escriba síntoma, cavidad o zona, causa sospechada, contención, corrección propuesta, responsable, fecha y método de verificación. Un cambio en entrada, venteo, refrigeración, expulsión, elemento de rosca o ajuste debe relacionarse con una nueva revisión para comparar la siguiente prueba. No borre un resultado desfavorable; márquelo como sustituido y conserve el motivo. El comprador debe preguntar qué cambios requieren rehacer acero, nueva muestra o nueva aprobación. El proveedor debe indicar qué cambió realmente y qué sigue siendo una hipótesis. Un registro breve de correcciones suele ser más útil que una narración larga porque producción, calidad y compras ven el mismo estado.</p></section><section class=\"blog-section\"><h2>Construya el paquete de entrega alrededor de evidencia</h2><p>Antes de entregar, reúna revisión aprobada del plano, informe de prueba, mapa de cavidades, resultados dimensionales y funcionales, identificación de muestras, estado de acciones, información de mantenimiento y repuestos, y archivos finales acordados. Incluya fotos o PDF solo cuando estén relacionados con muestra, revisión o punto de inspección. Si aplican requisitos de contacto alimentario, cliente o región, registre el requisito y el responsable en lugar de afirmar una certificación no verificada. El paquete debe permitir que un nuevo ingeniero entienda qué se aceptó, qué era condicional y qué debe vigilarse. También debe demostrar que el resultado procede del expediente del proyecto y no de una cifra de rendimiento inventada.</p></section><section class=\"blog-section\"><h2>Use el expediente para decidir la preparación de producción</h2><p>Una entrega clara no elimina la confirmación en línea. Compruebe que cada criterio de liberación esté cerrado, que las acciones abiertas tengan responsable y que producción disponga de muestras, ajustes y método de inspección. Si un resultado es condicional, escriba la condición y la siguiente comprobación en lugar de ocultarla. LEYA MOULD puede organizar el brief de prueba, asociarlo con la familia de moldes adecuada y devolver una lista estructurada de evidencias. La decisión final sobre preparación, ciclo, producción, vida útil y aceptación pertenece al plano aprobado, la evidencia de prueba y el registro de confirmación. Ese límite protege contra una entrega pulida pero sin respaldo.</p></section><section class=\"blog-checklist\"><h2>Lista de comprobación del comprador</h2><ul><li>Revisión controlada y responsable de aceptación</li><li>Grado, lote y rango de material</li><li>Identificadores de máquina, molde y proceso</li><li>Cantidad de muestras y etiquetas de cavidad</li><li>Cotas críticas y método de medición</li><li>Condición de prueba funcional de sellado o encaje</li><li>Referencia visual y límites de defectos</li><li>Responsable, fecha y verificación de acciones</li><li>Archivos de entrega, repuestos y mantenimiento</li><li>Decisión y condiciones para producción</li></ul></section><div class=\"blog-buyer-matrix\"><table><thead><tr><th>Registro</th><th>Enlace mínimo</th><th>Por qué importa</th></tr></thead><tbody><tr><td>Plano</td><td>Revisión + características críticas</td><td>Evita cambiar la aceptación</td></tr><tr><td>Muestra</td><td>Cavidad + material + prueba</td><td>Hace trazables los resultados</td></tr><tr><td>Ensayo</td><td>Método + condición + resultado</td><td>Muestra lo que se comprobó</td></tr><tr><td>Acción</td><td>Responsable + fecha + verificación</td><td>Controla el riesgo pendiente</td></tr></tbody></table></div><section class=\"blog-faq\"><h2>FAQ</h2><details><summary>¿Un informe de prueba basta para aceptar un molde?</summary><p>Solo si relaciona criterios acordados con muestras identificables, mediciones, resultados funcionales y acciones cerradas o controladas.</p></details><details><summary>¿Hay que medir todas las cavidades?</summary><p>La regla de muestreo debe seguir la criticidad y el plan acordado. Cada excepción debe identificarse por cavidad, no esconderse en un promedio.</p></details><details><summary>¿Qué ocurre si no existe una muestra límite aprobada?</summary><p>Registre el aspecto actual como provisional, asigne un responsable y fije cuándo se aprobará la referencia.</p></details><details><summary>¿Puede un proveedor declarar producción lista tras una sola prueba?</summary><p>Una prueba puede apoyar una decisión solo dentro de su material, máquina, proceso y límite documentados; no es una garantía universal.</p></details></section><section id=\"primary-sources\"><h2>Fuentes y límites</h2><p>Use las normas indicadas como referencias; los requisitos finales dependen del plano, la prueba y el registro de confirmación del proyecto.</p></section><section class=\"blog-products\"><h2>Familias de producto relacionadas</h2><a class=\"blog-editorial__product-link\" href=\"/product/Food-Packaging-Cap-Mould.html\"><strong>Moldes para tapas de envases alimentarios</strong><span>Familia relevante cuando hay que documentar encaje, sellado y apariencia.</span></a><a class=\"blog-editorial__product-link\" href=\"/product/Medical-Cap-Mould.html\"><strong>Moldes para tapas médicas</strong><span>Útil cuando la inspección trazable y los límites de aplicación requieren especial cuidado.</span></a><a class=\"blog-editorial__product-link\" href=\"/product/Personal-Care-Cap-Mould.html\"><strong>Moldes para tapas de cuidado personal</strong><span>Referencia para cierres donde el aspecto y el encaje funcional son visibles.</span></a></section><section class=\"blog-related\"><h2>Lecturas relacionadas</h2><a class=\"blog-related__item\" href=\"/blog/zero-defect-cap-production-quality-system/\">zero-defect-cap-production-quality-system</a><a class=\"blog-related__item\" href=\"/blog/zero-defect-cap-sealing-surfaces/\">zero-defect-cap-sealing-surfaces</a><a class=\"blog-related__item\" href=\"/blog/cap-mold-service-life-maintenance/\">cap-mold-service-life-maintenance</a></section><p class=\"blog-editorial__cta\"><a class=\"button\" href=\"/contact/#inquiry\">Prepare su brief de aceptación de prueba →</a></p></article></section>"
+    }
+  ],
+  "indexCards": [
+    {
+      "slug": "cap-mould-quotation-brief-checklist",
+      "locale": "es",
+      "html": "<article class=\"news-card\"><a href=\"/blog/cap-mould-quotation-brief-checklist/\"><h3>Brief para cotizar un molde de tapas: 10 datos que debe enviar el comprador</h3></a><p>Lista práctica para cotizar un molde de tapas: planos, resina, prensa, cavidades, pruebas y límites de cambio.</p><a href=\"/blog/cap-mould-quotation-brief-checklist/\">Read</a><a href=\"/blog/cap-mould-quotation-brief-checklist/\">Open</a></article>"
+    },
+    {
+      "slug": "choosing-cap-mould-cavity-count",
+      "locale": "es",
+      "html": "<article class=\"news-card\"><a href=\"/blog/choosing-cap-mould-cavity-count/\"><h3>Cómo elegir el número de cavidades de un molde de tapas sin sobredimensionar</h3></a><p>Método para elegir cavidades según demanda, prensa, riesgo de calidad, servicio y evidencia de prueba.</p><a href=\"/blog/choosing-cap-mould-cavity-count/\">Read</a><a href=\"/blog/choosing-cap-mould-cavity-count/\">Open</a></article>"
+    },
+    {
+      "slug": "cap-mould-trial-acceptance-records",
+      "locale": "es",
+      "html": "<article class=\"news-card\"><a href=\"/blog/cap-mould-trial-acceptance-records/\"><h3>Aceptación de pruebas de moldes de tapas: registros que debe conservar el comprador</h3></a><p>Marco práctico para aceptar pruebas: muestras, cavidades, cotas, sellado, acciones y evidencia de entrega.</p><a href=\"/blog/cap-mould-trial-acceptance-records/\">Read</a><a href=\"/blog/cap-mould-trial-acceptance-records/\">Open</a></article>"
+    }
+  ]
+}
