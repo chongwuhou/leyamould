@@ -173,6 +173,11 @@ for route in product_routes:
     assert html.count('class="mould-shared-cta mould-shared-cta--category"') == 1
     assert "Start Your Cap Mould Project" in html
 
+for locale in LOCALES:
+    prefix = locale_prefix(locale)
+    path = DIST / prefix / "capabilities" / "index.html" if prefix else DIST / "capabilities" / "index.html"
+    assert path.read_text(encoding="utf-8").count("<h1") == 1
+
 # FAQ answers are native HTML and the route publishes FAQPage JSON-LD.
 faq_html = (DIST / "faq" / "index.html").read_text(encoding="utf-8")
 assert "<details class=\"faq-item\">" in faq_html
