@@ -1978,7 +1978,12 @@ def effective_news_items(category: str = "news") -> list[dict]:
         for base in reviewed_items:
             base_slug = str(base.get("slug") or "")
             if (base_slug in snapshot_slugs or category == "machine") and base_slug not in mapped_slugs:
-                mapped.append(dict(base))
+                base_copy = dict(base)
+                reviewed_base = EDITORIAL_BY_SLUG.get(base_slug) if isinstance(EDITORIAL_BY_SLUG.get(base_slug), dict) else {}
+                if reviewed_base.get("cover"):
+                    base_copy["image"] = str(reviewed_base.get("cover"))
+                    base_copy["editorial"] = reviewed_base
+                mapped.append(base_copy)
                 mapped_slugs.add(base_slug)
     if reviewed:
         # Keep the full 24-article registry in the archive. A partial D1
