@@ -2512,17 +2512,28 @@ def generate() -> dict:
         if detail_match:
             category = "news" if detail_match.group(1) == "news" else "machine"
             detail_item = next((row for row in effective_news_items(category) if str(row.get("slug") or "") == detail_match.group(2)), None)
-            has_localized_article = False
-            for schema_match in re.finditer(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', final_body, flags=re.S | re.I):
-                try:
-                    schema_value = json.loads(html.unescape(schema_match.group(1)))
-                except (TypeError, ValueError):
-                    continue
-                schema_nodes = schema_value.get("@graph", []) if isinstance(schema_value, dict) and isinstance(schema_value.get("@graph"), list) else [schema_value]
-                if any(isinstance(node, dict) and node.get("@type") in {"Article", "BlogPosting"} and str(node.get("headline") or node.get("name") or "").strip() for node in schema_nodes):
-                    has_localized_article = True
-                    break
-            if detail_item and not has_localized_article:
+            if detail_item:
+                # Capture visible FAQ pairs before replacing any stale D1
+                # JSON-LD block. The published body remains the source for
+                # the questions and answers; only the machine-readable wrapper
+                # is normalized here.
+                visible_faq_pairs = []
+                for faq_match in re.finditer(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>\s*<p[^>]*>(.*?)</p>\s*</details>", final_body, flags=re.S | re.I):
+                    question = html.unescape(re.sub(r"<[^>]+>", " ", faq_match.group(1))).strip()
+                    answer = html.unescape(re.sub(r"<[^>]+>", " ", faq_match.group(2))).strip()
+                    if question and answer:
+                        visible_faq_pairs.append({"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}})
+                # Remove legacy Article/FAQPage scripts from this owner body
+                # so an English/organization-only schema cannot compete with
+                # the localized canonical node below. Breadcrumb and page
+                # schemas in the shared shell are left untouched.
+                script_re = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', flags=re.S | re.I)
+                def keep_non_editorial_schema(match: re.Match) -> str:
+                    payload = html.unescape(match.group(1))
+                    if re.search(r'"@type"\s*:\s*"(?:Article|BlogPosting|FAQPage)"', payload):
+                        return ""
+                    return match.group(0)
+                final_body = script_re.sub(keep_non_editorial_schema, final_body)
                 article_title = localized_item_text(detail_item, locale, "title")
                 article_summary = localized_item_text(detail_item, locale, "summary")
                 detail_editorial = detail_item.get("editorial") if isinstance(detail_item.get("editorial"), dict) else {}
@@ -2541,6 +2552,9 @@ def generate() -> dict:
                 if article_visual_status(detail_item)["approved"]:
                     article_schema["image"] = [ORIGIN + str(detail_item.get("image") or "")]
                 final_body += '<script type="application/ld+json">' + json.dumps(article_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+                if visible_faq_pairs:
+                    faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": visible_faq_pairs}
+                    final_body += '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         if locale == "es":
             # Apply one last visible-text pass to the selected body as well.
             # This covers legacy D1 fragments and source-rendered sections that
