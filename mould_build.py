@@ -2565,6 +2565,15 @@ def generate() -> dict:
                 if visible_faq_pairs:
                     faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": visible_faq_pairs}
                     final_body += '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+                boundary_text = ("El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+                                 if locale == "es" else
+                                 "The final outcome is subject to the approved drawing, mould trial and project confirmation records.")
+                if "blog-editorial__boundary" not in final_body:
+                    final_body += '<p class="blog-editorial__boundary">' + esc(boundary_text) + "</p>"
+                if "Amy Hu" not in final_body:
+                    byline_label = "Autora" if locale == "es" else "Author"
+                    byline_value = "Amy Hu · revisión de ingeniería de LEYA MOULD" if locale == "es" else "Amy Hu · LEYA MOULD engineering review"
+                    final_body = '<p class="blog-editorial__byline"><strong>' + esc(byline_label) + ":</strong> " + esc(byline_value) + "</p>" + final_body
         if locale == "es":
             # Apply one last visible-text pass to the selected body as well.
             # This covers legacy D1 fragments and source-rendered sections that
