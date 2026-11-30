@@ -2143,7 +2143,7 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     related_slugs = editorial.get("related") or []
     if not sections:
         boundary = "The final outcome is subject to the approved drawing, mould trial and project confirmation records." if lang == "en" else "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
-        return '<p class="blog-editorial__byline"><strong>' + esc("Editorial review" if lang == "en" else "Revisión editorial") + ':</strong> ' + esc("LEYA MOULD engineering editorial team · named reviewer to be confirmed by the owner" if lang == "en" else "Equipo editorial de ingeniería de LEYA MOULD · el responsable nominal debe confirmarlo el propietario") + '</p><p>' + esc(summary) + '</p><p class="blog-editorial__boundary">' + esc(boundary) + '</p>'
+        return '<p class="blog-editorial__byline"><strong>' + esc("Author" if lang == "en" else "Autora") + ':</strong> ' + esc("Amy Hu · LEYA MOULD engineering review" if lang == "en" else "Amy Hu · revisión de ingeniería de LEYA MOULD") + '</p><p>' + esc(summary) + '</p><p class="blog-editorial__boundary">' + esc(boundary) + '</p>'
     section_html = []
     for number, section in enumerate(sections, 1):
         section_html.append('<section class="blog-section"><h2><span class="blog-section__number">0' + str(number) + '</span>' + esc(section.get("heading") or "") + '</h2><p>' + esc(section.get("paragraph") or "") + '</p></section>')
@@ -2206,13 +2206,13 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     source_items = ''.join('<li>' + esc(value) + '</li>' for value in sources)
     source_items += ''.join('<li><a href="' + esc(value["url"]) + '" rel="nofollow noopener" target="_blank">' + esc(value["label"]) + '</a></li>' for value in external_sources)
     sources_html = '<section id="primary-sources" class="blog-sources"><h2>' + sources_title + '</h2><ul>' + source_items + '</ul><p>' + esc(disclosure) + '</p><p class="blog-sources__note">' + esc("External links are reference material for buyer verification; they do not certify LEYA MOULD or replace the approved project record." if lang == "en" else "Los enlaces externos son material de referencia para la verificación del comprador; no certifican a LEYA MOULD ni sustituyen el registro aprobado del proyecto.") + '</p></section>'
-    byline_title = "Editorial review" if lang == "en" else "Revisión editorial"
-    byline_value = "LEYA MOULD engineering editorial team · named reviewer to be confirmed by the owner" if lang == "en" else "Equipo editorial de ingeniería de LEYA MOULD · el responsable nominal debe confirmarlo el propietario"
+    byline_title = "Author" if lang == "en" else "Autora"
+    byline_value = "Amy Hu · LEYA MOULD engineering review" if lang == "en" else "Amy Hu · revisión de ingeniería de LEYA MOULD"
     byline_html = '<p class="blog-editorial__byline"><strong>' + esc(byline_title) + ':</strong> ' + esc(byline_value) + '</p>'
     boundary = "The final outcome is subject to the approved drawing, mould trial and project confirmation records." if lang == "en" else "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
     boundary_html = '<p class="blog-editorial__boundary">' + esc(boundary) + '</p>'
     cta = (editorial.get("cta") or {}).get(lang) or ("Send your project brief" if lang == "en" else "Envíe su brief de proyecto")
-    article_schema = {"@type": "Article", "headline": title, "description": summary, "datePublished": item.get("date", "").replace("/", "-"), "dateModified": editorial.get("lastReviewed"), "inLanguage": lang, "mainEntityOfPage": ORIGIN + localized_href(locale, ("/news/" if editorial.get("category") == "news" else "/Bottle-Cap-Machine/") + str(item.get("slug")) + ".html"), "author": {"@type": "Organization", "name": "LEYA MOULD Engineering Editorial Team", "url": ORIGIN + "/about/"}, "citation": [value["url"] for value in external_sources]}
+    article_schema = {"@type": "Article", "headline": title, "description": summary, "datePublished": item.get("date", "").replace("/", "-"), "dateModified": editorial.get("lastReviewed"), "inLanguage": lang, "mainEntityOfPage": ORIGIN + localized_href(locale, ("/news/" if editorial.get("category") == "news" else "/Bottle-Cap-Machine/") + str(item.get("slug")) + ".html"), "author": {"@type": "Person", "name": "Amy Hu", "worksFor": {"@type": "Organization", "name": "LEYA MOULD Co.,Ltd", "url": ORIGIN + "/about/"}}, "citation": [value["url"] for value in external_sources]}
     if article_visual_status(item)["approved"]:
         article_schema["image"] = [ORIGIN + str(item.get("image") or "")]
     schema = {"@context": "https://schema.org", "@graph": [article_schema, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": faq.get("question"), "acceptedAnswer": {"@type": "Answer", "text": faq.get("answer")}} for faq in faqs]}]}
@@ -2453,7 +2453,6 @@ def generate() -> dict:
 if __name__ == "__main__":
     result = generate()
     print("LEYA_MOULD_SOURCE_BUILD_OK", "HTML_FILES", len(result["routes"]), "LOCALES", ",".join(x["code"] for x in result["locales"]))
-
 
 
 
