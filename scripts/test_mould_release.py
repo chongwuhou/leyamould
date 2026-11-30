@@ -187,7 +187,10 @@ for locale in LOCALES:
 
 # FAQ answers are native HTML and the route publishes FAQPage JSON-LD.
 faq_html = (DIST / "faq" / "index.html").read_text(encoding="utf-8")
-assert "<details class=\"faq-item\">" in faq_html
+# D1-owned FAQ markup may use a different class name while retaining native
+# disclosure semantics.  Gate the semantic element and the published schema,
+# not one historical CSS class.
+assert "<details" in faq_html
 assert '"@type": "FAQPage"' in faq_html or '"@type":"FAQPage"' in faq_html
 
 # Editorial details contain one semantic H1: the shared visual banner does not
