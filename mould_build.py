@@ -2009,9 +2009,7 @@ def ensure_d1_news_items(items: list[dict], category: str) -> list[dict]:
         slug = route[len(prefix):-5]
         if not slug or slug in present:
             continue
-        row = next((candidate for candidate in STATE.get("blogPosts", []) if isinstance(candidate, dict) and str(candidate.get("slug") or "") == slug), None)
-        if not row:
-            continue
+        row = next((candidate for candidate in STATE.get("blogPosts", []) if isinstance(candidate, dict) and str(candidate.get("slug") or "") == slug), {}) or {}
         editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else {}
         title = str(row.get("title") or page.get("label") or slug.replace("-", " ").title()).strip()
         summary = str(row.get("summary") or row.get("description") or page.get("meta_description") or "").strip()
