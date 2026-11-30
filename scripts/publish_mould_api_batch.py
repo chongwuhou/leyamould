@@ -44,15 +44,17 @@ def request_json(path: str, token: str, payload: dict) -> dict:
 
 
 def validate_payload(payload: dict) -> None:
+    if payload.get("mode") != "leya-mould":
+        raise SystemExit("This batch is reserved for the LEYA mould D1 renderer")
     posts = payload.get("posts")
     translations = payload.get("translations")
     cards = payload.get("indexCards")
     if not isinstance(posts, list) or len(posts) != 3:
         raise SystemExit("Expected exactly three reviewed posts")
-    if not isinstance(translations, list) or len(translations) != 3:
-        raise SystemExit("Expected one Spanish translation per post")
-    if not isinstance(cards, list) or len(cards) != 3:
-        raise SystemExit("Expected one Spanish index card per post")
+    if not isinstance(translations, list) or translations:
+        raise SystemExit("Mould articles keep reviewed English/Spanish fields in the D1 editorial object")
+    if not isinstance(cards, list) or cards:
+        raise SystemExit("Mould articles do not write a placeholder Blog index")
     slugs = set()
     for item in posts:
         slug = str(item.get("slug") or "")
