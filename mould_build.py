@@ -1950,6 +1950,9 @@ def effective_news_items(category: str = "news") -> list[dict]:
             d1_category = str(reviewed_editorial.get("category") or "news").strip().lower()
         if not d1_category:
             d1_category = "news"
+        reviewed_category = str(reviewed_editorial.get("category") or "").strip().lower()
+        if reviewed_category in {"machine", "machines", "cap-machine", "bottle-cap-machine"} and d1_category == "news":
+            d1_category = reviewed_category
         if d1_category != category:
             continue
         if not editorial:
@@ -1994,6 +1997,9 @@ def ensure_d1_news_items(items: list[dict], category: str) -> list[dict]:
         editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else {}
         reviewed_editorial = EDITORIAL_BY_SLUG.get(slug) if isinstance(EDITORIAL_BY_SLUG.get(slug), dict) else {}
         row_category = str(editorial.get("category") or row.get("category") or reviewed_editorial.get("category") or "news").strip().lower()
+        reviewed_category = str(reviewed_editorial.get("category") or "").strip().lower()
+        if reviewed_category in {"machine", "machines", "cap-machine", "bottle-cap-machine"} and row_category == "news":
+            row_category = reviewed_category
         title = str(row.get("title") or "").strip()
         summary = str(row.get("summary") or row.get("description") or "").strip()
         eligible = (row_category == category) if category != "news" else (row_category not in {"machine", "machines", "cap-machine", "bottle-cap-machine"})
