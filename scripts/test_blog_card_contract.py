@@ -22,6 +22,8 @@ for selector in (".news-card__image", ".news-card__image img", ".news-card__medi
         fail("missing Blog card compatibility selector: " + selector)
 if not re.search(r"object-fit\s*:\s*cover", CSS):
     fail("Blog card images must use object-fit: cover")
+if not re.search(r"\\.news-card__media\\{[^}]*aspect-ratio\\s*:\\s*3/2", CSS):
+    fail("Blog card covers must preserve the 3:2 source framing")
 if 'class="news-card__image"' not in RENDERER:
     fail("canonical Blog renderer no longer emits news-card__image")
 if "{{ASSET_VERSION}}" not in HEAD or "/assets/site.css?v={{ASSET_VERSION}}" not in HEAD:
