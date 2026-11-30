@@ -171,19 +171,23 @@ function validateMouldPayload(payload) {
 
 async function publishMouldBatch(db, payload) {
   const slugs = validateMouldPayload(payload);
+  // A reviewed mould batch is explicitly owner-approved by the request guard.
+  // Draft rows created by an earlier review/import may therefore be promoted
+  // only when the caller opts in; an ordinary rerun still preserves drafts.
+  const promoteDrafts = payload.promoteDrafts === true;
   await ensureMouldRouteRegistry(db);
   const newPostStatements = [];
   const routeStatements = [];
-  const mouldTranslationStatements = [];
   for (const item of payload.posts) {
     const post = item.post;
     const content = JSON.stringify(post);
     const existing = await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(item.slug).first();
-    if (existing && existing.status !== "published") {
+    if (existing && existing.status === "retired") {
       throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
     }
     if (!existing) newPostStatements.push(db.prepare("INSERT INTO xuyi_blog_posts(slug,status,content_json,published_at) VALUES(?,'published',?,?)").bind(item.slug, content, item.publishedAt || new Date().toISOString()));
-    else if (existing.content_json !== content) throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
+    else if (existing.content_json !== content && !(existing.status === "draft" && promoteDrafts)) throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
+    else if (existing.status === "draft" && promoteDrafts) newPostStatements.push(db.prepare("UPDATE xuyi_blog_posts SET status='published',content_json=?,published_at=COALESCE(published_at,?),updated_at=CURRENT_TIMESTAMP WHERE slug=? AND status='draft'").bind(content, item.publishedAt || new Date().toISOString(), item.slug));
     const route = mouldRouteForPost(post);
     routeStatements.push(db.prepare(`INSERT INTO site_pages(route,label,seo_title,meta_description,robots,sitemap_enabled,updated_at)
       VALUES(?,?,?,?,'noindex,nofollow',0,CURRENT_TIMESTAMP)
@@ -191,43 +195,14 @@ async function publishMouldBatch(db, payload) {
       meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP`)
       .bind(route, post.title, post.title, post.summary));
   }
-  // Store the reviewed Spanish page body on the canonical mould route so
-  // the strict production build never falls back to English or /blog/ aliases.
-  const mouldTranslations = Array.isArray(payload.translations) ? payload.translations : [];
-  const seenMouldTranslations = new Set();
-  for (const item of mouldTranslations) {
-    const match = /^\/blog\/([a-z0-9-]+)\/$/.exec(String(item?.route || ""));
-    const locale = String(item?.locale || "").trim().toLowerCase();
-    if (!match || !slugs.includes(match[1]) || locale !== "es" || seenMouldTranslations.has(match[1])) {
-      throw Error("Invalid LEYA mould translation route or locale: " + String(item?.route || "") + "|" + locale);
-    }
-    const post = payload.posts.find(candidate => String(candidate?.slug || "") === match[1])?.post;
-    const canonicalRoute = mouldRouteForPost(post);
-    const translated = contentForTranslation(item);
-    if (String(item?.title || "").length < 12 || String(item?.description || "").length < 25 ||
-        String(item?.mainHtml || "").length < 5000) {
-      throw Error("LEYA mould translation content is incomplete: " + match[1]);
-    }
-    const existing = await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale=?").bind("page:" + canonicalRoute, locale).first();
-    if (existing && existing.translated_json !== translated) {
-      throw Error("Existing D1 mould translation was changed; batch preserved the owner edit: page:" + canonicalRoute + "|" + locale);
-    }
-    if (!existing) mouldTranslationStatements.push(
-      db.prepare("INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json,reviewed_at) VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(resource_id,locale) DO NOTHING")
-        .bind("page:" + canonicalRoute, locale, translated)
-    );
-    seenMouldTranslations.add(match[1]);
-  }
-  if (seenMouldTranslations.size !== slugs.length) throw Error("Each LEYA mould article requires one reviewed Spanish translation");
-  const writes = [...newPostStatements, ...routeStatements, ...mouldTranslationStatements];
+  const writes = [...newPostStatements, ...routeStatements];
   const results = writes.length ? await db.batch(writes) : [];
   const postsInserted = results.slice(0, newPostStatements.length).reduce((sum, row) => sum + Number(row?.meta?.changes || 0), 0);
-  const translationsInserted = results.slice(newPostStatements.length + routeStatements.length).reduce((sum, row) => sum + Number(row?.meta?.changes || 0), 0);
   const d1Order = (await listBlogPosts(db, "published")).map(post => post.slug);
   if (!d1Order.length || new Set(d1Order).size !== d1Order.length || slugs.some(slug => !d1Order.includes(slug)))
     throw Error("D1 published Blog order is incomplete or duplicated");
   const revision = await bumpPublishRevision(db);
-  return { success: true, postsInserted, translationsInserted, indexCardsAdded: 0,
+  return { success: true, postsInserted, translationsInserted: 0, indexCardsAdded: 0,
     localizedIndexesReordered: 0, publishRevision: revision.revision, publishedSlugs: slugs,
     indexOrderVerified: ["en", "es"], d1PublishedCount: d1Order.length, mouldRoutesRegistered: slugs.length };
 }
