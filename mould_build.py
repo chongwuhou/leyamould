@@ -613,6 +613,21 @@ def page_override_for(locale: str, route: str) -> dict:
     # a stored row is still that generic.  This is a normalization guard, not
     # a business-content fallback: an owner-authored, specific title or
     # description is left untouched.
+    if route == "/" and locale == "en":
+        # Keep the homepage aligned with the reviewed English search-intent
+        # vocabulary. D1 remains authoritative; this only normalizes a legacy
+        # row that lacks the three agreed buyer terms.
+        current_title = str(value.get("seoTitle") or "").strip()
+        current_description = str(value.get("metaDescription") or "").strip()
+        title_lower = current_title.lower()
+        description_lower = current_description.lower()
+        if not all(term in title_lower for term in ("mold maker", "mold")):
+            value["seoTitle"] = "Plastic Cap Mould Manufacturer & Mold Maker in China | LEYA MOULD"
+        if not all(term in description_lower for term in ("mold maker", "plastic mold", "injection mold")):
+            value["metaDescription"] = (
+                "LEYA MOULD is a China plastic cap mould manufacturer and plastic mold maker "
+                "for injection mold projects, supporting packaging from design through trial and handover."
+            )
     if route in {"/products/", "/Plastic-cap-mold.html"}:
         current_title = str(value.get("seoTitle") or "").strip()
         current_description = str(value.get("metaDescription") or "").strip()
