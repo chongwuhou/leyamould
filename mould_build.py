@@ -1997,6 +1997,38 @@ def ensure_d1_news_items(items: list[dict], category: str) -> list[dict]:
             "editorial": editorial,
         })
         present.add(slug)
+    # Route registry is authoritative for newly approved D1 detail pages. If a
+    # legacy category value is missing, use its registered route to keep the
+    # article visible in the corresponding listing.
+    prefix = "/news/" if category == "news" else "/Bottle-Cap-Machine/"
+    for page in STATE.get("pages", []) if isinstance(STATE.get("pages"), list) else []:
+        route = str(page.get("route") or "") if isinstance(page, dict) else ""
+        if not (route.startswith(prefix) and route.endswith(".html")):
+            continue
+        slug = route[len(prefix):-5]
+        if not slug or slug in present:
+            continue
+        row = next((candidate for candidate in STATE.get("blogPosts", []) if isinstance(candidate, dict) and str(candidate.get("slug") or "") == slug), None)
+        if not row:
+            continue
+        editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else {}
+        title = str(row.get("title") or page.get("label") or slug.replace("-", " ").title()).strip()
+        summary = str(row.get("summary") or row.get("description") or page.get("meta_description") or "").strip()
+        if not summary:
+            continue
+        result.append({
+            "slug": slug,
+            "title": title,
+            "titleEs": str(row.get("titleEs") or row.get("title_es") or "").strip(),
+            "date": str(row.get("date") or row.get("published_at") or row.get("updated_at") or "")[:10].replace("-", "/"),
+            "image": str(row.get("image") or row.get("cover") or "/assets/mould-news-placeholder.svg"),
+            "summary": summary,
+            "summaryEs": str(row.get("summaryEs") or row.get("summary_es") or "").strip(),
+            "alt": str(row.get("alt") or title),
+            "altEs": str(row.get("altEs") or row.get("alt_es") or title),
+            "editorial": editorial,
+        })
+        present.add(slug)
     result.sort(key=lambda row: (str(row.get("date") or ""), str(row.get("slug") or "")), reverse=True)
     return result
 
