@@ -138,12 +138,17 @@ assert positions == sorted(positions)
 assert ">Cap Mould Series</a>" not in home
 assert "4-55,Xicheng New Village,Huangyan Taizhou,Zhejiang Province, China" in home
 assert 'class="info-item"' in home
-assert 'class="social-link tiktok"' in home
-assert 'class="social-link youtube"' in home
-assert 'class="social-link facebook"' in home
+assert 'class="social-link tiktok"' not in home
+assert 'class="social-link youtube"' not in home
+assert 'class="social-link facebook"' not in home
+assert 'sameAs' not in home
+assert 'testimonial-section--empty' not in home
 sitemap_root = ET.parse(DIST / "sitemap.xml").getroot()
 sitemap_ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 sitemap_urls = {node.text for node in sitemap_root.findall(sitemap_ns + "url/" + sitemap_ns + "loc")}
+for node in sitemap_root.findall(sitemap_ns + "url"):
+    lastmod = node.find(sitemap_ns + "lastmod")
+    assert lastmod is not None and re.fullmatch(r"20\d{2}-\d{2}-\d{2}", lastmod.text or "")
 expected_sitemap = set()
 if INDEXABLE:
     for locale in LOCALES:
@@ -167,6 +172,17 @@ for route in product_routes:
     assert "HIGH-RESOLUTION IMAGES / PDF" not in html
     assert html.count('class="mould-shared-cta mould-shared-cta--category"') == 1
     assert "Start Your Cap Mould Project" in html
+
+# FAQ answers are native HTML and the route publishes FAQPage JSON-LD.
+faq_html = (DIST / "faq" / "index.html").read_text(encoding="utf-8")
+assert "<details class=\"faq-item\">" in faq_html
+assert '"@type": "FAQPage"' in faq_html or '"@type":"FAQPage"' in faq_html
+
+# Editorial details contain one semantic H1: the shared visual banner does not
+# emit a second heading on article pages.
+article_path = next((DIST / "news").glob("*.html"))
+article_html = article_path.read_text(encoding="utf-8")
+assert article_html.count("<h1") == 1
 
 # Every page-level contact panel is rendered through the same shared CTA
 # module.  Only the localized copy/variant changes by route.
@@ -259,6 +275,7 @@ assert detail_es.count('class="blog-editorial__product-link"') == 3
 assert (DIST / "admin" / "index.html").is_file()
 assert "LEYA MOULD" in (DIST / "admin" / "index.html").read_text(encoding="utf-8")
 print("LEYA_MOULD_RELEASE_PASSED", len(routes), "routes x", len(LOCALES), "locales", "products", len(product_routes))
+
 
 
 
