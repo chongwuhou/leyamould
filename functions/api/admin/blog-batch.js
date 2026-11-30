@@ -102,6 +102,106 @@ function contentForTranslation(item) {
   return JSON.stringify({ title: item.title, description: item.description, mainHtml: item.mainHtml });
 }
 
+// LEYA MOULD keeps its mould-news articles in the same reviewed D1 Blog table
+// as the water-cup project, but renders them through the mould template's
+// canonical /news/*.html (or /Bottle-Cap-Machine/*.html) routes.  The water-cup
+// batch contract also carries localized index HTML; that contract is not the
+// source of truth for this site's bilingual mould renderer because the full
+// English/Spanish editorial object is stored on the D1 post itself.  Keeping
+// this explicit mode here avoids forcing a placeholder /blog/ index override
+// into the mould site and lets the normal snapshot/build pipeline publish it.
+function isMouldEditorialPost(post) {
+  const category = String(post?.editorial?.category || post?.category || "").toLowerCase();
+  return category === "news" || category === "machine" || category === "machines" || category === "cap-machine";
+}
+
+function mouldRouteForPost(post) {
+  const slug = String(post?.slug || "");
+  const category = String(post?.editorial?.category || post?.category || "news").toLowerCase();
+  return (category === "machine" || category === "machines" || category === "cap-machine")
+    ? "/Bottle-Cap-Machine/" + slug + ".html"
+    : "/news/" + slug + ".html";
+}
+
+async function ensureMouldRouteRegistry(db) {
+  await db.prepare(`CREATE TABLE IF NOT EXISTS site_pages(
+    route TEXT PRIMARY KEY,label TEXT NOT NULL,seo_title TEXT NOT NULL DEFAULT '',
+    meta_description TEXT NOT NULL DEFAULT '',robots TEXT NOT NULL DEFAULT 'noindex,nofollow',
+    sitemap_enabled INTEGER NOT NULL DEFAULT 0,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )`).run();
+}
+
+function validateMouldPayload(payload) {
+  if (!payload || !Array.isArray(payload.posts) || payload.posts.length < 1 || payload.posts.length > 12 ||
+      (payload.translations != null && !Array.isArray(payload.translations)) ||
+      (payload.indexCards != null && !Array.isArray(payload.indexCards))) {
+    throw Error("A LEYA mould batch must contain reviewed posts.");
+  }
+  const expected = new Set();
+  for (const item of payload.posts) {
+    const slug = String(item?.slug || "");
+    const post = item?.post;
+    if (!slugPattern.test(slug) || expected.has(slug) || post?.slug !== slug || !isMouldEditorialPost(post)) {
+      throw Error("Unexpected or duplicate LEYA mould article: " + slug);
+    }
+    const editorial = post.editorial || {};
+    const sections = editorial.sections || {};
+    const checklists = editorial.checklist || {};
+    const faqs = editorial.faqs || {};
+    if (typeof post.title !== "string" || post.title.length < 12 ||
+        typeof post.titleEs !== "string" || post.titleEs.length < 12 ||
+        typeof post.summary !== "string" || post.summary.length < 25 ||
+        typeof post.summaryEs !== "string" || post.summaryEs.length < 25 ||
+        !/^\/media\/blog\/[a-z0-9_-]+\.webp$/.test(String(post.cover || "")) ||
+        !Array.isArray(sections.en) || sections.en.length !== 7 || sections.en.some(section => String(section?.paragraph || "").length < 650) ||
+        !Array.isArray(sections.es) || sections.es.length !== 7 || sections.es.some(section => String(section?.paragraph || "").length < 650) ||
+        !Array.isArray(checklists.en) || checklists.en.length !== 10 ||
+        !Array.isArray(checklists.es) || checklists.es.length !== 10 ||
+        !Array.isArray(faqs.en) || faqs.en.length !== 4 ||
+        !Array.isArray(faqs.es) || faqs.es.length !== 4 ||
+        !Array.isArray(editorial.products) || editorial.products.length !== 3 ||
+        !Array.isArray(editorial.related) || editorial.related.length !== 3 ||
+        JSON.stringify(post).length > 100000) {
+      throw Error("LEYA mould article content failed validation: " + slug);
+    }
+    expected.add(slug);
+  }
+  return [...expected];
+}
+
+async function publishMouldBatch(db, payload) {
+  const slugs = validateMouldPayload(payload);
+  await ensureMouldRouteRegistry(db);
+  const newPostStatements = [];
+  const routeStatements = [];
+  for (const item of payload.posts) {
+    const post = item.post;
+    const content = JSON.stringify(post);
+    const existing = await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(item.slug).first();
+    if (existing && existing.status !== "published") {
+      throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
+    }
+    if (!existing) newPostStatements.push(db.prepare("INSERT INTO xuyi_blog_posts(slug,status,content_json,published_at) VALUES(?,'published',?,?)").bind(item.slug, content, item.publishedAt || new Date().toISOString()));
+    else if (existing.content_json !== content) throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
+    const route = mouldRouteForPost(post);
+    routeStatements.push(db.prepare(`INSERT INTO site_pages(route,label,seo_title,meta_description,robots,sitemap_enabled,updated_at)
+      VALUES(?,?,?,?,'noindex,nofollow',0,CURRENT_TIMESTAMP)
+      ON CONFLICT(route) DO UPDATE SET label=excluded.label,seo_title=excluded.seo_title,
+      meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP`)
+      .bind(route, post.title, post.title, post.summary));
+  }
+  const writes = [...newPostStatements, ...routeStatements];
+  const results = writes.length ? await db.batch(writes) : [];
+  const postsInserted = results.slice(0, newPostStatements.length).reduce((sum, row) => sum + Number(row?.meta?.changes || 0), 0);
+  const d1Order = (await listBlogPosts(db, "published")).map(post => post.slug);
+  if (!d1Order.length || new Set(d1Order).size !== d1Order.length || slugs.some(slug => !d1Order.includes(slug)))
+    throw Error("D1 published Blog order is incomplete or duplicated");
+  const revision = await bumpPublishRevision(db);
+  return { success: true, postsInserted, translationsInserted: 0, indexCardsAdded: 0,
+    localizedIndexesReordered: 0, publishRevision: revision.revision, publishedSlugs: slugs,
+    indexOrderVerified: ["en", "es"], d1PublishedCount: d1Order.length, mouldRoutesRegistered: slugs.length };
+}
+
 export async function onRequestPost(context) {
   if (!(await authorizedReviewedBlogBatchRequest(context.request, context.env))) return reply({ error: "Unauthorized reviewed batch request" }, 401);
   const db = context.env.LEYA_DB;
@@ -112,6 +212,7 @@ export async function onRequestPost(context) {
   try {
     await ensureBlogSchema(db);
     await ensureTranslationSchema(db);
+    if (payload?.mode === "leya-mould") return reply(await publishMouldBatch(db, payload));
     const languageConfig = await loadLanguageConfig(db);
     const locales = configuredLocales(languageConfig);
     const slugs = validatePayload(payload, locales);
@@ -184,4 +285,5 @@ export async function onRequestPost(context) {
     return reply({ error: "D1 batch operation failed: " + String(error?.message || "unknown error").slice(0, 240) }, 500);
   }
 }
+
 
