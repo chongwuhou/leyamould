@@ -2465,6 +2465,20 @@ def generate() -> dict:
             # were assembled after the earlier override check, without
             # translating URLs, attributes or embedded script payloads.
             final_body = spanish_html_text(final_body)
+        if route == "/faq/" and '"@type": "FAQPage"' not in final_body and '"@type":"FAQPage"' not in final_body:
+            # D1 editors may supply the FAQ markup without the historical
+            # renderer's JSON-LD block. Derive the schema from the visible
+            # question/answer pairs so the page remains eligible without
+            # inventing any content.
+            faq_pairs = []
+            for match in re.finditer(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>.*?<p[^>]*>(.*?)</p>.*?</details>", final_body, flags=re.S | re.I):
+                question = html.unescape(re.sub(r"<[^>]+>", " ", match.group(1))).strip()
+                answer = html.unescape(re.sub(r"<[^>]+>", " ", match.group(2))).strip()
+                if question and answer:
+                    faq_pairs.append({"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}})
+            if faq_pairs:
+                faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_pairs}
+                final_body += '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         rendered = shell(locale, seo_page_title(final_title), final_description, route, final_body)
         if locale == "es":
             # Final shell boundary: shared header/footer, title text and any
