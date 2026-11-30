@@ -1467,6 +1467,12 @@ def _review_rows(locale: str, model: str | None = None) -> list[dict]:
     for raw in STATE.get("productReviews", []):
         if not isinstance(raw, dict) or str(raw.get("status") or "").lower() != "published":
             continue
+        # A published flag alone is not evidence that a testimonial is real.
+        # Keep the module hidden until the D1 row carries a first-party,
+        # HTTPS-verifiable source URL; this prevents seeded placeholder copy
+        # from appearing in homepage or product-page trust sections.
+        if not str(raw.get("sourceUrl") or "").strip().lower().startswith("https://"):
+            continue
         if model and str(raw.get("model") or "").strip().lower() != str(model).strip().lower():
             continue
         content = raw.get("content") if isinstance(raw.get("content"), dict) else raw
