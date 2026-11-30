@@ -2243,6 +2243,7 @@ def generate() -> dict:
     machine_seed_slugs = {str(item.get("slug") or "") for item in machine_seed}
     machine_seed.extend(item for item in effective_news_items("machine") if str(item.get("slug") or "") not in machine_seed_slugs)
     machine_news_items = ensure_d1_news_items(machine_seed, "machine")
+    print("LEYA_DEBUG_MACHINE_ITEMS", len(machine_news_items), [str(item.get("slug")) + "|" + str(item.get("image")) for item in machine_news_items[:20]], flush=True)
     def add(locale: str, route: str, title: str, description: str, body: str) -> None:
         localized = route_for(locale, route)
         if localized == "/":
