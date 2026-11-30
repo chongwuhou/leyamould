@@ -14,7 +14,7 @@ from pathlib import Path
 
 from locale_registry import approved_locales
 from mould_category_pages import render_category_page, render_model_reference_section
-from mould_localization import ES_COMMON_COPY, ES_SEO, ES_SHARED_CTA, spanish_editorial_copy, spanish_model_description, spanish_model_text, spanish_ui_copy, spanish_ui_text
+from mould_localization import ES_COMMON_COPY, ES_SEO, ES_SHARED_CTA, spanish_editorial_copy, spanish_html_text, spanish_model_description, spanish_model_text, spanish_ui_copy, spanish_ui_text
 
 ROOT = Path(__file__).resolve().parent
 # The supplied logo is kept as a source asset so the published header can scale it without stretching.
@@ -124,21 +124,24 @@ def structured_page_copy(locale: str, route: str) -> dict:
     """Return the reviewed structured copy for one route and locale.
 
     D1 owns the editable words, while this renderer continues to own the DOM,
-    spacing and responsive layout.  A missing locale/field falls back to the
-    source-language row and finally to the existing renderer baseline.
+    spacing and responsive layout. Local development may use the checked-in
+    fixture; production never falls back to it.
     """
     # In a production snapshot the translated page override is the only
     # accepted locale source.  Checked-in Spanish copy remains available for a
     # local clean checkout, but it must never silently fill a production page.
-    source = {} if STRICT_D1 and locale != "en" else (_PAGE_SOURCE.get("en", {}) if isinstance(_PAGE_SOURCE.get("en", {}), dict) else {})
-    source_locale = {} if STRICT_D1 and locale != "en" else (_PAGE_SOURCE.get(locale, {}) if isinstance(_PAGE_SOURCE.get(locale, {}), dict) else {})
+    # A production snapshot is the only business-copy source.  The checked-in
+    # page JSON is intentionally available only to a local, non-production
+    # checkout; otherwise a missing D1 field would silently reappear online.
+    source = {} if STRICT_D1 else (_PAGE_SOURCE.get("en", {}) if isinstance(_PAGE_SOURCE.get("en", {}), dict) else {})
+    source_locale = {} if STRICT_D1 else (_PAGE_SOURCE.get(locale, {}) if isinstance(_PAGE_SOURCE.get(locale, {}), dict) else {})
     d1_source = PAGE_COPY.get("en", {}) if isinstance(PAGE_COPY.get("en", {}), dict) else {}
     d1_localized = PAGE_COPY.get(locale, {}) if isinstance(PAGE_COPY.get(locale, {}), dict) else {}
     row = source.get(route) if isinstance(source.get(route), dict) else {}
     row = _merge_copy(row, source_locale.get(route) if isinstance(source_locale.get(route), dict) else {})
     # A source-language D1 row must not overwrite the reviewed Spanish branch.
-    # Use D1's localized object when present; otherwise retain the checked-in
-    # locale baseline and let the shared renderer provide the safe fallback.
+    # In production both branches are D1-owned; a missing field is handled by
+    # the completeness gate instead of a checked-in locale baseline.
     if locale == "en":
         row = _merge_copy(row, d1_source.get(route) if isinstance(d1_source.get(route), dict) else {})
     row = _merge_copy(row, d1_localized.get(route) if isinstance(d1_localized.get(route), dict) else {})
@@ -146,7 +149,10 @@ def structured_page_copy(locale: str, route: str) -> dict:
 
 def structured_page_value(locale: str, route: str, key: str, fallback: str = "") -> str:
     value = structured_page_copy(locale, route).get(key)
-    return str(value).strip() if isinstance(value, str) and value.strip() else fallback
+    if isinstance(value, str) and value.strip():
+        value = value.strip()
+        return spanish_ui_text(value) if locale == "es" else value
+    return "" if STRICT_D1 else fallback
 
 def structured_section(locale: str, route: str, section_id: str, fallback_title: str = "", fallback_body: str = "", fallback_eyebrow: str = "") -> dict:
     """Read one small, text-only section override from D1.
@@ -166,21 +172,24 @@ def structured_section(locale: str, route: str, section_id: str, fallback_title:
             if isinstance(candidate, dict) and str(candidate.get("id") or "").strip() == section_id:
                 row = candidate
                 break
-    return {
-        "eyebrow": str(row.get("eyebrow") or fallback_eyebrow).strip(),
-        "title": str(row.get("title") or fallback_title).strip(),
-        "body": str(row.get("body") or fallback_body).strip(),
+    result = {
+        "eyebrow": str(row.get("eyebrow") or ("" if STRICT_D1 else fallback_eyebrow)).strip(),
+        "title": str(row.get("title") or ("" if STRICT_D1 else fallback_title)).strip(),
+        "body": str(row.get("body") or ("" if STRICT_D1 else fallback_body)).strip(),
         "bullets": [str(item).strip() for item in row.get("bullets", []) if str(item).strip()][:8] if isinstance(row.get("bullets"), list) else [],
         "items": [item for item in row.get("items", []) if isinstance(item, dict)][:48] if isinstance(row.get("items"), list) else [],
     }
+    return spanish_ui_copy(result) if locale == "es" else result
 
 def structured_section_items(locale: str, route: str, section_id: str, fallback: list[dict] | None = None) -> list[dict]:
     """Return editable text-only cards/steps for a D1 structured section."""
     section = structured_section(locale, route, section_id)
     items = section.get("items") if isinstance(section, dict) else []
     if isinstance(items, list) and items:
-        return [item for item in items if isinstance(item, dict)][:48]
-    return list(fallback or [])
+        rows = [item for item in items if isinstance(item, dict)][:48]
+        return spanish_ui_copy(rows) if locale == "es" else rows
+    rows = [] if STRICT_D1 else list(fallback or [])
+    return spanish_ui_copy(rows) if locale == "es" else rows
 def _normalise_page_row(row: dict) -> dict:
     """Accept the D1 snapshot's snake_case fields and the admin API's camelCase.
 
@@ -300,7 +309,10 @@ def _catalog_from_state() -> list[dict]:
     family; it receives the same category template instead of disappearing
     from menus and generated routes.
     """
-    rows = json.loads(json.dumps(CATALOG.get("categories", [])))
+    # Static catalogue data is useful for a clean local checkout only.  A
+    # production build must not keep a deleted/unpublished family alive by
+    # starting from the repository catalogue and overlaying D1 rows.
+    rows = [] if STRICT_D1 else json.loads(json.dumps(CATALOG.get("categories", [])))
     by_slug = {str(item.get("slug")): item for item in rows}
     for row in STATE.get("products", []):
         if not isinstance(row, dict):
@@ -312,7 +324,12 @@ def _catalog_from_state() -> list[dict]:
             item = by_slug.get(str(content.get("slug") or ""))
         if item is None and content:
             route = str(content.get("route") or f"/product/{model}.html").strip()
-            if re.fullmatch(r"/product/[a-z0-9][a-z0-9-]{1,63}\.html", route) and re.fullmatch(r"[a-z0-9][a-z0-9-]{1,63}", model):
+            # D1 stores the canonical product route with title-case family
+            # slugs (for example /product/PET-Preform-Mould.html).  Route
+            # ownership is still the D1 row; matching must therefore be
+            # case-insensitive instead of silently dropping every family in
+            # strict production builds.
+            if re.fullmatch(r"/product/[a-z0-9][a-z0-9-]{1,63}\.html", route, re.IGNORECASE) and re.fullmatch(r"[a-z0-9][a-z0-9-]{1,63}", model, re.IGNORECASE):
                 title = str(content.get("title") or content.get("name") or model.replace("-", " ").title()).strip()
                 description = str(content.get("description") or content.get("short") or "Custom mould family for plastic packaging projects.").strip()
                 item = {"slug": model, "title": title, "navTitle": str(content.get("navTitle") or title), "description": description,
@@ -334,6 +351,9 @@ def _catalog_from_state() -> list[dict]:
         structured = content.get("structured") if isinstance(content.get("structured"), dict) else content.get("category")
         if isinstance(structured, dict):
             item["categoryCopy"] = structured
+        structured_es = content.get("structuredEs") if isinstance(content.get("structuredEs"), dict) else content.get("categoryEs")
+        if isinstance(structured_es, dict):
+            item["categoryCopyEs"] = structured_es
     return rows
 
 CATALOG["categories"] = _catalog_from_state()
@@ -363,7 +383,7 @@ def navigation_label(url: str, fallback: str, locale: str = "en") -> str:
             return route_labels[url]
         for item in CATALOG.get("categories", []):
             if isinstance(item, dict) and str(item.get("route") or "") == url:
-                return str(item.get("navTitleEs") or item.get("titleEs") or fallback)
+                return spanish_ui_text(str(item.get("navTitleEs") or item.get("titleEs") or fallback))
     rows = [row for row in NAVIGATION if str(row.get("url") or "") == url]
     rows.sort(key=lambda row: (int(row.get("sort_order", row.get("sortOrder", 999)) or 999), str(row.get("id", ""))))
     if not rows:
@@ -389,7 +409,8 @@ def navigation_label(url: str, fallback: str, locale: str = "en") -> str:
                 if isinstance(item, dict) and str(item.get("route") or "") == url:
                     localized = item.get("navTitleEs") or item.get("titleEs")
                     break
-    return str(localized or row.get("label") or fallback)
+    value = str(localized or row.get("label") or fallback)
+    return spanish_ui_text(value) if locale == "es" else value
 
 def product_navigation_items() -> list[dict]:
     """Merge D1 product children with the checked-in visual catalogue.
@@ -466,42 +487,56 @@ def page_override_for(locale: str, route: str) -> dict:
                     product = {"seoTitle": title, "metaDescription": description}
                 break
         if not product:
-            fallback = PRODUCT_FALLBACK_SEO.get(slug) if locale == "es" else None
-            if fallback:
-                product = fallback
-            else:
-                for item in CATALOG.get("categories", []):
-                    if not isinstance(item, dict) or str(item.get("slug") or "").strip().lower() != slug:
-                        continue
-                    title = str(item.get("title") or "").strip()
-                    description = str(item.get("description") or "").strip()
-                    if title and description:
-                        product = {"seoTitle": title, "metaDescription": description}
-                    break
+            if not STRICT_D1:
+                fallback = PRODUCT_FALLBACK_SEO.get(slug) if locale == "es" else None
+                if fallback:
+                    product = fallback
+                else:
+                    for item in CATALOG.get("categories", []):
+                        if not isinstance(item, dict) or str(item.get("slug") or "").strip().lower() != slug:
+                            continue
+                        title = str(item.get("title") or "").strip()
+                        description = str(item.get("description") or "").strip()
+                        if title and description:
+                            product = {"seoTitle": title, "metaDescription": description}
+                        break
+            elif not product:
+                raise RuntimeError("Strict D1 product SEO missing for " + slug + ":" + locale)
         if product:
             value.update(product)
     return value
 
 
 def effective_robots(route: str) -> str:
-    """Keep the entire site blocked until launch approval, then honour D1."""
+    """Apply the launch gate while preventing stale pre-launch D1 defaults.
+
+    Before launch, every public route is blocked. Once indexing is approved,
+    the public canonical catalogue is indexable even if an older D1 page row
+    still carries the pre-launch ``noindex,nofollow`` default. Compatibility
+    aliases and the 404 document remain out of the index.
+    """
     if not INDEXING_APPROVED:
         return "noindex,nofollow"
-    if route in CANONICAL_ALIASES:
+    if route in CANONICAL_ALIASES or route == "/404.html":
         return "noindex,follow"
     value = str(PAGE_OVERRIDES.get(route, {}).get("robots") or "index,follow")
+    if value == "noindex,nofollow":
+        return "index,follow"
     return value if value in {"index,follow", "noindex,follow", "noindex,nofollow"} else "index,follow"
 
 
 def sitemap_enabled(route: str) -> bool:
-    """Use the page registry when present; generated routes default to included."""
+    """Include every public canonical route once indexing is approved.
+
+    The D1 page registry was seeded while the site was pre-launch and many
+    rows still carry ``sitemap_enabled=0`` from that safety state. The launch
+    flag is the explicit owner decision to expose the full reviewed catalogue;
+    legacy aliases and the 404 document remain excluded.
+    """
     if not INDEXING_APPROVED:
         return False
-    if route in CANONICAL_ALIASES:
+    if route in CANONICAL_ALIASES or route == "/404.html":
         return False
-    row = PAGE_OVERRIDES.get(route)
-    if isinstance(row, dict) and row.get("sitemapEnabled") is not None:
-        return bool(row.get("sitemapEnabled"))
     return True
 
 
@@ -526,6 +561,12 @@ def effective_banners(locale: str) -> list[dict]:
         translated = slide.get("translations", {}).get(locale, {}) if isinstance(slide.get("translations"), dict) else {}
         if isinstance(translated, dict):
             value.update({key: translated[key] for key in ("title", "highlight", "description", "alt", "cta") if isinstance(translated.get(key), str) and translated[key].strip()})
+        if locale == "es":
+            # Keep the D1 banner row authoritative while cleaning legacy
+            # English shells when an older row has no reviewed Spanish branch.
+            for key in ("title", "highlight", "description", "alt", "cta"):
+                if isinstance(value.get(key), str):
+                    value[key] = spanish_ui_text(value[key])
         if not all(isinstance(value.get(key), str) and value[key].strip() for key in ("img", "link", "title", "highlight", "description", "alt", "cta")):
             return []
         result.append({key: value[key] for key in ("img", "link", "title", "highlight", "description", "alt", "cta")})
@@ -615,9 +656,20 @@ def esc(value: object) -> str:
 def text(locale: str, key: str) -> str:
     localized = COMMON_COPY.get(locale) if isinstance(COMMON_COPY.get(locale), dict) else {}
     source = COMMON_COPY.get("en") if isinstance(COMMON_COPY.get("en"), dict) else {}
-    value = localized.get(key) if key in localized else source.get(key)
+    value = localized.get(key) if key in localized else None
+    if isinstance(value, str) and value.strip():
+        return spanish_ui_text(value) if locale == "es" else value
+    if locale != "en" and STRICT_D1:
+        raise RuntimeError("Strict D1 common copy missing for " + locale + ":" + key)
+    if locale != "en":
+        fallback_value = TEXT.get(locale, {}).get(key)
+        if isinstance(fallback_value, str) and fallback_value.strip():
+            return fallback_value
+    value = source.get(key)
     if isinstance(value, str) and value.strip():
         return value
+    if STRICT_D1:
+        raise RuntimeError("Strict D1 common copy missing for " + locale + ":" + key)
     return str(TEXT.get(locale, TEXT["en"]).get(key, TEXT["en"].get(key, key)))
 
 def data(locale: str, key: str):
@@ -638,11 +690,26 @@ def catalog_text(locale: str, item: dict, key: str) -> str:
     if locale == "es":
         translated = item.get(key + "Es")
         if isinstance(translated, str) and translated.strip():
-            return translated.strip()
-    return str(item.get(key) or "")
+            return spanish_ui_text(translated.strip())
+    value = str(item.get(key) or "")
+    return spanish_ui_text(value) if locale == "es" else value
 
 def image(path: str, alt: str, loading: str = "lazy") -> str:
     return '<img src="' + esc(path) + '" alt="' + esc(alt) + '" loading="' + loading + '" decoding="async">'
+
+
+def seo_page_title(value: str) -> str:
+    """Return one clean brand-suffixed title for every canonical page.
+
+    Older D1 SEO rows may already contain the shared brand suffix.  Removing
+    only repeated trailing suffixes keeps the editor's actual title intact
+    while preventing ``LEYA MOULD | LEYA MOULD`` from reaching SERPs and
+    structured data.
+    """
+    title = str(value or "").strip()
+    suffix = re.escape(BRAND_DISPLAY)
+    title = re.sub(r"(?:\s*\|\s*" + suffix + r")+\s*$", "", title, flags=re.I)
+    return (title + " | " + BRAND_DISPLAY).strip(" |")
 
 def render_template(name: str, **values: str) -> str:
     content = (ROOT / "templates/site" / (name + ".html")).read_text(encoding="utf-8").rstrip("\n")
@@ -676,6 +743,41 @@ SAMPLE_ITEMS = [
     {"image": "bottle-handle.jpg", "alt": "Oil bottle handle sample", "name": "Integrated Oil Bottle Handle (Carry Handle)", "description": "This ergonomic handle is molded as a separate part that snaps onto the neck of edible oil or chemical bottles. It provides a comfortable carrying grip, reducing the risk of slipping. The handle is injection molded from high-strength PP, with a textured finish for a secure hold. The design includes a tamper-evident break-tab that locks the handle onto the bottle during filling, preventing removal without evidence.", "mold": "Manufactured with: 32-Cavity Bottle Handle Mold (Model SH-BH32)", "applications": ["5L edible oil bottles", "Chemical jugs", "Large vinegar containers", "Laundry detergent bottles"]},
     {"image": "custom-cap.jpg", "alt": "Custom cap sample", "name": "Custom Closure — Your Design, Our Mold", "description": "This sample represents our ability to produce entirely custom caps based on unique client specifications. Whether you need a proprietary thread profile, a child-proof mechanism, a dispensing valve, or a multi-material assembly, our engineering team will design and manufacture the precise mold to bring your concept to life.", "mold": "Manufactured with: Fully Custom Mold (cavitation & features according to your design)", "applications": ["Proprietary closures", "Multi-functional caps", "Any shape or function", "Small & large volumes"]},
 ]
+
+# The reference catalogue contains long English sample descriptions.  Keep an
+# explicit Spanish branch for these public cards instead of applying a word
+# substitution to technical prose; this prevents mixed-language sentences and
+# keeps the claims bounded to the reviewed sample data.
+SAMPLE_ITEMS_ES = {
+    "water-cap.jpg": {"alt": "Muestra de tapa de botella de agua de 29/25 mm", "name": "Tapa de botella de agua de 29/25 mm", "description": "Tapa ligera con precinto para botellas de agua mineral y otros envases PET. El anillo de rotura, el sellado interior y la rosca se revisan para el acabado de cuello aprobado.", "mold": "Fabricada con: molde de tapas de agua de alta velocidad de 96 cavidades (modelo SH-W96)", "applications": ["Agua mineral", "Agua saborizada", "Agua con gas", "Botellas PET pequeñas"]},
+    "csd-cap.jpg": {"alt": "Muestra de tapa PCO 1881 para bebidas carbonatadas", "name": "Tapa PCO 1881 para bebidas carbonatadas", "description": "Cierre para bebidas presurizadas con banda de precinto profunda y sellado múltiple. El moleteado lateral facilita el agarre y las ranuras de ventilación ayudan a evitar el desprendimiento durante el taponado.", "mold": "Fabricada con: molde de tapas PCO 1881 de alta presión de 72 cavidades (modelo SH-CSD72)", "applications": ["Refrescos", "Zumos con gas", "Agua con gas", "Bebidas energéticas"]},
+    "hotfill-cap.jpg": {"alt": "Muestra de tapa hot-fill de 38 mm", "name": "Tapa hot-fill de 38 mm con sellado cónico", "description": "Diseñada para zumos y tés llenados hasta 90 °C. El tapón de sellado, los puntos de rotura y el alojamiento para sello de inducción se ajustan al proceso de llenado en caliente.", "mold": "Fabricada con: molde de tapas hot-fill de 48 cavidades (modelo SH-HF48)", "applications": ["Zumos", "Té frío", "Bebidas deportivas", "Leche saborizada"]},
+    "oil-cap.jpg": {"alt": "Muestra de tapa de aceite comestible con anilla", "name": "Tapa de aceite comestible con anilla y vertedor", "description": "Cierre de dos piezas con anilla de precinto y vertedor abatible integrado. La geometría de la bisagra, el sellado y el vertido sin goteo se revisan con el material y el envase del comprador.", "mold": "Fabricada con: molde de tapas de aceite de 32 cavidades con vertedor integrado (modelo SH-OC32)", "applications": ["Aceite de oliva", "Aceite de girasol", "Aceite de soja", "Aceite de colza"]},
+    "soysauce-cap.jpg": {"alt": "Muestra de tapa dosificadora para salsa de soja", "name": "Tapa dosificadora para salsa de soja y condimentos", "description": "Tapa abatible compacta con válvula de silicona para abrir con una ligera presión y cerrar sin goteo. El cuerpo transparente, la abertura y la bisagra a presión se ajustan al producto.", "mold": "Fabricada con: molde de tapas dosificadoras para condimentos de 24 cavidades (modelo SH-CD24)", "applications": ["Salsa de soja", "Vinagre", "Kétchup", "Salsa picante"]},
+    "pharma-cap.jpg": {"alt": "Muestra de tapa médica resistente a niños", "name": "Tapa farmacéutica resistente a niños con cámara desecante", "description": "Cierre de seguridad que requiere presionar y girar simultáneamente. La cámara desecante, el material médico y los requisitos USP e ISO se confirman con el comprador.", "mold": "Fabricada con: molde de tapas médicas resistentes a niños de 16 cavidades (modelo SH-CR16)", "applications": ["Comprimidos farmacéuticos", "Vitaminas y suplementos", "Tubos efervescentes", "Kits de diagnóstico"]},
+    "disc-top-cap.jpg": {"alt": "Muestra de tapa disc-top de alto brillo", "name": "Tapa disc-top de alto brillo para champú", "description": "Cierre de superficie pulida con actuador de presión y retorno silencioso. El acabado de la cavidad y la resistencia al rayado se revisan para el envase de cuidado personal.", "mold": "Fabricada con: molde de tapas disc-top cosméticas de 8 cavidades (modelo SH-CT8)", "applications": ["Champú y acondicionador", "Gel de baño", "Jabón de manos", "Lociones y cremas"]},
+    "flip-top-cap.jpg": {"alt": "Muestra de tapa abatible con bisagra integrada", "name": "Tapa abatible con bisagra integrada para productos domésticos", "description": "Tapa abatible con bisagra de larga duración, cierre audible y abertura amplia para líquidos espesos. La superficie superior admite etiquetado o estampado en caliente.", "mold": "Fabricada con: molde de tapas abatibles de 32 cavidades (modelo SH-FT32)", "applications": ["Gel hidroalcohólico", "Lavavajillas", "Champú", "Detergente líquido"]},
+    "tamper-evident-cap.jpg": {"alt": "Muestra de tapa con anillo de precinto", "name": "Tapa con anillo de precinto para bebidas", "description": "El anillo visible se separa al abrir el envase y proporciona evidencia inmediata de manipulación. Los puentes y el moleteado se diseñan para líneas de taponado de alta velocidad.", "mold": "Fabricada con: molde de tapas con precinto de 72 cavidades (modelo SH-TE72)", "applications": ["Botellas de zumo", "Botellas de agua", "Botellas de leche", "Tarros de salsa"]},
+    "push-pull-cap.jpg": {"alt": "Muestra de tapa deportiva push-pull", "name": "Tapa deportiva push-pull con protección contra polvo", "description": "Cierre para beber con una sola mano sin retirar la tapa. La base rígida, el obturador flexible y la cubierta antipolvo se revisan para un sellado seguro en actividades al aire libre.", "mold": "Fabricada con: molde deportivo bicomponente de 24 cavidades (modelo SH-SC24)", "applications": ["Botellas deportivas", "Botellas de bicicleta", "Botellas de zumo", "Botellas infantiles"]},
+    "pull-ring-cap.jpg": {"alt": "Muestra de tapa con anilla de apertura", "name": "Tapa con anilla de apertura para productos lácteos", "description": "Tapa de apertura fácil que rompe la banda al tirar de la anilla. El recorrido de rotura deja un borde seguro y el material HDPE mantiene la resistencia y el sellado.", "mold": "Fabricada con: molde de tapas con anilla de 16 cavidades (modelo SH-PR16)", "applications": ["Botellas de leche", "Bebidas de yogur", "Aceite de oliva", "Tarros de mermelada y salsa"]},
+    "two-shot-cap.jpg": {"alt": "Muestra de tapa sobremoldeada de tacto suave", "name": "Tapa sobremoldeada bicomponente de tacto suave", "description": "Cuerpo transparente de PP con sobremoldeado de TPE en la zona de agarre. La unión de materiales y el acabado exterior se ajustan a envases premium y productos de cuidado del automóvil.", "mold": "Fabricada con: molde de sobremoldeo por biinyección de 8 cavidades (modelo SH-BI8)", "applications": ["Cosmética premium", "Botellas de agua de lujo", "Frascos de perfume", "Productos de cuidado del automóvil"]},
+    "wide-mouth-cap.jpg": {"alt": "Muestra de tapa para tarro de boca ancha de 110 mm", "name": "Tapa para tarro de boca ancha (110 mm)", "description": "Cierre de gran diámetro para tarros PET de aperitivos, encurtidos y alimentos instantáneos. La rosca profunda, el agarre lateral y el sellado se revisan para aperturas repetidas.", "mold": "Fabricada con: molde de tapas de boca ancha de 12 cavidades (modelo SH-WM12)", "applications": ["Tarros de encurtidos", "Envases de aperitivos", "Tarros de alimentos instantáneos", "Tarros de caramelos y frutos secos"]},
+    "squeeze-sports-cap.jpg": {"alt": "Muestra de tapa deportiva de compresión con válvula", "name": "Tapa deportiva de compresión con válvula", "description": "La válvula de silicona dosifica el líquido al comprimir la botella y se cierra al liberar la presión. La base de PP y la válvula se revisan como un conjunto para evitar fugas.", "mold": "Fabricada con: molde de tapas deportivas de compresión de 16 cavidades (modelo SH-SQ16)", "applications": ["Botellas de ciclismo", "Frascos para correr", "Botellas de gimnasio", "Mochilas de hidratación"]},
+    "motor-oil-cap.jpg": {"alt": "Muestra de tapa para aceite de motor con vertedor", "name": "Tapa de aceite de motor con vertedor", "description": "Tapa para lubricantes de automoción con vertedor extensible para llenar sin derrames. El HDPE, la banda de precinto y la protección contra polvo se seleccionan para el envase de aceite.", "mold": "Fabricada con: molde de tapas de aceite de motor con vertedor de 24 cavidades (modelo SH-MO24)", "applications": ["Botellas de aceite de motor", "Envases de fluido de transmisión", "Envases de refrigerante", "Garrafas de DEF"]},
+    "5-gallon-cap.jpg": {"alt": "Muestra de tapa de garrafón de agua de cinco galones", "name": "Tapa con precinto para garrafón de cinco galones", "description": "Tapa robusta para botellas reutilizables de policarbonato de 18,9 litros. La banda exterior, el sellado interior y la resistencia a los ciclos de sanitización se revisan antes de la entrega.", "mold": "Fabricada con: molde de tapas de agua de cinco galones de 8 cavidades (modelo SH-5G8)", "applications": ["Botellas de dispensador", "Garrafones de agua", "Envases de jarabe", "Almacenamiento de agua a granel"]},
+    "bottle-handle.jpg": {"alt": "Muestra de asa para botella de aceite", "name": "Asa integrada para botella de aceite", "description": "Asa ergonómica que encaja en el cuello de botellas de aceite comestible o productos químicos. La geometría, la resistencia y la pestaña de precinto se comprueban con la botella real.", "mold": "Fabricada con: molde de asas para botellas de 32 cavidades (modelo SH-BH32)", "applications": ["Botellas de aceite de 5 L", "Garrafas químicas", "Envases grandes de vinagre", "Botellas de detergente"]},
+    "custom-cap.jpg": {"alt": "Muestra de tapa personalizada", "name": "Cierre personalizado: su diseño, nuestro molde", "description": "Referencia de nuestra capacidad para desarrollar cierres a partir de especificaciones del cliente. La rosca, el mecanismo de seguridad, la válvula y la combinación de materiales se definen mediante revisión de ingeniería.", "mold": "Fabricada con: molde totalmente personalizado (cavidades y funciones según su diseño)", "applications": ["Cierres propios", "Tapas multifunción", "Cualquier forma o función", "Volúmenes pequeños y grandes"]},
+}
+
+def spanish_sample_items() -> list[dict]:
+    rows = []
+    for item in SAMPLE_ITEMS:
+        row = dict(item)
+        translated = SAMPLE_ITEMS_ES.get(str(item.get("image") or ""))
+        if translated:
+            row.update(translated)
+        rows.append(row)
+    return rows
 
 AUXILIARY_MACHINES = [
     {"image": "202105282235237950.jpg", "alt": "Automated Assembly Machine for Wine Bottle Cap", "name": "Automated Assembly Machine for Wine Bottle Cap", "description": "LEYA MOULD supplies automated cap cutting and assembly equipment for stable, repeatable post-moulding production.", "model": "machine802"},
@@ -813,11 +915,61 @@ def footer(locale: str) -> str:
     footer_email = str(_brand_contact.get("email") or EMAIL)
     footer_wa_url = WA_URL
     footer_copy = str(footer_config.get("copyright") or ("© 2026 " + BRAND_DISPLAY))
-    vals = {"PRODUCT_LINKS": links, "QUICK_LINKS": quick, "WHATSAPP_NUMBER": esc(WHATSAPP), "FOOTER_EYEBROW": esc(text(locale, "footer_eyebrow")), "FOOTER_CTA_TITLE": esc(text(locale, "footer_cta_title")), "FOOTER_CTA_TEXT": esc(text(locale, "footer_cta_text")), "FOOTER_CTA_BUTTON": esc(text(locale, "quote")), "FOOTER_TAGLINE": esc(footer_config.get("about") or text(locale, "footer_tagline")), "FOOTER_ADDRESS": esc(ADDRESS), "FOOTER_PRODUCTS_TITLE": esc(text(locale, "footer_products")), "FOOTER_CONTACT_TITLE": esc(footer_config.get("contactHeading") or text(locale, "footer_contact")), "FOOTER_QUOTE": esc(text(locale, "footer_quote")), "FOOTER_PRIVACY": esc(text(locale, "footer_privacy")), "FOOTER_STICKY": esc(text(locale, "footer_sticky"))}
+    footer_about = str(footer_config.get("about") or text(locale, "footer_tagline"))
+    footer_contact_heading = str(footer_config.get("contactHeading") or text(locale, "footer_contact"))
+    if locale == "es":
+        footer_about = spanish_ui_text(footer_about)
+        footer_contact_heading = spanish_ui_text(footer_contact_heading)
+    vals = {"PRODUCT_LINKS": links, "QUICK_LINKS": quick, "WHATSAPP_NUMBER": esc(WHATSAPP), "FOOTER_EYEBROW": esc(text(locale, "footer_eyebrow")), "FOOTER_CTA_TITLE": esc(text(locale, "footer_cta_title")), "FOOTER_CTA_TEXT": esc(text(locale, "footer_cta_text")), "FOOTER_CTA_BUTTON": esc(text(locale, "quote")), "FOOTER_TAGLINE": esc(footer_about), "FOOTER_ADDRESS": esc(ADDRESS), "FOOTER_PRODUCTS_TITLE": esc(text(locale, "footer_products")), "FOOTER_CONTACT_TITLE": esc(footer_contact_heading), "FOOTER_QUOTE": esc(text(locale, "footer_quote")), "FOOTER_PRIVACY": esc(text(locale, "footer_privacy")), "FOOTER_STICKY": esc(text(locale, "footer_sticky")), "FOOTER_EMAIL_LABEL": esc("CORREO" if locale == "es" else "EMAIL"), "FOOTER_WHATSAPP_LABEL": esc("WHATSAPP"), "FOOTER_INQUIRY_LABEL": esc("CONSULTA" if locale == "es" else "INQUIRY")}
     vals.update({"FOOTER_LOGO": footer_logo, "FOOTER_EMAIL": esc(footer_email), "FOOTER_WA_URL": esc(footer_wa_url), "FOOTER_CONTACT_HREF": esc(localized_href(locale, "/contact/#inquiry")), "FOOTER_HOME_HREF": esc(localized_href(locale, "/")), "FOOTER_PRIVACY_HREF": esc(localized_href(locale, "/privacy-policy/")), "FOOTER_SITE_URL": esc(ORIGIN + localized_href(locale, "/")), "FOOTER_COPYRIGHT": esc(footer_copy), "FOOTER_QUICK_LINKS": esc(text(locale, "footer_quick_links")), "FOOTER_SITEMAP": esc(text(locale, "footer_sitemap"))})
     return render_template("footer", **vals)
 
+def _product_item_for_route(route: str) -> dict | None:
+    """Return the D1-backed product-family row for a canonical route.
+
+    Product-family pages are not SKU detail pages.  The row is still the
+    authoritative source for the family slug and approved hero image, so the
+    structured data must not fall back to the generic About image.
+    """
+    slug = product_slug_for_route(str(route or ""))
+    if not slug:
+        return None
+    return next((item for item in CATALOG.get("categories", [])
+                 if isinstance(item, dict) and str(item.get("slug") or "").strip().lower() == slug), None)
+
+
+def _product_image_url(item: dict | None) -> str:
+    """Resolve a product-family image without inventing or borrowing a SKU."""
+    if not isinstance(item, dict):
+        return ""
+    path = str(item.get("image") or "").strip()
+    if not path:
+        structured = item.get("categoryCopy") if isinstance(item.get("categoryCopy"), dict) else {}
+        hero = structured.get("hero") if isinstance(structured.get("hero"), dict) else {}
+        path = str(hero.get("image") or "").strip()
+    if not path:
+        return ""
+    if path.startswith(("https://", "http://")):
+        return path if path.startswith(ORIGIN + "/") else ""
+    if path.startswith(("/media/", "/assets/")):
+        return ORIGIN + path
+    # Legacy reference paths are resolved only through the reviewed media map;
+    # an unmapped path is deliberately rejected so Product schema never labels
+    # a source-site image as a LEYA-owned upload.
+    # The checked-in media manifest is keyed by the reference origin, not the
+    # LEYA public origin.  Resolve that reviewed source path before allowing
+    # it into Product/OG schema; never fall back to the generic About image.
+    mapped = LEGACY_MEDIA_MAP.get(path) or LEGACY_MEDIA_MAP.get("https://www.cap-molds.com" + (path if path.startswith("/") else "/" + path))
+    if mapped and str(mapped).startswith(("/media/", "/assets/")):
+        return ORIGIN + str(mapped)
+    return ""
+
+
 def _absolute_social_image(route: str) -> str:
+    product_item = _product_item_for_route(route)
+    product_image = _product_image_url(product_item)
+    if product_image:
+        return product_image
     detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", str(route or ""))
     if detail and detail.group(1) in EDITORIAL_BY_SLUG:
         cover = str(EDITORIAL_BY_SLUG[detail.group(1)].get("cover") or "")
@@ -832,6 +984,26 @@ def _absolute_social_image(route: str) -> str:
     # A stable, compressed LEYA-specific image is preferable to a remote
     # reference-site asset and is available on every generated locale route.
     return ORIGIN + "/assets/about/about-hero-generated.webp"
+
+
+def _product_faq_pairs(item: dict | None, locale: str) -> list[tuple[str, str]]:
+    if not isinstance(item, dict):
+        return []
+    field = "faqsEs" if locale == "es" else "faqs"
+    rows = item.get(field)
+    if not isinstance(rows, list):
+        return []
+    result = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        question = str(row.get("question") or "").strip()
+        answer = str(row.get("answer") or "").strip()
+        if locale == "es":
+            question, answer = spanish_ui_text(question), spanish_ui_text(answer)
+        if len(question) >= 8 and len(answer) >= 15:
+            result.append((question, answer))
+    return result[:8]
 
 
 def _json_ld(locale: str, title: str, description: str, route: str, canonical: str, image_url: str) -> str:
@@ -877,14 +1049,41 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
         "primaryImageOfPage": {"@type": "ImageObject", "url": image_url},
     }
     if route.startswith("/product/"):
-        page["mainEntity"] = {
+        item = _product_item_for_route(route)
+        product_id = canonical + "#product"
+        product_image = _product_image_url(item) or image_url
+        product = {
             "@type": "Product",
+            "@id": product_id,
             "name": title,
             "description": description,
-            "image": [image_url],
+            "url": canonical,
+            "image": [product_image],
+            "inLanguage": locale,
             "brand": {"@type": "Brand", "name": BRAND_DISPLAY},
-            "category": "Plastic mould tooling",
+            "category": str((item or {}).get("titleEs" if locale == "es" else "title") or (item or {}).get("title") or "Plastic mould tooling"),
         }
+        if not product_image:
+            product.pop("image", None)
+        page["mainEntity"] = {"@id": product_id}
+        if product_image:
+            page["primaryImageOfPage"] = {"@type": "ImageObject", "url": product_image}
+        faq_pairs = _product_faq_pairs(item, locale)
+        if faq_pairs:
+            graph.append(product)
+            graph.append({
+                "@type": "FAQPage",
+                "@id": canonical + "#faq",
+                "url": canonical,
+                "inLanguage": locale,
+                "mainEntity": [
+                    {"@type": "Question", "name": question,
+                     "acceptedAnswer": {"@type": "Answer", "text": answer}}
+                    for question, answer in faq_pairs
+                ],
+            })
+        else:
+            graph.append(product)
     elif detail and detail.group(1) in EDITORIAL_BY_SLUG:
         editorial = EDITORIAL_BY_SLUG[detail.group(1)]
         page["author"] = {"@type": "Organization", "name": BRAND_DISPLAY}
@@ -895,7 +1094,11 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
     graph.append(page)
     crumbs = [{"@type": "ListItem", "position": 1, "name": text(locale, "home"), "item": ORIGIN + route_for(locale, "/")}]
     if route != "/":
-        crumbs.append({"@type": "ListItem", "position": 2, "name": title, "item": canonical})
+        if route.startswith("/product/"):
+            crumbs.append({"@type": "ListItem", "position": 2, "name": text(locale, "products"), "item": ORIGIN + route_for(locale, "/products/")})
+            crumbs.append({"@type": "ListItem", "position": 3, "name": title, "item": canonical})
+        else:
+            crumbs.append({"@type": "ListItem", "position": 2, "name": title, "item": canonical})
         graph.append({"@type": "BreadcrumbList", "@id": canonical + "#breadcrumb", "itemListElement": crumbs})
     payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
     return payload.replace("</", "<\\/")
@@ -926,15 +1129,18 @@ def head(locale: str, title: str, description: str, route: str) -> str:
 
 def rail(locale: str) -> str:
     phone_digits = re.sub(r"[^0-9+]", "", WHATSAPP)
-    phone = '<a href="tel:' + esc(phone_digits) + '" class="rail-float rail-float--phone" title="Call us" aria-label="Call us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 4.5 9.7 4c.5-.1 1 .2 1.2.7l1.2 2.8c.2.4.1.9-.2 1.2l-1.4 1.4a13.4 13.4 0 0 0 3.4 3.4l1.4-1.4c.3-.3.8-.4 1.2-.2l2.8 1.2c.5.2.8.7.7 1.2l-.5 2.6c-.1.5-.5.8-1 .8C11.8 17.7 6.3 12.2 6.3 5.5c0-.5.3-.9.8-1Z"/></svg><span class="floating-tooltip">Call</span></a>'
-    whatsapp = '<a href="' + WA_URL + '" target="_blank" rel="noopener noreferrer" class="rail-float rail-float--whatsapp" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.2a8.4 8.4 0 0 1-12.4 7.4L4 20l1.4-4A8.4 8.4 0 1 1 20.5 11.2Z"/><path d="M9.2 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.1.4-1.7.2-2.1-.6-4.7-3.2-5.3-5.3-.2-.6-.1-1.2.1-1.8Z"/></svg><span class="floating-tooltip">WhatsApp</span></a>'
-    wechat = '<a href="' + localized_href(locale, "/contact/") + '" class="rail-float rail-float--wechat" title="WeChat contact" aria-label="WeChat contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 6.3C6.9 6.3 4 8.5 4 11.2c0 1.6 1 3 2.5 3.9L6 17l2.2-1.1c.7.2 1.5.3 2.3.3 3.6 0 6.5-2.2 6.5-4.9S14.1 6.3 10.5 6.3Z"/><path d="M14.2 10.1c3.2 0 5.8 1.9 5.8 4.4 0 1.3-.7 2.5-1.9 3.3l.4 1.5-1.8-.9c-.6.2-1.3.3-2 .3-3.2 0-5.8-1.8-5.8-4.2"/></svg><span class="floating-tooltip">WeChat</span></a>'
+    # Match cap-molds' filled Font Awesome silhouettes and order: WhatsApp,
+    # WeChat, then the orange phone action. Inline SVG keeps this independent
+    # from a CDN while preserving the same icon geometry.
+    phone = '<a href="tel:' + esc(phone_digits) + '" class="rail-float rail-float--phone" title="Call us" aria-label="Call us"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30 0 46 0 64 0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span class="floating-tooltip">Call</span></a>'
+    whatsapp = '<a href="' + WA_URL + '" target="_blank" rel="noopener noreferrer" class="rail-float rail-float--whatsapp" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span class="floating-tooltip">WhatsApp</span></a>'
+    wechat = '<a href="' + localized_href(locale, "/contact/") + '" class="rail-float rail-float--wechat" title="WeChat contact" aria-label="WeChat contact"><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M385.2 167.6c6.4 0 12.6.3 18.8 1.1C387.4 90.3 303.3 32 207.7 32 100.5 32 13 104.8 13 197.4c0 53.4 29.3 97.5 77.9 131.6l-19.3 58.6 68-34.1c24.4 4.8 43.8 9.7 68.2 9.7 6.2 0 12.1-.3 18.3-.8-4-12.9-6.2-26.6-6.2-40.8-.1-84.9 72.9-154 165.3-154zm-104.5-52.9c14.5 0 24.2 9.7 24.2 24.4 0 14.5-9.7 24.2-24.2 24.2-14.8 0-29.3-9.7-29.3-24.2.1-14.7 14.6-24.4 29.3-24.4zm-136.4 48.6c-14.5 0-29.3-9.7-29.3-24.2 0-14.8 14.8-24.4 29.3-24.4 14.8 0 24.4 9.7 24.4 24.4 0 14.6-9.6 24.2-24.4 24.2zM563 319.4c0-77.9-77.9-141.3-165.4-141.3-92.7 0-165.4 63.4-165.4 141.3S305 460.7 397.6 460.7c19.3 0 38.9-5.1 58.6-9.9l53.4 29.3-14.8-48.6C534 402.1 563 363.2 563 319.4zm-219.1-24.5c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.8 0 24.4 9.7 24.4 19.3 0 10-9.7 19.6-24.4 19.6zm107.1 0c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.5 0 24.4 9.7 24.4 19.3.1 10-9.9 19.6-24.4 19.6z"/></svg><span class="floating-tooltip">WeChat</span></a>'
     if locale == "es":
         phone = phone.replace('title="Call us"', 'title="Llamar"').replace('aria-label="Call us"', 'aria-label="Llamar"').replace('>Call</span>', '>Llamar</span>')
         whatsapp = whatsapp.replace('title="Chat on WhatsApp"', 'title="Chat por WhatsApp"').replace('aria-label="Chat on WhatsApp"', 'aria-label="Chat por WhatsApp"')
         wechat = wechat.replace('title="WeChat contact"', 'title="Contacto por WeChat"').replace('aria-label="WeChat contact"', 'aria-label="Contacto por WeChat"')
     rail_label = "Contacto rápido" if locale == "es" else "Quick contact"
-    return '<aside class="rail" role="complementary" aria-label="' + esc(rail_label) + '">' + phone + whatsapp + wechat + '</aside>'
+    return '<aside class="rail" role="complementary" aria-label="' + esc(rail_label) + '">' + whatsapp + wechat + phone + '</aside>'
 
 def shell(locale: str, title: str, description: str, route: str, body: str) -> str:
     return render_template("shell", HEAD=head(locale, title, description, route), HEADER=header(locale, route), SIDEBAR=rail(locale), BODY=body, FOOTER=footer(locale))
@@ -961,7 +1167,7 @@ def intro(locale: str, title: str, subtitle: str, route: str) -> str:
     structured_subtitle = structured_page_value(locale, route, "subtitle", "")
     if route == "/capabilities/":
         page_eyebrow = "EQUIPOS AUXILIARES" if locale == "es" else "AUXILIARY EQUIPMENT"
-        page_title = "Cap <span class=\"reference-title-accent\">Auxiliary Machines</span>"
+        page_title = ("Máquinas auxiliares para <span class=\"reference-title-accent\">tapas</span>" if locale == "es" else "Cap <span class=\"reference-title-accent\">Auxiliary Machines</span>")
     elif route == "/video/":
         page_eyebrow = "EXPLORE NUESTRO TRABAJO" if locale == "es" else "EXPLORE OUR WORK"
         page_title = "Video <span class=\"reference-title-accent\">Gallery</span>" if locale == "en" else "Galería de <span class=\"reference-title-accent\">vídeos</span>"
@@ -1031,11 +1237,15 @@ def shared_cta(locale: str, variant: str = "catalog", element_id: str = "", titl
     d1_locale = COMMON_COPY.get(lang, {}) if isinstance(COMMON_COPY.get(lang, {}), dict) else {}
     d1_ctas = d1_locale.get("shared_cta", {}) if isinstance(d1_locale.get("shared_cta", {}), dict) else {}
     d1_copy = d1_ctas.get(variant) if isinstance(d1_ctas.get(variant), dict) else {}
+    if STRICT_D1 and any(not str(d1_copy.get(key) or "").strip() for key in ("title", "description", "note")):
+        raise RuntimeError("Strict D1 shared CTA missing for " + lang + ":" + variant)
     copy = (
         str(d1_copy.get("title") or fallback[0]),
         str(d1_copy.get("description") or fallback[1]),
         str(d1_copy.get("note") or fallback[2]),
     )
+    if lang == "es":
+        copy = tuple(spanish_ui_text(value) for value in copy)
     title = title_override or copy[0]
     description = text_override or copy[1]
     id_attr = ' id="' + esc(element_id) + '"' if element_id else ""
@@ -1044,6 +1254,8 @@ def shared_cta(locale: str, variant: str = "catalog", element_id: str = "", titl
     email_label = str(d1_copy.get("emailLabel") or ("Correo electrónico" if lang == "es" else "Email"))
     whatsapp_label = str(d1_copy.get("whatsappLabel") or "WhatsApp")
     eyebrow = str(d1_copy.get("eyebrow") or ("LEYA MOULD · INGENIERÍA · SOPORTE" if lang == "es" else "LEYA MOULD · ENGINEERING · SUPPORT"))
+    if lang == "es":
+        quote_label, phone_label, email_label, whatsapp_label, eyebrow = tuple(spanish_ui_text(value) for value in (quote_label, phone_label, email_label, whatsapp_label, eyebrow))
     return (
         '<section' + id_attr + ' class="mould-shared-cta mould-shared-cta--' + esc(variant) + '">'
         '<div class="mould-shared-cta__inner">'
@@ -1057,11 +1269,13 @@ def shared_cta(locale: str, variant: str = "catalog", element_id: str = "", titl
         '</div></div></section>'
     )
 
-def _review_rows(locale: str) -> list[dict]:
+def _review_rows(locale: str, model: str | None = None) -> list[dict]:
     """Return only explicitly published D1 reviews with real text."""
     rows = []
     for raw in STATE.get("productReviews", []):
         if not isinstance(raw, dict) or str(raw.get("status") or "").lower() != "published":
+            continue
+        if model and str(raw.get("model") or "").strip().lower() != str(model).strip().lower():
             continue
         content = raw.get("content") if isinstance(raw.get("content"), dict) else raw
         quote = str(content.get("quote") or content.get("content") or "").strip()
@@ -1069,8 +1283,15 @@ def _review_rows(locale: str) -> list[dict]:
         if not quote or not author:
             continue
         if locale == "es":
-            quote = str(content.get("quoteEs") or content.get("contentEs") or quote).strip()
-            author = str(content.get("authorEs") or author).strip()
+            # Never present an English review as a completed Spanish
+            # translation.  Only the explicitly reviewed Spanish fields are
+            # eligible for the Spanish page; otherwise the review stays out of
+            # the public locale until its translation is approved.
+            quote = str(content.get("quoteEs") or content.get("contentEs") or "").strip()
+            author = str(content.get("authorEs") or "").strip()
+            if not quote or not author:
+                continue
+            quote, author = spanish_ui_text(quote), spanish_ui_text(author)
         rows.append({"quote": quote, "author": author, "company": str(content.get("company") or "").strip()})
     return rows[:12]
 
@@ -1080,14 +1301,14 @@ def home(locale: str) -> str:
     first_banner = managed_banners[0] if managed_banners else {
         "img": legacy_media_url("/upload/Banner/Plastic-flip-top-mold.jpg"),
         "link": localized_href(locale, "/products/"),
-        "title": "Your Trusted", "highlight": "Plastic Cap Mould",
+        "title": "Su fabricante de" if locale == "es" else "Your Trusted", "highlight": "moldes de tapas" if locale == "es" else "Plastic Cap Mould",
         "description": text(locale, "hero_text"), "alt": "LEYA MOULD precision machining reference",
         "cta": text(locale, "hero_primary")
     }
     hero_img = first_banner["img"]
     steel_img = legacy_media_url("/upload/Home/steel-quality.jpg")
     samples = ["water-cap", "csd-cap", "hotfill-cap", "oil-cap", "soysauce-cap", "pharma-cap", "disc-top-cap", "flip-top-cap", "tamper-evident-cap", "push-pull-cap", "pull-ring-cap", "two-shot-cap", "custom-cap", "wide-mouth-cap", "squeeze-sports-cap", "motor-oil-cap", "5-gallon-cap", "bottle-handle"]
-    hero_tail = "" if managed_banners else " Manufacturer"
+    hero_tail = "" if managed_banners or locale == "es" else " Manufacturer"
     previous_slide = "Diapositiva anterior" if locale == "es" else "Previous slide"
     next_slide = "Diapositiva siguiente" if locale == "es" else "Next slide"
     slide_status = "Diapositiva 1 de 3" if locale == "es" else "Slide 1 of 3"
@@ -1246,7 +1467,12 @@ def products_page(locale: str) -> str:
     return hero + crumb + products + model_references + catalog_support_sections(locale)
 
 def cap_product_page(locale: str, item: dict) -> str:
-    helpers = {"esc": esc, "image": image, "localized_href": localized_href, "shared_cta": shared_cta, "hmould_models": HMOULD_MODELS}
+    helpers = {"esc": esc, "image": image, "localized_href": localized_href, "shared_cta": shared_cta,
+               "hmould_models": HMOULD_MODELS, "strict_d1": STRICT_D1,
+               "verified_reviews": _review_rows(locale, item.get("slug")),
+               # Keep the visible FAQ list on the exact same D1-backed rows
+               # used by Product/FAQPage JSON-LD.
+               "d1_faqs": _product_faq_pairs(item, locale)}
     return render_category_page(locale, item, helpers)
 
 def about_page(locale: str) -> str:
@@ -1258,7 +1484,7 @@ def about_page(locale: str) -> str:
         story, title, subtitle = "Nuestra historia", "Sobre LEYA MOULD", "LEYA MOULD es una marca de proyectos de moldes con sede en Huangyan, Taizhou, Zhejiang, China. Acompañamos a compradores internacionales con precisión, claridad técnica y soporte durante todo el proyecto."
         who = "Quiénes somos"
         who_paras = [
-            "LEYA MOULD desarrolla proyectos de moldes para tapones, preformas, botellas y componentes de packaging. Nuestro trabajo conecta el diseño de la pieza, el acero, la refrigeración, la expulsión y las pruebas de producción.",
+            "LEYA MOULD desarrolla proyectos de moldes para tapones, preformas, botellas y componentes de envases. Nuestro trabajo conecta el diseño de la pieza, el acero, la refrigeración, la expulsión y las pruebas de producción.",
             "Revisamos moldes de agua, bebidas, aceite, alimentación, medicina, cuidado personal y cierres funcionales. El alcance se adapta al material, el cuello, las cavidades, la máquina y el objetivo de ciclo del comprador.",
             "El equipo mantiene una comunicación de proyecto clara: dibujo, muestra, revisión DFM, informe de prueba y cambios aprobados permanecen conectados hasta la entrega."
         ]
@@ -1279,7 +1505,8 @@ def about_page(locale: str) -> str:
     structured_sections = structured.get("sections", {}) if isinstance(structured.get("sections", {}), dict) else {}
     def section_title(key: str, fallback: str) -> str:
         row = structured_sections.get(key, {})
-        return str(row.get("title") or fallback) if isinstance(row, dict) else fallback
+        value = str(row.get("title") or fallback) if isinstance(row, dict) else fallback
+        return spanish_ui_text(value) if es else value
     story = structured_page_value(locale, "/about/", "story", story)
     title = structured_page_value(locale, "/about/", "title", title)
     subtitle = structured_page_value(locale, "/about/", "subtitle", subtitle)
@@ -1312,10 +1539,24 @@ def about_page(locale: str) -> str:
     # evidence workflow without claiming an unverified certificate.
     certifications = ["Project quality records", "Material traceability", "Trial and inspection evidence", "Buyer-specific documentation"]
     if es:
-        timeline = spanish_ui_copy(timeline)
-        advantages = spanish_ui_copy(advantages)
-        equipment = [spanish_ui_text(value) for value in equipment]
-        certifications = [spanish_ui_text(value) for value in certifications]
+        timeline = [
+            ("01", "Base de diseño", "Un documento técnico claro conecta el plano, el material, el acabado del cuello y el proceso de producción previsto."),
+            ("02", "Asignación del proyecto", "La familia del molde, el plan de cavidades, la interfaz de máquina y la producción objetivo se confirman antes de cortar el acero."),
+            ("03", "Revisión tecnológica", "La refrigeración, los canales calientes, la línea de partición y la expulsión se revisan frente a la geometría de la pieza."),
+            ("04", "Fabricación de precisión", "El mecanizado, EDM, pulido, ajuste e inspección siguen el documento técnico de utillaje aprobado."),
+            ("05", "Prueba y validación", "Las muestras de prueba, las comprobaciones dimensionales y los cambios acordados guían la entrega final."),
+            ("06", "Soporte de proyectos internacionales", "Los archivos aprobados, las notas de entrega y el soporte técnico permanecen disponibles después del envío."),
+        ]
+        advantages = [
+            ("Ingeniería de precisión", "La revisión CAD/CAM, el mecanizado CNC y la inspección mantienen bajo control las dimensiones críticas del cierre.", advantages[0][2]),
+            ("Soluciones personalizadas", "Adaptamos la estructura del molde al diseño del cierre, la resina, la máquina y los requisitos de producción.", advantages[1][2]),
+            ("Garantía de calidad", "Las pruebas, las comprobaciones dimensionales y la aprobación de muestras crean una entrega documentada.", advantages[2][2]),
+            ("Entrega rápida", "Un plan de utillaje escalonado mantiene visibles los hitos de mecanizado, ajuste, prueba y entrega.", advantages[3][2]),
+            ("Soluciones integradas", "El diseño del molde, la evidencia de producción y los requisitos de procesos auxiliares permanecen en una sola conversación del proyecto.", advantages[4][2]),
+            ("Soporte durante toda la vida útil", "Los planos aprobados, los registros de inspección y las notas técnicas facilitan el soporte futuro.", advantages[5][2]),
+        ]
+        equipment = ["Centros de mecanizado CNC de 5 ejes", "Máquinas EDM de alta velocidad", "Máquinas EDM de corte por hilo", "Máquinas rectificadoras de precisión", "Tornos y fresadoras CNC", "Máquinas de prueba de moldeo por inyección", "Máquinas de medición por coordenadas 3D (CMM)", "Durómetros y espectrómetros"]
+        certifications = ["Registros de calidad del proyecto", "Trazabilidad del material", "Evidencia de pruebas e inspección", "Documentación específica del comprador"]
     reference_images = "https://www.cap-molds.com/images/"
     facility_images = [
         (legacy_media_url("/images/CNC-machining-workshop.jpg"), "CNC machining workshop"),
@@ -1344,7 +1585,8 @@ def about_page(locale: str) -> str:
         # number but always pass the visible label through the reviewed UI
         # glossary before rendering the Spanish page.
         about_stats = spanish_ui_copy(about_stats)
-    overview = '<section class="mould-about-block"><div class="mould-about-overview"><div class="mould-about-overview-image"><img src="' + ABOUT_MEDIA["team"] + '" alt="LEYA MOULD engineering team reviewing a mould project" loading="eager" decoding="async"></div><div><h2>' + esc(who) + '</h2>' + ''.join('<p>' + esc(p) + '</p>' for p in who_paras) + '</div></div><div class="mould-about-stats">' + ''.join('<div class="mould-about-stat"><span class="number">' + esc(str(item.get("label") or "")) + '</span><span class="label">' + esc(str(item.get("title") or "")) + '</span></div>' for item in about_stats[:4] if isinstance(item, dict)) + '</div></section>'
+    team_alt = "Equipo de ingeniería de LEYA MOULD revisando un proyecto de moldes" if es else "LEYA MOULD engineering team reviewing a mould project"
+    overview = '<section class="mould-about-block"><div class="mould-about-overview"><div class="mould-about-overview-image"><img src="' + ABOUT_MEDIA["team"] + '" alt="' + esc(team_alt) + '" loading="eager" decoding="async"></div><div><h2>' + esc(who) + '</h2>' + ''.join('<p>' + esc(p) + '</p>' for p in who_paras) + '</div></div><div class="mould-about-stats">' + ''.join('<div class="mould-about-stat"><span class="number">' + esc(str(item.get("label") or "")) + '</span><span class="label">' + esc(str(item.get("title") or "")) + '</span></div>' for item in about_stats[:4] if isinstance(item, dict)) + '</div></section>'
     journey_html = '<section class="mould-about-block"><h2>' + esc(journey) + '</h2><div class="mould-about-timeline">' + ''.join('<div class="mould-about-timeline-item"><span class="year">' + esc(year) + '</span><div><h3>' + esc(head) + '</h3><p>' + esc(desc) + '</p></div></div>' for year, head, desc in timeline) + '</div></section>'
     advantages_html = '<section class="mould-about-block"><h2>' + esc(why) + '</h2><div class="mould-about-advantages">' + ''.join('<article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + icon + '</svg></div><h3>' + esc(head) + '</h3><p>' + esc(desc) + '</p></article>' for head, desc, icon in advantages) + '</div></section>'
     equipment_intro = "Nuestros recursos de fabricación utilizan mecanizado, inspección y equipos de prueba modernos para que cada decisión de utillaje pueda comprobarse frente al documento técnico de producción." if es else "Our manufacturing references use modern machining, inspection and trial equipment so every tooling decision can be checked against the production brief."
@@ -1376,7 +1618,7 @@ def capabilities_page(locale: str) -> str:
     )
     machine_rows = spanish_ui_copy(AUXILIARY_MACHINES) if locale == "es" else AUXILIARY_MACHINES
     machine_cards = ''.join(
-        '<article class="machine-card"><img class="machine-card-image" src="' + legacy_media_url('/upload/product/month_2105/' + str(item["image"])) + '" alt="' + esc(item["alt"]) + '" loading="lazy" decoding="async">'
+        '<article class="machine-card"><img class="machine-card-image" src="' + legacy_media_url('/upload/product/month_2105/' + str(item["image"])) + '" alt="' + esc(spanish_ui_text(item["alt"]) if locale == "es" else item["alt"]) + '" loading="lazy" decoding="async">'
         '<div class="machine-card-body"><h2 class="machine-card-name">' + esc(item["name"]) + '</h2><p class="machine-card-desc">' + esc(item["description"]) + '</p>'
         '<a href="' + localized_href(locale, "/contact/?model=" + item["model"] + "#inquiry") + '" class="machine-link">Learn More <span aria-hidden="true">→</span></a></div></article>'
         for item in machine_rows
@@ -1388,18 +1630,44 @@ def capabilities_page(locale: str) -> str:
     return body
 
 def service_page(locale: str, service: dict) -> str:
-    body = intro(locale, service["title"], service["text"], "/capabilities/" + service["slug"] + "/")
-    body += '<section class="section"><div class="shell"><div class="split"><div><h2 class="section__title">' + esc(service["title"]) + '</h2><p class="copy-muted">' + esc(service["text"]) + '</p><p class="copy-muted">' + esc(text(locale, "technical_text")) + '</p></div><div class="split__placeholder"><strong>PROJECT FILES TO BE REVIEWED</strong><p>Drawing · sample · PDF · revision notes</p></div></div><p style="margin-top:28px"><a class="button" href="' + localized_href(locale, "/contact/#inquiry") + '">' + esc(text(locale, "quote")) + ' →</a></p></div></section>'
+    # Keep the three capability pages fully authored in Spanish.  These are
+    # high-intent landing pages, so a word glossary alone is not sufficient:
+    # it can leave English sentence order in the public copy.  The English
+    # source remains the canonical reference; this map is the reviewed locale
+    # owner copy used by the static build and the D1 snapshot gate.
+    service_es = {
+        "mould-design": (
+            "Diseño e ingeniería de moldes",
+            "Revisamos planos, líneas de partición, refrigeración, expulsión e interfaz de la máquina de producción antes de aprobar el utillaje."
+        ),
+        "precision-manufacturing": (
+            "Fabricación de precisión",
+            "El mecanizado, EDM, ajuste e inspección siguen el documento técnico de utillaje aprobado y los puntos de control acordados."
+        ),
+        "trial-sampling": (
+            "Pruebas, muestras y optimización",
+            "Las pruebas de molde, las muestras, las comprobaciones dimensionales y las revisiones acordadas guían la entrega final."
+        ),
+    }
+    if locale == "es" and service.get("slug") in service_es:
+        service_title, service_text = service_es[service["slug"]]
+    else:
+        service_title = service["title"]
+        service_text = service["text"]
+    body = intro(locale, service_title, service_text, "/capabilities/" + service["slug"] + "/")
+    body += '<section class="section"><div class="shell"><div class="split"><div><h2 class="section__title">' + esc(service_title) + '</h2><p class="copy-muted">' + esc(service_text) + '</p><p class="copy-muted">' + esc(text(locale, "technical_text")) + '</p></div><div class="split__placeholder"><strong>' + esc("ARCHIVOS DEL PROYECTO POR REVISAR" if locale == "es" else "PROJECT FILES TO BE REVIEWED") + '</strong><p>' + esc("Plano · muestra · PDF · notas de revisión" if locale == "es" else "Drawing · sample · PDF · revision notes") + '</p></div></div><p style="margin-top:28px"><a class="button" href="' + localized_href(locale, "/contact/#inquiry") + '">' + esc(text(locale, "quote")) + ' →</a></p></div></section>'
     return body
 
 def contact_page(locale: str) -> str:
-    labels = {"FORM_ARIA": text(locale, "form_aria"), "FORM_NAME": "Full Name" if locale == "en" else "Nombre completo", "FORM_PHONE": "Phone / WhatsApp" if locale == "en" else "Teléfono / WhatsApp", "FORM_COMPANY": text(locale, "form_company"), "FORM_EMAIL": text(locale, "form_email"), "FORM_CATEGORY": "Cap Mould Type" if locale == "en" else "Tipo de molde de tapa", "FORM_CATEGORY_PLACEHOLDER": "— Select cap mould type —" if locale == "en" else "— Seleccione el tipo de molde —", "FORM_REQUIREMENTS": "Your Message" if locale == "en" else "Su mensaje", "FORM_PRIVACY_NOTE": "Your information is secure." if locale == "en" else "Su información está protegida.", "FORM_PRIVACY": text(locale, "form_privacy"), "FORM_SUBMIT": "Send Inquiry Now" if locale == "en" else "Enviar consulta"}
+    labels = {"FORM_ARIA": text(locale, "form_aria"), "FORM_NAME": "Full Name" if locale == "en" else "Nombre completo", "FORM_PHONE": "Phone / WhatsApp" if locale == "en" else "Teléfono / WhatsApp", "FORM_COMPANY": text(locale, "form_company"), "FORM_EMAIL": text(locale, "form_email"), "FORM_CATEGORY": "Cap Mould Type" if locale == "en" else "Tipo de molde de tapa", "FORM_CATEGORY_PLACEHOLDER": "— Select cap mould type —" if locale == "en" else "— Seleccione el tipo de molde —", "FORM_REQUIREMENTS": "Your Message" if locale == "en" else "Su mensaje", "FORM_PRIVACY_NOTE": "Your information is secure." if locale == "en" else "Su información está protegida.", "FORM_PRIVACY": text(locale, "form_privacy"), "FORM_SUBMIT": "Send Inquiry Now" if locale == "en" else "Enviar consulta", "FORM_COMPANY_PLACEHOLDER": "Your company" if locale == "en" else "Su empresa", "FORM_REQUIREMENTS_PLACEHOLDER": "Share cap design, material, cavity count and production volume." if locale == "en" else "Comparta el diseño de la tapa, el material, el número de cavidades y el volumen de producción.", "FORM_MINERAL_WATER": "Mineral Water Cap Mould" if locale == "en" else "Molde de tapas de agua mineral", "FORM_BEVERAGE": "Beverage Bottle Cap Mould" if locale == "en" else "Molde de tapas para botellas de bebidas", "FORM_EDIBLE_OIL": "Edible Oil Bottle Cap Mould" if locale == "en" else "Molde de tapas para aceite comestible", "FORM_MEDICAL": "Medical Bottle Cap Mould" if locale == "en" else "Molde de tapas médicas", "FORM_COSMETIC": "Cosmetic Cap Mould" if locale == "en" else "Molde de tapas cosméticas", "FORM_FLIP_TOP": "Flip Top Cap Mould" if locale == "en" else "Molde de tapas abatibles", "FORM_TAMPER": "Tamper-Evident Cap Mould" if locale == "en" else "Molde de tapas con precinto", "FORM_CUSTOM": "Custom Closure Mould" if locale == "en" else "Molde de cierres personalizados", "FORM_OTHER": "Other / Not Sure" if locale == "en" else "Otro / No estoy seguro"}
     form = render_template("contact-form", **{key: esc(value) for key, value in labels.items()})
     body = intro(locale, text(locale, "contact_title"), text(locale, "contact_intro"), "/contact/")
     stats_rows = structured_page_copy(locale, "/contact/").get("stats")
     if not isinstance(stats_rows, list) or not stats_rows:
         labels_fallback = ["Years Experience", "Countries Served", "Moulds Delivered", "Quote Response"] if locale == "en" else ["Años de experiencia", "Países atendidos", "Moldes entregados", "Respuesta de cotización"]
         stats_rows = [{"label": value, "title": label} for value, label in zip(["15+", "60+", "500+", "24h"], labels_fallback)]
+    if locale == "es":
+        stats_rows = spanish_ui_copy(stats_rows)
     stats = '<div class="trust-row" aria-label="LEYA MOULD at a glance">' + ''.join('<div class="trust-badge"><span class="badge-number">' + esc(str(item.get("label") or "")) + '</span><span class="badge-label">' + esc(str(item.get("title") or "")) + '</span></div>' for item in stats_rows[:4] if isinstance(item, dict)) + '</div>'
     info_labels = ("Dirección de fábrica", "Métodos de contacto", "TELÉFONO / WHATSAPP", "CORREO", "SITIO WEB") if locale == "es" else ("Factory Address", "Contact Methods", "PHONE / WHATSAPP", "EMAIL", "WEBSITE")
     info = '<div class="contact-info-card"><div class="contact-info-block"><span class="contact-info-icon">⌖</span><h3>' + info_labels[0] + '</h3><strong>LEYA MOULD Co.,Ltd</strong><p>' + esc(ADDRESS) + '</p></div><div class="contact-info-block"><h3>' + info_labels[1] + '</h3><dl class="contact-methods"><div><dt>' + info_labels[2] + '</dt><dd><a href="tel:+8613606727715">+86 136 0672 7715</a></dd></div><div><dt>' + info_labels[3] + '</dt><dd><a href="mailto:' + EMAIL + '">' + EMAIL + '</a></dd></div><div><dt>' + info_labels[4] + '</dt><dd><a href="https://leyamould.com/">leyamould.com</a></dd></div></dl></div>' + stats + '</div>'
@@ -1417,7 +1685,7 @@ def contact_page(locale: str) -> str:
             if question and answer:
                 reviewed.append((question, answer))
         if reviewed:
-            quick_answers = reviewed
+            quick_answers = [(spanish_ui_text(q), spanish_ui_text(a)) for q, a in reviewed] if locale == "es" else reviewed
     quick_title = "Quick Answers" if locale == "en" else "Respuestas rápidas"
     quick = '<section class="faq-teaser" aria-labelledby="quick-answers-title"><h2 id="quick-answers-title">' + quick_title + '</h2><div class="faq-list">' + ''.join('<div class="faq-item"><p class="faq-q">' + esc(question) + '</p><p class="faq-a">' + esc(answer) + '</p></div>' for question, answer in quick_answers) + '</div></section>'
     form_title = "Envíenos su consulta" if locale == "es" else "Send Us Your Inquiry"
@@ -1488,12 +1756,16 @@ def faq_page(locale: str) -> str:
             if not isinstance(group, dict):
                 continue
             group_title = str(group.get("title") or "").strip()
+            if locale == "es":
+                group_title = spanish_ui_text(group_title)
             pairs = []
             for entry in (group.get("items") if isinstance(group.get("items"), list) else [])[:12]:
                 if not isinstance(entry, dict):
                     continue
                 question = str(entry.get("question") or "").strip()
                 answer = str(entry.get("answer") or "").strip()
+                if locale == "es":
+                    question, answer = spanish_ui_text(question), spanish_ui_text(answer)
                 if question and answer:
                     pairs.append((question, answer))
             if group_title and pairs:
@@ -1501,11 +1773,11 @@ def faq_page(locale: str) -> str:
         if reviewed_groups:
             groups = reviewed_groups
     if structured.get("eyebrow"):
-        page_eyebrow = str(structured["eyebrow"])
+        page_eyebrow = spanish_ui_text(str(structured["eyebrow"])) if locale == "es" else str(structured["eyebrow"])
     if structured.get("title"):
         page_title = esc(str(structured["title"]))
     if structured.get("subtitle"):
-        page_subtitle = str(structured["subtitle"])
+        page_subtitle = spanish_ui_text(str(structured["subtitle"])) if locale == "es" else str(structured["subtitle"])
 
     prefix = '<section class="reference-banner reference-banner--compact"><img src="' + legacy_media_url('/upload/Banner/pheader-faq.jpg') + '" alt="LEYA MOULD FAQ" loading="eager" decoding="async"></section>'
     prefix += '<nav class="reference-breadcrumb faq-breadcrumb" aria-label="Breadcrumb"><div class="shell"><a href="' + local_link(locale, "/") + '">' + esc(text(locale, "home")) + '</a><span>›</span><span>' + esc("FAQs" if locale == "en" else "Preguntas frecuentes") + '</span></div></nav>'
@@ -1532,7 +1804,7 @@ def samples_page(locale: str) -> str:
     title = "Plastic Cap Samples" if locale == "en" else ("Muestras de tapas de plástico" if locale == "es" else text(locale, "samples"))
     subtitle = ("Explore una amplia variedad de tapas de plástico fabricadas con nuestros moldes de inyección de alta precisión. Cada tapa muestra lo que pueden producir nuestros moldes, desde cierres estándar de agua hasta diseños complejos con precinto." if locale == "es" else "Explore a wide variety of plastic bottle caps that we manufacture using our high-precision injection molds. Each cap is a sample of what our molds can produce — from standard water closures to complex tamper-evident designs.")
     cards = []
-    sample_rows = spanish_ui_copy(SAMPLE_ITEMS) if locale == "es" else SAMPLE_ITEMS
+    sample_rows = spanish_sample_items() if locale == "es" else SAMPLE_ITEMS
     for item in sample_rows:
         applications = ''.join('<li>' + esc(app) + '</li>' for app in item["applications"])
         cards.append(
@@ -1564,8 +1836,9 @@ def video_card(item: dict, locale: str) -> str:
             date_text = f"{day}/{month}/{year}"
         except ValueError:
             pass
+    play_label = "Reproducir vídeo" if locale == "es" else "Play video"
     return ('<article class="video-card" data-video-id="' + video_id + '">'
-        '<div class="video-thumb" data-video-id="' + video_id + '" role="button" tabindex="0" aria-label="Play ' + title + '">'
+        '<div class="video-thumb" data-video-id="' + video_id + '" role="button" tabindex="0" aria-label="' + esc(play_label + ': ' + raw_title) + '">'
         '<img src="https://i.ytimg.com/vi/' + video_id + '/mqdefault.jpg" alt="' + title + '" loading="lazy" decoding="async">'
         '<span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></div>'
         '<div class="video-body"><time class="video-date" datetime="' + published + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-.75-1.23-4.5-2.67V7z"></path></svg>' + esc(date_text) + '</time>'
@@ -1628,7 +1901,12 @@ def catalog_video_section(locale: str) -> str:
 def localized_item_text(item: dict, locale: str, field: str) -> str:
     """Read an article's translated field without replacing CMS-owned values."""
     if locale == "es":
-        return item.get(field + "Es") or item.get(field, "")
+        value = item.get(field + "Es") or ("" if STRICT_D1 else item.get(field, ""))
+        # D1 summaries/titles can contain the same legacy mixed-language
+        # fragments as the rich editorial branch.  Apply the reviewed Spanish
+        # glossary at the final render boundary so listing cards and the
+        # Article schema cannot expose an English fallback.
+        return spanish_ui_text(value)
     return item.get(field, "")
 
 def effective_news_items(category: str = "news") -> list[dict]:
@@ -1638,7 +1916,10 @@ def effective_news_items(category: str = "news") -> list[dict]:
     replaces it when it carries the same reviewed rich article payload; an
     unrelated water-cup Blog snapshot must never erase mould news.
     """
-    reviewed = editorial_news_items(category)
+    # The checked-in editorial registry is a local fixture only.  In a strict
+    # production build the published D1 rows are the complete list; no deleted
+    # or unpublished article may be resurrected from the repository.
+    reviewed = [] if STRICT_D1 else editorial_news_items(category)
     rows = STATE.get("blogPosts") if isinstance(STATE.get("blogPosts"), list) else []
     mapped = []
     for row in rows:
@@ -1764,7 +2045,13 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     faq_title = "Frequently asked questions" if lang == "en" else "Preguntas frecuentes"
     faq_html = '<section class="blog-faq"><h2>' + faq_title + '</h2>' + ''.join('<details><summary>' + esc(faq.get("question") or "") + '</summary><p>' + esc(faq.get("answer") or "") + '</p></details>' for faq in faqs) + '</section>'
     product_title = "Relevant mould categories" if lang == "en" else "Categorías de moldes relacionadas"
-    product_html = '<section class="blog-products"><h2>' + product_title + '</h2><div class="blog-product-links">' + ''.join('<a class="blog-editorial__product-link" href="' + localized_href(locale, product.get("route") or "/products/") + '"><strong>' + esc((product.get("label") or {}).get(lang) or "") + '</strong><span>' + esc((product.get("reason") or {}).get(lang) or "") + '</span></a>' for product in products[:3]) + '</div></section>'
+    product_links = []
+    for product in products[:3]:
+        label = (product.get("label") or {}).get(lang) or ("" if lang == "es" else (product.get("label") or {}).get("en") or "")
+        reason = (product.get("reason") or {}).get(lang) or ("" if lang == "es" else (product.get("reason") or {}).get("en") or "")
+        if label and reason:
+            product_links.append('<a class="blog-editorial__product-link" href="' + localized_href(locale, product.get("route") or "/products/") + '"><strong>' + esc(label) + '</strong><span>' + esc(reason) + '</span></a>')
+    product_html = '<section class="blog-products"><h2>' + product_title + '</h2><div class="blog-product-links">' + ''.join(product_links) + '</div></section>'
     related_title = "Related reading" if lang == "en" else "Lecturas relacionadas"
     related_cards = []
     for slug in related_slugs[:3]:
@@ -1773,8 +2060,10 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
             continue
         if lang == "es":
             related = spanish_editorial_copy(related)
-        rtitle = (related.get("title") or {}).get(lang) or (related.get("title") or {}).get("en")
-        rsummary = (related.get("description") or {}).get(lang) or (related.get("description") or {}).get("en")
+        rtitle = (related.get("title") or {}).get(lang) or ("" if lang == "es" else (related.get("title") or {}).get("en"))
+        rsummary = (related.get("description") or {}).get(lang) or ("" if lang == "es" else (related.get("description") or {}).get("en"))
+        if not rtitle or not rsummary:
+            continue
         related_cards.append('<a class="blog-related__item" href="' + localized_href(locale, _editorial_route(str(slug)) + str(slug) + ".html") + '"><img src="' + esc(str(related.get("cover") or "/assets/mould-news-placeholder.svg")) + '" alt="' + esc(rtitle) + '" loading="lazy" decoding="async"><span><strong>' + esc(rtitle) + '</strong><small>' + esc(rsummary) + '</small></span></a>')
     related_html = '<section class="blog-related"><h2>' + related_title + '</h2><div class="blog-related__grid">' + ''.join(related_cards) + '</div></section>'
     sources_title = "Sources and disclosure" if lang == "en" else "Fuentes y transparencia"
@@ -1853,12 +2142,27 @@ def generate() -> dict:
                 raise RuntimeError("Strict D1 translation missing for " + route + ":" + locale + ":" + ",".join(missing))
         final_title = str(translated.get("title") or page_override.get("seoTitle") or title)
         final_description = str(translated.get("description") or page_override.get("metaDescription") or description)
+        # D1 translation rows are authoritative, but older rows may have been
+        # seeded from the English SEO baseline.  Keep the D1 value while
+        # applying the same reviewed Spanish boundary glossary used by the
+        # visible renderer; otherwise an English title/description can leak
+        # into <title>, Open Graph and JSON-LD even when the page body is
+        # localized.
+        if locale == "es":
+            final_title = spanish_ui_text(final_title)
+            final_description = spanish_ui_text(final_description)
         # xuyi_page_content stores the reviewed source-language body. A
         # localized D1 override wins for that locale; otherwise Spanish keeps
         # the renderer's translated baseline instead of silently showing an
         # English body from the source-language CMS row.
         source_body = BODY_OVERRIDES.get(route) if locale == "en" else ""
         localized_body = str(translated.get("mainHtml") or "")
+        if locale == "es" and localized_body:
+            # D1 page overrides are owner-authored HTML fragments.  Normalize
+            # only their visible text nodes so stale English fragments cannot
+            # bypass the structured renderer, while URLs, media attributes and
+            # embedded scripts remain byte-for-byte intact.
+            localized_body = spanish_html_text(localized_body)
         if locale == "es" and localized_body:
             # The first D1 translation seed stored the English reference HTML
             # in several Spanish overrides. Keep a genuinely Spanish owner
@@ -1879,11 +2183,30 @@ def generate() -> dict:
                 "Our Production Facilities", "Let's Work Together", "Plastic Cap Samples",
                 "Engineering Excellence Behind Every Mould", "Start Your Cap Mould Project",
                 "Want to See More Samples or Request a Quote", "Need Auxiliary Equipment for Your Cap Line?",
+                "Mould Design & Engineering", "Mould Design and Engineering", "PROJECT FILES TO BE REVIEWED",
+                "Drawing · sample · PDF · revision notes", "review drawings, parting lines, cooling",
             )
             if any(marker.lower() in plain.lower() for marker in english_markers):
                 localized_body = ""
         final_body = str(localized_body or source_body or body)
-        write(file_path, shell(locale, final_title + " | " + BRAND_DISPLAY if route != "/" else final_title + " | " + BRAND_DISPLAY, final_description, route, final_body))
+        if locale == "es":
+            # Apply one last visible-text pass to the selected body as well.
+            # This covers legacy D1 fragments and source-rendered sections that
+            # were assembled after the earlier override check, without
+            # translating URLs, attributes or embedded script payloads.
+            final_body = spanish_html_text(final_body)
+        rendered = shell(locale, seo_page_title(final_title), final_description, route, final_body)
+        if locale == "es":
+            # Final shell boundary: shared header/footer, title text and any
+            # owner-authored fragment must use the same Spanish visible-text
+            # rules. Attributes and embedded scripts remain untouched.
+            rendered = spanish_html_text(rendered)
+            # A legacy D1 row may place one isolated technical label in an
+            # attribute or malformed fragment where the text-node splitter
+            # cannot see it. Keep this single known label localized without
+            # touching URLs or executable payloads.
+            rendered = re.sub(r"(?i)(?<![A-Za-z])specification(?![A-Za-z])", "especificación", rendered)
+        write(file_path, rendered)
         routes[localized] = title
     for locale in LOCALES:
         code = locale["code"]
