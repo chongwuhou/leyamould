@@ -272,23 +272,11 @@ _wa_candidate = str(_brand_contact.get("whatsappShortUrl") or _brand_contact.get
 WA_URL = _wa_candidate if _wa_candidate.startswith(("https://", "http://")) else "https://wa.me/8613606727715"
 BRAND_DISPLAY = str(_brand_identity.get("displayName") or "LEYA MOULD")
 BRAND_LEGAL = str(_brand_identity.get("legalName") or "LEYA MOULD Co.,Ltd")
-_social_config = BRAND_CONFIG.get("social", {}) if isinstance(BRAND_CONFIG, dict) else {}
-SOCIAL_URLS = {
-    "tiktok": str(_social_config.get("tiktok") or "https://www.tiktok.com/"),
-    "youtube": str(_social_config.get("youtube") or "https://www.youtube.com/"),
-    "facebook": str(_social_config.get("facebook") or "https://www.facebook.com/"),
-}
-for _social_key, _social_value in list(SOCIAL_URLS.items()):
-    if not _social_value.startswith(("https://", "http://")):
-        SOCIAL_URLS[_social_key] = "https://www." + _social_key + ".com/"
 
 TOPBAR_ICONS = {
     "email": "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z",
     "phone": "M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z",
     "pin": "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z",
-    "tiktok": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
-    "youtube": "M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 00.5 6.19 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.81 3.02 3.02 0 002.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 002.12-2.14A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z",
-    "facebook": "M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z",
 }
 
 def topbar_icon(name: str) -> str:
@@ -567,6 +555,10 @@ def effective_banners(locale: str) -> list[dict]:
             for key in ("title", "highlight", "description", "alt", "cta"):
                 if isinstance(value.get(key), str):
                     value[key] = spanish_ui_text(value[key])
+        elif locale == "en" and isinstance(value.get("title"), str) and "China" not in value["title"]:
+            # Keep the home H1 specific to the actual operating base without
+            # changing owner-authored banner wording more broadly.
+            value["title"] = value["title"].replace("Your Trusted", "Your Trusted China", 1)
         if not all(isinstance(value.get(key), str) and value[key].strip() for key in ("img", "link", "title", "highlight", "description", "alt", "cta")):
             return []
         result.append({key: value[key] for key in ("img", "link", "title", "highlight", "description", "alt", "cta")})
@@ -590,8 +582,8 @@ TEXT = {
         "home": "Home", "about": "About us", "products": "Products", "capabilities": "Capabilities",
         "process": "How We Work", "news": "News", "samples": "Samples", "video": "Video", "cap_mould": "Cap Mould", "machine": "Machine", "contact_us": "Contact Us", "contact": "Contact", "quote": "Request a Quote",
         "hero_eyebrow": "PRECISION MOULDING · ENGINEERING · SUPPORT",
-        "hero_title": "Your Trusted Plastic Cap Mould Manufacturer",
-        "hero_text": "15+ years of precision moulding experience for global packaging projects, with clear engineering review from design through trial and handover.",
+        "hero_title": "Your Trusted China Plastic Cap Mould Manufacturer",
+        "hero_text": "LEYA MOULD is a China plastic cap mould maker for global packaging projects, with injection mold review and clear engineering control from design through trial and handover.",
         "hero_primary": "Explore Mould Categories →", "hero_secondary": "Tell Us About Your Project",
         "hero_note": "LEYA MOULD · Huangyan, Taizhou, Zhejiang, China",
         "categories_eyebrow": "MOULD CATEGORIES", "categories_title": "Tooling directions for packaging and product makers.",
@@ -658,6 +650,8 @@ def text(locale: str, key: str) -> str:
     source = COMMON_COPY.get("en") if isinstance(COMMON_COPY.get("en"), dict) else {}
     value = localized.get(key) if key in localized else None
     if isinstance(value, str) and value.strip():
+        if locale == "en" and key == "hero_title" and "China" not in value and "Your Trusted" in value:
+            value = value.replace("Your Trusted", "Your Trusted China", 1)
         return spanish_ui_text(value) if locale == "es" else value
     if locale != "en" and STRICT_D1:
         raise RuntimeError("Strict D1 common copy missing for " + locale + ":" + key)
@@ -667,6 +661,8 @@ def text(locale: str, key: str) -> str:
             return fallback_value
     value = source.get(key)
     if isinstance(value, str) and value.strip():
+        if locale == "en" and key == "hero_title" and "China" not in value and "Your Trusted" in value:
+            value = value.replace("Your Trusted", "Your Trusted China", 1)
         return value
     if STRICT_D1:
         raise RuntimeError("Strict D1 common copy missing for " + locale + ":" + key)
@@ -807,7 +803,7 @@ NEWS_ITEMS = [
 ]
 
 MACHINE_NEWS_ITEMS = [
-    {"slug": "cooling-water-quality-cap-mold-performance", "title": "The Role of Cooling Water Quality in Cap Mold Performance and Longevity", "titleEs": "El papel de la calidad del agua de refrigeración en el rendimiento y la vida útil del molde de tapas", "date": "2026/07/09", "image": "/assets/news/cooling-water-quality-cap-mold-performance.webp", "summary": "Water treatment and circuit checks that protect cycle stability and mould life.", "summaryEs": "Tratamiento del agua y comprobaciones de los circuitos para proteger la estabilidad del ciclo y la vida útil del molde."},
+    {"slug": "cooling-water-quality-cap-mold-performance", "title": "The Role of Cooling Water Quality in Cap Mold Performance and Longevity", "titleEs": "El papel de la calidad del agua de refrigeración en el rendimiento y la vida útil del molde de tapas", "date": "2026/07/09", "image": "/media/page/46b0f8965aa376613adb468d666c8e48.webp", "summary": "Water treatment and circuit checks that protect cycle stability and mould life.", "summaryEs": "Tratamiento del agua y comprobaciones de los circuitos para proteger la estabilidad del ciclo y la vida útil del molde."},
     {"slug": "mold-temperature-cap-mechanical-properties", "title": "The Effect of Mold Temperature on Cap Mechanical Properties", "titleEs": "Efecto de la temperatura del molde en las propiedades mecánicas de las tapas", "date": "2026/07/08", "image": "/media/page/efb7a6c796f3658f7e9803cec7df97a4.webp", "summary": "How temperature balance affects shrinkage, stiffness and sealing performance.", "summaryEs": "Cómo el equilibrio térmico afecta la contracción, la rigidez y el rendimiento del sellado."},
     {"slug": "controlling-cap-sink-marks", "title": "Understanding and Controlling Cap Sink Marks", "titleEs": "Cómo entender y controlar las marcas de hundimiento en las tapas", "date": "2026/07/03", "image": "/media/page/da8a5786232ca3d9d9277d62ec5f063c.webp", "summary": "Root causes and practical tooling adjustments for a cleaner top surface.", "summaryEs": "Causas principales y ajustes prácticos del molde para obtener una superficie superior más limpia."},
     {"slug": "injection-speed-cap-quality-cycle-time", "title": "The Impact of Injection Speed on Cap Quality and Cycle Time", "titleEs": "Impacto de la velocidad de inyección en la calidad de las tapas y el tiempo de ciclo", "date": "2026/06/27", "image": "/media/page/6a1505c063d8bbc718fc23621928692d.webp", "summary": "A process window for balancing fill consistency, weld lines and output.", "summaryEs": "Una ventana de proceso para equilibrar el llenado, las líneas de soldadura y la producción."},
@@ -900,8 +896,9 @@ def header(locale: str, route: str) -> str:
     actions = '<div class="header__actions"><a class="nav-phone-desktop" href="tel:' + esc(phone_digits) + '"><span class="phone-text">' + esc(WHATSAPP) + '</span><span class="phone-icon-wrap"><svg class="phone-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2-2.2z" fill="currentColor"></path></svg></span></a><select class="language-switch" data-language-switch aria-label="' + esc(choose_language) + '">' + options + '</select><button class="icon-button" id="search-toggle" aria-label="' + esc(search_label) + '" aria-expanded="false" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button><a class="button header__quote" href="' + localized_href(locale, "/contact/#inquiry") + '">' + esc(text(locale, "quote")) + '</a><button class="icon-button menu-button" id="mobile-menu" aria-label="' + esc(open_menu) + '" aria-expanded="false" aria-controls="mobile-navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="menu-label">' + esc(menu_label) + '</span></button></div>'
     search = '<div id="search-panel" class="search-panel"><form class="shell search-panel__form" action="' + localized_href(locale, "/products/") + '" method="get"><input type="search" name="q" placeholder="' + esc(search_placeholder) + '" aria-label="' + esc(search_placeholder.rstrip("…")) + '"><button class="button" type="submit">' + esc(search_submit) + '</button></form></div>'
     top_left = '<div class="top-bar-left"><a href="mailto:' + esc(EMAIL) + '" class="info-item" title="Email us"><span class="info-icon">' + topbar_icon("email") + '</span><span>' + esc(EMAIL) + '</span></a><span class="info-separator"></span><a href="tel:' + esc(phone_digits) + '" class="info-item" title="Call us"><span class="info-icon">' + topbar_icon("phone") + '</span><span>' + esc(WHATSAPP) + '</span></a><span class="info-separator"></span><span class="info-item" title="Our address"><span class="info-icon">' + topbar_icon("pin") + '</span><span>' + esc(ADDRESS) + '</span></span></div>'
-    top_right = '<div class="top-bar-right"><a href="' + esc(SOCIAL_URLS["tiktok"]) + '" target="_blank" rel="noopener noreferrer" class="social-link tiktok" title="TikTok" aria-label="TikTok">' + topbar_icon("tiktok") + '</a><a href="' + esc(SOCIAL_URLS["youtube"]) + '" target="_blank" rel="noopener noreferrer" class="social-link youtube" title="YouTube" aria-label="YouTube">' + topbar_icon("youtube") + '</a><a href="' + esc(SOCIAL_URLS["facebook"]) + '" target="_blank" rel="noopener noreferrer" class="social-link facebook" title="Facebook" aria-label="Facebook">' + topbar_icon("facebook") + '</a></div>'
-    top = '<div class="topbar top-bar" id="topBar"><div class="shell topbar__inner top-bar-inner">' + top_left + top_right + '</div></div>'
+    # Social profiles are not verified site properties; keep only first-party
+    # contact details in the public top bar.
+    top = '<div class="topbar top-bar" id="topBar"><div class="shell topbar__inner top-bar-inner">' + top_left + '</div></div>'
     return render_template("header", TOPBAR=top, LOGO=logo, NAV_DESKTOP=''.join(nav), ACTIONS=actions, SEARCH=search, NAV_MOBILE=mobile)
 
 def footer(locale: str) -> str:
@@ -1051,7 +1048,9 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
     if route.startswith("/product/"):
         item = _product_item_for_route(route)
         product_id = canonical + "#product"
-        product_image = _product_image_url(item) or image_url
+        # Product structured data may only claim the reviewed family image;
+        # never borrow the generic About/OG image for a product SKU.
+        product_image = _product_image_url(item)
         product = {
             "@type": "Product",
             "@id": product_id,
@@ -1061,6 +1060,7 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
             "image": [product_image],
             "inLanguage": locale,
             "brand": {"@type": "Brand", "name": BRAND_DISPLAY},
+            "manufacturer": {"@id": organization_id},
             "category": str((item or {}).get("titleEs" if locale == "es" else "title") or (item or {}).get("title") or "Plastic mould tooling"),
         }
         if not product_image:
@@ -1084,9 +1084,43 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
             })
         else:
             graph.append(product)
+    elif route in {"/products/", "/Plastic-cap-mold.html"}:
+        # Aggregate catalogues expose a valid Product entity for every
+        # approved family instead of leaving category pages as an untyped
+        # collection. Images are included only when the family has a reviewed
+        # LEYA asset.
+        product_entities = []
+        item_list = []
+        for position, item in enumerate(CAP_MOULD_SERIES, 1):
+            family_title = catalog_text(locale, item, "title")
+            family_description = catalog_text(locale, item, "description")
+            family_url = ORIGIN + localized_href(locale, str(item.get("route") or "/products/"))
+            product_id = family_url + "#product"
+            entity = {
+                "@type": "Product",
+                "@id": product_id,
+                "name": family_title,
+                "description": family_description,
+                "url": family_url,
+                "inLanguage": locale,
+                "brand": {"@type": "Brand", "name": BRAND_DISPLAY},
+                "manufacturer": {"@id": organization_id},
+            }
+            family_image = _product_image_url(item)
+            if family_image:
+                entity["image"] = [family_image]
+            product_entities.append(entity)
+            item_list.append({"@type": "ListItem", "position": position, "url": family_url, "item": {"@id": product_id}})
+        graph.extend(product_entities)
+        graph.append({"@type": "ItemList", "@id": canonical + "#product-list", "itemListElement": item_list})
     elif detail and detail.group(1) in EDITORIAL_BY_SLUG:
         editorial = EDITORIAL_BY_SLUG[detail.group(1)]
-        page["author"] = {"@type": "Organization", "name": BRAND_DISPLAY}
+        page["author"] = {
+            "@type": "Organization",
+            "name": "LEYA MOULD Engineering Editorial Team",
+            "url": ORIGIN + "/about/",
+            "description": "LEYA MOULD's editorial team reviews tooling guidance against the approved project brief and trial record.",
+        }
         page["datePublished"] = str(editorial.get("date") or "").replace("/", "-")
         page["dateModified"] = editorial.get("lastReviewed")
         page["headline"] = title
@@ -1114,7 +1148,7 @@ def head(locale: str, title: str, description: str, route: str) -> str:
     structured_data = _json_ld(locale, title, description, route, canonical, image_url)
     # Bump the asset version whenever shared header/topbar CSS changes so live
     # browsers do not keep an older cached stylesheet during visual acceptance.
-    base = render_template("head", TITLE=esc(title), DESCRIPTION=esc(description)[:240], ASSET_VERSION="mould-v57")
+    base = render_template("head", TITLE=esc(title), DESCRIPTION=esc(description)[:240], ASSET_VERSION="mould-v55")
     if route.startswith("/product/"):
         base = base.replace('</head>', '<link rel="stylesheet" href="/assets/mould-category.css?v=mould-detail-8"></head>', 1)
     seo = ('<link rel="canonical" href="' + esc(canonical) + '">' + alternates +
@@ -1145,7 +1179,7 @@ def rail(locale: str) -> str:
 def shell(locale: str, title: str, description: str, route: str, body: str) -> str:
     return render_template("shell", HEAD=head(locale, title, description, route), HEADER=header(locale, route), SIDEBAR=rail(locale), BODY=body, FOOTER=footer(locale))
 
-def intro(locale: str, title: str, subtitle: str, route: str) -> str:
+def intro(locale: str, title: str, subtitle: str, route: str, include_heading: bool = True) -> str:
     banner_map = {
         "/about/": "/upload/Banner/pheader-About.jpg",
         "/products/": "/upload/Banner/Plastic-flip-top-mold.jpg",
@@ -1185,7 +1219,11 @@ def intro(locale: str, title: str, subtitle: str, route: str) -> str:
         subtitle = structured_subtitle
     if route == "/contact/":
         crumb = '<nav class="reference-breadcrumb reference-breadcrumb--overlay" aria-label="Breadcrumb"><div class="shell"><a href="' + local_link(locale, "/") + '">' + esc(text(locale, "home")) + '</a><span>›</span><span>' + esc(title) + '</span></div></nav>'
+        if not include_heading:
+            return '<section class="reference-banner' + banner_mod + '"><img src="' + esc(banner_src) + '" alt="LEYA MOULD reference banner" loading="eager" decoding="async">' + crumb + '</section>'
         return '<section class="reference-banner' + banner_mod + '"><img src="' + esc(banner_src) + '" alt="LEYA MOULD reference banner" loading="eager" decoding="async">' + crumb + '</section><header class="reference-page-header"><span class="eyebrow">' + page_eyebrow + '</span><h1>' + page_title + '</h1><p>' + esc(subtitle) + '</p></header>'
+    if not include_heading:
+        return '<section class="reference-banner' + banner_mod + '"><img src="' + esc(banner_src) + '" alt="LEYA MOULD reference banner" loading="eager" decoding="async"></section><nav class="reference-breadcrumb" aria-label="Breadcrumb"><div class="shell"><a href="' + local_link(locale, "/") + '">' + esc(text(locale, "home")) + '</a><span>›</span><span>' + esc(title) + '</span></div></nav>'
     return '<section class="reference-banner' + banner_mod + '"><img src="' + esc(banner_src) + '" alt="LEYA MOULD reference banner" loading="eager" decoding="async"></section><nav class="reference-breadcrumb" aria-label="Breadcrumb"><div class="shell"><a href="' + local_link(locale, "/") + '">' + esc(text(locale, "home")) + '</a><span>›</span><span>' + esc(title) + '</span></div></nav><header class="reference-page-header' + page_header_mod + '"><span class="eyebrow">' + page_eyebrow + '</span><h1>' + page_title + '</h1><p>' + esc(subtitle) + '</p></header>'
 def section_heading(locale: str, eyebrow: str, title: str, description: str = "") -> str:
     return '<div class="section__head"><div><span class="eyebrow">' + esc(eyebrow) + '</span><h2 class="section__title">' + esc(title) + '</h2>' + (('<p class="copy-muted">' + esc(description) + '</p>') if description else '') + '</div></div>'
@@ -1365,7 +1403,9 @@ def home(locale: str) -> str:
     if testimonial_rows:
         testimonials = '<section class="section testimonial-section"><div class="shell">' + section_heading(locale, testimonial_copy["eyebrow"], testimonial_copy["title"], testimonial_copy["body"]) + '<div class="testimonial-carousel" data-testimonial-carousel aria-label="Customer testimonials"><div class="testimonial-track">' + ''.join(testimonial_slides) + '</div><div class="testimonial-dots">' + testimonial_dots + '</div></div></div></section>' + testimonial_script
     else:
-        testimonials = '<section class="section testimonial-section testimonial-section--empty"><div class="shell">' + section_heading(locale, testimonial_copy["eyebrow"], testimonial_copy["title"], testimonial_copy["body"]) + '</div></section>'
+        # Do not publish an empty testimonial promise. The module returns only
+        # after a review is explicitly published in D1 with source text.
+        testimonials = ""
     ref_copy = structured_section(locale, "/", "references", "Built for repeatable production decisions.", "Mould structure, steel selection, inspection evidence and trial feedback stay connected through the project.", "ENGINEERING REFERENCE")
     ref_fallback = [{"label": "01", "title": "Precision manufacturing", "body": "Machining, EDM, fitting and assembly follow the approved tooling brief."}, {"label": "02", "title": "Material & modular design", "body": "Material traceability and modular inserts keep future changes practical."}, {"label": "03", "title": "Trial & inspection", "body": "Sample results, dimensional checks and agreed revisions guide handover."}]
     ref_items = structured_section_items(locale, "/", "references", ref_fallback)
@@ -1788,16 +1828,29 @@ def faq_page(locale: str) -> str:
         rows = []
         for question, answer in pairs:
             item_index += 1
-            answer_id = "faq-answer-" + str(item_index)
-            rows.append('<div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="' + answer_id + '">' + esc(question) + '<span class="icon" aria-hidden="true">+</span></button><div class="faq-answer" id="' + answer_id + '"><p>' + esc(answer) + '</p></div></div>')
+            # Native details keep every answer visible to crawlers and
+            # keyboard users without depending on a client-side click script.
+            rows.append('<details class="faq-item"><summary class="faq-question">' + esc(question) + '<span class="icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>' + esc(answer) + '</p></div></details>')
         groups_html.append('<section class="faq-group"><h2 class="faq-group-title">' + esc(group_title) + '</h2><div class="faq-list">' + ''.join(rows) + '</div></section>')
     phone_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 0 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 0-.24 1.02z"></path></svg>'
     mail_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"></path></svg>'
     chat_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.2a8.4 8.4 0 0 1-12.4 7.4L4 20l1.4-4A8.4 8.4 0 1 1 20.5 11.2Z"></path></svg>'
     contact_cards = ''.join('<a class="contact-card" href="' + href + '"><span class="icon-circle' + (' whatsapp' if index == 2 else (' wechat' if index == 3 else '')) + '">' + icon + '</span><div class="info"><span class="label">' + esc(label) + '</span><span class="value">' + esc(value) + '</span></div></a>' for index, (label, value, href, icon) in enumerate(((labels[0], values[0], "tel:+8613606727715", phone_svg), (labels[1], values[1], "mailto:" + EMAIL, mail_svg), (labels[2], values[2], WA_URL, chat_svg), (labels[3], values[3], localized_href(locale, "/contact/"), chat_svg))))
     contact_html = shared_cta(locale, "faq", title_override=contact_title, text_override=contact_text)
-    script = '<script>(()=>{const root=document.querySelector("[data-faq-page]");if(!root)return;const items=[...root.querySelectorAll(".faq-item")];items.forEach(item=>{const button=item.querySelector(".faq-question");button.addEventListener("click",()=>{const active=item.classList.contains("active");items.forEach(other=>{other.classList.remove("active");const b=other.querySelector(".faq-question");if(b)b.setAttribute("aria-expanded","false")});if(!active){item.classList.add("active");button.setAttribute("aria-expanded","true")}})});})();</script>'
-    return '<div class="faq-route">' + prefix + '<div class="faq-page" data-faq-page>' + header_html + ''.join(groups_html) + contact_html + '</div>' + script + '</div>'
+    faq_schema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": ORIGIN + localized_href(locale, "/faq/") + "#faq",
+        "url": ORIGIN + localized_href(locale, "/faq/"),
+        "inLanguage": locale,
+        "mainEntity": [
+            {"@type": "Question", "name": question,
+             "acceptedAnswer": {"@type": "Answer", "text": answer}}
+            for _group_title, pairs in groups for question, answer in pairs
+        ],
+    }
+    schema_html = '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + '</script>'
+    return '<div class="faq-route">' + prefix + '<div class="faq-page" data-faq-page>' + header_html + ''.join(groups_html) + contact_html + '</div>' + schema_html + '</div>'
 
 def samples_page(locale: str) -> str:
     cap = "https://www.cap-molds.com"
@@ -1935,24 +1988,8 @@ def effective_news_items(category: str = "news") -> list[dict]:
         date = str(row.get("date") or row.get("published_at") or row.get("updated_at") or "")[:10].replace("-", "/")
         image_src = str(row.get("image") or "/assets/mould-news-placeholder.svg")
         d1_editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else None
-        reviewed_editorial = EDITORIAL_BY_SLUG.get(slug) if isinstance(EDITORIAL_BY_SLUG.get(slug), dict) else {}
-        editorial = d1_editorial or reviewed_editorial
-        # Older reviewed editorial rows already carry the compressed local
-        # cover path. Prefer that cover when a legacy page-image placeholder
-        # is still present; newly published R2 blog covers remain untouched.
-        editorial_cover = str((d1_editorial or {}).get("cover") or reviewed_editorial.get("cover") or "").strip()
-        if editorial_cover and (slug in EDITORIAL_BY_SLUG or image_src.startswith("/media/page/") or image_src.endswith("mould-news-placeholder.svg")):
-            image_src = editorial_cover
-        d1_category = str((d1_editorial or {}).get("category") or row.get("category") or "").strip().lower()
-        # Preserve the reviewed machine/news classification for legacy rows
-        # whose D1 content omitted the category field.
-        if not d1_category and reviewed_editorial:
-            d1_category = str(reviewed_editorial.get("category") or "news").strip().lower()
-        if not d1_category:
-            d1_category = "news"
-        reviewed_category = str(reviewed_editorial.get("category") or "").strip().lower()
-        if reviewed_category in {"machine", "machines", "cap-machine", "bottle-cap-machine"} and d1_category == "news":
-            d1_category = reviewed_category
+        editorial = d1_editorial or EDITORIAL_BY_SLUG.get(slug)
+        d1_category = str((editorial or {}).get("category") or row.get("category") or "news")
         if d1_category != category:
             continue
         if not editorial:
@@ -1967,24 +2004,6 @@ def effective_news_items(category: str = "news") -> list[dict]:
             "alt": str(row.get("alt") or title), "altEs": str(row.get("altEs") or row.get("alt_es") or title),
             "editorial": editorial,
         })
-    if STRICT_D1:
-        # A published D1 row may omit its legacy rich editorial payload. Keep
-        # that row visible by merging the reviewed registry fields only when
-        # the same slug is present in the D1 snapshot; new D1-only posts stay
-        # fully data-driven through the mapping above.
-        snapshot_slugs = {str(row.get("slug") or "") for row in rows if isinstance(row, dict)}
-        mapped_slugs = {str(row.get("slug") or "") for row in mapped}
-        reviewed_items = MACHINE_NEWS_ITEMS if category == "machine" else NEWS_ITEMS
-        for base in reviewed_items:
-            base_slug = str(base.get("slug") or "")
-            if (base_slug in snapshot_slugs or category == "machine") and base_slug not in mapped_slugs:
-                base_copy = dict(base)
-                reviewed_base = EDITORIAL_BY_SLUG.get(base_slug) if isinstance(EDITORIAL_BY_SLUG.get(base_slug), dict) else {}
-                if reviewed_base.get("cover"):
-                    base_copy["image"] = str(reviewed_base.get("cover"))
-                    base_copy["editorial"] = reviewed_base
-                mapped.append(base_copy)
-                mapped_slugs.add(base_slug)
     if reviewed:
         # Keep the full 24-article registry in the archive. A partial D1
         # snapshot may contain owner-edited rows for only some slugs; those
@@ -2003,76 +2022,6 @@ def effective_news_items(category: str = "news") -> list[dict]:
         merged.sort(key=lambda row: (str(row.get("date") or ""), str(row.get("slug") or "")), reverse=True)
         return merged
     return mapped or (NEWS_ITEMS if category == "news" else MACHINE_NEWS_ITEMS)
-
-def ensure_d1_news_items(items: list[dict], category: str) -> list[dict]:
-    """Keep every published D1 mould article visible in its category listing."""
-    result = list(items or [])
-    present = {str(row.get("slug") or "") for row in result if isinstance(row, dict)}
-    for row in STATE.get("blogPosts", []) if isinstance(STATE.get("blogPosts"), list) else []:
-        if not isinstance(row, dict):
-            continue
-        slug = str(row.get("slug") or "").strip()
-        editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else {}
-        reviewed_editorial = EDITORIAL_BY_SLUG.get(slug) if isinstance(EDITORIAL_BY_SLUG.get(slug), dict) else {}
-        row_category = str(editorial.get("category") or row.get("category") or reviewed_editorial.get("category") or "news").strip().lower()
-        reviewed_category = str(reviewed_editorial.get("category") or "").strip().lower()
-        if reviewed_category in {"machine", "machines", "cap-machine", "bottle-cap-machine"} and row_category == "news":
-            row_category = reviewed_category
-        title = str(row.get("title") or "").strip()
-        summary = str(row.get("summary") or row.get("description") or "").strip()
-        eligible = (row_category == category) if category != "news" else (row_category not in {"machine", "machines", "cap-machine", "bottle-cap-machine"})
-        if not slug or slug in present or not eligible or not title or not summary:
-            continue
-        result.append({
-            "slug": slug,
-            "title": title,
-            "titleEs": str(row.get("titleEs") or row.get("title_es") or "").strip(),
-            "date": str(row.get("date") or row.get("published_at") or row.get("updated_at") or "")[:10].replace("-", "/"),
-            "image": str(row.get("image") or row.get("cover") or "/assets/mould-news-placeholder.svg"),
-            "summary": summary,
-            "summaryEs": str(row.get("summaryEs") or row.get("summary_es") or "").strip(),
-            "alt": str(row.get("alt") or title),
-            "altEs": str(row.get("altEs") or row.get("alt_es") or title),
-            "editorial": editorial,
-        })
-        present.add(slug)
-    # Route registry is authoritative for newly approved D1 detail pages. If a
-    # legacy category value is missing, use its registered route to keep the
-    # article visible in the corresponding listing.
-    prefix = "/news/" if category == "news" else "/Bottle-Cap-Machine/"
-    for page in STATE.get("pages", []) if isinstance(STATE.get("pages"), list) else []:
-        route = str(page.get("route") or "") if isinstance(page, dict) else ""
-        if not (route.startswith(prefix) and route.endswith(".html")):
-            continue
-        # The two aggregate archives are pages, not article slugs. Do not
-        # promote their routes into a duplicate detail card that can overwrite
-        # the archive output during the same build.
-        if route in {"/news/Bottle-cap-molds.html", "/Bottle-Cap-Machine/Bottle-Cap-Machine.html"}:
-            continue
-        slug = route[len(prefix):-5]
-        if not slug or slug in present:
-            continue
-        row = next((candidate for candidate in STATE.get("blogPosts", []) if isinstance(candidate, dict) and str(candidate.get("slug") or "") == slug), {}) or {}
-        editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else {}
-        title = str(row.get("title") or page.get("label") or slug.replace("-", " ").title()).strip()
-        summary = str(row.get("summary") or row.get("description") or page.get("meta_description") or "").strip()
-        if not summary:
-            continue
-        result.append({
-            "slug": slug,
-            "title": title,
-            "titleEs": str(row.get("titleEs") or row.get("title_es") or "").strip(),
-            "date": str(row.get("date") or row.get("published_at") or row.get("updated_at") or "")[:10].replace("-", "/"),
-            "image": str(row.get("image") or row.get("cover") or "/assets/mould-news-placeholder.svg"),
-            "summary": summary,
-            "summaryEs": str(row.get("summaryEs") or row.get("summary_es") or "").strip(),
-            "alt": str(row.get("alt") or title),
-            "altEs": str(row.get("altEs") or row.get("alt_es") or title),
-            "editorial": editorial,
-        })
-        present.add(slug)
-    result.sort(key=lambda row: (str(row.get("date") or ""), str(row.get("slug") or "")), reverse=True)
-    return result
 
 def news_card(locale: str, item: dict, detail_prefix: str, category_label: str) -> str:
     detail_route = detail_prefix + item["slug"] + ".html"
@@ -2099,20 +2048,6 @@ def _editorial_route(slug: str) -> str:
             row = candidate.get("editorial") if isinstance(candidate.get("editorial"), dict) else candidate
             break
     return "/news/" if row.get("category") == "news" else "/Bottle-Cap-Machine/"
-
-def canonicalize_editorial_links(value: str) -> str:
-    """Map legacy /blog/ article links in reviewed D1 HTML to LEYA routes."""
-    text = str(value or "")
-    def replace_detail(match):
-        locale_prefix = match.group(1) or ""
-        slug = match.group(2)
-        if slug in EDITORIAL_BY_SLUG:
-            target = _editorial_route(slug) + slug + ".html"
-            return "/" + locale_prefix + target.strip("/")
-        return "/" + locale_prefix + "news/"
-    text = re.sub(r"/(es/)?blog/([a-z0-9-]+)/", replace_detail, text)
-    text = text.replace('href="/blog/"', 'href="/news/"').replace('href="/es/blog/"', 'href="/es/news/"')
-    return text
 
 def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     """Render the seven-part GEO article without changing the shared shell."""
@@ -2204,7 +2139,9 @@ def news_detail_page(locale: str, route: str, item: dict, category_route: str, c
         '<h1>' + esc(title) + '</h1><p class="news-detail-summary">' + esc(summary) + '</p>' + editorial_body +
         '<p><a class="text-link" href="' + localized_href(locale, category_route) + '">← ' + esc(back) + '</a></p>'
         '</article></div></section>')
-    return intro(locale, title, summary, route) + body
+    # The article body owns the single semantic H1; the shared banner remains
+    # visual/breadcrumb-only so article pages do not publish duplicate H1s.
+    return intro(locale, title, summary, route, include_heading=False) + body
 
 def simple_page(locale: str, route: str, title: str, description: str, body: str) -> str:
     return intro(locale, title, description, route) + '<section class="section"><div class="shell"><div class="article">' + body + '</div></div></section>'
@@ -2226,6 +2163,7 @@ def add_alias_page(locale: str, alias_route: str, canonical_route: str, title: s
 
 def generate() -> dict:
     routes: dict[str, str] = {}
+    route_lastmod: dict[str, str] = {}
     redirects: list[str] = []
     legacy_aliases = (
         ("/about/about_us.html", "/about/"),
@@ -2241,13 +2179,23 @@ def generate() -> dict:
         code = locale["code"]
         for source_route, target_route in legacy_aliases:
             redirects.append(route_for(code, source_route) + " " + route_for(code, target_route) + " 301")
-    news_items = ensure_d1_news_items(effective_news_items("news"), "news")
-    # Keep the reviewed machine archive visible while its D1 rows are being
-    # normalised; D1 entries with the same slug override these cards below.
-    machine_seed = list(effective_news_items("machine"))
-    machine_seed_slugs = {str(item.get("slug") or "") for item in machine_seed}
-    machine_seed.extend(item for item in MACHINE_NEWS_ITEMS if str(item.get("slug") or "") not in machine_seed_slugs)
-    machine_news_items = ensure_d1_news_items(machine_seed, "machine")
+    news_items = effective_news_items("news")
+    machine_news_items = effective_news_items("machine")
+    def normalized_lastmod(value: object) -> str:
+        match = re.search(r"(20\d{2})[-/](\d{2})[-/](\d{2})", str(value or ""))
+        return "-".join(match.groups()) if match else "2026-11-30"
+
+    def lastmod_for(route: str, page_override: dict) -> str:
+        detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
+        if detail:
+            editorial = EDITORIAL_BY_SLUG.get(detail.group(1))
+            if editorial:
+                return normalized_lastmod(editorial.get("lastReviewed") or editorial.get("date"))
+        item = _product_item_for_route(route)
+        if item:
+            return normalized_lastmod(item.get("updatedAt") or item.get("lastReviewed") or item.get("date"))
+        return normalized_lastmod(page_override.get("updatedAt") or page_override.get("updated_at") or STATE.get("publishRevision", {}).get("updatedAt") if isinstance(STATE.get("publishRevision"), dict) else "2026-11-30")
+
     def add(locale: str, route: str, title: str, description: str, body: str) -> None:
         localized = route_for(locale, route)
         if localized == "/":
@@ -2311,37 +2259,12 @@ def generate() -> dict:
             )
             if any(marker.lower() in plain.lower() for marker in english_markers):
                 localized_body = ""
-        # Aggregate editorial routes are generated from the current published D1
-        # article list on every build. Do not let an older pageBodies CMS snapshot
-        # replace the listing DOM: that stale snapshot caused the generic
-        # news-detail-image cover to appear above the banner and hid newly
-        # published cards. Detail routes still honor their reviewed D1 body.
-        listing_routes = {
-            "/news/",
-            "/news/Bottle-cap-molds.html",
-            "/Bottle-Cap-Machine/Bottle-Cap-Machine.html",
-        }
-        if route in listing_routes:
-            final_body = canonicalize_editorial_links(str(body))
-        else:
-            final_body = canonicalize_editorial_links(str(localized_body or source_body or body))
-        if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and route not in listing_routes and 'class="news-detail-image"' not in final_body:
-            cover_match = re.search(r'<img\b[^>]*class="[^"]*\bnews-detail-image\b[^"]*"[^>]*>', str(body), flags=re.I | re.S)
-            if cover_match:
-                final_body = cover_match.group(0) + final_body
-        if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and "application/ld+json" not in final_body:
-            faq_pairs = re.findall(r"<details\b[^>]*>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>", final_body, flags=re.I | re.S)
-            faq_entities = [{
-                "@type": "Question",
-                "name": html.unescape(re.sub(r"<[^>]+>", "", question)).strip(),
-                "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", answer)).strip()},
-            } for question, answer in faq_pairs]
-            fallback_schema = {"@context": "https://schema.org", "@graph": [
-                {"@type": "Article", "headline": final_title, "description": final_description,
-                 "inLanguage": locale, "mainEntityOfPage": ORIGIN + localized_href(locale, route)},
-                {"@type": "FAQPage", "mainEntity": faq_entities},
-            ]}
-            final_body += '<script type="application/ld+json">' + json.dumps(fallback_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+        final_body = str(localized_body or source_body or body)
+        if route == "/":
+            # A previous homepage snapshot contained an empty testimonial
+            # promise. Remove that whole module at the shared render boundary
+            # until D1 contains explicitly published, source-backed reviews.
+            final_body = re.sub(r'<section class="section testimonial-section testimonial-section--empty">.*?</section>', "", final_body, flags=re.S)
         if locale == "es":
             # Apply one last visible-text pass to the selected body as well.
             # This covers legacy D1 fragments and source-rendered sections that
@@ -2361,6 +2284,7 @@ def generate() -> dict:
             rendered = re.sub(r"(?i)(?<![A-Za-z])specification(?![A-Za-z])", "especificación", rendered)
         write(file_path, rendered)
         routes[localized] = title
+        route_lastmod[localized] = lastmod_for(route, page_override)
     for locale in LOCALES:
         code = locale["code"]
         add(code, "/", text(code, "hero_title"), text(code, "hero_text"), home(code))
@@ -2414,7 +2338,7 @@ def generate() -> dict:
         # indexing is approved, only routes enabled in the page registry (or
         # generated routes without an explicit registry row) are listed.
         if INDEXING_APPROVED and sitemap_enabled(canonical_route_from_localized(route)):
-            sitemap.append("  <url><loc>" + esc(ORIGIN + route) + "</loc></url>")
+            sitemap.append("  <url><loc>" + esc(ORIGIN + route) + "</loc><lastmod>" + route_lastmod.get(route, "2026-11-30") + "</lastmod></url>")
     sitemap.append("</urlset>")
     write("sitemap.xml", "\n".join(sitemap) + "\n")
     manifest = {"schemaVersion": 1, "locales": [{**row, "enabled": True, "publishReady": True} for row in LOCALES], "routes": sorted(routes)}
@@ -2425,6 +2349,7 @@ def generate() -> dict:
 if __name__ == "__main__":
     result = generate()
     print("LEYA_MOULD_SOURCE_BUILD_OK", "HTML_FILES", len(result["routes"]), "LOCALES", ",".join(x["code"] for x in result["locales"]))
+
 
 
 
