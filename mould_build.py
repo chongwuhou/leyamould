@@ -697,6 +697,20 @@ def catalog_text(locale: str, item: dict, key: str) -> str:
 def image(path: str, alt: str, loading: str = "lazy") -> str:
     return '<img src="' + esc(path) + '" alt="' + esc(alt) + '" loading="' + loading + '" decoding="async">'
 
+
+def seo_page_title(value: str) -> str:
+    """Return one clean brand-suffixed title for every canonical page.
+
+    Older D1 SEO rows may already contain the shared brand suffix.  Removing
+    only repeated trailing suffixes keeps the editor's actual title intact
+    while preventing ``LEYA MOULD | LEYA MOULD`` from reaching SERPs and
+    structured data.
+    """
+    title = str(value or "").strip()
+    suffix = re.escape(BRAND_DISPLAY)
+    title = re.sub(r"(?:\s*\|\s*" + suffix + r")+\s*$", "", title, flags=re.I)
+    return (title + " | " + BRAND_DISPLAY).strip(" |")
+
 def render_template(name: str, **values: str) -> str:
     content = (ROOT / "templates/site" / (name + ".html")).read_text(encoding="utf-8").rstrip("\n")
     for key, value in values.items():
@@ -2169,7 +2183,7 @@ def generate() -> dict:
             # were assembled after the earlier override check, without
             # translating URLs, attributes or embedded script payloads.
             final_body = spanish_html_text(final_body)
-        rendered = shell(locale, final_title + " | " + BRAND_DISPLAY if route != "/" else final_title + " | " + BRAND_DISPLAY, final_description, route, final_body)
+        rendered = shell(locale, seo_page_title(final_title), final_description, route, final_body)
         if locale == "es":
             # Final shell boundary: shared header/footer, title text and any
             # owner-authored fragment must use the same Spanish visible-text
