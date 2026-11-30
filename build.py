@@ -27,7 +27,7 @@ def features():
 
 
 def contact():
-    labels = {"FORM_ARIA": "Mould project enquiry form", "FORM_NAME": "Full Name", "FORM_PHONE": "Phone / WhatsApp", "FORM_COMPANY": "Company Name", "FORM_EMAIL": "Work Email", "FORM_CATEGORY": "Mould Category", "FORM_CATEGORY_PLACEHOLDER": "e.g. PET preform, bottle cap", "FORM_REQUIREMENTS": "Your Requirements", "FORM_PRIVACY_NOTE": "Your information is secure.", "FORM_PRIVACY": "privacy policy", "FORM_SUBMIT": "Send Project Enquiry →"}
+    labels = {"FORM_ARIA": "Mould project enquiry form", "FORM_NAME": "Full Name", "FORM_PHONE": "Phone / WhatsApp", "FORM_COMPANY": "Company Name", "FORM_COMPANY_PLACEHOLDER": "Your company", "FORM_EMAIL": "Work Email", "FORM_CATEGORY": "Mould Category", "FORM_CATEGORY_PLACEHOLDER": "e.g. PET preform, bottle cap", "FORM_MINERAL_WATER": "Mineral water cap mould", "FORM_BEVERAGE": "Beverage / bottle cap mould", "FORM_EDIBLE_OIL": "Edible oil cap mould", "FORM_MEDICAL": "Medical cap mould", "FORM_COSMETIC": "Cosmetic cap mould", "FORM_FLIP_TOP": "Flip-top cap mould", "FORM_TAMPER": "Tamper-evident cap mould", "FORM_CUSTOM": "Custom mould project", "FORM_OTHER": "Other / to confirm", "FORM_REQUIREMENTS": "Your Requirements", "FORM_REQUIREMENTS_PLACEHOLDER": "Tell us about the part, material, cavities, machine and target output.", "FORM_PRIVACY_NOTE": "Your information is secure.", "FORM_PRIVACY": "privacy policy", "FORM_SUBMIT": "Send Project Enquiry →"}
     return '<section class="section"><div class="shell"><div class="contact-layout"><div><h2 class="section__title">Tell us about your mould project.</h2><p class="copy-muted">Share a drawing, sample or PDF and the target material.</p></div>' + render_template("contact-form", **labels) + '</div></div></section>'
 
 
