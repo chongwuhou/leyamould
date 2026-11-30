@@ -1,6 +1,7 @@
 {
   "mode": "leya-mould",
   "promoteDrafts": true,
+  "runMarker": "real-photo-covers-v2",
   "posts": [
     {
       "slug": "cap-mould-quotation-brief-checklist",
@@ -1574,5 +1575,4 @@
     }
   ]
 }
-
 
