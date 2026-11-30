@@ -1941,7 +1941,7 @@ def effective_news_items(category: str = "news") -> list[dict]:
         # cover path. Prefer that cover when a legacy page-image placeholder
         # is still present; newly published R2 blog covers remain untouched.
         editorial_cover = str((d1_editorial or {}).get("cover") or reviewed_editorial.get("cover") or "").strip()
-        if editorial_cover and (image_src.startswith("/media/page/") or image_src.endswith("mould-news-placeholder.svg") or not d1_editorial):
+        if editorial_cover and (slug in EDITORIAL_BY_SLUG or image_src.startswith("/media/page/") or image_src.endswith("mould-news-placeholder.svg")):
             image_src = editorial_cover
         d1_category = str((editorial or {}).get("category") or row.get("category") or "news")
         if d1_category != category:
