@@ -1,6 +1,7 @@
 name: Leyamould mould-site source build
 # D1 mould batch rebuild trigger 2026-11-30
-# The source workflow is the only deployment path. Production content is read
+# The source workflow is the only deployment path.
+# Reviewed mould-cover deployment refresh 2026-11-30 Production content is read
 # from an authenticated D1 snapshot; this workflow never seeds or mutates D1.
 
 on:
