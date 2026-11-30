@@ -132,6 +132,11 @@ home = (DIST / "index.html").read_text(encoding="utf-8")
 assert home.count("/product/") >= len(product_routes)
 assert home.count('class="cap-series-card"') == min(12, len(product_routes))
 assert home.count('class="process-step"') == 5
+# Aggregate catalogue metadata must preserve reviewed Spanish accents.
+es_products = (DIST / "es" / "products" / "index.html").read_text(encoding="utf-8")
+es_catalog = (DIST / "es" / "Plastic-cap-mold.html").read_text(encoding="utf-8")
+assert '<title>Categor\u00edas de moldes de pl\u00e1stico | LEYA MOULD</title>' in es_products
+assert '<title>Fabricante de moldes para tapas de pl\u00e1stico | LEYA MOULD</title>' in es_catalog
 for route in product_routes:
     assert route in home
 assert "/collections/" not in home
