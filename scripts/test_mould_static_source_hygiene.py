@@ -7,7 +7,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 files = subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROOT, text=True).splitlines()
-retired = ("applications/", "collections/", "features/", "blog/", "products/", "shipping-logistics/", "why-us/")
+# `/products/` is the live LEYA mould-family catalogue route.  The retired
+# water-cup routes are still blocked below, but the catalogue itself must stay
+# tracked because it is a production entry point.
+retired = ("applications/", "collections/", "features/", "blog/", "shipping-logistics/", "why-us/")
 issues = []
 for name in files:
     path = Path(name)
