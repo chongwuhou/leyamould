@@ -2203,6 +2203,10 @@ def generate() -> dict:
             if any(marker.lower() in plain.lower() for marker in english_markers):
                 localized_body = ""
         final_body = canonicalize_editorial_links(str(localized_body or source_body or body))
+        if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and 'class="news-detail-image"' not in final_body:
+            cover_match = re.search(r'<img\\b[^>]*class="[^"]*\\bnews-detail-image\\b[^"]*"[^>]*>', str(body), flags=re.I | re.S)
+            if cover_match:
+                final_body = cover_match.group(0) + final_body
         if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and "application/ld+json" not in final_body:
             faq_pairs = re.findall(r"<details\b[^>]*>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>", final_body, flags=re.I | re.S)
             faq_entities = [{
