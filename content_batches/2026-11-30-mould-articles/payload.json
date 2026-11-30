@@ -1,5 +1,6 @@
 {
   "mode": "leya-mould",
+  "promoteDrafts": true,
   "posts": [
     {
       "slug": "cap-mould-quotation-brief-checklist",
