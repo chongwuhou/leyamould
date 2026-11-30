@@ -2347,6 +2347,8 @@ def generate() -> dict:
             # translating URLs, attributes or embedded script payloads.
             final_body = spanish_html_text(final_body)
         rendered = shell(locale, seo_page_title(final_title), final_description, route, final_body)
+        if route == "/Bottle-Cap-Machine/Bottle-Cap-Machine.html" and locale == "en":
+            print("LEYA_DEBUG_MACHINE_RENDERED", "has_cover=", "/assets/news/cooling-water-quality-cap-mold-performance.webp" in rendered, "file=", file_path, "len=", len(rendered), flush=True)
         if locale == "es":
             # Final shell boundary: shared header/footer, title text and any
             # owner-authored fragment must use the same Spanish visible-text
