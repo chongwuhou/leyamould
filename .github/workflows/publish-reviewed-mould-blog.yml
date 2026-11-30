@@ -2,6 +2,10 @@ name: Publish reviewed LEYA mould Blog batch
 
 on:
   workflow_dispatch:
+  push:
+    branches: [codex/mould-articles-20261130]
+    paths:
+      - "content_batches/2026-11-30-mould-articles/**"
 
 permissions:
   contents: read
