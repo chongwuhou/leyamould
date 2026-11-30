@@ -11,6 +11,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 ORIGIN = "https://leyamould.com"
+CONFIG = json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf-8"))
+INDEXABLE = CONFIG["site"].get("indexingApproved") is True
 
 
 class Refs(HTMLParser):
@@ -50,7 +52,7 @@ def locale_prefix(locale: str) -> str:
 assert (DIST / "build-meta.json").is_file()
 meta = json.loads((DIST / "build-meta.json").read_text(encoding="utf-8"))
 assert meta["siteOrigin"] == ORIGIN
-assert meta["noindex"] is True
+assert meta["noindex"] is (not INDEXABLE)
 assert meta["templateSet"] == "templates/site"
 
 all_manifest_routes = [str(route) for route in manifest.get("routes", []) if isinstance(route, str)]
@@ -81,7 +83,8 @@ for locale in LOCALES:
         assert "<main id=\"main-content\">" in html and "</html>" in html
         assert "LEYA MOULD" in html and "amyhu@leyamould.com" in html and "8613606727715" in html
         assert "XUYI" not in html and "drinkware" not in html.lower()
-        assert '<meta name="robots" content="noindex,nofollow">' in html
+        expected_robots = "index,follow" if INDEXABLE else "noindex,nofollow"
+        assert '<meta name="robots" content="' + expected_robots + '">' in html
         assert '<link rel="canonical" href="' in html
         for lang in LOCALES:
             assert f'hreflang="{lang}"' in html
