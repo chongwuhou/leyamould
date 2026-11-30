@@ -2321,6 +2321,8 @@ def generate() -> dict:
             final_body = canonicalize_editorial_links(str(body))
         else:
             final_body = canonicalize_editorial_links(str(localized_body or source_body or body))
+        if route == "/Bottle-Cap-Machine/Bottle-Cap-Machine.html" and locale == "en":
+            print("LEYA_DEBUG_MACHINE_BODY", "listing=", route in listing_routes, "has_cover=", "/assets/news/cooling-water-quality-cap-mold-performance.webp" in final_body, "body_len=", len(final_body), "override_len=", len(str(localized_body or source_body or "")), flush=True)
         if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and route not in listing_routes and 'class="news-detail-image"' not in final_body:
             cover_match = re.search(r'<img\b[^>]*class="[^"]*\bnews-detail-image\b[^"]*"[^>]*>', str(body), flags=re.I | re.S)
             if cover_match:
