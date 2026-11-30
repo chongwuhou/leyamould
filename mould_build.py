@@ -1977,7 +1977,7 @@ def effective_news_items(category: str = "news") -> list[dict]:
         reviewed_items = MACHINE_NEWS_ITEMS if category == "machine" else NEWS_ITEMS
         for base in reviewed_items:
             base_slug = str(base.get("slug") or "")
-            if base_slug in snapshot_slugs and base_slug not in mapped_slugs:
+            if (base_slug in snapshot_slugs or category == "machine") and base_slug not in mapped_slugs:
                 mapped.append(dict(base))
                 mapped_slugs.add(base_slug)
     if reviewed:
