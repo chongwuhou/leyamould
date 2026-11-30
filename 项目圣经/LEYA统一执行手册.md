@@ -1,6 +1,6 @@
 # LEYA MOULD 统一执行手册（人工 + 任意 AI）
 
-版本：2026-11-24
+版本：2026-11-30（发布链定稿）
 适用仓库：`chongwuhou/leyamould`
 生产站点：`https://leyamould.com`
 统一时区：Asia/Shanghai
@@ -39,6 +39,21 @@
 8. CI/Pages 完成后回读 `build-meta.json`、`r2-usage-index.json`、代表列表/详情页、canonical、hreflang、OG、sitemap 和媒体 HTTP 状态。
 
 没有 D1/R2、CI、revision 和线上 URL 的完整证据，只能报告“草稿/待构建/待验证”，不能报告“已发布”。
+
+### 3.1 唯一生产发布链（后续严格执行）
+
+LEYA MOULD 后续所有内容发布统一使用这一条链路，不能临时换成浏览器上传、直接改静态文件、一次性 seed/bootstrap 或另写一套发布脚本：
+
+1. **读取现状**：读取最新 D1 snapshot、R2 引用、`language_config`、当前发布状态和 `publish_revision`；先确认 slug、路由和人工编辑没有冲突。
+2. **准备批次**：按内容模块建立可审计 payload。News/Blog 文章必须分别维护英文和每个 `publishReady` 语言；每篇文章至少包含 7 个实质章节、10 项买家清单、4 个可回答 FAQ、3 个相关产品/型号链接、3 个相关已发布阅读、来源/披露和“最终以图纸、试模及项目确认记录为准”的边界说明。
+3. **媒体先行**：图片或 PDF 先压缩、上传 LEYA R2，并用 HEAD 核对 HTTP、MIME、尺寸、大小和 SHA；R2 未确认成功，不写入 D1 引用。
+4. **正式写入**：通过已鉴权的正式后台/API 条件写入 D1。重复相同内容必须幂等；发现人工修改或字段冲突立即停止，不覆盖、不重复 POST。一次性入口、临时授权、直接 SQL 和构建脚本写业务数据一律禁止。
+5. **D1 回读**：确认文章/页面/翻译/SEO/路由数量、语言字段、媒体引用和 `publish_revision` 已更新；只有已发布记录才能进入构建快照。
+6. **正常构建**：GitHub Actions 从最新只读 snapshot 构建，执行完整门禁，再做第二次干净构建；生产缺少翻译、结构化数据、路由、媒体或真实来源时必须失败，不能用英文或静态源文件回退掩盖缺口。
+7. **部署与验收**：仅在 CI 全部通过后部署 Cloudflare Pages。逐语言核对列表和详情页的 slug 集合、顺序、标题/H1/Meta、canonical、hreflang、OG、Article/FAQPage/BreadcrumbList、封面 HTTP/MIME、来源模块和站内链接，并回读 `build-meta.json` 与 `r2-usage-index.json`。
+8. **交付记录**：记录正式真源、来源、媒体 SHA、D1/R2 回读、两次构建、CI/Pages revision、代表 URL、异常和回滚点；缺任何一层证据只能报告“待验证”。
+
+AI、脚本和自动化只能调用这条正式发布链，不能用浏览器操作代替 API，也不能把局部页面打开当作上线验收。
 
 ## 4. LEYA 内容模块门禁
 
