@@ -96,17 +96,6 @@ def main() -> None:
     path = Path(sys.argv[1]).resolve()
     payload = json.loads(path.read_text(encoding="utf-8"))
     validate_payload(payload)
-    # The mould batch may contain an older D1 draft created by a reviewed
-    # import. Promote the exact owner-approved post through the normal Blog
-    # editor endpoint first; the batch endpoint then writes the Spanish
-    # translations and index cards idempotently.
-    promoted = []
-    for item in payload["posts"]:
-        result = request_json("/api/admin/blog", token, {"action": "publish", "post": item["post"]})
-        if result.get("saved") is not True or result.get("status") != "published":
-            raise SystemExit("D1 mould article promotion was not confirmed: " + str(item.get("slug")))
-        promoted.append(str(item.get("slug")))
-    print("LEYA_MOULD_DRAFTS_PROMOTED", json.dumps(promoted, ensure_ascii=False))
     media_result = request_json("/api/admin/blog-media-batch", token, {"media": media_payload(path, payload)})
     if media_result.get("success") is not True:
         raise SystemExit("R2 upload was not confirmed")
