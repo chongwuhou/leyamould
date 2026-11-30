@@ -13,6 +13,11 @@ DIST = ROOT / "dist"
 ORIGIN = "https://leyamould.com"
 CONFIG = json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf-8"))
 INDEXABLE = CONFIG["site"].get("indexingApproved") is True
+CANONICAL_ALIASES = {
+    "/about/about_us.html", "/about/ABOUT_US.html", "/machine/Cap-Auxiliary-Machines.html",
+    "/contact/contact_us.html", "/cap-samples/Sample.html", "/news/news.html",
+    "/videolist/Cap-Mold-Video.html", "/about/FAQs.html",
+}
 
 
 class Refs(HTMLParser):
@@ -83,7 +88,11 @@ for locale in LOCALES:
         assert "<main id=\"main-content\">" in html and "</html>" in html
         assert "LEYA MOULD" in html and "amyhu@leyamould.com" in html and "8613606727715" in html
         assert "XUYI" not in html and "drinkware" not in html.lower()
-        expected_robots = "index,follow" if INDEXABLE else "noindex,nofollow"
+        expected_robots = (
+            "noindex,follow" if route in CANONICAL_ALIASES and INDEXABLE
+            else "index,follow" if INDEXABLE
+            else "noindex,nofollow"
+        )
         assert '<meta name="robots" content="' + expected_robots + '">' in html
         assert '<link rel="canonical" href="' in html
         for lang in LOCALES:
