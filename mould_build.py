@@ -526,14 +526,17 @@ def effective_robots(route: str) -> str:
 
 
 def sitemap_enabled(route: str) -> bool:
-    """Use the page registry when present; generated routes default to included."""
+    """Include every public canonical route once indexing is approved.
+
+    The D1 page registry was seeded while the site was pre-launch and many
+    rows still carry ``sitemap_enabled=0`` from that safety state. The launch
+    flag is the explicit owner decision to expose the full reviewed catalogue;
+    legacy aliases and the 404 document remain excluded.
+    """
     if not INDEXING_APPROVED:
         return False
-    if route in CANONICAL_ALIASES:
+    if route in CANONICAL_ALIASES or route == "/404.html":
         return False
-    row = PAGE_OVERRIDES.get(route)
-    if isinstance(row, dict) and row.get("sitemapEnabled") is not None:
-        return bool(row.get("sitemapEnabled"))
     return True
 
 

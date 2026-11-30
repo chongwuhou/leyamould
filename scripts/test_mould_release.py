@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -140,6 +141,19 @@ assert 'class="info-item"' in home
 assert 'class="social-link tiktok"' in home
 assert 'class="social-link youtube"' in home
 assert 'class="social-link facebook"' in home
+sitemap_root = ET.parse(DIST / "sitemap.xml").getroot()
+sitemap_ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+sitemap_urls = {node.text for node in sitemap_root.findall(sitemap_ns + "url/" + sitemap_ns + "loc")}
+expected_sitemap = set()
+if INDEXABLE:
+    for locale in LOCALES:
+        prefix = locale_prefix(locale)
+        for route in routes:
+            if route in CANONICAL_ALIASES:
+                continue
+            localized = route if not prefix else "/" + prefix + route
+            expected_sitemap.add(ORIGIN + localized)
+assert sitemap_urls == expected_sitemap, (len(sitemap_urls), len(expected_sitemap), sorted(expected_sitemap - sitemap_urls)[:5])
 for route in product_routes:
     path = DIST / route.strip("/")
     html = path.read_text(encoding="utf-8")
