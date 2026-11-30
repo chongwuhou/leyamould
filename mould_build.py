@@ -1970,6 +1970,36 @@ def effective_news_items(category: str = "news") -> list[dict]:
         return merged
     return mapped or (NEWS_ITEMS if category == "news" else MACHINE_NEWS_ITEMS)
 
+def ensure_d1_news_items(items: list[dict], category: str) -> list[dict]:
+    """Keep every published D1 mould article visible in its category listing."""
+    result = list(items or [])
+    present = {str(row.get("slug") or "") for row in result if isinstance(row, dict)}
+    for row in STATE.get("blogPosts", []) if isinstance(STATE.get("blogPosts"), list) else []:
+        if not isinstance(row, dict):
+            continue
+        slug = str(row.get("slug") or "").strip()
+        editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else {}
+        row_category = str(editorial.get("category") or row.get("category") or "news").strip().lower()
+        title = str(row.get("title") or "").strip()
+        summary = str(row.get("summary") or row.get("description") or "").strip()
+        if not slug or slug in present or row_category != category or not title or not summary:
+            continue
+        result.append({
+            "slug": slug,
+            "title": title,
+            "titleEs": str(row.get("titleEs") or row.get("title_es") or "").strip(),
+            "date": str(row.get("date") or row.get("published_at") or row.get("updated_at") or "")[:10].replace("-", "/"),
+            "image": str(row.get("image") or row.get("cover") or "/assets/mould-news-placeholder.svg"),
+            "summary": summary,
+            "summaryEs": str(row.get("summaryEs") or row.get("summary_es") or "").strip(),
+            "alt": str(row.get("alt") or title),
+            "altEs": str(row.get("altEs") or row.get("alt_es") or title),
+            "editorial": editorial,
+        })
+        present.add(slug)
+    result.sort(key=lambda row: (str(row.get("date") or ""), str(row.get("slug") or "")), reverse=True)
+    return result
+
 def news_card(locale: str, item: dict, detail_prefix: str, category_label: str) -> str:
     detail_route = detail_prefix + item["slug"] + ".html"
     read_more = "Read More" if locale == "en" else "Leer más"
@@ -2137,8 +2167,8 @@ def generate() -> dict:
         code = locale["code"]
         for source_route, target_route in legacy_aliases:
             redirects.append(route_for(code, source_route) + " " + route_for(code, target_route) + " 301")
-    news_items = effective_news_items("news")
-    machine_news_items = effective_news_items("machine")
+    news_items = ensure_d1_news_items(effective_news_items("news"), "news")
+    machine_news_items = ensure_d1_news_items(effective_news_items("machine"), "machine")
     def add(locale: str, route: str, title: str, description: str, body: str) -> None:
         localized = route_for(locale, route)
         if localized == "/":
