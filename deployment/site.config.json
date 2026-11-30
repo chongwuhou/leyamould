@@ -6,7 +6,7 @@
     "origin": "https://leyamould.com",
     "defaultLocale": "en",
     "publishedLocales": ["en", "es"],
-    "indexingApproved": false
+    "indexingApproved": true
   },
   "cloudflare": {
     "pagesProjectName": "leyamould",
