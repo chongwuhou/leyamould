@@ -96,7 +96,7 @@ def main() -> None:
     path = Path(sys.argv[1]).resolve()
     payload = json.loads(path.read_text(encoding="utf-8"))
     validate_payload(payload)
-    media_result = request_json("/api/admin/blog-media-batch", token, {"media": media_payload(path, payload)})
+    media_result = request_json("/api/admin/blog-media-batch", token, {"media": media_payload(path, payload), "replaceExisting": True})
     if media_result.get("success") is not True:
         raise SystemExit("R2 upload was not confirmed")
     print("LEYA_BLOG_MEDIA_UPLOADED", json.dumps(media_result, ensure_ascii=False, sort_keys=True))
