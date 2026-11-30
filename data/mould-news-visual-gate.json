@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "standard": "NATURAL_SCENE_MATCHED_PHOTO_REQUIRED",
+  "blocked": {
+    "case-study-cap-line-expansion-southeast-asia": {
+      "reason": "Illustrative graphic with embedded claims; verified natural project photograph pending owner review."
+    },
+    "cap-mold-demand-growth-global-markets": {
+      "reason": "Promotional graphic with embedded claims; verified natural project photograph pending owner review."
+    },
+    "cap-ejection-pin-placement": {
+      "reason": "Engineering illustration with embedded text; verified natural project photograph pending owner review."
+    },
+    "managing-cap-shrinkage": {
+      "reason": "Engineering illustration with embedded text; verified natural project photograph pending owner review."
+    }
+  }
+}
+

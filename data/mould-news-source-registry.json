@@ -1,0 +1,43 @@
+{
+  "default": [
+    {
+      "label": "EU Regulation (EU) No 10/2011 — plastic materials intended to contact food",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/10/oj"
+    },
+    {
+      "label": "U.S. eCFR 21 CFR 177.1520 — olefin polymers",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177/section-177.1520"
+    }
+  ],
+  "process": [
+    {
+      "label": "ISO standards catalogue — plastics injection moulding and moulded-part tolerances",
+      "url": "https://www.iso.org/standards.html"
+    },
+    {
+      "label": "ISO 9001 quality-management principles",
+      "url": "https://www.iso.org/iso-9001-quality-management.html"
+    }
+  ],
+  "quality": [
+    {
+      "label": "ISO 9001 quality-management principles",
+      "url": "https://www.iso.org/iso-9001-quality-management.html"
+    },
+    {
+      "label": "ISO standards catalogue — sampling and acceptance references",
+      "url": "https://www.iso.org/standards.html"
+    }
+  ],
+  "materials": [
+    {
+      "label": "EU Regulation (EU) No 10/2011 — plastic materials intended to contact food",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/10/oj"
+    },
+    {
+      "label": "U.S. eCFR 21 CFR 177.1520 — olefin polymers",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177/section-177.1520"
+    }
+  ]
+}
+

@@ -35,7 +35,6 @@
     "/Bottle-Cap-Machine/zero-defect-cap-sealing-surfaces.html",
     "/Plastic-cap-mold.html",
     "/about/",
-    "/blog/",
     "/capabilities/",
     "/capabilities/mould-design/",
     "/capabilities/precision-manufacturing/",
@@ -57,7 +56,6 @@
     "/es/Bottle-Cap-Machine/zero-defect-cap-sealing-surfaces.html",
     "/es/Plastic-cap-mold.html",
     "/es/about/",
-    "/es/blog/",
     "/es/capabilities/",
     "/es/capabilities/mould-design/",
     "/es/capabilities/precision-manufacturing/",
@@ -135,3 +133,4 @@
     "/video/"
   ]
 }
+

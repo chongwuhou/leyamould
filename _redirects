@@ -6,6 +6,7 @@
 /news/news.html /news/ 301
 /videolist/Cap-Mold-Video.html /video/ 301
 /about/FAQs.html /faq/ 301
+/blog/ /news/ 301
 /es/about/about_us.html /es/about/ 301
 /es/about/ABOUT_US.html /es/about/ 301
 /es/machine/Cap-Auxiliary-Machines.html /es/capabilities/ 301
@@ -14,3 +15,5 @@
 /es/news/news.html /es/news/ 301
 /es/videolist/Cap-Mold-Video.html /es/video/ 301
 /es/about/FAQs.html /es/faq/ 301
+/es/blog/ /es/news/ 301
+

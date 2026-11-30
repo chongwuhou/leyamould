@@ -40,3 +40,5 @@
 @media (min-width:901px){.mould-card-img{height:380px}}
 @media (min-width:901px) and (max-width:1700px){.mould-detail-container{padding-left:32px;padding-right:32px}}
 
+.mould-faq-grid--single{grid-template-columns:minmax(0,1fr)}
+

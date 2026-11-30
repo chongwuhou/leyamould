@@ -38,7 +38,7 @@ export const MOULD_ROUTES = new Set([
   "/capabilities/trial-sampling/", "/manufacturing/", "/quality-control/",
   "/request-sample/", "/contact/", "/samples/", "/news/",
   "/news/Bottle-cap-molds.html", "/Bottle-Cap-Machine/Bottle-Cap-Machine.html",
-  "/video/", "/faq/", "/blog/", "/privacy-policy/",
+  "/video/", "/faq/", "/privacy-policy/",
   ...[...MOULD_PUBLIC_ROUTES.values()],
   ...[...MOULD_MODELS].map(slug => "/product/" + slug + ".html")
 ]);
@@ -60,4 +60,5 @@ export function isMouldRoute(value) {
   const route = String(value || "");
   return MOULD_ROUTES.has(route) || isMouldProductRoute(route);
 }
+
 

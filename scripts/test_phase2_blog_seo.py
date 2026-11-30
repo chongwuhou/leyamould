@@ -42,6 +42,8 @@ def main():
     # is empty.  Validate the actual mould article routes instead of requiring
     # a water-cup `/blog/<slug>/` path or sitemap lastmod fields.
     editorial=json.loads((ROOT/"data"/"mould-news-editorial.json").read_text(encoding="utf8"))
+    visual_gate=json.loads((ROOT/"data"/"mould-news-visual-gate.json").read_text(encoding="utf8"))
+    blocked=set((visual_gate.get("blocked") or {}).keys())
     editorial_by_slug={str(row.get("slug")):row for row in editorial.get("items",[]) if isinstance(row,dict) and row.get("slug")}
     checked=0
     faq_pages=0
@@ -80,10 +82,14 @@ def main():
                 assert len(faqs)==1 and len(faqs[0].get("mainEntity") or [])==len(pairs),(code,slug,"FAQPage")
                 faq_pages+=1
             cover=re.search(r'<img\b[^>]*class=["\'][^"\']*\bnews-detail-image\b[^"\']*["\'][^>]*>',document,re.I|re.S)
-            assert cover,(code,slug,"Blog cover")
-            tag=cover.group(0)
-            loading=attr(tag,"loading")
-            assert loading and loading.group(1).lower()=="eager",(code,slug,"cover loading")
+            if slug in blocked:
+                assert 'news-detail-image--pending' in document and not cover,(code,slug,"blocked cover must stay out of image markup")
+            else:
+                assert cover,(code,slug,"Blog cover")
+                tag=cover.group(0)
+                loading=attr(tag,"loading")
+                assert loading and loading.group(1).lower()=="eager",(code,slug,"cover loading")
+            assert "blog-editorial__boundary" in document,(code,slug,"final project boundary")
             body=document.split("</main>",1)[0]
             for image in IMG.findall(body):
                 image_count+=1
@@ -99,4 +105,5 @@ def main():
 
 if __name__=="__main__":
     main()
+
 

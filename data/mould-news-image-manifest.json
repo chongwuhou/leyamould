@@ -22,7 +22,8 @@
         "commercialRealism": 4,
         "truthAndRights": 5,
         "composition": 4,
-        "status": "reviewed"
+        "status": "pending_natural_photo",
+        "visualStatus": "blocked_graphic"
       }
     },
     {
@@ -45,7 +46,8 @@
         "commercialRealism": 4,
         "truthAndRights": 5,
         "composition": 4,
-        "status": "reviewed"
+        "status": "pending_natural_photo",
+        "visualStatus": "blocked_graphic"
       }
     },
     {
@@ -528,7 +530,8 @@
         "commercialRealism": 4,
         "truthAndRights": 5,
         "composition": 4,
-        "status": "reviewed"
+        "status": "pending_natural_photo",
+        "visualStatus": "blocked_graphic"
       }
     },
     {
@@ -551,8 +554,10 @@
         "commercialRealism": 4,
         "truthAndRights": 5,
         "composition": 4,
-        "status": "reviewed"
+        "status": "pending_natural_photo",
+        "visualStatus": "blocked_graphic"
       }
     }
   ]
 }
+

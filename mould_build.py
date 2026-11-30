@@ -28,12 +28,53 @@ MODEL_DATA = json.loads((ROOT / "data/mould-models.json").read_text(encoding="ut
 STATIC_HMOULD_MODELS = [row for row in MODEL_DATA.get("models", []) if isinstance(row, dict)]
 EDITORIAL_DATA = json.loads((ROOT / "data/mould-news-editorial.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-news-editorial.json").is_file() else {"items": []}
 EDITORIAL_BY_SLUG = {str(row.get("slug")): row for row in EDITORIAL_DATA.get("items", []) if isinstance(row, dict) and row.get("slug")}
+# This reviewed bilingual pack is an offline authoring source for the formal
+# D1 product-content endpoint. It may enrich a clean local preview, but strict
+# production builds never use it as a business-content fallback.
+PRODUCT_CONTENT_DRAFT = json.loads((ROOT / "data/mould-product-content-draft.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-product-content-draft.json").is_file() else {}
+NEWS_VISUAL_GATE = json.loads((ROOT / "data/mould-news-visual-gate.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-news-visual-gate.json").is_file() else {"blocked": {}}
+NEWS_SOURCE_REGISTRY = json.loads((ROOT / "data/mould-news-source-registry.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-news-source-registry.json").is_file() else {}
 LEGACY_MEDIA_MANIFEST = json.loads((ROOT / "data/mould-legacy-media-manifest.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-legacy-media-manifest.json").is_file() else {"items": []}
 LEGACY_MEDIA_MAP = {str(row.get("source")): str(row.get("target")) for row in LEGACY_MEDIA_MANIFEST.get("items", []) if isinstance(row, dict) and row.get("source") and row.get("target")}
 def legacy_media_url(path: str) -> str:
     value = str(path or "")
     full = value if value.startswith(("http://", "https://")) else "https://www.cap-molds.com" + (value if value.startswith("/") else "/" + value)
     return LEGACY_MEDIA_MAP.get(full, full)
+
+def article_visual_status(item: dict) -> dict:
+    """Return the reviewed visual status for an article cover.
+
+    The project standard requires a natural, scene-matched photograph.  A
+    dimension/byte check alone cannot prove that, so covers explicitly marked
+    as illustrative graphics stay out of the public image markup until the
+    owner supplies a reviewed replacement through D1/R2.
+    """
+    slug = str(item.get("slug") or "")
+    blocked = NEWS_VISUAL_GATE.get("blocked") if isinstance(NEWS_VISUAL_GATE, dict) else {}
+    reason = blocked.get(slug) if isinstance(blocked, dict) else None
+    if isinstance(reason, dict):
+        return {"approved": False, "reason": str(reason.get("reason") or "Verified natural project photo pending.")}
+    if isinstance(reason, str) and reason.strip():
+        return {"approved": False, "reason": reason.strip()}
+    return {"approved": True, "reason": ""}
+
+def article_source_links(item: dict) -> list[dict]:
+    """Return topic-specific external references from the reviewed registry."""
+    slug = str(item.get("slug") or "")
+    row = NEWS_SOURCE_REGISTRY.get(slug) if isinstance(NEWS_SOURCE_REGISTRY, dict) else None
+    if not isinstance(row, list):
+        # Keep the registry compact while still separating process, quality
+        # and material topics.  A new article can provide an explicit slug
+        # entry at any time; this heuristic is only the reviewed default.
+        if any(token in slug for token in ("pcr", "resin", "liner", "weight", "shrinkage", "material")):
+            row = NEWS_SOURCE_REGISTRY.get("materials") if isinstance(NEWS_SOURCE_REGISTRY, dict) else []
+        elif any(token in slug for token in ("quality", "inspection", "defect", "service-life", "wear-part", "acceptance")):
+            row = NEWS_SOURCE_REGISTRY.get("quality") if isinstance(NEWS_SOURCE_REGISTRY, dict) else []
+        else:
+            row = NEWS_SOURCE_REGISTRY.get("process") if isinstance(NEWS_SOURCE_REGISTRY, dict) else []
+    if not isinstance(row, list):
+        row = NEWS_SOURCE_REGISTRY.get("default") if isinstance(NEWS_SOURCE_REGISTRY, dict) else []
+    return [value for value in row if isinstance(value, dict) and value.get("label") and value.get("url")]
 SNAPSHOT = ROOT / "_local_ops/build-snapshot.json"
 
 # Only images that contain identifiable people are replaced with compressed
@@ -328,11 +369,14 @@ def _catalog_from_state() -> list[dict]:
                 by_slug[model] = item
         if item is None or not content:
             continue
-        for field in ("title", "titleEs", "navTitle", "navTitleEs", "description", "descriptionEs", "short", "shortEs", "detail", "detailEs", "meta", "metaEs", "body", "bodyEs", "sections", "sectionsEs", "faqs", "faqsEs", "image", "route"):
+        for field in ("title", "titleEs", "navTitle", "navTitleEs", "description", "descriptionEs", "short", "shortEs", "detail", "detailEs", "meta", "metaEs", "body", "bodyEs", "sections", "sectionsEs", "faqs", "faqsEs", "projectBrief", "projectBriefEs", "image", "route"):
             if isinstance(content.get(field), str) and content[field].strip():
                 item[field] = content[field].strip()
         for field in ("sections", "sectionsEs", "faqs", "faqsEs"):
             if isinstance(content.get(field), list):
+                item[field] = content[field]
+        for field in ("projectBrief", "projectBriefEs"):
+            if isinstance(content.get(field), dict):
                 item[field] = content[field]
         if isinstance(content.get("checks"), list):
             item["checks"] = [str(value).strip() for value in content["checks"] if str(value).strip()][:12]
@@ -342,6 +386,18 @@ def _catalog_from_state() -> list[dict]:
         structured_es = content.get("structuredEs") if isinstance(content.get("structuredEs"), dict) else content.get("categoryEs")
         if isinstance(structured_es, dict):
             item["categoryCopyEs"] = structured_es
+    if not STRICT_D1:
+        # Make the clean checkout preview show the same reviewed FAQ contract
+        # that the migration pack will write through the D1 admin endpoint.
+        # Existing owner fields still win; this branch is never reachable in a
+        # production snapshot build.
+        for item in rows:
+            draft = PRODUCT_CONTENT_DRAFT.get(str(item.get("slug") or ""))
+            if not isinstance(draft, dict):
+                continue
+            for field in ("faqs", "faqsEs", "sections", "sectionsEs", "projectBrief", "projectBriefEs", "category", "categoryEs", "structured", "structuredEs"):
+                if field not in item and field in draft:
+                    item[field] = json.loads(json.dumps(draft[field]))
     return rows
 
 CATALOG["categories"] = _catalog_from_state()
@@ -449,7 +505,7 @@ def product_slug_for_route(route: str) -> str:
 def page_override_for(locale: str, route: str) -> dict:
     """Return route metadata, preferring the product SEO row for this locale."""
     value = dict(PAGE_OVERRIDES.get(route, {}))
-    if locale == "es" and route in ES_SEO:
+    if locale == "es" and route in ES_SEO and not STRICT_D1:
         # site_pages stores the source-language SEO row.  Until a localized
         # page override exists, the reviewed Spanish SEO registry is the
         # correct locale-specific value; it must not inherit English metadata.
@@ -583,7 +639,7 @@ TEXT = {
         "process": "How We Work", "news": "News", "samples": "Samples", "video": "Video", "cap_mould": "Cap Mould", "machine": "Machine", "contact_us": "Contact Us", "contact": "Contact", "quote": "Request a Quote",
         "hero_eyebrow": "PRECISION MOULDING · ENGINEERING · SUPPORT",
         "hero_title": "Your Trusted China Plastic Cap Mould Manufacturer",
-        "hero_text": "LEYA MOULD is a China plastic cap mould maker for global packaging projects, with injection mold review and clear engineering control from design through trial and handover.",
+        "hero_text": "LEYA MOULD is a China plastic cap mould maker and plastic mold maker for global packaging projects, with injection mold review and clear engineering control from design through trial and handover.",
         "hero_primary": "Explore Mould Categories →", "hero_secondary": "Tell Us About Your Project",
         "hero_note": "LEYA MOULD · Huangyan, Taizhou, Zhejiang, China",
         "categories_eyebrow": "MOULD CATEGORIES", "categories_title": "Tooling directions for packaging and product makers.",
@@ -1043,8 +1099,9 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
         "inLanguage": locale,
         "isPartOf": {"@id": ORIGIN + "/#website"},
         "about": {"@id": organization_id},
-        "primaryImageOfPage": {"@type": "ImageObject", "url": image_url},
     }
+    if image_url:
+        page["primaryImageOfPage"] = {"@type": "ImageObject", "url": image_url}
     if route.startswith("/product/"):
         item = _product_item_for_route(route)
         product_id = canonical + "#product"
@@ -1124,7 +1181,8 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
         page["datePublished"] = str(editorial.get("date") or "").replace("/", "-")
         page["dateModified"] = editorial.get("lastReviewed")
         page["headline"] = title
-        page["image"] = [image_url]
+        if image_url:
+            page["image"] = [image_url]
     graph.append(page)
     crumbs = [{"@type": "ListItem", "position": 1, "name": text(locale, "home"), "item": ORIGIN + route_for(locale, "/")}]
     if route != "/":
@@ -1145,18 +1203,25 @@ def head(locale: str, title: str, description: str, route: str) -> str:
     default_locale = next((lang for lang in LOCALES if lang["code"] == CONFIG["site"].get("defaultLocale", "en")), LOCALES[0])
     alternates += '<link rel="alternate" hreflang="x-default" href="' + esc(ORIGIN + route_for(default_locale["code"], route)) + '">'
     image_url = _absolute_social_image(route)
+    detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", str(route or ""))
+    if detail and detail.group(1) in EDITORIAL_BY_SLUG and not article_visual_status({"slug": detail.group(1)})["approved"]:
+        # Do not expose a graphic/illustration as a social preview while a
+        # verified natural project photograph is still pending.
+        image_url = ""
     structured_data = _json_ld(locale, title, description, route, canonical, image_url)
     # Bump the asset version whenever shared header/topbar CSS changes so live
     # browsers do not keep an older cached stylesheet during visual acceptance.
     base = render_template("head", TITLE=esc(title), DESCRIPTION=esc(description)[:240], ASSET_VERSION="mould-v55")
     if route.startswith("/product/"):
         base = base.replace('</head>', '<link rel="stylesheet" href="/assets/mould-category.css?v=mould-detail-8"></head>', 1)
+    social_image = ('<meta property="og:image" content="' + esc(image_url) + '"><meta property="og:image:alt" content="' + esc(BRAND_DISPLAY) + '">' +
+                    '<meta name="twitter:image" content="' + esc(image_url) + '">') if image_url else ''
     seo = ('<link rel="canonical" href="' + esc(canonical) + '">' + alternates +
            '<meta property="og:type" content="website"><meta property="og:url" content="' + esc(canonical) + '">' +
            '<meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(description) + '">' +
-           '<meta property="og:image" content="' + esc(image_url) + '"><meta property="og:image:alt" content="' + esc(BRAND_DISPLAY) + '">' +
+           social_image +
            '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + esc(title) + '">' +
-           '<meta name="twitter:description" content="' + esc(description) + '"><meta name="twitter:image" content="' + esc(image_url) + '">' +
+           '<meta name="twitter:description" content="' + esc(description) + '">' +
            '<script type="application/ld+json">' + structured_data + '</script>')
     base = base.replace('<html lang="en">', '<html lang="' + esc(locale) + '">', 1).replace('noindex,nofollow', robots, 1)
     return base.replace('</head>', seo + '</head>', 1)
@@ -1480,7 +1545,9 @@ def catalog_support_sections(locale: str) -> str:
         review_cards = ''.join('<article class="testimonial-card"><div class="quote">&quot;' + esc(row["quote"]) + '&quot;</div><div class="author">' + esc(row["author"]) + '</div>' + ('<div class="company">' + esc(row["company"]) + '</div>' if row.get("company") else '') + '</article>' for row in catalog_reviews[:3])
         testimonials = '<div id="catalog-testimonials" class="testimonials"><h3><span class="testimonial-star">★</span> ' + esc(testimonial_title) + '</h3>' + review_cards + '</div>'
     else:
-        testimonials = '<div id="catalog-testimonials" class="testimonials testimonials--empty"><h3><span class="testimonial-star">★</span> ' + esc(testimonial_title) + '</h3><p>' + esc(testimonial_desc) + '</p></div>'
+        # Keep the catalogue honest: an empty review ledger is not a trust
+        # module. It is omitted until a source-backed D1 review is published.
+        testimonials = ''
     faq = '<section id="catalog-faq" class="faq-section"><div class="shell"><div class="faq-grid"><div class="faq-list"><h3 id="faq-heading"><span class="faq-star">?</span> ' + esc(faq_title) + '</h3>' + faq_rows + '</div>' + testimonials + '</div></div></section>'
 
     contact = shared_cta(locale, "catalog", element_id="catalog-contact")
@@ -1492,7 +1559,7 @@ def catalog_support_sections(locale: str) -> str:
 def products_page(locale: str) -> str:
     catalog_count = len(CAP_MOULD_SERIES)
     hero_title = "Precisión <span>MOLDEADO</span><br>En " + str(catalog_count) + " familias de productos" if locale == "es" else "Precision <span>MOULDING</span><br>Across " + str(catalog_count) + " Product Families"
-    hero_text = "Fabricante profesional de moldes de plástico con más de 15 años de experiencia. Desde cierres y preformas hasta moldes para botellas, ofrecemos soluciones de alta precisión y larga vida útil." if locale == "es" else "Professional plastic mould manufacturer with 15+ years of experience. From closures and preforms to bottle tooling, we deliver high-precision, long-life mould solutions."
+    hero_text = "Fabricante profesional de moldes de plástico con más de 15 años de experiencia: moldes de inyección para cierres, preformas y botellas, con revisión técnica y trazabilidad del proyecto." if locale == "es" else "Professional plastic mould manufacturer and plastic mold maker with 15+ years of experience. From closures and preforms to bottle tooling, we deliver high-precision injection mold solutions with a documented project review."
     stat_labels = ("AÑOS DE EXPERIENCIA", "FAMILIAS DE PRODUCTOS", "PAÍSES ATENDIDOS", "MOLDES ENTREGADOS") if locale == "es" else ("YEARS EXPERIENCE", "PRODUCT FAMILIES", "COUNTRIES SERVED", "MOULDS DELIVERED")
     hero = '<section class="catalog-hero"><div class="shell"><h1>' + hero_title + '</h1><p>' + hero_text + '</p><a class="button button--round" href="' + localized_href(locale, "/contact/#inquiry") + '">' + esc(text(locale, "quote")) + ' →</a><div class="catalog-stats"><div><strong>15+</strong><span>' + stat_labels[0] + '</span></div><div><strong>' + str(catalog_count) + '</strong><span>' + stat_labels[1] + '</span></div><div><strong>40+</strong><span>' + stat_labels[2] + '</span></div><div><strong>2000+</strong><span>' + stat_labels[3] + '</span></div></div></div></section>'
     crumb = '<nav class="reference-breadcrumb" aria-label="Breadcrumb"><div class="shell"><a href="' + local_link(locale, "/") + '">' + esc(text(locale, "home")) + '</a><span>›</span><span>' + esc(text(locale, "products")) + '</span></div></nav>'
@@ -2029,8 +2096,14 @@ def news_card(locale: str, item: dict, detail_prefix: str, category_label: str) 
     title = localized_item_text(item, locale, "title")
     summary = localized_item_text(item, locale, "summary")
     alt = item.get("altEs" if locale == "es" else "alt") or title
+    visual = article_visual_status(item)
+    if visual["approved"]:
+        media = '<img src="' + esc(item["image"]) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">'
+    else:
+        pending = "Verified natural project photo pending" if locale == "en" else "Fotografía natural verificada pendiente"
+        media = '<span class="news-card__media-pending" role="img" aria-label="' + esc(pending) + '">' + esc(pending) + '</span>'
     return ('<article class="news-card">'
-        '<a class="news-card__media" href="' + localized_href(locale, detail_route) + '"><img src="' + esc(item["image"]) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"></a>'
+        '<a class="news-card__media" href="' + localized_href(locale, detail_route) + '">' + media + '</a>'
         '<div class="news-card__content"><span class="eyebrow">' + esc(category_label) + '</span><time datetime="' + esc(item["date"]) + '">' + esc(item["date"]) + '</time>'
         '<h2><a href="' + localized_href(locale, detail_route) + '">' + esc(title) + '</a></h2><p>' + esc(summary) + '</p>'
         '<a class="news-card__link" href="' + localized_href(locale, detail_route) + '">' + esc(read_more) + ' →</a></div></article>')
@@ -2069,7 +2142,8 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     products = editorial.get("products") or []
     related_slugs = editorial.get("related") or []
     if not sections:
-        return '<p>' + esc(summary) + '</p>'
+        boundary = "The final outcome is subject to the approved drawing, mould trial and project confirmation records." if lang == "en" else "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+        return '<p class="blog-editorial__byline"><strong>' + esc("Editorial review" if lang == "en" else "Revisión editorial") + ':</strong> ' + esc("LEYA MOULD engineering editorial team · named reviewer to be confirmed by the owner" if lang == "en" else "Equipo editorial de ingeniería de LEYA MOULD · el responsable nominal debe confirmarlo el propietario") + '</p><p>' + esc(summary) + '</p><p class="blog-editorial__boundary">' + esc(boundary) + '</p>'
     section_html = []
     for number, section in enumerate(sections, 1):
         section_html.append('<section class="blog-section"><h2><span class="blog-section__number">0' + str(number) + '</span>' + esc(section.get("heading") or "") + '</h2><p>' + esc(section.get("paragraph") or "") + '</p></section>')
@@ -2117,28 +2191,51 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
         rsummary = (related.get("description") or {}).get(lang) or ("" if lang == "es" else (related.get("description") or {}).get("en"))
         if not rtitle or not rsummary:
             continue
-        related_cards.append('<a class="blog-related__item" href="' + localized_href(locale, _editorial_route(str(slug)) + str(slug) + ".html") + '"><img src="' + esc(str(related.get("cover") or "/assets/mould-news-placeholder.svg")) + '" alt="' + esc(rtitle) + '" loading="lazy" decoding="async"><span><strong>' + esc(rtitle) + '</strong><small>' + esc(rsummary) + '</small></span></a>')
+        related_visual = article_visual_status({"slug": str(slug)})
+        if related_visual["approved"]:
+            related_media = '<img src="' + esc(str(related.get("cover") or "/assets/mould-news-placeholder.svg")) + '" alt="' + esc(rtitle) + '" loading="lazy" decoding="async">'
+        else:
+            related_pending = "Verified photo pending" if lang == "en" else "Fotografía verificada pendiente"
+            related_media = '<span class="blog-related__media-pending" role="img" aria-label="' + esc(related_pending) + '">' + esc(related_pending) + '</span>'
+        related_cards.append('<a class="blog-related__item" href="' + localized_href(locale, _editorial_route(str(slug)) + str(slug) + ".html") + '">' + related_media + '<span><strong>' + esc(rtitle) + '</strong><small>' + esc(rsummary) + '</small></span></a>')
     related_html = '<section class="blog-related"><h2>' + related_title + '</h2><div class="blog-related__grid">' + ''.join(related_cards) + '</div></section>'
     sources_title = "Sources and disclosure" if lang == "en" else "Fuentes y transparencia"
     sources = editorial.get("evidenceSources") or []
     disclosure = (editorial.get("imageDisclosure") or {}).get(lang) or ""
-    sources_html = '<section id="primary-sources" class="blog-sources"><h2>' + sources_title + '</h2><ul>' + ''.join('<li>' + esc(value) + '</li>' for value in sources) + '</ul><p>' + esc(disclosure) + '</p></section>'
+    external_sources = article_source_links(item)
+    source_items = ''.join('<li>' + esc(value) + '</li>' for value in sources)
+    source_items += ''.join('<li><a href="' + esc(value["url"]) + '" rel="nofollow noopener" target="_blank">' + esc(value["label"]) + '</a></li>' for value in external_sources)
+    sources_html = '<section id="primary-sources" class="blog-sources"><h2>' + sources_title + '</h2><ul>' + source_items + '</ul><p>' + esc(disclosure) + '</p><p class="blog-sources__note">' + esc("External links are reference material for buyer verification; they do not certify LEYA MOULD or replace the approved project record." if lang == "en" else "Los enlaces externos son material de referencia para la verificación del comprador; no certifican a LEYA MOULD ni sustituyen el registro aprobado del proyecto.") + '</p></section>'
+    byline_title = "Editorial review" if lang == "en" else "Revisión editorial"
+    byline_value = "LEYA MOULD engineering editorial team · named reviewer to be confirmed by the owner" if lang == "en" else "Equipo editorial de ingeniería de LEYA MOULD · el responsable nominal debe confirmarlo el propietario"
+    byline_html = '<p class="blog-editorial__byline"><strong>' + esc(byline_title) + ':</strong> ' + esc(byline_value) + '</p>'
+    boundary = "The final outcome is subject to the approved drawing, mould trial and project confirmation records." if lang == "en" else "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+    boundary_html = '<p class="blog-editorial__boundary">' + esc(boundary) + '</p>'
     cta = (editorial.get("cta") or {}).get(lang) or ("Send your project brief" if lang == "en" else "Envíe su brief de proyecto")
-    schema = {"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": title, "description": summary, "datePublished": item.get("date", "").replace("/", "-"), "dateModified": editorial.get("lastReviewed"), "inLanguage": lang, "image": [ORIGIN + str(item.get("image") or "")], "mainEntityOfPage": ORIGIN + localized_href(locale, ("/news/" if editorial.get("category") == "news" else "/Bottle-Cap-Machine/") + str(item.get("slug")) + ".html")}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": faq.get("question"), "acceptedAnswer": {"@type": "Answer", "text": faq.get("answer")}} for faq in faqs]}]}
+    article_schema = {"@type": "Article", "headline": title, "description": summary, "datePublished": item.get("date", "").replace("/", "-"), "dateModified": editorial.get("lastReviewed"), "inLanguage": lang, "mainEntityOfPage": ORIGIN + localized_href(locale, ("/news/" if editorial.get("category") == "news" else "/Bottle-Cap-Machine/") + str(item.get("slug")) + ".html"), "author": {"@type": "Organization", "name": "LEYA MOULD Engineering Editorial Team", "url": ORIGIN + "/about/"}, "citation": [value["url"] for value in external_sources]}
+    if article_visual_status(item)["approved"]:
+        article_schema["image"] = [ORIGIN + str(item.get("image") or "")]
+    schema = {"@context": "https://schema.org", "@graph": [article_schema, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": faq.get("question"), "acceptedAnswer": {"@type": "Answer", "text": faq.get("answer")}} for faq in faqs]}]}
     schema_html = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace("</", "<\\/") + '</script>'
-    return ('<article class="blog-editorial__body" data-editorial-source="mould-registry">' + '<p class="blog-editorial__intro">' + esc(editorial.get("intro", {}).get(lang) or summary) + '</p>' + ''.join(section_html) + checklist_html + matrix_html + faq_html + product_html + related_html + sources_html + '<p class="blog-editorial__cta"><a class="button" href="' + localized_href(locale, "/contact/#inquiry") + '">' + esc(cta) + ' →</a></p>' + schema_html + '</article>')
+    return ('<article class="blog-editorial__body" data-editorial-source="mould-registry">' + byline_html + '<p class="blog-editorial__intro">' + esc(editorial.get("intro", {}).get(lang) or summary) + '</p>' + ''.join(section_html) + checklist_html + matrix_html + faq_html + product_html + related_html + sources_html + boundary_html + '<p class="blog-editorial__cta"><a class="button" href="' + localized_href(locale, "/contact/#inquiry") + '">' + esc(cta) + ' →</a></p>' + schema_html + '</article>')
 
 def news_detail_page(locale: str, route: str, item: dict, category_route: str, category_label: str) -> str:
     back = "Back to News" if locale == "en" else "Volver a noticias"
     title = localized_item_text(item, locale, "title")
     summary = localized_item_text(item, locale, "summary")
     editorial_body = rich_news_body(locale, item, category_label)
+    visual = article_visual_status(item)
+    if visual["approved"]:
+        detail_media = '<img class="news-detail-image" src="' + esc(item["image"]) + '" alt="' + esc(item.get("altEs" if locale == "es" else "alt") or title) + '" loading="eager" decoding="async">'
+    else:
+        pending = "Verified natural project photo pending" if locale == "en" else "Fotografía natural verificada pendiente"
+        detail_media = '<div class="news-detail-image news-detail-image--pending" role="img" aria-label="' + esc(pending) + '">' + esc(pending) + '</div>'
     body = ('<section class="section news-detail-page"><div class="shell"><article class="article">'
-        '<img class="news-detail-image" src="' + esc(item["image"]) + '" alt="' + esc(item.get("altEs" if locale == "es" else "alt") or title) + '" loading="eager" decoding="async">'
-        '<div class="news-detail-meta"><span class="eyebrow">' + esc(category_label) + '</span><time datetime="' + esc(item["date"]) + '">' + esc(item["date"]) + '</time></div>'
-        '<h1>' + esc(title) + '</h1><p class="news-detail-summary">' + esc(summary) + '</p>' + editorial_body +
-        '<p><a class="text-link" href="' + localized_href(locale, category_route) + '">← ' + esc(back) + '</a></p>'
-        '</article></div></section>')
+        + detail_media
+        + '<div class="news-detail-meta"><span class="eyebrow">' + esc(category_label) + '</span><time datetime="' + esc(item["date"]) + '">' + esc(item["date"]) + '</time></div>'
+        + '<h1>' + esc(title) + '</h1><p class="news-detail-summary">' + esc(summary) + '</p>' + editorial_body
+        + '<p><a class="text-link" href="' + localized_href(locale, category_route) + '">← ' + esc(back) + '</a></p>'
+        + '</article></div></section>')
     # The article body owns the single semantic H1; the shared banner remains
     # visual/breadcrumb-only so article pages do not publish duplicate H1s.
     return intro(locale, title, summary, route, include_heading=False) + body
@@ -2179,6 +2276,10 @@ def generate() -> dict:
         code = locale["code"]
         for source_route, target_route in legacy_aliases:
             redirects.append(route_for(code, source_route) + " " + route_for(code, target_route) + " 301")
+        # /blog/ belonged to the copied water-cup template.  LEYA's public
+        # editorial hub is /news/; emit a permanent redirect and never create
+        # a placeholder page or sitemap entry for the retired alias.
+        redirects.append(route_for(code, "/blog/") + " " + route_for(code, "/news/") + " 301")
     news_items = effective_news_items("news")
     machine_news_items = effective_news_items("machine")
     def normalized_lastmod(value: object) -> str:
@@ -2331,7 +2432,6 @@ def generate() -> dict:
         video_body = video_page(code)
         add(code, "/video/", video_title, video_description, video_body)
         add(code, "/faq/", text(code, "faq_title"), text(code, "faq_intro"), faq_page(code))
-        add(code, "/blog/", text(code, "blog_title"), text(code, "blog_text"), simple_page(code, "/blog/", text(code, "blog_title"), text(code, "blog_text"), '<p>' + esc(text(code, "blog_text")) + '</p><p><a class="button" href="' + localized_href(code, "/contact/#inquiry") + '">' + esc(text(code, "quote")) + ' →</a></p>'))
         add(code, "/privacy-policy/", text(code, "privacy_title"), text(code, "privacy_text"), simple_page(code, "/privacy-policy/", text(code, "privacy_title"), text(code, "privacy_text"), '<p>' + esc(text(code, "privacy_text")) + '</p>'))
     not_found = shell("en", "Page Not Found | LEYA MOULD", "The requested page could not be found.", "/404.html", intro("en", "Page Not Found", "The requested page could not be found.", "/404.html") + '<section class="section"><div class="shell"><a class="button" href="/">Back to Home →</a></div></section>')
     write("404.html", not_found)
@@ -2353,6 +2453,7 @@ def generate() -> dict:
 if __name__ == "__main__":
     result = generate()
     print("LEYA_MOULD_SOURCE_BUILD_OK", "HTML_FILES", len(result["routes"]), "LOCALES", ",".join(x["code"] for x in result["locales"]))
+
 
 
 

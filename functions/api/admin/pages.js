@@ -10,7 +10,7 @@ const PAGE_LABELS = new Map([
   ["/", "Homepage"], ["/about/", "About"], ["/products/", "Mould Categories"], ["/Plastic-cap-mold.html", "Mould Categories"], ["/capabilities/", "Capabilities"],
   ["/capabilities/mould-design/", "Mould Design & Engineering"], ["/capabilities/precision-manufacturing/", "Precision Manufacturing"], ["/capabilities/trial-sampling/", "Trial, Sampling & Optimisation"],
   ["/manufacturing/", "How We Work"], ["/quality-control/", "Quality Control"], ["/request-sample/", "Request a Sample"], ["/contact/", "Contact Us"], ["/samples/", "Plastic Cap Samples"], ["/news/", "News"],
-  ["/news/Bottle-cap-molds.html", "Bottle Cap Mould News"], ["/Bottle-Cap-Machine/Bottle-Cap-Machine.html", "Bottle Cap Machine"], ["/video/", "Video"], ["/faq/", "FAQ"], ["/blog/", "Blog"], ["/privacy-policy/", "Privacy Policy"]
+  ["/news/Bottle-cap-molds.html", "Bottle Cap Mould News"], ["/Bottle-Cap-Machine/Bottle-Cap-Machine.html", "Bottle Cap Machine"], ["/video/", "Video"], ["/faq/", "FAQ"], ["/privacy-policy/", "Privacy Policy"]
 ]);
 for (const [model,route] of MOULD_PUBLIC_ROUTES) PAGE_LABELS.set(route, route.split("/").pop().replace(/\.html$/, ""));
 const DEFAULT_PAGES = [...PAGE_LABELS].map(([route, label]) => ({ route, label, seoTitle: "", metaDescription: "", robots: "noindex,nofollow", sitemapEnabled: false }));
@@ -66,3 +66,4 @@ export async function onRequestPost(context) {
     await db.batch(statements); return response({ saved: true, count: pages.length, ...(await queuePublish(db)) });
   } catch (error) { return response({ error: clean(error?.message || error) }, 400); }
 }
+

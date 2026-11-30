@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 ORIGIN = "https://leyamould.com"
 CONFIG = json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf-8"))
+VISUAL_GATE = json.loads((ROOT / "data" / "mould-news-visual-gate.json").read_text(encoding="utf-8"))
 INDEXABLE = CONFIG["site"].get("indexingApproved") is True
 CANONICAL_ALIASES = {
     "/about/about_us.html", "/about/ABOUT_US.html", "/machine/Cap-Auxiliary-Machines.html",
@@ -101,7 +102,13 @@ for locale in LOCALES:
         assert 'hreflang="x-default"' in html
         assert '<meta property="og:type" content="website">' in html
         assert '<meta property="og:url" content="' in html
-        assert '<meta property="og:image" content="https://leyamould.com/' in html
+        article_match = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
+        blocked_visual = bool(article_match and article_match.group(1) in (VISUAL_GATE.get("blocked") or {}))
+        if blocked_visual:
+            assert '<meta property="og:image"' not in html
+            assert '<meta name="twitter:image"' not in html
+        else:
+            assert '<meta property="og:image" content="https://leyamould.com/' in html
         assert '<meta name="twitter:card" content="summary_large_image">' in html
         assert '<script type="application/ld+json">' in html
         assert head_value(html, r'<title>([^<]+)</title>').strip()
@@ -237,14 +244,14 @@ for locale, page in catalog_pages:
     required_sections = [
         'catalog-advantages', 'catalog-samples', 'catalog-video-section',
         'catalog-technology', 'catalog-quality', 'catalog-workflow',
-        'catalog-faq', 'catalog-testimonials', 'catalog-contact',
+        'catalog-faq', 'catalog-contact',
     ]
     offsets = [page.index(section) for section in required_sections]
     assert offsets == sorted(offsets), offsets
     if locale == SOURCE_LOCALE:
-        labels = ('Core Advantages of LEYA MOULD', 'Bottle Cap Sample Gallery', 'Technical Strength &amp; Process', 'Quality Control &amp; Inspection', 'Cooperation Process', 'Common Questions', 'Client Feedback', 'Start Your Cap Mould Project')
+        labels = ('Core Advantages of LEYA MOULD', 'Bottle Cap Sample Gallery', 'Technical Strength &amp; Process', 'Quality Control &amp; Inspection', 'Cooperation Process', 'Common Questions', 'Start Your Cap Mould Project')
     elif locale == "es":
-        labels = ('Ventajas clave de LEYA MOULD', 'Galería de muestras de tapas', 'Fortaleza técnica y proceso', 'Control de calidad e inspección', 'Proceso de cooperación', 'Preguntas frecuentes', 'Opiniones de clientes')
+        labels = ('Ventajas clave de LEYA MOULD', 'Galería de muestras de tapas', 'Fortaleza técnica y proceso', 'Control de calidad e inspección', 'Proceso de cooperación', 'Preguntas frecuentes')
     else:
         labels = ('Core Advantages', 'Bottle Cap', 'Technical', 'Quality', 'Cooperation', 'Questions', 'Client', 'Cap Mould')
     for label in labels:
@@ -252,11 +259,11 @@ for locale, page in catalog_pages:
     if locale == "es":
         assert "Inicie su proyecto de moldes" in page or "Empiece su proyecto de moldes" in page
     if locale == SOURCE_LOCALE:
-        assert page.count('id="catalog-testimonials"') == 1
-        assert page.count('Client Feedback') == 1
+        # Empty D1 review ledgers must not publish a fake/blank testimonial
+        # module. The section is emitted only after a verified review exists.
+        assert page.count('id="catalog-testimonials"') == 0
     else:
-        assert page.count('id="catalog-testimonials"') == 1
-        assert page.count('Opiniones de clientes') == 1
+        assert page.count('id="catalog-testimonials"') == 0
     # Inventory sizes are D1-owned and may grow or shrink. Verify that the
     # modules are wired without freezing an historical sample/video count.
     assert 'class="catalog-sample-item"' in page
@@ -280,6 +287,7 @@ assert detail_es.count('class="blog-editorial__product-link"') == 3
 assert (DIST / "admin" / "index.html").is_file()
 assert "LEYA MOULD" in (DIST / "admin" / "index.html").read_text(encoding="utf-8")
 print("LEYA_MOULD_RELEASE_PASSED", len(routes), "routes x", len(LOCALES), "locales", "products", len(product_routes))
+
 
 
 

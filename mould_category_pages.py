@@ -690,7 +690,14 @@ def render_category_page(locale: str, item: dict, helpers: dict) -> str:
     feedback_title = _category_text(category, "feedbackTitle", "" if strict_d1 else "What Buyers Say")
     if locale == "es":
         feedback_title = spanish_ui_text(feedback_title)
-    faq = '<section class="mould-faq" id="faq"><div class="mould-detail-container"><div class="mould-faq-grid"><div><div class="mould-section-heading mould-section-heading--left"><span>' + esc(_lang(locale, "faq")) + '</span><h2>' + esc(title) + ' FAQ</h2><i></i></div><div class="mould-faq-list">' + faq_rows + '</div></div><div><div class="mould-section-heading mould-section-heading--left"><span>' + esc(_lang(locale, "feedback")) + '</span><h2>' + esc(feedback_title) + '</h2><i></i></div><div class="mould-testimonials">' + feedback + '</div></div></div></div></section>'
+    # Reviews are a separate verified D1 ledger. Never leave an empty
+    # testimonial promise on a product page: until a source-backed review is
+    # published, the FAQ column uses the full width of the module.
+    feedback_column = ""
+    if testimonial_rows:
+        feedback_column = '<div><div class="mould-section-heading mould-section-heading--left"><span>' + esc(_lang(locale, "feedback")) + '</span><h2>' + esc(feedback_title) + '</h2><i></i></div><div class="mould-testimonials">' + feedback + '</div></div>'
+    grid_class = "mould-faq-grid" + (" mould-faq-grid--single" if not testimonial_rows else "")
+    faq = '<section class="mould-faq" id="faq"><div class="mould-detail-container"><div class="' + grid_class + '"><div><div class="mould-section-heading mould-section-heading--left"><span>' + esc(_lang(locale, "faq")) + '</span><h2>' + esc(title) + ' FAQ</h2><i></i></div><div class="mould-faq-list">' + faq_rows + '</div></div>' + feedback_column + '</div></div></section>'
 
     shared_cta = helpers.get("shared_cta")
     fallback_cta_copy = "Envíenos su dibujo, muestra, material objetivo, plan de cavidades y mercado de entrega. Le responderemos con las próximas preguntas técnicas." if locale == "es" else "Send us your drawing, sample, target material, cavity plan and delivery market. We will reply with the next technical questions."
@@ -700,3 +707,4 @@ def render_category_page(locale: str, item: dict, helpers: dict) -> str:
 
     lightbox = '<div class="mould-lightbox" id="mould-lightbox" aria-hidden="true"><button type="button" aria-label="Close" data-mould-close>×</button><img alt=""></div><div class="mould-video-lightbox" id="mould-video-lightbox" aria-hidden="true"><button type="button" aria-label="Close" data-mould-video-close>×</button><iframe title="Mould trial video" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><script>(()=>{const l=document.getElementById("mould-lightbox"),li=l?.querySelector("img"),v=document.getElementById("mould-video-lightbox"),f=v?.querySelector("iframe");const close=()=>{l?.classList.remove("active");v?.classList.remove("active");if(f)f.src=""};document.addEventListener("click",e=>{const s=e.target.closest("[data-mould-lightbox]");if(s&&li){li.src=s.dataset.mouldLightbox;l.classList.add("active")};const b=e.target.closest("[data-mould-video]");if(b&&f){f.src="https://www.youtube.com/embed/"+b.dataset.mouldVideo+"?autoplay=1&rel=0";v.classList.add("active")};if(e.target.closest("[data-mould-close],[data-mould-video-close]")||e.target===l||e.target===v)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})})();</script>'
     return '<div class="mould-detail-page mould-detail-page--' + item["slug"] + '">' + hero + crumb + products + model_references + brief + advantages + tech + samples + videos + quality + faq + cta + lightbox + '</div>'
+
