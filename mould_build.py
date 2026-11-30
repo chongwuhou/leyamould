@@ -1936,6 +1936,12 @@ def effective_news_items(category: str = "news") -> list[dict]:
         image_src = str(row.get("image") or "/assets/mould-news-placeholder.svg")
         d1_editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else None
         editorial = d1_editorial or EDITORIAL_BY_SLUG.get(slug)
+        # Older reviewed editorial rows already carry the compressed local
+        # cover path. Prefer that cover when a legacy page-image placeholder
+        # is still present; newly published R2 blog covers remain untouched.
+        editorial_cover = str((editorial or {}).get("cover") or "").strip()
+        if editorial_cover and (image_src.startswith("/media/page/") or image_src.endswith("mould-news-placeholder.svg")):
+            image_src = editorial_cover
         d1_category = str((editorial or {}).get("category") or row.get("category") or "news")
         if d1_category != category:
             continue
