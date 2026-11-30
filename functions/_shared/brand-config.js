@@ -24,7 +24,6 @@ export function normalizeBrandConfig(input) {
   const logos = object(raw.logos);
   const headerLogo = object(logos.header);
   const footerLogo = object(logos.footer);
-  const social = object(raw.social);
   const footer = object(raw.footer);
   const seo = object(raw.seo);
   const home = object(seo.home);
@@ -80,14 +79,6 @@ export function normalizeBrandConfig(input) {
       header: { src: pathOrUrl(headerLogo.src), alt: clean(headerLogo.alt, 180) || displayName },
       footer: { src: pathOrUrl(footerLogo.src), alt: clean(footerLogo.alt, 180) || displayName }
     },
-    social: {
-      tiktok: social.tiktok ? httpUrl(social.tiktok) : "",
-      facebook: social.facebook ? httpUrl(social.facebook) : "",
-      instagram: social.instagram ? httpUrl(social.instagram) : "",
-      linkedin: social.linkedin ? httpUrl(social.linkedin) : "",
-      youtube: social.youtube ? httpUrl(social.youtube) : "",
-      x: social.x ? httpUrl(social.x) : ""
-    },
     footer: {
       about: clean(footer.about, 4000),
       contactHeading: clean(footer.contactHeading, 120) || "Contact us",
@@ -128,4 +119,5 @@ export function brandPublicPayload(config, updatedAt = "") {
     config: normalizeBrandConfig(config)
   };
 }
+
 
