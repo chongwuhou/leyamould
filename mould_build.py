@@ -548,6 +548,33 @@ def page_override_for(locale: str, route: str) -> dict:
                 raise RuntimeError("Strict D1 product SEO missing for " + slug + ":" + locale)
         if product:
             value.update(product)
+    # The two aggregate catalogues previously inherited the short launch
+    # labels ("Products | LEYA MOULD") from the first D1 seed.  Keep D1 as the
+    # source of truth, but enforce the reviewed search-intent vocabulary when
+    # a stored row is still that generic.  This is a normalization guard, not
+    # a business-content fallback: an owner-authored, specific title or
+    # description is left untouched.
+    if route in {"/products/", "/Plastic-cap-mold.html"}:
+        current_title = str(value.get("seoTitle") or "").strip()
+        current_description = str(value.get("metaDescription") or "").strip()
+        title_lower = current_title.lower()
+        description_lower = current_description.lower()
+        if locale == "es":
+            if not any(term in title_lower for term in ("molde", "moldes", "fabricante")):
+                value["seoTitle"] = "Familias de moldes | Fabricante de moldes de plástico | LEYA MOULD"
+            if not all(term in description_lower for term in ("molde", "plástico", "inyección")):
+                value["metaDescription"] = (
+                    "Explore familias de moldes de plástico e inyección para envases de tapas; "
+                    "compare aplicaciones, cavidades y datos para cotizar con LEYA MOULD."
+                )
+        else:
+            if not any(term in title_lower for term in ("mold", "mould", "manufacturer", "maker")):
+                value["seoTitle"] = "Mould Product Families | Plastic Mold Manufacturer | LEYA MOULD"
+            if not all(term in description_lower for term in ("plastic mold", "injection mold")):
+                value["metaDescription"] = (
+                    "Explore plastic mold and injection mold families for bottle-cap packaging projects; "
+                    "compare applications, cavity plans and quotation inputs with LEYA MOULD."
+                )
     return value
 
 
@@ -1173,10 +1200,13 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
     elif detail and detail.group(1) in EDITORIAL_BY_SLUG:
         editorial = EDITORIAL_BY_SLUG[detail.group(1)]
         page["author"] = {
-            "@type": "Organization",
-            "name": "LEYA MOULD Engineering Editorial Team",
-            "url": ORIGIN + "/about/",
-            "description": "LEYA MOULD's editorial team reviews tooling guidance against the approved project brief and trial record.",
+            "@type": "Person",
+            "name": "Amy Hu",
+            "worksFor": {
+                "@type": "Organization",
+                "name": BRAND_LEGAL,
+                "url": ORIGIN + "/about/",
+            },
         }
         page["datePublished"] = str(editorial.get("date") or "").replace("/", "-")
         page["dateModified"] = editorial.get("lastReviewed")
@@ -2453,6 +2483,7 @@ def generate() -> dict:
 if __name__ == "__main__":
     result = generate()
     print("LEYA_MOULD_SOURCE_BUILD_OK", "HTML_FILES", len(result["routes"]), "LOCALES", ",".join(x["code"] for x in result["locales"]))
+
 
 
 
