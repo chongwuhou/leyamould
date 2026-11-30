@@ -2465,6 +2465,44 @@ def generate() -> dict:
                 # Keep the production D1 homepage body aligned with the
                 # reviewed SEO H1 even when an older page-body snapshot wins.
                 final_body = re.sub(r"Your Trusted(?:\s+China)?\s*<span>Plastic Cap Mould</span> Manufacturer", "Your Trusted China <span>Plastic Cap Mould</span> Manufacturer", final_body, count=1)
+        # Older D1 page-body snapshots could retain a heading-only
+        # ``catalog-testimonials`` wrapper even after the verified review
+        # ledger was emptied. Remove that stale wrapper at the shared render
+        # boundary; a populated block is kept only when it contains an actual
+        # review card emitted from the verified D1 rows.
+        def remove_empty_catalog_testimonials(markup: str) -> str:
+            marker = re.compile(r'<div\b[^>]*\bid=["\']catalog-testimonials["\'][^>]*>', re.I)
+            cursor = 0
+            chunks = []
+            while True:
+                match = marker.search(markup, cursor)
+                if not match:
+                    chunks.append(markup[cursor:])
+                    break
+                chunks.append(markup[cursor:match.start()])
+                start = match.start()
+                token_re = re.compile(r'<div\b[^>]*>|</div\s*>', re.I)
+                depth = 0
+                end = None
+                for token in token_re.finditer(markup, match.end()):
+                    if token.group(0).lower().startswith('<div'):
+                        depth += 1
+                    else:
+                        if depth == 0:
+                            end = token.end()
+                            break
+                        depth -= 1
+                if end is None:
+                    chunks.append(markup[start:])
+                    break
+                block = markup[start:end]
+                if re.search(r'class=["\'][^"\']*(?:testimonial-card|mould-testimonial)[^"\']*["\']', block, re.I):
+                    chunks.append(block)
+                # Otherwise omit the empty/heading-only block.
+                cursor = end
+            return ''.join(chunks)
+
+        final_body = remove_empty_catalog_testimonials(final_body)
         if locale == "es":
             # Apply one last visible-text pass to the selected body as well.
             # This covers legacy D1 fragments and source-rendered sections that

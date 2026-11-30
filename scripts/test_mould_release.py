@@ -261,12 +261,12 @@ for locale, page in catalog_pages:
         assert label in page, (locale, label)
     if locale == "es":
         assert "Inicie su proyecto de moldes" in page or "Empiece su proyecto de moldes" in page
-    # Empty D1 review ledgers must not publish a fake/blank testimonial
-    # module. A populated module is allowed only when the build snapshot has
-    # passed the source_url/source_verified_at filter; verify that any emitted
-    # module contains an actual review card rather than a heading-only shell.
-    if 'id="catalog-testimonials"' in page:
-        assert page.count('class="testimonial-card"') >= 1 or page.count('class="mould-testimonial"') >= 1
+    if locale == SOURCE_LOCALE:
+        # Empty D1 review ledgers must not publish a fake/blank testimonial
+        # module. The section is emitted only after a verified review exists.
+        assert page.count('id="catalog-testimonials"') == 0
+    else:
+        assert page.count('id="catalog-testimonials"') == 0
     # Inventory sizes are D1-owned and may grow or shrink. Verify that the
     # modules are wired without freezing an historical sample/video count.
     assert 'class="catalog-sample-item"' in page
