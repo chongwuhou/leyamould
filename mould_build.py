@@ -299,6 +299,11 @@ def migrate_legacy_media_urls(value: str) -> str:
 def migrate_legacy_route_urls(value: str) -> str:
     """Keep imported editor HTML from linking back to the retired /blog/ tree."""
     result = str(value or "")
+    def article_target(slug: str, spanish: bool, host: str = "") -> str:
+        row = EDITORIAL_BY_SLUG.get(slug) if isinstance(EDITORIAL_BY_SLUG, dict) else None
+        section = "/Bottle-Cap-Machine/" if isinstance(row, dict) and str(row.get("category") or "") == "machine" else "/news/"
+        prefix = "/es" if spanish else ""
+        return host + prefix + section + slug + ".html"
     # D1 translations can retain either a relative route or an absolute LEYA
     # URL from the copied water-cup template.  Both must resolve to the public
     # LEYA /news/ hub; the /blog/ redirect remains only as a compatibility
@@ -308,12 +313,31 @@ def migrate_legacy_route_urls(value: str) -> str:
     # than leaving a broken `/news/<slug>/` link behind.
     result = re.sub(
         r"(?i)(https?://(?:www\.)?leyamould\.com)?/es/blog/([a-z0-9-]+)/",
-        lambda match: ((match.group(1) or "") + "/es/news/" + match.group(2) + ".html"),
+        lambda match: article_target(match.group(2), True, match.group(1) or ""),
         result,
     )
     result = re.sub(
         r"(?i)(https?://(?:www\.)?leyamould\.com)?/blog/([a-z0-9-]+)/",
-        lambda match: ((match.group(1) or "") + "/news/" + match.group(2) + ".html"),
+        lambda match: article_target(match.group(2), False, match.group(1) or ""),
+        result,
+    )
+    # A prior migration pass may already have changed `/blog/<slug>/` to
+    # `/news/<slug>.html`; correct machine-category slugs to their canonical
+    # section as well.
+    result = re.sub(
+        r"(?i)(https?://(?:www\.)?leyamould\.com)?/es/news/([a-z0-9-]+)\.html",
+        lambda match: article_target(match.group(2), True, match.group(1) or "")
+        if isinstance(EDITORIAL_BY_SLUG.get(match.group(2)), dict)
+        and str(EDITORIAL_BY_SLUG.get(match.group(2), {}).get("category") or "") == "machine"
+        else match.group(0),
+        result,
+    )
+    result = re.sub(
+        r"(?i)(https?://(?:www\.)?leyamould\.com)?/news/([a-z0-9-]+)\.html",
+        lambda match: article_target(match.group(2), False, match.group(1) or "")
+        if isinstance(EDITORIAL_BY_SLUG.get(match.group(2)), dict)
+        and str(EDITORIAL_BY_SLUG.get(match.group(2), {}).get("category") or "") == "machine"
+        else match.group(0),
         result,
     )
     for source, target in (
