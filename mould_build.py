@@ -1996,6 +1996,20 @@ def _editorial_route(slug: str) -> str:
             break
     return "/news/" if row.get("category") == "news" else "/Bottle-Cap-Machine/"
 
+def canonicalize_editorial_links(value: str) -> str:
+    """Map legacy /blog/ article links in reviewed D1 HTML to LEYA routes."""
+    text = str(value or "")
+    def replace_detail(match):
+        locale_prefix = match.group(1) or ""
+        slug = match.group(2)
+        if slug in EDITORIAL_BY_SLUG:
+            target = _editorial_route(slug) + slug + ".html"
+            return "/" + locale_prefix + target.strip("/")
+        return "/" + locale_prefix + "news/"
+    text = re.sub(r"/(es/)?blog/([a-z0-9-]+)/", replace_detail, text)
+    text = text.replace('href="/blog/"', 'href="/news/"').replace('href="/es/blog/"', 'href="/es/news/"')
+    return text
+
 def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     """Render the seven-part GEO article without changing the shared shell."""
     editorial = item.get("editorial") if isinstance(item.get("editorial"), dict) else {}
@@ -2188,7 +2202,7 @@ def generate() -> dict:
             )
             if any(marker.lower() in plain.lower() for marker in english_markers):
                 localized_body = ""
-        final_body = str(localized_body or source_body or body)
+        final_body = canonicalize_editorial_links(str(localized_body or source_body or body))
         if locale == "es":
             # Apply one last visible-text pass to the selected body as well.
             # This covers legacy D1 fragments and source-rendered sections that
