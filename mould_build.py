@@ -2204,7 +2204,7 @@ def generate() -> dict:
                 localized_body = ""
         final_body = canonicalize_editorial_links(str(localized_body or source_body or body))
         if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and "application/ld+json" not in final_body:
-            faq_pairs = re.findall(r"<details\\b[^>]*>\\s*<summary>(.*?)</summary>\\s*<p>(.*?)</p>\\s*</details>", final_body, flags=re.I | re.S)
+            faq_pairs = re.findall(r"<details\b[^>]*>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>", final_body, flags=re.I | re.S)
             faq_entities = [{
                 "@type": "Question",
                 "name": html.unescape(re.sub(r"<[^>]+>", "", question)).strip(),
