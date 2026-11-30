@@ -2263,8 +2263,21 @@ def generate() -> dict:
             )
             if any(marker.lower() in plain.lower() for marker in english_markers):
                 localized_body = ""
-        final_body = canonicalize_editorial_links(str(localized_body or source_body or body))
-        if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and 'class="news-detail-image"' not in final_body:
+        # Aggregate editorial routes are generated from the current published D1
+        # article list on every build. Do not let an older pageBodies CMS snapshot
+        # replace the listing DOM: that stale snapshot caused the generic
+        # news-detail-image cover to appear above the banner and hid newly
+        # published cards. Detail routes still honor their reviewed D1 body.
+        listing_routes = {
+            "/news/",
+            "/news/Bottle-cap-molds.html",
+            "/Bottle-Cap-Machine/Bottle-Cap-Machine.html",
+        }
+        if route in listing_routes:
+            final_body = canonicalize_editorial_links(str(body))
+        else:
+            final_body = canonicalize_editorial_links(str(localized_body or source_body or body))
+        if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and route not in listing_routes and 'class="news-detail-image"' not in final_body:
             cover_match = re.search(r'<img\b[^>]*class="[^"]*\bnews-detail-image\b[^"]*"[^>]*>', str(body), flags=re.I | re.S)
             if cover_match:
                 final_body = cover_match.group(0) + final_body
