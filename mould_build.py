@@ -295,7 +295,29 @@ def migrate_legacy_media_urls(value: str) -> str:
         result = result.replace(source, target)
     return result
 
-BODY_OVERRIDES = {str(row.get("route")): migrate_legacy_media_urls(str(row.get("mainHtml", ""))) for row in STATE.get("pageBodies", []) if isinstance(row, dict) and row.get("route")}
+
+def migrate_legacy_route_urls(value: str) -> str:
+    """Keep imported editor HTML from linking back to the retired /blog/ tree."""
+    result = str(value or "")
+    # D1 translations can retain either a relative route or an absolute LEYA
+    # URL from the copied water-cup template.  Both must resolve to the public
+    # LEYA /news/ hub; the /blog/ redirect remains only as a compatibility
+    # boundary and is never emitted as an internal content link.
+    for source, target in (
+        ("https://www.leyamould.com/es/blog/", "https://leyamould.com/es/news/"),
+        ("https://leyamould.com/es/blog/", "https://leyamould.com/es/news/"),
+        ("https://www.leyamould.com/blog/", "https://leyamould.com/news/"),
+        ("https://leyamould.com/blog/", "https://leyamould.com/news/"),
+        ("/es/blog/", "/es/news/"),
+        ("/blog/", "/news/"),
+    ):
+        result = result.replace(source, target)
+    return result
+
+BODY_OVERRIDES = {
+    str(row.get("route")): migrate_legacy_route_urls(migrate_legacy_media_urls(str(row.get("mainHtml", ""))))
+    for row in STATE.get("pageBodies", []) if isinstance(row, dict) and row.get("route")
+}
 TRANSLATION_OVERRIDES = {(str(row.get("resourceId")), str(row.get("locale"))): row.get("content") for row in STATE.get("translations", []) if isinstance(row, dict)}
 BANNER_CONFIG = STATE.get("banners") if isinstance(STATE.get("banners"), dict) else {}
 
@@ -2358,7 +2380,7 @@ def generate() -> dict:
         # the renderer's translated baseline instead of silently showing an
         # English body from the source-language CMS row.
         source_body = BODY_OVERRIDES.get(route) if locale == "en" else ""
-        localized_body = str(translated.get("mainHtml") or "")
+        localized_body = migrate_legacy_route_urls(str(translated.get("mainHtml") or ""))
         if locale == "es" and localized_body:
             # D1 page overrides are owner-authored HTML fragments.  Normalize
             # only their visible text nodes so stale English fragments cannot
