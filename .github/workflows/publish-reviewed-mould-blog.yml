@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 15
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      LEYA_SITE_ORIGIN: https://leyamould.com
+      LEYA_SITE_ORIGIN: https://3e86b13e.leyamould.pages.dev
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
