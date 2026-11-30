@@ -508,12 +508,20 @@ def page_override_for(locale: str, route: str) -> dict:
 
 
 def effective_robots(route: str) -> str:
-    """Keep the entire site blocked until launch approval, then honour D1."""
+    """Apply the launch gate while preventing stale pre-launch D1 defaults.
+
+    Before launch, every public route is blocked. Once indexing is approved,
+    the public canonical catalogue is indexable even if an older D1 page row
+    still carries the pre-launch ``noindex,nofollow`` default. Compatibility
+    aliases and the 404 document remain out of the index.
+    """
     if not INDEXING_APPROVED:
         return "noindex,nofollow"
-    if route in CANONICAL_ALIASES:
+    if route in CANONICAL_ALIASES or route == "/404.html":
         return "noindex,follow"
     value = str(PAGE_OVERRIDES.get(route, {}).get("robots") or "index,follow")
+    if value == "noindex,nofollow":
+        return "index,follow"
     return value if value in {"index,follow", "noindex,follow", "noindex,nofollow"} else "index,follow"
 
 
