@@ -303,6 +303,19 @@ def migrate_legacy_route_urls(value: str) -> str:
     # URL from the copied water-cup template.  Both must resolve to the public
     # LEYA /news/ hub; the /blog/ redirect remains only as a compatibility
     # boundary and is never emitted as an internal content link.
+    # Imported cards often used `/blog/<slug>/`; LEYA article files are
+    # canonical `.html` routes, so migrate the complete detail path rather
+    # than leaving a broken `/news/<slug>/` link behind.
+    result = re.sub(
+        r"(?i)(https?://(?:www\.)?leyamould\.com)?/es/blog/([a-z0-9-]+)/",
+        lambda match: ((match.group(1) or "") + "/es/news/" + match.group(2) + ".html"),
+        result,
+    )
+    result = re.sub(
+        r"(?i)(https?://(?:www\.)?leyamould\.com)?/blog/([a-z0-9-]+)/",
+        lambda match: ((match.group(1) or "") + "/news/" + match.group(2) + ".html"),
+        result,
+    )
     for source, target in (
         ("https://www.leyamould.com/es/blog/", "https://leyamould.com/es/news/"),
         ("https://leyamould.com/es/blog/", "https://leyamould.com/es/news/"),
