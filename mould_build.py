@@ -2204,9 +2204,18 @@ def generate() -> dict:
                 localized_body = ""
         final_body = canonicalize_editorial_links(str(localized_body or source_body or body))
         if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and "application/ld+json" not in final_body:
-            generated_schemas = re.findall(r'<script type="application/ld\\+json">.*?</script>', str(body), flags=re.S)
-            if generated_schemas:
-                final_body += generated_schemas[-1]
+            faq_pairs = re.findall(r"<details\\b[^>]*>\\s*<summary>(.*?)</summary>\\s*<p>(.*?)</p>\\s*</details>", final_body, flags=re.I | re.S)
+            faq_entities = [{
+                "@type": "Question",
+                "name": html.unescape(re.sub(r"<[^>]+>", "", question)).strip(),
+                "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", answer)).strip()},
+            } for question, answer in faq_pairs]
+            fallback_schema = {"@context": "https://schema.org", "@graph": [
+                {"@type": "Article", "headline": final_title, "description": final_description,
+                 "inLanguage": locale, "mainEntityOfPage": ORIGIN + localized_href(locale, route)},
+                {"@type": "FAQPage", "mainEntity": faq_entities},
+            ]}
+            final_body += '<script type="application/ld+json">' + json.dumps(fallback_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         if locale == "es":
             # Apply one last visible-text pass to the selected body as well.
             # This covers legacy D1 fragments and source-rendered sections that
