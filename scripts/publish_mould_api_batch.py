@@ -51,10 +51,8 @@ def validate_payload(payload: dict) -> None:
     cards = payload.get("indexCards")
     if not isinstance(posts, list) or len(posts) != 3:
         raise SystemExit("Expected exactly three reviewed posts")
-    if not isinstance(translations, list) or translations:
-        raise SystemExit("Mould articles keep reviewed English/Spanish fields in the D1 editorial object")
-    if not isinstance(cards, list) or cards:
-        raise SystemExit("Mould articles do not write a placeholder Blog index")
+    if not isinstance(translations, list) or not isinstance(cards, list):
+        raise SystemExit("Mould article batches must carry list-shaped optional translation fields")
     slugs = set()
     for item in posts:
         slug = str(item.get("slug") or "")
