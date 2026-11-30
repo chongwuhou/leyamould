@@ -136,6 +136,11 @@ jobs:
         run: python scripts/test_mould_d1_completeness.py
       - name: Build mould source release
         run: python scripts/build_release.py
+      - name: Bundle Pages Functions into the production artifact
+        run: |
+          mkdir -p .pages-functions
+          npx --yes wrangler@4.148.0 pages functions build functions --outdir .pages-functions --build-output-directory dist --output-routes-path dist/_routes.json
+          cp .pages-functions/index.js dist/_worker.js
       - name: Validate mould routes, configured locales and contacts
         run: python scripts/test_mould_release.py
       - name: Validate cap-molds floating contact rail parity
