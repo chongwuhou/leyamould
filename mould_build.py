@@ -2503,6 +2503,44 @@ def generate() -> dict:
             return ''.join(chunks)
 
         final_body = remove_empty_catalog_testimonials(final_body)
+        # Some older localized D1 article bodies contain a JSON-LD script with
+        # an Article node but no localized headline (or the old editorial-team
+        # author). Keep the owner-authored body, but add a canonical localized
+        # Article node from the same published D1 article row so the page has
+        # one usable headline, Amy Hu attribution, image and citations.
+        detail_match = re.fullmatch(r"/(news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
+        if detail_match:
+            category = "news" if detail_match.group(1) == "news" else "machine"
+            detail_item = next((row for row in effective_news_items(category) if str(row.get("slug") or "") == detail_match.group(2)), None)
+            has_localized_article = False
+            for schema_match in re.finditer(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', final_body, flags=re.S | re.I):
+                try:
+                    schema_value = json.loads(html.unescape(schema_match.group(1)))
+                except (TypeError, ValueError):
+                    continue
+                schema_nodes = schema_value.get("@graph", []) if isinstance(schema_value, dict) and isinstance(schema_value.get("@graph"), list) else [schema_value]
+                if any(isinstance(node, dict) and node.get("@type") in {"Article", "BlogPosting"} and str(node.get("headline") or node.get("name") or "").strip() for node in schema_nodes):
+                    has_localized_article = True
+                    break
+            if detail_item and not has_localized_article:
+                article_title = localized_item_text(detail_item, locale, "title")
+                article_summary = localized_item_text(detail_item, locale, "summary")
+                detail_editorial = detail_item.get("editorial") if isinstance(detail_item.get("editorial"), dict) else {}
+                article_schema = {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "headline": article_title,
+                    "description": article_summary,
+                    "datePublished": str(detail_item.get("date") or "").replace("/", "-"),
+                    "dateModified": detail_editorial.get("lastReviewed"),
+                    "inLanguage": "es" if locale == "es" else "en",
+                    "mainEntityOfPage": ORIGIN + localized_href(locale, route),
+                    "author": {"@type": "Person", "name": "Amy Hu", "worksFor": {"@type": "Organization", "name": "LEYA MOULD Co.,Ltd", "url": ORIGIN + "/about/"}},
+                    "citation": [value["url"] for value in article_source_links(detail_item)],
+                }
+                if article_visual_status(detail_item)["approved"]:
+                    article_schema["image"] = [ORIGIN + str(detail_item.get("image") or "")]
+                final_body += '<script type="application/ld+json">' + json.dumps(article_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         if locale == "es":
             # Apply one last visible-text pass to the selected body as well.
             # This covers legacy D1 fragments and source-rendered sections that
