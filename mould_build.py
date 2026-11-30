@@ -2044,6 +2044,11 @@ def ensure_d1_news_items(items: list[dict], category: str) -> list[dict]:
         route = str(page.get("route") or "") if isinstance(page, dict) else ""
         if not (route.startswith(prefix) and route.endswith(".html")):
             continue
+        # The two aggregate archives are pages, not article slugs. Do not
+        # promote their routes into a duplicate detail card that can overwrite
+        # the archive output during the same build.
+        if route in {"/news/Bottle-cap-molds.html", "/Bottle-Cap-Machine/Bottle-Cap-Machine.html"}:
+            continue
         slug = route[len(prefix):-5]
         if not slug or slug in present:
             continue
@@ -2243,7 +2248,6 @@ def generate() -> dict:
     machine_seed_slugs = {str(item.get("slug") or "") for item in machine_seed}
     machine_seed.extend(item for item in effective_news_items("machine") if str(item.get("slug") or "") not in machine_seed_slugs)
     machine_news_items = ensure_d1_news_items(machine_seed, "machine")
-    print("LEYA_DEBUG_MACHINE_ITEMS", len(machine_news_items), [str(item.get("slug")) + "|" + str(item.get("image")) for item in machine_news_items[:20]], flush=True)
     def add(locale: str, route: str, title: str, description: str, body: str) -> None:
         localized = route_for(locale, route)
         if localized == "/":
@@ -2321,8 +2325,6 @@ def generate() -> dict:
             final_body = canonicalize_editorial_links(str(body))
         else:
             final_body = canonicalize_editorial_links(str(localized_body or source_body or body))
-        if route == "/Bottle-Cap-Machine/Bottle-Cap-Machine.html" and locale == "en":
-            print("LEYA_DEBUG_MACHINE_BODY", "listing=", route in listing_routes, "has_cover=", "/assets/news/cooling-water-quality-cap-mold-performance.webp" in final_body, "body_len=", len(final_body), "override_len=", len(str(localized_body or source_body or "")), flush=True)
         if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and route not in listing_routes and 'class="news-detail-image"' not in final_body:
             cover_match = re.search(r'<img\b[^>]*class="[^"]*\bnews-detail-image\b[^"]*"[^>]*>', str(body), flags=re.I | re.S)
             if cover_match:
@@ -2347,8 +2349,6 @@ def generate() -> dict:
             # translating URLs, attributes or embedded script payloads.
             final_body = spanish_html_text(final_body)
         rendered = shell(locale, seo_page_title(final_title), final_description, route, final_body)
-        if route == "/Bottle-Cap-Machine/Bottle-Cap-Machine.html" and locale == "en":
-            print("LEYA_DEBUG_MACHINE_RENDERED", "has_cover=", "/assets/news/cooling-water-quality-cap-mold-performance.webp" in rendered, "file=", file_path, "len=", len(rendered), flush=True)
         if locale == "es":
             # Final shell boundary: shared header/footer, title text and any
             # owner-authored fragment must use the same Spanish visible-text
