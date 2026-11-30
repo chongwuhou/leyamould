@@ -2203,6 +2203,10 @@ def generate() -> dict:
             if any(marker.lower() in plain.lower() for marker in english_markers):
                 localized_body = ""
         final_body = canonicalize_editorial_links(str(localized_body or source_body or body))
+        if route.endswith(".html") and (route.startswith("/news/") or route.startswith("/Bottle-Cap-Machine/")) and "application/ld+json" not in final_body:
+            generated_schemas = re.findall(r"<script type=" + String.raw`"application/ld\\+json">.*?</script>`, str(body), flags=re.S)
+            if generated_schemas:
+                final_body += generated_schemas[-1]
         if locale == "es":
             # Apply one last visible-text pass to the selected body as well.
             # This covers legacy D1 fragments and source-rendered sections that
