@@ -5,6 +5,7 @@ name: Leyamould mould-site source build
 # from an authenticated D1 snapshot; this workflow never seeds or mutates D1.
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -195,3 +196,4 @@ jobs:
           echo "::error::CLOUDFLARE_API_TOKEN is not configured; source build passed but production was not deployed."
           exit 1
 # Reviewed D1 batch publish handoff 2026-12-01
+
