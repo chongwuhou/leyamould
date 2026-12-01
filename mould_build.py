@@ -2161,6 +2161,7 @@ def effective_news_items(category: str = "news") -> list[dict]:
         # batch wrapper with a nested `post`). Normalize both shapes here so
         # the public News hub never silently falls back to the old 12-card
         # repository fixture while the detail routes are already live.
+        d1_editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else None
         source = dict(row)
         for nested_key in ("post", "content"):
             nested = row.get(nested_key)
