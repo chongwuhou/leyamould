@@ -1,9 +1,6 @@
 name: Publish reviewed LEYA mould Blog batch
 
 on:
-  push:
-    paths:
-      - "content_batches/2026-12-01-b2b-mould-articles/payload.json"
   workflow_dispatch:
     inputs:
       batch_path:
@@ -23,7 +20,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       LEYA_SITE_ORIGIN: https://leyamould.com
-      BATCH_PATH: ${{ inputs.batch_path || 'content_batches/2026-12-01-b2b-mould-articles/payload.json' }}
+      BATCH_PATH: ${{ inputs.batch_path }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
