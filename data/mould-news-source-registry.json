@@ -38,6 +38,48 @@
       "label": "U.S. eCFR 21 CFR 177.1520 — olefin polymers",
       "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177/section-177.1520"
     }
+  ],
+  "plastic-cap-mould-supplier-audit-checklist": [
+    {
+      "label": "ISO 9001 quality-management principles",
+      "url": "https://www.iso.org/iso-9001-quality-management.html"
+    },
+    {
+      "label": "ISO standards catalogue for plastics and moulded-part references",
+      "url": "https://www.iso.org/standards.html"
+    },
+    {
+      "label": "EU Regulation (EU) No 10/2011 — plastic materials intended to contact food",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/10/oj"
+    }
+  ],
+  "bottle-cap-mould-purchase-order-terms": [
+    {
+      "label": "ISO 9001 quality-management principles",
+      "url": "https://www.iso.org/iso-9001-quality-management.html"
+    },
+    {
+      "label": "ISO standards catalogue for plastics and moulded-part references",
+      "url": "https://www.iso.org/standards.html"
+    },
+    {
+      "label": "EU Regulation (EU) No 10/2011 — plastic materials intended to contact food",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/10/oj"
+    }
+  ],
+  "plastic-cap-mould-spares-service-plan": [
+    {
+      "label": "ISO 9001 quality-management principles",
+      "url": "https://www.iso.org/iso-9001-quality-management.html"
+    },
+    {
+      "label": "ISO standards catalogue for plastics and moulded-part references",
+      "url": "https://www.iso.org/standards.html"
+    },
+    {
+      "label": "EU Regulation (EU) No 10/2011 — plastic materials intended to contact food",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/10/oj"
+    }
   ]
 }
 
