@@ -2510,6 +2510,13 @@ def generate() -> dict:
             if any(marker.lower() in plain.lower() for marker in english_markers):
                 localized_body = ""
         final_body = str(localized_body or source_body or body)
+        # News and machine archive pages are generated from the published D1
+        # article rows on every release. An older xuyi_page_content snapshot
+        # may contain a frozen 12-card HTML fragment; letting it win here makes
+        # newly published articles disappear from the aggregate page even while
+        # their detail routes are live.
+        if route in {"/news/", "/news/Bottle-cap-molds.html", "/Bottle-Cap-Machine/Bottle-Cap-Machine.html"}:
+            final_body = body
         if route == "/":
             # A previous homepage snapshot contained an empty testimonial
             # promise. Remove that whole module at the shared render boundary
