@@ -2185,8 +2185,13 @@ def effective_news_items(category: str = "news") -> list[dict]:
         slug = str(source.get("slug") or row.get("slug") or "")
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
             continue
-        title = str(source.get("title") or "").strip()
-        summary = str(source.get("summary") or source.get("description") or "").strip()
+        editorial_candidate = source.get("editorial") if isinstance(source.get("editorial"), dict) else {}
+        def article_text(value, default=""):
+            if isinstance(value, dict):
+                return str(value.get("en") or value.get("es") or default).strip()
+            return str(value or default).strip()
+        title = article_text(source.get("title"), article_text(editorial_candidate.get("title")))
+        summary = article_text(source.get("summary") or source.get("description"), article_text(editorial_candidate.get("description") or editorial_candidate.get("intro")))
         if not title or not summary:
             continue
         date = str(source.get("date") or source.get("publishedAt") or source.get("published_at") or source.get("updated_at") or "")[:10].replace("-", "/")
