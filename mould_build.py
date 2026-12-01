@@ -2155,25 +2155,44 @@ def effective_news_items(category: str = "news") -> list[dict]:
     for row in rows:
         if not isinstance(row, dict):
             continue
-        slug = str(row.get("slug") or "")
+        # The build-snapshot endpoint normally flattens the published
+        # `content_json` object. During a Pages/Functions rollout, however,
+        # one build can briefly receive the older row-shaped response (or a
+        # batch wrapper with a nested `post`). Normalize both shapes here so
+        # the public News hub never silently falls back to the old 12-card
+        # repository fixture while the detail routes are already live.
+        source = dict(row)
+        for nested_key in ("post", "content"):
+            nested = row.get(nested_key)
+            if isinstance(nested, dict):
+                source = {**source, **nested}
+        raw_content = row.get("content_json")
+        if isinstance(raw_content, str) and raw_content.strip():
+            try:
+                nested = json.loads(raw_content)
+            except (TypeError, ValueError):
+                nested = None
+            if isinstance(nested, dict):
+                source = {**source, **nested}
+        slug = str(source.get("slug") or row.get("slug") or "")
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
             continue
-        title = str(row.get("title") or "").strip()
-        summary = str(row.get("summary") or row.get("description") or "").strip()
+        title = str(source.get("title") or "").strip()
+        summary = str(source.get("summary") or source.get("description") or "").strip()
         if not title or not summary:
             continue
-        date = str(row.get("date") or row.get("published_at") or row.get("updated_at") or "")[:10].replace("-", "/")
-        image_src = str(row.get("image") or "/assets/mould-news-placeholder.svg")
-        d1_editorial = row.get("editorial") if isinstance(row.get("editorial"), dict) else None
+        date = str(source.get("date") or source.get("publishedAt") or source.get("published_at") or source.get("updated_at") or "")[:10].replace("-", "/")
+        image_src = str(source.get("image") or source.get("cover") or "/assets/mould-news-placeholder.svg")
+        d1_editorial = source.get("editorial") if isinstance(source.get("editorial"), dict) else None
         editorial = d1_editorial or EDITORIAL_BY_SLUG.get(slug)
-        d1_category = str((editorial or {}).get("category") or row.get("category") or "news")
+        d1_category = str((editorial or {}).get("category") or source.get("category") or "news")
         if d1_category != category:
             continue
         if not editorial:
             # New D1 articles do not need a Python registry entry.  The shared
             # detail template can still render a safe structured brief until
             # the editor adds richer sections.
-            editorial = {"slug": slug, "category": category, "intro": {"en": summary, "es": str(row.get("summaryEs") or summary)}, "sections": {"en": [], "es": []}, "checklist": {"en": [], "es": []}, "faqs": {"en": [], "es": []}, "products": [], "related": [], "evidenceSources": []}
+            editorial = {"slug": slug, "category": category, "intro": {"en": summary, "es": str(source.get("summaryEs") or summary)}, "sections": {"en": [], "es": []}, "checklist": {"en": [], "es": []}, "faqs": {"en": [], "es": []}, "products": [], "related": [], "evidenceSources": []}
         mapped.append({
             "slug": slug, "title": title, "titleEs": str(row.get("titleEs") or row.get("title_es") or ""),
             "date": date, "image": image_src, "summary": summary,
