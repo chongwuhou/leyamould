@@ -2168,13 +2168,20 @@ def effective_news_items(category: str = "news") -> list[dict]:
             if isinstance(nested, dict):
                 source = {**source, **nested}
         raw_content = row.get("content_json")
-        if isinstance(raw_content, str) and raw_content.strip():
+        if isinstance(raw_content, dict):
+            nested = raw_content
+        elif isinstance(raw_content, str) and raw_content.strip():
             try:
                 nested = json.loads(raw_content)
             except (TypeError, ValueError):
                 nested = None
-            if isinstance(nested, dict):
-                source = {**source, **nested}
+        else:
+            nested = None
+        if isinstance(nested, dict):
+            source = {**source, **nested}
+            # Some early batch exports wrapped the article one level deeper.
+            if isinstance(nested.get("post"), dict):
+                source = {**source, **nested["post"]}
         slug = str(source.get("slug") or row.get("slug") or "")
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
             continue
@@ -2186,8 +2193,15 @@ def effective_news_items(category: str = "news") -> list[dict]:
         image_src = str(source.get("image") or source.get("cover") or "/assets/mould-news-placeholder.svg")
         d1_editorial = source.get("editorial") if isinstance(source.get("editorial"), dict) else None
         editorial = d1_editorial or EDITORIAL_BY_SLUG.get(slug)
-        d1_category = str((editorial or {}).get("category") or source.get("category") or "news")
-        if d1_category != category:
+        d1_category = str((editorial or {}).get("category") or source.get("category") or "news").strip().lower()
+        machine_categories = {"machine", "machines", "cap-machine", "bottle-cap-machine", "capabilities"}
+        if category == "news":
+            # Treat unknown/legacy labels as News unless they explicitly
+            # identify the machine section. This keeps a newly published D1
+            # article visible on /news/ during schema migrations.
+            if d1_category in machine_categories:
+                continue
+        elif d1_category not in machine_categories:
             continue
         if not editorial:
             # New D1 articles do not need a Python registry entry.  The shared
