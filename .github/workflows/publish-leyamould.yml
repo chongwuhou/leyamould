@@ -60,6 +60,7 @@ on:
       - "scripts/test_phase2_blog_seo.py"
       - "scripts/test_blog_card_contract.py"
       - "scripts/test_news_aggregate_parity.py"
+      - "scripts/test_news_production_parity.py"
       - "scripts/test_leya_state_contract.py"
       - "scripts/generate_mould_page_bodies.py"
       - "scripts/test_legacy_media_migration.py"
@@ -185,6 +186,9 @@ jobs:
       - name: Verify deployed build metadata and R2 reference index
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: python scripts/verify_production_release.py
+      - name: Verify production News aggregate parity
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: python scripts/test_news_production_parity.py
       - name: Verify production deployment authorization
         if: env.CLOUDFLARE_API_TOKEN == ''
         run: |
