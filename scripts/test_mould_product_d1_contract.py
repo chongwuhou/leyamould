@@ -15,7 +15,7 @@ def source(rel: str) -> str:
     return (ROOT / rel).read_text(encoding="utf-8")
 
 
-routes = source("functions/_shared/mould-routes.js")
+routes = source("functions/_shared/route-manifest.js")
 for slug in (
     "mineral-water-closure-cap-molds", "five-gallon-water-cap-mould",
     "oil-bottle-cap-mould", "flip-top-caps-mould", "engine-oil-cap-mould",
@@ -23,7 +23,7 @@ for slug in (
     "functional-cap-mould", "plastic-handle-cap-mould", "wine-cap-mould",
     "pet-preform-mould", "blow-bottle-mould",
 ):
-    assert f'"{slug}"' in routes, slug
+    assert f'slug:"{slug}"' in routes, slug
 
 snapshot = source("functions/api/build-snapshot.js")
 assert "xuyi_product_content WHERE publication_status='published'" in snapshot
@@ -107,6 +107,7 @@ assert dynamic["title"] == "New Owner Mould Family"
 assert dynamic["description"].startswith("A reviewed owner-managed")
 
 print(f"LEYA_MOULD_PRODUCT_D1_CONTRACT_PASSED categories={len(categories)}")
+
 
 
 

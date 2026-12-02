@@ -29,12 +29,14 @@ source of truth. A release must use the same snapshot for both clean builds.
 | Layer | Canonical location | Responsibility | Must not do |
 | --- | --- | --- | --- |
 | Content input | D1 snapshot / R2 metadata | Published copy, SEO, locales, media references | Mutate D1 during a build |
-| Route contract | `functions/_shared/mould-routes.js` | Runtime route allow-list and model-route mapping | Define page copy |
+| Route contract | `data/mould-route-manifest.json` → `route_manifest.py` / `functions/_shared/route-manifest.js` | One product/site/legacy route manifest; runtime adapter is compatibility-only | Define page copy |
 | Static renderer | `mould_build.py` | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
 | Shared structure | `templates/site/*.html` | Header, footer, shell, cards and form markup | Own business records |
 | Runtime APIs | `functions/api/` and `functions/_shared/` | Admin, snapshot and request-time features | Become a second static renderer |
 | Blog persistence | `functions/_shared/blog-repository.js` | D1 blog schema, queries and input normalization | Render HTML, cards or editorial evidence |
 | Blog presentation | `functions/_shared/blog-cms.js` | Blog HTML, cards, editorial evidence and JSON-LD composition | Own D1 schema/query code |
+| Schema models | `seo_schema.py` | Typed Product/Article/FAQ/Breadcrumb graph from renderer models | Parse or regex-rewrite generated HTML |
+| Manual publishing | `functions/_shared/publish-queue.js` | Authenticated queue records and explicit actions | Run an automatic timer |
 | Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
 | Verification | `scripts/test_*.py` | Contracts and regression checks | Silently rewrite production data |
 
@@ -43,7 +45,8 @@ source of truth. A release must use the same snapshot for both clean builds.
 The following are legacy compatibility surfaces:
 
 - `build.py` — old helper import surface for tests;
-- `site_renderer.py` — retained water-cup renderer dependencies;
+- `site_renderer.py` — retained water-cup renderer dependencies, explicitly
+  legacy-only;
 - `functions/_shared/xuyi-routes.js` — re-export for historical consumers;
 - `xuyi_*` D1 table names — database compatibility names, not permission to
   create new XUYI concepts;
@@ -68,6 +71,8 @@ These are deliberately not hidden behind a compatibility alias:
 1. migrate old test imports from `build` to `leya_build`;
 2. migrate old `site_renderer` consumers to typed LEYA render helpers;
 3. generate Python and JavaScript route helpers from one manifest;
-4. continue splitting blog normalization, rendering and SEO responsibilities; the
-   D1 repository boundary is now `functions/_shared/blog-repository.js`;
-5. replace HTML-regex Schema post-processing with typed JSON-LD models.
+4. continue splitting blog rendering, related-content and SEO responsibilities;
+   D1 persistence and validation now have separate boundaries;
+5. migrate remaining legacy HTML cleanup to typed source models; the primary
+   page JSON-LD graph now comes from `seo_schema.py`.
+

@@ -14,7 +14,13 @@ on:
       - "leya_build.py"
       - "mould_category_pages.py"
       - "mould_localization.py"
-      - "build.py"
+      - "route_manifest.py"
+      - "seo_schema.py"
+      - "data/mould-route-manifest.json"
+      - "functions/_shared/route-manifest.js"
+      - "functions/_shared/blog-validation.js"
+      - "functions/_shared/blog-seo.js"
+      - "functions/_shared/publish-queue.js"
       - "templates/**"
       - "assets/**"
       - "data/mould-catalog.json"
@@ -34,6 +40,8 @@ on:
       - "deployment/site.config.json"
       - "scripts/build_release.py"
       - "scripts/test_architecture_contract.py"
+      - "scripts/test_route_manifest.py"
+      - "scripts/test_script_inventory.py"
       - "scripts/test_mould_release.py"
       - "scripts/test_mould_static_source_hygiene.py"
       - "scripts/test_mould_rail.py"
@@ -106,6 +114,10 @@ jobs:
         run: python scripts/test_repository_hygiene.py
       - name: Verify LEYA architecture entrypoints and ownership map
         run: python scripts/test_architecture_contract.py
+      - name: Route manifest contract
+        run: python scripts/test_route_manifest.py
+      - name: Script inventory boundary
+        run: python scripts/test_script_inventory.py
       - name: Verify LEYA MOULD backend module boundary
         run: python scripts/test_mould_backend_contract.py
       - name: Verify LEYA MOULD admin UI/API contract
@@ -200,4 +212,5 @@ jobs:
           echo "::error::CLOUDFLARE_API_TOKEN is not configured; source build passed but production was not deployed."
           exit 1
 # Reviewed D1 batch publish handoff 2026-12-01
+
 

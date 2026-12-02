@@ -14,7 +14,8 @@ import INLINE_PART2 from "../../data/blog-inline-edits-reviewed-part2.json";
 import SITE_CONFIG from "../../deployment/site.config.json";
 // Persistence is intentionally separated from rendering. Keep this re-export
 // surface for existing consumers while new code imports blog-repository.js.
-import {vettedBlogPerson} from "./blog-repository.js";
+import {vettedBlogPerson} from "./blog-validation.js";
+import {blogStructuredScripts} from "./blog-seo.js";
 export {ensureBlogSchema,normalizeBlogPost,listBlogPosts,findBlogPost,findEditableBlogPost} from "./blog-repository.js";
 const REVIEWED_INLINE={...INLINE_PART1,...INLINE_PART2};
 const SITE_ORIGIN=SITE_CONFIG.site.origin;
@@ -318,26 +319,14 @@ export function composePage(template,body,post,route){
   if(!oldOg || oldOg[1]!==newOgUrl)
    html=html.replace(/<meta property="og:image:(?:width|height)" content="\d+">/g,'');
   html=html.replace(/<meta property="og:image" content="[^"]*">/,'');
-  html=html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
-  const graph={'@context':'https://schema.org','@type':'BlogPosting',headline:post.title,description:post.description,inLanguage:'en',dateModified:contentModifiedDate(post),mainEntityOfPage:url,author:vettedBlogPerson(post)||{'@type':'Organization',name:'LEYA MOULD',url:SITE_ORIGIN+'/about/'},publisher:{'@type':'Organization',name:'LEYA MOULD'},image:[SITE_ORIGIN+post.cover]};
-  if(actualPublishedDate(post))graph.datePublished=actualPublishedDate(post);
-  if(EDITORIAL_EVIDENCE[post.slug])graph.citation=EDITORIAL_EVIDENCE[post.slug].sources
-    .filter(s=>/^https:\/\/(?:www\.fda\.gov|support\.gs1\.org|food\.ec\.europa\.eu|eur-lex\.europa\.eu|www\.iso\.org|www\.eastman\.com|www\.uspto\.gov|www\.pantone\.com|health\.clevelandclinic\.org)\//.test(s.url))
-    .map(s=>({'@type':'CreativeWork',name:s.label,url:s.url}));
-  const safe=JSON.stringify(graph).replace(/</g,'\\u003c');
-  // Only the actual visible CMS FAQs are marked up; no Google-rich-result promise.
-  const validFaqs=Array.isArray(post.faqs)?post.faqs.filter(q=>
-    typeof q?.question==="string"&&q.question.trim()&&typeof q?.answer==="string"&&q.answer.trim()):[];
-  const faqMarkup=validFaqs.length
-   ?'<script type="application/ld+json">'+JSON.stringify({
-       '@context':'https://schema.org','@type':'FAQPage',inLanguage:'en',url,
-       mainEntity:validFaqs.map(q=>({'@type':'Question',name:q.question,
-         acceptedAnswer:{'@type':'Answer',text:q.answer}}))
-     }).replace(/</g,'\\u003c')+'</script>':'';
-  html=html.replace('</head>','<meta property="og:image" content="'+esc(SITE_ORIGIN+post.cover)+'"><script type="application/ld+json">'+safe+'</script>'+faqMarkup+'</head>');
+   html=html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
+   const sources=EDITORIAL_EVIDENCE[post.slug]?.sources?.filter(s=>/^https:\/\/(?:www\.fda\.gov|support\.gs1\.org|food\.ec\.europa\.eu|eur-lex\.europa\.eu|www\.iso\.org|www\.eastman\.com|www\.uspto\.gov|www\.pantone\.com|health\.clevelandclinic\.org)\//.test(s.url))||[];
+   const schema=blogStructuredScripts({...post,locale:'en'},{url,modifiedDate:contentModifiedDate(post),publishedDate:actualPublishedDate(post),sources});
+   html=html.replace('</head>','<meta property="og:image" content="'+esc(SITE_ORIGIN+post.cover)+'">'+schema+'</head>');
  }
  return html;
 }
+
 
 
 

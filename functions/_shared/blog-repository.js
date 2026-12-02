@@ -3,33 +3,10 @@
 // This module owns D1 schema/query/normalization only. HTML rendering, cards,
 // editorial evidence and SEO belong to blog-cms.js. The xuyi_* table names are
 // retained for database compatibility; do not add new tables here.
-const str=(value,max=300)=>String(value??'').trim().slice(0,max);
+import {normalizeBuyerDecisionTable,str,vettedBlogPerson} from "./blog-validation.js";
+
 const slugOk=value=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)&&value.length<=120;
 const IMAGE=/^(\/media\/(?:ppt\/slide-\d{3}\.webp|excel\/row-\d{3}\.webp|group\/[a-z0-9-]+\.webp|blog\/[a-z0-9_-]+\.(?:webp|png|jpg|jpeg))|\/assets\/[a-zA-Z0-9/_-]+\.(?:webp|png|jpg|jpeg))$/;
-
-export const vettedBlogPerson=post=>{
- const person=post?.authorPerson;
- if(!person||person.verified!==true)return null;
- const name=str(person.name,100),jobTitle=str(person.jobTitle,120),url=str(person.url,300);
- if(name.length<2||jobTitle.length<3)return null;
- if(!/^https:\/\/(?:xuyibottles\.com\/[a-z0-9/_-]+\/|(?:www\.)?linkedin\.com\/in\/[a-z0-9_-]+\/?)$/i.test(url))return null;
- return {"@type":"Person",name,jobTitle,url};
-};
-
-const normalizeBuyerDecisionTable=raw=>{
- if(raw===false)return false;
- if(raw==null)return undefined;
- if(typeof raw!=="object"||Array.isArray(raw))throw Error("Invalid buyer table");
- const title=str(raw.title,180),intro=str(raw.intro,900);
- const head=(Array.isArray(raw.head)?raw.head:[]).map(value=>str(value,100));
- const rows=(Array.isArray(raw.rows)?raw.rows:[]).slice(0,10).map(row=>Array.isArray(row)?row.map(value=>str(value,500)):[]);
- const links=(Array.isArray(raw.links)?raw.links:[]).slice(0,5).map(pair=>Array.isArray(pair)?[str(pair[0],120),str(pair[1],180)]:[]);
- if(title.length<10||intro.length<35||head.length!==3||head.some(value=>value.length<3)
-    ||rows.length<4||rows.some(row=>row.length!==3||row.some(value=>value.length<2))
-    ||links.some(([label,url])=>!label||!/^\/(?!\/)[a-zA-Z0-9/_#-]+$/.test(url)))
-  throw Error("Buyer decision table needs 3 headings, 4+ valid rows and local links");
- return {title,intro,head,rows,links};
-};
 
 export async function ensureBlogSchema(db){
  await db.prepare("CREATE TABLE IF NOT EXISTS xuyi_blog_posts (slug TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'draft',content_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,published_at TEXT)").run();
@@ -38,12 +15,10 @@ export async function ensureBlogSchema(db){
 }
 
 export function normalizeBlogPost(raw){
- const slug=str(raw?.slug,140).toLowerCase();
- if(!slugOk(slug))throw Error('Invalid slug.');
+ const slug=str(raw?.slug,140).toLowerCase();if(!slugOk(slug))throw Error('Invalid slug.');
  const title=str(raw?.title,125),description=str(raw?.description,250),intro=str(raw?.intro,2000);
  if(title.length<12||description.length<25||intro.length<50)throw Error('Title, description and introduction must be substantive.');
- const cover=str(raw?.cover,220);
- if(!IMAGE.test(cover))throw Error('Use a local image path.');
+ const cover=str(raw?.cover,220);if(!IMAGE.test(cover))throw Error('Use a local image path.');
  const coverAlt=str(raw?.coverAlt,240)||title;
  const items=raw?.sections;
  if(!Array.isArray(items)||items.length<2||items.length>24)throw Error('Please write 2–24 article sections.');
@@ -81,10 +56,10 @@ export async function findBlogPost(db,slug){
 }
 
 export async function findEditableBlogPost(db,slug){
- const post=await findBlogPost(db,slug);
- if(!post)return null;
+ const post=await findBlogPost(db,slug);if(!post)return null;
  const draft=await db.prepare('SELECT draft_json FROM xuyi_blog_drafts WHERE slug=?').bind(slug).first();
  if(!draft)return post;
  try{return {...JSON.parse(draft.draft_json),status:post.status,isDraftVersion:true,slug,published_at:post.published_at}}
  catch{return post}
 }
+

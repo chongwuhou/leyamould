@@ -24,7 +24,14 @@ def main() -> None:
     templates = read("templates/site/README.md")
     legacy_routes = read("functions/_shared/xuyi-routes.js")
     blog_repository = read("functions/_shared/blog-repository.js")
+    blog_validation = read("functions/_shared/blog-validation.js")
+    blog_seo = read("functions/_shared/blog-seo.js")
     blog_cms = read("functions/_shared/blog-cms.js")
+    route_manifest = read("functions/_shared/route-manifest.js")
+    route_compat = read("functions/_shared/mould-routes.js")
+    seo_schema = read("seo_schema.py")
+    queue = read("functions/_shared/publish-queue.js")
+    renderer = read("mould_build.py")
 
     assert "from mould_build import" in leya_build, "leya_build must delegate to mould_build"
     assert 'subprocess.run([sys.executable, "leya_build.py"]' in release, (
@@ -40,7 +47,18 @@ def main() -> None:
     assert "LEGACY COMPATIBILITY ONLY" in legacy_routes
     assert "export async function ensureBlogSchema" in blog_repository
     assert "HTML rendering, cards" in blog_repository
+    assert "blog-validation.js" in blog_repository
+    assert "vettedBlogPerson" in blog_validation
+    assert "export function blogStructuredScripts" in blog_seo
     assert "import {vettedBlogPerson}" in blog_cms
+    assert "route-manifest.js" in route_compat
+    assert "export const PRODUCT_FAMILIES" in route_manifest
+    assert "LEGACY_ALIASES" in renderer
+    assert "def build_json_ld" in seo_schema
+    assert "return [] if STRICT_D1" in renderer
+    assert '"editorial_by_slug": {str(item.get("slug"))' in renderer
+    assert "Canonical manual publish-queue boundary" in queue
+    assert "publish-queue.js" in read("functions/api/admin/scheduler.js")
     for path in (
         "functions/blog/[[path]].js",
         "functions/api/admin/blog.js",
@@ -56,3 +74,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
