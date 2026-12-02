@@ -81,6 +81,7 @@ on:
       - "scripts/verify_production_release.py"
       - "functions/**"
       - "admin/**"
+      - "scripts/test_admin_module_manifest.py"
       - "AGENTS.md"
       - "PROJECT_CHANGE_POLICY.md"
       - "项目圣经/**"
@@ -126,6 +127,8 @@ jobs:
         run: python scripts/test_mould_backend_contract.py
       - name: Verify LEYA MOULD admin UI/API contract
         run: python scripts/test_mould_admin_contract.py
+      - name: Verify admin domain module manifest
+        run: python scripts/test_admin_module_manifest.py
       - name: Verify LEYA media and publish revision contract
         run: python scripts/test_mould_media_publish_contract.py
       - name: Verify legacy media migration contract

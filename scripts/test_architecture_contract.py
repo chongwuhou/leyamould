@@ -33,6 +33,7 @@ def main() -> None:
     seo_schema = read("seo_schema.py")
     queue = read("functions/_shared/publish-queue.js")
     renderer = read("mould_build.py")
+    admin_manifest = read("admin/ADMIN_MODULES.md")
 
     assert "from mould_build import" in leya_build, "leya_build must delegate to mould_build"
     assert 'subprocess.run([sys.executable, "leya_build.py"]' in release, (
@@ -63,6 +64,8 @@ def main() -> None:
     assert "published_editorial_for_slug" in renderer
     assert "Canonical manual publish-queue boundary" in queue
     assert "publish-queue.js" in read("functions/api/admin/scheduler.js")
+    assert "admin-content.js" in admin_manifest
+    assert "no timer/automatic publication" in admin_manifest
     for path in (
         "functions/blog/[[path]].js",
         "functions/api/admin/blog.js",
