@@ -1,5 +1,5 @@
 import {authorizeAdminRequest} from "../../_shared/admin-security.js";
-import {ensureBlogSchema} from "../../_shared/blog-cms.js";
+import {ensureBlogSchema} from "../../_shared/blog-repository.js";
 import {getPublishTasks,savePublishTask,mutatePublishTask,ensurePublishScheduler} from "../../_shared/publish-scheduler.js";
 const reply=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 async function authorized(c){if(!c.env.ADMIN_TOKEN)return reply({error:"Admin not configured"},503);if(!(await authorizeAdminRequest(c.request,c.env)))return reply({error:"Unauthorized"},401);if(!c.env.LEYA_DB)return reply({error:"LEYA_DB unavailable"},503);return null;}

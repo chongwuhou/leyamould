@@ -1,5 +1,5 @@
 import { authorizedBuildRequest, authorizedExplicitPublishRequest } from "../../_shared/build-auth.js";
-import { ensureBlogSchema, normalizeBlogPost, listBlogPosts, findEditableBlogPost } from "../../_shared/blog-cms.js";
+import { ensureBlogSchema, normalizeBlogPost, listBlogPosts, findEditableBlogPost } from "../../_shared/blog-repository.js";
 import {scheduleBlogPost,cancelBlogSchedule,ensurePublishScheduler} from "../../_shared/publish-scheduler.js";
 import {MANAGED_MODELS} from "../../_shared/mould-routes.js";
 import {canonicalProductSlug} from "../../_shared/product-seo.js";

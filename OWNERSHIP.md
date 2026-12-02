@@ -8,7 +8,7 @@ owner before changing it.
 | Brand/contact/settings | D1 site settings | `functions/_shared/site-settings.js` → snapshot | Admin settings API | `test_leya_state_contract.py` |
 | Product-family content | D1 product content | `functions/api/build-snapshot.js` → `mould_build.py` | Product content admin API | `test_mould_product_d1_contract.py` |
 | Product routes | Route manifest + D1 slug | `functions/_shared/mould-routes.js` | Code review / route migration | `test_mould_release.py` |
-| Blog/news | D1 blog records | `blog-cms.js` / build snapshot | Blog admin API | `test_blog_card_contract.py` |
+| Blog/news | D1 blog records | `blog-repository.js` for D1 reads; `blog-cms.js` for rendering/SEO / build snapshot | Blog admin API | `test_blog_card_contract.py` |
 | Media | R2 object + D1 media metadata | media helpers and snapshot | Media admin API | `test_mould_media_publish_contract.py` |
 | Languages | D1 language settings and locale rows | `site-settings.js`, snapshot | Language/translation admin APIs | `test_mould_translation_authority.py` |
 | SEO fields | D1 page/product SEO | snapshot → renderer | Page/product SEO admin APIs | `test_mould_d1_completeness.py` |

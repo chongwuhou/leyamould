@@ -33,6 +33,8 @@ source of truth. A release must use the same snapshot for both clean builds.
 | Static renderer | `mould_build.py` | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
 | Shared structure | `templates/site/*.html` | Header, footer, shell, cards and form markup | Own business records |
 | Runtime APIs | `functions/api/` and `functions/_shared/` | Admin, snapshot and request-time features | Become a second static renderer |
+| Blog persistence | `functions/_shared/blog-repository.js` | D1 blog schema, queries and input normalization | Render HTML, cards or editorial evidence |
+| Blog presentation | `functions/_shared/blog-cms.js` | Blog HTML, cards, editorial evidence and JSON-LD composition | Own D1 schema/query code |
 | Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
 | Verification | `scripts/test_*.py` | Contracts and regression checks | Silently rewrite production data |
 
@@ -66,5 +68,6 @@ These are deliberately not hidden behind a compatibility alias:
 1. migrate old test imports from `build` to `leya_build`;
 2. migrate old `site_renderer` consumers to typed LEYA render helpers;
 3. generate Python and JavaScript route helpers from one manifest;
-4. split blog repository, normalization, rendering and SEO responsibilities;
+4. continue splitting blog normalization, rendering and SEO responsibilities; the
+   D1 repository boundary is now `functions/_shared/blog-repository.js`;
 5. replace HTML-regex Schema post-processing with typed JSON-LD models.

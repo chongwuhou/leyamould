@@ -23,6 +23,8 @@ def main() -> None:
     readme = read("README.md")
     templates = read("templates/site/README.md")
     legacy_routes = read("functions/_shared/xuyi-routes.js")
+    blog_repository = read("functions/_shared/blog-repository.js")
+    blog_cms = read("functions/_shared/blog-cms.js")
 
     assert "from mould_build import" in leya_build, "leya_build must delegate to mould_build"
     assert 'subprocess.run([sys.executable, "leya_build.py"]' in release, (
@@ -36,6 +38,19 @@ def main() -> None:
     assert "ARCHITECTURE.md" in readme and "OWNERSHIP.md" in readme
     assert "production renderer is `mould_build.py`" in templates
     assert "LEGACY COMPATIBILITY ONLY" in legacy_routes
+    assert "export async function ensureBlogSchema" in blog_repository
+    assert "HTML rendering, cards" in blog_repository
+    assert "import {vettedBlogPerson}" in blog_cms
+    for path in (
+        "functions/blog/[[path]].js",
+        "functions/api/admin/blog.js",
+        "functions/api/admin/blog-batch.js",
+        "functions/api/admin/page-translations.js",
+        "functions/api/admin/scheduler.js",
+        "functions/_shared/publish-scheduler.js",
+        "functions/_shared/translation.js",
+    ):
+        assert "blog-repository.js" in read(path), f"{path} must use the repository boundary"
     print("LEYA_ARCHITECTURE_CONTRACT_OK")
 
 
