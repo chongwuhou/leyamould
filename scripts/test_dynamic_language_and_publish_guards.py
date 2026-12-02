@@ -13,6 +13,7 @@ scheduler = read("functions/_shared/publish-scheduler.js")
 batch = read("functions/api/admin/blog-batch.js")
 auth = read("functions/_shared/build-auth.js")
 cms = read("functions/_shared/blog-cms.js")
+repository = read("functions/_shared/blog-repository.js")
 snapshot = read("functions/api/build-snapshot.js")
 admin = read("admin/index.html")
 content_admin = read("assets/admin-content.js")
@@ -33,7 +34,7 @@ assert "/api/admin/blog-batch-20261111" not in auth
 assert "if (await authorizeAdminRequest(request, env)) return true;" in auth
 assert "locale IN ('es','pt','ru','tr')" not in scheduler
 assert "prepared.length!==4" not in scheduler
-assert "ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC" in cms
+assert "ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC" in repository
 assert "ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC" in snapshot
 runtime = read("functions/blog/[[path]].js")
 assert 'runtimeMode=String(context.env.XUYI_BLOG_RUNTIME_MODE||"static").trim().toLowerCase()' in runtime
@@ -46,5 +47,6 @@ assert "已配置语种的图片 ALT" in content_admin
 assert 'models.includes("2292")' not in product_seo_admin
 
 print("XUYI_DYNAMIC_LANGUAGE_AND_SINGLE_BLOG_PUBLISH_GUARDS_PASS")
+
 
 
