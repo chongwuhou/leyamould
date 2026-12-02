@@ -1,6 +1,7 @@
 // Only real buyer feedback, for the exact product they reviewed.
+import {TABLES} from "./table-names.js";
 export const REVIEW_TABLE = [
- "CREATE TABLE IF NOT EXISTS xuyi_product_reviews (",
+ `CREATE TABLE IF NOT EXISTS ${TABLES.productReviews} (`,
  "id TEXT PRIMARY KEY,",
  "model TEXT NOT NULL,",
  "rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),",
@@ -15,9 +16,9 @@ export const REVIEW_TABLE = [
 ].join(" ");
 export async function ensureProductReviews(db){
  await db.prepare(REVIEW_TABLE).run();
- const columns=(await db.prepare("PRAGMA table_info(xuyi_product_reviews)").all()).results||[];
- if(!columns.some(row=>row.name==="source_url"))await db.prepare("ALTER TABLE xuyi_product_reviews ADD COLUMN source_url TEXT NOT NULL DEFAULT ''").run();
- if(!columns.some(row=>row.name==="source_verified_at"))await db.prepare("ALTER TABLE xuyi_product_reviews ADD COLUMN source_verified_at TEXT NOT NULL DEFAULT ''").run();
+ const columns=(await db.prepare(`PRAGMA table_info(${TABLES.productReviews})`).all()).results||[];
+ if(!columns.some(row=>row.name==="source_url"))await db.prepare(`ALTER TABLE ${TABLES.productReviews} ADD COLUMN source_url TEXT NOT NULL DEFAULT ''`).run();
+ if(!columns.some(row=>row.name==="source_verified_at"))await db.prepare(`ALTER TABLE ${TABLES.productReviews} ADD COLUMN source_verified_at TEXT NOT NULL DEFAULT ''`).run();
 }
 const validDate = value => {
  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
@@ -40,3 +41,4 @@ export function normalizeProductReview(raw){
  }
  return {model,rating,author,reviewDate,content,sourceUrl,status};
 }
+

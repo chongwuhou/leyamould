@@ -7,6 +7,7 @@ import { blogCard, sortLocalizedBlogIndexByD1Order } from "./blog-renderer.js";
 import { listBlogPosts } from "./blog-repository.js";
 import { bumpPublishRevision } from "./site-settings.js";
 import { ensureTranslationSchema } from "./translation-schema.js";
+import { TABLES } from "./table-names.js";
 
 export async function applyTranslationOverride(db, job, translatedPayload) {
   await ensureTranslationSchema(db);
@@ -24,9 +25,9 @@ export async function applyTranslationOverride(db, job, translatedPayload) {
     }
     const match=/^page:\/blog\/([a-z0-9][a-z0-9-]{1,119})\/$/.exec(resourceId);
     if (!match) throw new Error("Invalid Blog translation resource");
-    const sourceRow=await db.prepare("SELECT content_json FROM xuyi_blog_posts WHERE slug=? AND status='published'").bind(match[1]).first();
+    const sourceRow=await db.prepare(`SELECT content_json FROM ${TABLES.blogPosts} WHERE slug=? AND status='published'`).bind(match[1]).first();
     let sourcePost;try{sourcePost=JSON.parse(sourceRow?.content_json||"")}catch{throw new Error("Published D1 Blog source JSON is invalid");}
-    const indexRow=await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id='page:/blog/' AND locale=?").bind(job.target_locale).first();
+    const indexRow=await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id='page:/blog/' AND locale=?`).bind(job.target_locale).first();
     if(!indexRow?.translated_json)throw new Error("Target language Blog index is not initialized");
     blogIndexOriginalJson=indexRow.translated_json;
     let index;try{index=JSON.parse(indexRow.translated_json)}catch{throw new Error("Target language Blog index JSON is invalid");}
@@ -58,15 +59,16 @@ export async function applyTranslationOverride(db, job, translatedPayload) {
   }
   const reviewedAt = new Date().toISOString();
   let blogIndexStatementIndex=-1;
-  const statements=[db.prepare("INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json,reviewed_at) VALUES (?,?,?,?) ON CONFLICT(resource_id,locale) DO UPDATE SET translated_json=excluded.translated_json,reviewed_at=excluded.reviewed_at").bind(job.resource_id,job.target_locale,JSON.stringify(payload),reviewedAt)];
+  const statements=[db.prepare(`INSERT INTO ${TABLES.translationOverrides}(resource_id,locale,translated_json,reviewed_at) VALUES (?,?,?,?) ON CONFLICT(resource_id,locale) DO UPDATE SET translated_json=excluded.translated_json,reviewed_at=excluded.reviewed_at`).bind(job.resource_id,job.target_locale,JSON.stringify(payload),reviewedAt)];
   if(blogIndexJson){
-    statements.push(db.prepare("UPDATE xuyi_translation_overrides SET translated_json=?,reviewed_at=? WHERE resource_id='page:/blog/' AND locale=? AND translated_json=?").bind(blogIndexJson,reviewedAt,job.target_locale,blogIndexOriginalJson));
+    statements.push(db.prepare(`UPDATE ${TABLES.translationOverrides} SET translated_json=?,reviewed_at=? WHERE resource_id='page:/blog/' AND locale=? AND translated_json=?`).bind(blogIndexJson,reviewedAt,job.target_locale,blogIndexOriginalJson));
     blogIndexStatementIndex=statements.length-1;
   }
-  statements.push(db.prepare("UPDATE translation_jobs SET translated_json=?,status='approved',reviewed_at=?,updated_at=CURRENT_TIMESTAMP,error_message='' WHERE id=?").bind(JSON.stringify(payload),reviewedAt,job.id));
+  statements.push(db.prepare(`UPDATE ${TABLES.translationJobs} SET translated_json=?,status='approved',reviewed_at=?,updated_at=CURRENT_TIMESTAMP,error_message='' WHERE id=?`).bind(JSON.stringify(payload),reviewedAt,job.id));
   const results=await db.batch(statements);
   if(blogIndexStatementIndex>=0&&Number(results[blogIndexStatementIndex]?.meta?.changes||0)!==1)
     throw new Error("Target language Blog index changed during translation approval; no overwrite was applied");
   return bumpPublishRevision(db);
 }
+
 

@@ -4,14 +4,15 @@
 // editorial evidence and SEO belong to blog-renderer.js. The xuyi_* table names are
 // retained for database compatibility; do not add new tables here.
 import {normalizeBuyerDecisionTable,str,vettedBlogPerson} from "./blog-validation.js";
+import {TABLES} from "./table-names.js";
 
 const slugOk=value=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)&&value.length<=120;
 const IMAGE=/^(\/media\/(?:ppt\/slide-\d{3}\.webp|excel\/row-\d{3}\.webp|group\/[a-z0-9-]+\.webp|blog\/[a-z0-9_-]+\.(?:webp|png|jpg|jpeg))|\/assets\/[a-zA-Z0-9/_-]+\.(?:webp|png|jpg|jpeg))$/;
 
 export async function ensureBlogSchema(db){
- await db.prepare("CREATE TABLE IF NOT EXISTS xuyi_blog_posts (slug TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'draft',content_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,published_at TEXT)").run();
- await db.prepare("CREATE INDEX IF NOT EXISTS idx_xuyi_blog_status ON xuyi_blog_posts(status,updated_at)").run();
- await db.prepare("CREATE TABLE IF NOT EXISTS xuyi_blog_drafts (slug TEXT PRIMARY KEY,draft_json TEXT NOT NULL,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
+ await db.prepare(`CREATE TABLE IF NOT EXISTS ${TABLES.blogPosts} (slug TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'draft',content_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,published_at TEXT)`).run();
+ await db.prepare(`CREATE INDEX IF NOT EXISTS idx_xuyi_blog_status ON ${TABLES.blogPosts}(status,updated_at)`).run();
+ await db.prepare(`CREATE TABLE IF NOT EXISTS ${TABLES.blogDrafts} (slug TEXT PRIMARY KEY,draft_json TEXT NOT NULL,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`).run();
 }
 
 export function normalizeBlogPost(raw){
@@ -40,16 +41,16 @@ export function normalizeBlogPost(raw){
 
 export async function listBlogPosts(db,status=''){
  await ensureBlogSchema(db);
- const statement=status?db.prepare('SELECT * FROM xuyi_blog_posts WHERE status=? ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC').bind(status):db.prepare('SELECT * FROM xuyi_blog_posts ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC');
+ const statement=status?db.prepare(`SELECT * FROM ${TABLES.blogPosts} WHERE status=? ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC`).bind(status):db.prepare(`SELECT * FROM ${TABLES.blogPosts} ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC`);
  const rows=(await statement.all()).results||[];
- const saved=(await db.prepare('SELECT slug FROM xuyi_blog_drafts').all()).results||[];
+ const saved=(await db.prepare(`SELECT slug FROM ${TABLES.blogDrafts}`).all()).results||[];
  const hasDraft=new Set(saved.map(row=>row.slug));
  return rows.map(row=>{let post={};try{post=JSON.parse(row.content_json)}catch{}return {...post,slug:row.slug,status:row.status,updated_at:row.updated_at,published_at:row.published_at,has_draft:hasDraft.has(row.slug)};});
 }
 
 export async function findBlogPost(db,slug){
  await ensureBlogSchema(db);
- const row=await db.prepare('SELECT * FROM xuyi_blog_posts WHERE slug=?').bind(slug).first();
+ const row=await db.prepare(`SELECT * FROM ${TABLES.blogPosts} WHERE slug=?`).bind(slug).first();
  if(!row)return null;
  let post;try{post=JSON.parse(row.content_json)}catch{return null}
  return {...post,status:row.status,updated_at:row.updated_at,published_at:row.published_at};
@@ -57,9 +58,10 @@ export async function findBlogPost(db,slug){
 
 export async function findEditableBlogPost(db,slug){
  const post=await findBlogPost(db,slug);if(!post)return null;
- const draft=await db.prepare('SELECT draft_json FROM xuyi_blog_drafts WHERE slug=?').bind(slug).first();
+ const draft=await db.prepare(`SELECT draft_json FROM ${TABLES.blogDrafts} WHERE slug=?`).bind(slug).first();
  if(!draft)return post;
  try{return {...JSON.parse(draft.draft_json),status:post.status,isDraftVersion:true,slug,published_at:post.published_at}}
  catch{return post}
 }
+
 

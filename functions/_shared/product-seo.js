@@ -1,6 +1,7 @@
 // D1 is the product metadata source of truth for every locale and SKU.
 import {loadLanguageConfig,publicLanguages} from "./site-settings.js";
-export const SEO_TABLE=`CREATE TABLE IF NOT EXISTS xuyi_product_seo (
+import {TABLES} from "./table-names.js";
+export const SEO_TABLE=`CREATE TABLE IF NOT EXISTS ${TABLES.productSeo} (
   slug TEXT NOT NULL,
   locale TEXT NOT NULL,
   seo_title TEXT NOT NULL,
@@ -33,9 +34,10 @@ export async function upsertProductSeo(db,item){
  const config=await loadLanguageConfig(db);
  const allowed=new Set(publicLanguages(config).map(language=>language.code));
  const {slug,locale,title,description}=normalizeProductSeo(item,allowed);
-  return db.prepare("INSERT INTO xuyi_product_seo (slug,locale,seo_title,meta_description,updated_at) "+
+  return db.prepare(`INSERT INTO ${TABLES.productSeo} (slug,locale,seo_title,meta_description,updated_at) `+
    "VALUES(?,?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(slug,locale) DO UPDATE SET "+
    "seo_title=excluded.seo_title,meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP")
    .bind(slug,locale,title,description).run();
 }
+
 

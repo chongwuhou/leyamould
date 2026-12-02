@@ -1,6 +1,7 @@
 // XUYI reviewed image descriptions, not automatic keyword stuffing.
 // The alt belongs to the image; product-card contextual captions may be more
 // specific and must not be overwritten outside managed /media/ paths.
+import {TABLES} from "./table-names.js";
 export const ALT_MAX=180;
 export const ALT_LANG=/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/;
 export function normalizeAltMap(raw,{requireEnglish=true}={}){
@@ -20,21 +21,21 @@ export function normalizeAltMap(raw,{requireEnglish=true}={}){
  return result;
 }
 export async function ensureMediaAlt(db){
- await db.prepare(`CREATE TABLE IF NOT EXISTS xuyi_media_alt (
+ await db.prepare(`CREATE TABLE IF NOT EXISTS ${TABLES.mediaAlt} (
   path TEXT PRIMARY KEY,alt_json TEXT NOT NULL,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
  )`).run();
 }
 export async function upsertMediaAlt(db,path,alt){
  await ensureMediaAlt(db);
- await db.prepare(`INSERT INTO xuyi_media_alt(path,alt_json,updated_at)
+ await db.prepare(`INSERT INTO ${TABLES.mediaAlt}(path,alt_json,updated_at)
  VALUES(?,?,CURRENT_TIMESTAMP)
  ON CONFLICT(path) DO UPDATE SET alt_json=excluded.alt_json,updated_at=CURRENT_TIMESTAMP`)
   .bind(path,JSON.stringify(normalizeAltMap(alt))).run();
 }
 export async function englishAltFor(db,path){
  try{
-  const row=await db.prepare("SELECT alt_json FROM xuyi_media_alt WHERE path=?").bind(path).first();
+  const row=await db.prepare(`SELECT alt_json FROM ${TABLES.mediaAlt} WHERE path=?`).bind(path).first();
   if(!row)return "";
   return normalizeAltMap(JSON.parse(row.alt_json),{requireEnglish:false}).en||"";
  }catch(error){
@@ -44,3 +45,4 @@ export async function englishAltFor(db,path){
   throw error;
  }
 }
+

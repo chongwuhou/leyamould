@@ -32,6 +32,7 @@ def main() -> None:
     blog_content = read("functions/_shared/blog-content.js")
     blog_cards = read("functions/_shared/blog-cards.js")
     blog_page = read("functions/_shared/blog-page.js")
+    table_names = read("functions/_shared/table-names.js")
     blog_cms = read("functions/_shared/blog-cms.js")
     translation = read("functions/_shared/translation.js")
     translation_core = read("functions/_shared/translation-core.js")
@@ -71,6 +72,24 @@ def main() -> None:
     assert "vettedBlogPerson" in blog_content
     assert "sortLocalizedBlogIndexByD1Order" in blog_cards
     assert "blogStructuredScripts" in blog_page
+    assert "export const TABLES" in table_names
+    for path in (
+        "functions/_shared/translation-schema.js",
+        "functions/_shared/translation-jobs.js",
+        "functions/_shared/translation-approval.js",
+        "functions/_shared/blog-repository.js",
+        "functions/_shared/product-seo.js",
+        "functions/_shared/media-alt.js",
+        "functions/_shared/product-reviews.js",
+    ):
+        source = read(path)
+        assert 'from "./table-names.js"' in source, f"{path} must use TABLES"
+        assert "xuyi_translation_sources" not in source
+        assert "xuyi_translation_overrides" not in source
+        assert "xuyi_blog_posts" not in source
+        assert "xuyi_product_seo" not in source
+        assert "xuyi_media_alt" not in source
+        assert "xuyi_product_reviews" not in source
     assert 'from "./blog-renderer.js"' in blog_cms
     assert 'from "./translation-providers.js"' in translation
     assert "export async function machineTranslatePayload" in translation_providers
@@ -104,6 +123,7 @@ def main() -> None:
         "functions/_shared/blog-content.js",
         "functions/_shared/blog-cards.js",
         "functions/_shared/blog-page.js",
+        "functions/_shared/table-names.js",
         "functions/_shared/blog-seo.js",
     ):
         source = read(path)
