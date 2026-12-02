@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-import site_renderer as site
+import legacy.site_renderer as site
 
 names=("shell","header","footer","sidebar","home","listing","content","static","product-card","category-card","page-intro","catalog-filter","catalog-pagination","faq-list","product-spec","product-thumbnails","product-benefit","product-overview","head","contact-form","section-heading","process-step")
 for name in names:
@@ -11,7 +11,7 @@ for name in names:
     assert template, name
     if name not in ("catalog-pagination","contact-form"):assert "{{" in template, name
     assert (Path("templates/site")/(name+".html")).exists()
-import build
+import legacy.build as build
 assert 'name="company"' in site.read_template("contact-form")
 assert 'name="email"' in build.contact()
 assert '<div class="section__head">' in build.sec("Test heading")
@@ -52,3 +52,4 @@ assert "{{ASSET_VERSION}}" in head_template
 assert "/assets/site.css?v={{ASSET_VERSION}}" in head_template
 
 print("XUYI_SHARED_TEMPLATES_NAV_REGRESSION_PASSED",len(names),"templates")
+

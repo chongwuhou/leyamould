@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 from sku_unique_openings import editor_intro
 from sku_unique_openings_phase2 import COPY,CATEGORY,SELECTED_GROUP
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 LANGS=("en","es","pt","ru","tr")
 GROUPS=json.loads((ROOT/"data/phase8-last3-buyer-intros-en.json").read_text(encoding="utf8"))["groups"]
 BASE=json.loads((ROOT/"data/phase8-last3-d1-baselines.json").read_text(encoding="utf8"))["hashes"]

@@ -4,7 +4,7 @@ import sys,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-import site_renderer as renderer
+import legacy.site_renderer as renderer
 
 nav=[
  dict(id="home",parent_id="",label="Home",url="/",sort_order=10),
@@ -40,3 +40,4 @@ try:
 finally:
  renderer.BUILD_STATE=saved
 print("XUYI_D1_NAVIGATION_TEMPLATE_TESTS_PASSED",10,"checks")
+

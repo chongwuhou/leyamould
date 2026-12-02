@@ -5,11 +5,11 @@ from hashlib import sha256
 import collections,json,re,sys
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from product_slug_fix import route as canonical_product_route
 from product_content import details
 from sku_factual_sections import FOURTH20 as PEERS,BASE,LANGS,apply,section,material_annotation,facts
-from seo_structured_components import visible_faq
+from legacy.seo_structured_components import visible_faq
 
 assert len(PEERS)==20 and len(BASE)>=len(PEERS)
 BY_SLUG={x["slug"]:x for x in SERIES.values()}
@@ -82,7 +82,7 @@ for sku,peer in PEERS.items():
 # generate the schema, rather than restoring our older SKU fallback questions.
 from sku_factual_sections import section as chosen_section
 from product_material_performance import inject as inject_materials
-from seo_structured_components import add_at_render
+from legacy.seo_structured_components import add_at_render
 owner_product=BY_SLUG["2400-transparent"]
 owner_source=details(owner_product)
 old_faq=chosen_section(owner_source,"faq")

@@ -6,7 +6,7 @@ from html import unescape
 import json,re,sys
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from gallery_catalog import GALLERY,detail
 from sku_unique_openings import editor_intro
 from sku_unique_openings_phase2 import COPY,CATEGORY
@@ -69,3 +69,4 @@ fake={**SERIES["G-01"],"slug":"g-future-2027","model":"G-FUTURE"}
 original='<h1>New approved model</h1><p class="copy-muted">Original</p>'
 assert editor_intro(original,fake,"en")==original
 print("XUYI_G8_FACTORY_PHOTO_BUYER_GUIDES_OWNER_SAFE",count,"locale pages")
+

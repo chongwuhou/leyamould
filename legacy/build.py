@@ -35,8 +35,22 @@ def generate_site():
     return generate()
 
 
+def catalog():
+    """Render the historical XUYI catalog fixture used by regression audits.
+
+    This is deliberately kept in the archived compatibility package.  The
+    production mould catalog is rendered by ``leya_renderer`` and never calls
+    this helper.
+    """
+    from legacy import site_renderer as site
+    return '<main class="catalog">' + ''.join(site.product_card(item) for item in site.SERIES.values()) + '</main>'
+
+
 if __name__ == "__main__":
     raise SystemExit("build.py is a legacy import surface; run scripts/build_release.py instead")
+
+
+
 
 
 

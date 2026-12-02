@@ -17,10 +17,10 @@ os.environ.setdefault("LEYA_BUILD_SNAPSHOT",str(ROOT/"_local_ops/build-snapshot.
 from cms_seo_curation_guard import snapshot
 from factory_catalog_locales import LABELS, _source_products, _card_title, catalog_cards as factory_catalog_cards
 from factory_product_locales import SOURCE_DOCUMENTS, translation_for, localized_name
-from seo_structured_components import visible_faq
+from legacy.seo_structured_components import visible_faq
 from product_source_identity import matches_owner_field
 from product_seo_d1_source import apply_d1_product_seo
-from site_renderer import SERIES, CAT
+from legacy.site_renderer import SERIES, CAT
 from scripts.source_catalog_capacity_oz import (
     MILLILITERS_PER_US_FL_OZ, LOCALES, catalog_volume_numbers, volume_terms,
     format_oz, current_baseline, new_seo, new_seo_without_capacity,
@@ -291,3 +291,4 @@ assert source_field_allowed("en",ppt_row,"title",ppt_owner)
 print(f"PASS: {len(SERIES)} products, {len(new_rows)} new factory models, "
       f"{volume_pages} localized capacity pages, {custom_pages} localized detail pages, "
       f"{len(LOCALES)} languages, source-rendered SEO and owner-priority checks.")
+

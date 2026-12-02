@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import DATA from "../data/blog-buyer-decision-tables.json" with {type:"json"};
-import {esc,blogHtml,renderBuyerDecisionTable,normalizeBlogPost,composePage} from "../functions/_shared/blog-cms.js";
+import {esc,blogHtml,renderBuyerDecisionTable,normalizeBlogPost,composePage} from "../functions/_shared/blog-renderer.js";
 
 const titles=new Set();
 for(const [slug,row] of Object.entries(DATA.articles)){

@@ -13,12 +13,12 @@ if SNAPSHOT.is_file():os.environ["LEYA_BUILD_SNAPSHOT"]=str(SNAPSHOT)
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/"scripts"))
 
-from seo_structured_components import visible_faq,actual_product_cards,add_at_render,PROPERTY
+from legacy.seo_structured_components import visible_faq,actual_product_cards,add_at_render,PROPERTY
 from source_catalog_capacity_oz import (
     verified_source_material,current_baseline,pre_render_verified_meta,
     catalog_volume_numbers,volume_terms,format_ml,new_seo,product_h1_text
 )
-from site_renderer import SERIES,CAT
+from legacy.site_renderer import SERIES,CAT
 from cms_seo_curation_guard import snapshot
 
 D=ROOT/"dist"

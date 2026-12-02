@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from product_share_source import add_social_head
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 import model_catalog_buyer_comparison as comparisons
 import curated_application_feature_answers as decisions
 
@@ -121,3 +121,4 @@ with TemporaryDirectory(prefix="xuyi-owner-source-rebuild-") as temporary:
     assert 'id="buyer-evidence-checks"' in pending.read_text(encoding="utf8")
 
 print("XUYI_OWNER_EDITS_OG_MODEL_COMPARISON_BUYER_GUIDANCE_GROWTH_REBUILD_PASSED")
+

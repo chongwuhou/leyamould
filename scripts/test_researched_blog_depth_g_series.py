@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/"scripts"))
 from blog_editorial import GUIDES,BLOG_DEPTH,render_depth_evidence,owner_safe_depth
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from g_series_material_options import render_g_material_options
 D=ROOT/"dist"
 completed=set()

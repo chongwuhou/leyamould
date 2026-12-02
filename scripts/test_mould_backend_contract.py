@@ -37,7 +37,7 @@ route_modules = (
 )
 for rel in route_modules:
     text = source(rel)
-    assert "xuyi-routes.js" not in text, rel
+    assert "mould-routes.js" not in text, rel
     assert "route-manifest.js" in text, rel
 
 page_content = source("functions/api/admin/page-content.js")
@@ -89,4 +89,5 @@ assert "Published model references require an HTTPS source URL and source image"
 assert "Published model references require an owner review timestamp" not in model_api
 
 print("LEYA_MOULD_BACKEND_CONTRACT_PASSED")
+
 

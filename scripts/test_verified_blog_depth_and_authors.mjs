@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import DEPTH from "../data/blog-depth-evidence-en.json" with {type:"json"};
-import {renderDepthEvidence,blogHtml,composePage,normalizeBlogPost} from "../functions/_shared/blog-cms.js";
+import {renderDepthEvidence,blogHtml,composePage,normalizeBlogPost} from "../functions/_shared/blog-renderer.js";
 const item=DEPTH.articles["tritan-vs-pp-petg-pc"];
 assert(item.sections.length===6);
 const words=item.sections.map(s=>s.paragraph.split(" ").length).reduce((a,b)=>a+b,0);
@@ -29,3 +29,4 @@ const org=composePage(template,blogHtml({...saved,authorPerson:{...person,verifi
 const fallback=JSON.parse(Array.from(org.matchAll(/application\/ld\+json">([\s\S]*?)<\/script>/g))[0][1]);
 assert(fallback.author["@type"]==="Organization");
 console.log("XUYI_DEPTH_SIX_SECTIONS_VALID");
+

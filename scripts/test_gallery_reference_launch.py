@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 from gallery_catalog import GALLERY,LABELS
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 assert len(GALLERY)==8 and len(SERIES)>=101
 assert all(row.get("factoryModel") for row in GALLERY)
 assert {p["sourceFolder"] for p in GALLERY}=={1,2,3,4,5,9,10,12}
@@ -48,3 +48,4 @@ for p in GALLERY:
 for group in GALLERY:
  assert group["model"] in SERIES and SERIES[group["model"]]["galleryReference"] is True
 print("XUYI_GALLERY_FACTORY_MODELS_PASSED 8 factory models, 24 original R2 images, 5 languages, no invented specifications")
+

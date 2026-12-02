@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {blogHtml,composePage} from "../functions/_shared/blog-cms.js";
+import {blogHtml,composePage} from "../functions/_shared/blog-renderer.js";
 import EVIDENCE from "../data/editorial-evidence.json" with {type:"json"};
 
 const template='<html lang="en"><head><title>Blog</title><meta name="description" content="Old"><link rel="canonical" href="https://leyamould.com/blog/"><meta property="og:url" content="https://leyamould.com/blog/"></head><body><main id="main-content">old static content</main></body></html>';
@@ -40,3 +40,4 @@ assert(!switched.includes('property="og:image:width"')&&!switched.includes('prop
  "D1-edited cover must not retain misleading dimensions from the old static shell");
 assert(switched.includes('property="og:image" content="https://leyamould.com/media/ppt/slide-030.webp"'));
 console.log("XUYI_DYNAMIC_BLOG_EVIDENCE_PASSED",Object.keys(EVIDENCE).length,"D1 articles; originals preserved; schema citations consistent");
+

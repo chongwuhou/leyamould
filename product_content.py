@@ -1,6 +1,6 @@
 """English structured XUYI product details built from catalog figures, not invented performance claims."""
 import re,json
-from site_renderer import CAT,SERIES,e,photo,product_grid,public_display_name,SITE_ORIGIN,render_template
+from legacy.site_renderer import CAT,SERIES,e,photo,product_grid,public_display_name,SITE_ORIGIN,render_template
 from html import escape
 PALETTE={
 "星夜黑":"Midnight Black","奇幻粉":"Fantasy Pink","极光紫":"Aurora Purple","月芽白":"Moonlight White",

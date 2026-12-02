@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import GUIDES from "../data/blog-guides.json" with {type:"json"};
 import P1 from "../data/blog-inline-edits-reviewed-part1.json" with {type:"json"};
 import P2 from "../data/blog-inline-edits-reviewed-part2.json" with {type:"json"};
-import {blogHtml,renderEditableParagraph} from "../functions/_shared/blog-cms.js";
+import {blogHtml,renderEditableParagraph} from "../functions/_shared/blog-renderer.js";
 const reviewed={...P1,...P2};
 assert.equal(Object.keys(reviewed).length,16);
 for(const post of GUIDES.filter(p=>reviewed[p.slug])){

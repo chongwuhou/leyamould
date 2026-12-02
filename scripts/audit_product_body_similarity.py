@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from sku_unique_openings import COPY
 from sku_unique_openings_phase2 import COPY as PHASE2_COPY
 LANGS=('en','es','pt','ru','tr')
@@ -77,3 +77,4 @@ if __name__=='__main__':
  print('PRODUCT_BODY_AUDIT',result['models'],result['pages'])
  for row in result['summary']:print(row)
  print('REPORT',dest)
+

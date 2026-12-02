@@ -6,7 +6,7 @@ import re
 import sys
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from scripts.model_catalog_buyer_comparison import capacity_number
 from scripts.curated_catalog_meta_clarity import LOCALES
 from scripts.cms_seo_curation_guard import may_curate,current_field
@@ -41,3 +41,4 @@ for row in catalog:
         tested+=1
 assert tested==len(catalog)*len(LOCALES)
 print("XUYI_LOCALIZED_CATALOG_META",tested,"PAGES_PASSED")
+

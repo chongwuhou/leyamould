@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parent.parent
 SNAPSHOT=ROOT/"_local_ops"/"build-snapshot.json"
 if SNAPSHOT.is_file():os.environ["LEYA_BUILD_SNAPSHOT"]=str(SNAPSHOT)
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES,BUILD_STATE
+from legacy.site_renderer import SERIES,BUILD_STATE
 from factory_product_locales import SOURCE_DOCUMENTS
 from catalog_extensions import is_factory_catalog_source_default
 from product_source_identity import source_product_identity,main_image_alt,matches_owner_field
@@ -120,3 +120,4 @@ source='<h1>500ml Plastic Sports Water Bottle</h1><img id="main-photo" src="/med
 changed=source_product_identity(source,future,"en",Counter({future["images"][0]:1}))
 assert "FUTURE-995" in changed and "PP/PC" in changed and changed!=source
 print("XUYI_SOURCE_SITEMAP_TITLES_H1_IMAGES_PASSED",dates,len(urls),seen_langs)
+

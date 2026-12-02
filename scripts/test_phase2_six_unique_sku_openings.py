@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 from sku_unique_openings import editor_intro
 from sku_unique_openings_phase2 import COPY,CATEGORY,EN,OWNER,SELECTED_GROUP
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from product_slug_fix import route as canonical_product_route
 langs=("en","es","pt","ru","tr")
 from scripts.ci_current_owner_assertions import check_product_page

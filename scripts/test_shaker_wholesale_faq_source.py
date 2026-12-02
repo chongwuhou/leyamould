@@ -12,11 +12,11 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from shaker_category_editorial import SECTIONS, LINKS
 from resource_pages import DATA, faq_page, schema_add
-import build
-import site_renderer as site
+import legacy.build as build
+import legacy.site_renderer as site
 
 class Text(HTMLParser):
     def __init__(self):
@@ -118,3 +118,4 @@ if (ROOT/"dist/faq/index.html").is_file():
         assert unescape(faq[question][0]) in unescape(release)
 print("XUYI_SHAKER_900_WORDS_AND_16_FAQ_40_TO_65_WORDS_CMS_OWNER_FIRST_PASSED",
       "shaker_source_words",word_count(actual),"updated_answers",len(REVIEWED_16))
+

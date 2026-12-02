@@ -34,8 +34,8 @@ export const PRODUCT_ROUTE_BY_SLUG = new Map(PRODUCT_FAMILIES.map(row=>[row.slug
 export const PRODUCT_SLUG_BY_ROUTE = new Map(PRODUCT_FAMILIES.map(row=>[row.route,row.slug]));
 
 // Canonical runtime route API.  Keep every public route decision in this
-// generated manifest; mould-routes.js is only a compatibility adapter for
-// historical callers and must not become a second source of truth.
+// Generated manifest is the sole route source of truth; callers import this
+// file directly and must not define a second route list.
 export const MOULD_MODELS = new Set(PRODUCT_FAMILIES.map(row=>row.slug));
 export const MOULD_PUBLIC_ROUTES = PRODUCT_ROUTE_BY_SLUG;
 export function mouldRoute(model) { const key=String(model || "").toLowerCase(); return PRODUCT_ROUTE_BY_SLUG.get(key) || "/product/" + key + ".html"; }

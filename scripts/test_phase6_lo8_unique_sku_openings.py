@@ -4,7 +4,7 @@ from pathlib import Path
 import hashlib, html, json, re, sys
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from lo_catalog import LO_PRODUCTS, detail
 from sku_unique_openings import editor_intro
 from sku_unique_openings_phase2 import COPY, CATEGORY

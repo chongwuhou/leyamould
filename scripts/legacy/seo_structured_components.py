@@ -207,7 +207,7 @@ def _product_row(route,locale):
     base=_route_base(route,locale)
     match=re.fullmatch(r"/products/([a-z0-9_-]+)/",base,re.I)
     if not match:return None
-    from site_renderer import SERIES
+    from legacy.site_renderer import SERIES
     slug=match.group(1)
     return next((row for row in SERIES.values() if row.get("slug")==slug),None)
 

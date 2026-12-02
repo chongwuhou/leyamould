@@ -290,7 +290,7 @@ def _spec_rows(row: dict, locale: str) -> list[tuple[str, str]]:
 def detail(row: dict, locale: str, series: dict | None = None) -> str:
     if locale not in LABEL:
         raise ValueError("Unsupported factory product locale: " + str(locale))
-    from site_renderer import CAT, photo, render_template
+    from legacy.site_renderer import CAT, photo, render_template
     from scripts.source_catalog_capacity_oz import product_h1_text
 
     labels = LABEL[locale]

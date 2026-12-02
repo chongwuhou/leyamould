@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import GUIDES from "../data/blog-guides.json" with {type:"json"};
 import PART1 from "../data/blog-inline-edits-reviewed-part1.json" with {type:"json"};
 import PART2 from "../data/blog-inline-edits-reviewed-part2.json" with {type:"json"};
-import {blogHtml,reviewedBlogParagraphNote,reviewedBlogRelatedAtEnd} from "../functions/_shared/blog-cms.js";
+import {blogHtml,reviewedBlogParagraphNote,reviewedBlogRelatedAtEnd} from "../functions/_shared/blog-renderer.js";
 const changes={...PART1,...PART2};
 assert(Object.keys(changes).length>=16);
 assert(GUIDES.length>=Object.keys(changes).length);

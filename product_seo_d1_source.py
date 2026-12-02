@@ -6,7 +6,7 @@ def apply_d1_product_seo(markup,slug,locale,snapshot):
     record=next((x for x in snapshot.get("productSeo",[])
         if x.get("slug")==slug and x.get("locale")==locale),None)
     if not record:return markup
-    from site_renderer import SERIES
+    from legacy.site_renderer import SERIES
     from scripts.source_catalog_capacity_oz import source_field_allowed
     product=next((item for item in SERIES.values() if item.get("slug")==slug),None)
     allow_title=source_field_allowed(locale,product,"title",snapshot) if product else False

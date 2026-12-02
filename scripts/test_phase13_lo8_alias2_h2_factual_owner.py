@@ -4,12 +4,12 @@ from pathlib import Path
 from hashlib import sha256
 import json,re,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from product_slug_fix import route as canonical_product_route
 from product_content import details
 from lo_catalog import detail as lo_detail
 from sku_factual_sections import PEERS,FIFTH10,BASE,FOCUS,LANGS,section,apply,facts,material_annotation
-from seo_structured_components import visible_faq,add_at_render
+from legacy.seo_structured_components import visible_faq,add_at_render
 from product_material_performance import inject as inject_materials
 ROOT=Path(__file__).resolve().parent.parent
 by_slug={r["slug"]:r for r in SERIES.values()}

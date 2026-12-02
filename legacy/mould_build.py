@@ -20,3 +20,6 @@ def __getattr__(name: str):
 
 if __name__ == "__main__":
     raise SystemExit("mould_build.py is a legacy import surface; run scripts/build_release.py instead")
+
+
+

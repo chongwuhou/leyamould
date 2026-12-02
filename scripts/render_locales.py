@@ -609,7 +609,7 @@ def main():
 
     from lo_catalog import LO_PRODUCTS,detail as lo_detail
 
-    from site_renderer import SERIES
+    from legacy.site_renderer import SERIES
 
     for row in LO_PRODUCTS:
 
@@ -668,7 +668,7 @@ def main():
     # New factory models have reviewed English source data but no D1 locale
     # entries yet. Generate model-specific native pages only where D1 is absent.
     from factory_product_locales import SOURCE_DOCUMENTS as FACTORY_SOURCE_DOCUMENTS, translation_for as factory_translation_for
-    from site_renderer import SERIES
+    from legacy.site_renderer import SERIES
     for product in SERIES.values():
         if product.get("manualNew") is not True or product.get("sourceDocument") not in FACTORY_SOURCE_DOCUMENTS:
             continue
@@ -825,7 +825,7 @@ def main():
 
         if route.startswith("/products/") and route!="/products/":
 
-            from site_renderer import SERIES, PRODUCT_OVERRIDES
+            from legacy.site_renderer import SERIES, PRODUCT_OVERRIDES
 
             from sku_unique_openings import editor_intro
 
@@ -913,7 +913,7 @@ def main():
 
             # touching the existing translated descriptions or SKU data.
 
-            from site_renderer import SERIES
+            from legacy.site_renderer import SERIES
 
             model=route.removeprefix("/products/").strip("/")
 
@@ -999,7 +999,7 @@ def main():
 
         text=localize_verified_links(text,loc,live[loc].get("pathPrefix",loc),routes_by_locale[loc])
         text=dedupe_catalog_cards(text)
-        from site_renderer import SERIES
+        from legacy.site_renderer import SERIES
         from scripts.source_catalog_capacity_oz import enrich_catalog_body
         text=enrich_catalog_body(text,loc,SERIES)
 
@@ -1053,7 +1053,7 @@ def main():
 
             from source_catalog_capacity_oz import pre_render_verified_meta
 
-            from site_renderer import SERIES
+            from legacy.site_renderer import SERIES
 
             model=route.removeprefix('/products/').strip('/')
 
@@ -1081,7 +1081,7 @@ def main():
 
         if route.startswith("/products/") and route!="/products/":
 
-            from site_renderer import SERIES
+            from legacy.site_renderer import SERIES
 
             from product_reviews_source import at_product_source
 
@@ -1116,7 +1116,7 @@ def main():
         text=apply_curated_buyer_seo(text,localized,loc)
         from scripts.buyer_journey_internal_links import apply_to_document as apply_buyer_journey_links
         text,_=apply_buyer_journey_links(text,localized,loc)
-        from seo_structured_components import add_at_render
+        from legacy.seo_structured_components import add_at_render
         text=add_at_render(text,localized,loc)
         from scripts.contextual_share_metadata import apply_to_document as apply_contextual_share_preview
         text,_=apply_contextual_share_preview(text,localized,loc)
@@ -1223,7 +1223,7 @@ def main():
         added=[]
 
         from sitemap_modification import source_lastmod,review_change_dates
-        from site_renderer import SERIES,BUILD_STATE
+        from legacy.site_renderer import SERIES,BUILD_STATE
         reviewed_date_changes=review_change_dates(SERIES,BUILD_STATE.get("productReviews",[]))
         for route,alts in sorted(alternates.items()):
 
@@ -1288,4 +1288,5 @@ def main():
     print("XUYI_REVIEWED_LOCALIZED_PAGES",created,"LANGUAGES",sorted(live),"ALTERNATE_SETS",len(alternates))
 
 if __name__=="__main__":main()
+
 

@@ -3,7 +3,7 @@ import BLOGS from "../data/blog-guides.json" with {type:"json"};
 import PART1 from "../data/blog-deep-research-part1.json" with {type:"json"};
 import PART2 from "../data/blog-deep-research-part2.json" with {type:"json"};
 import PART3 from "../data/blog-deep-research-part3.json" with {type:"json"};
-import {esc,blogHtml,renderDepthEvidence,composePage,normalizeBlogPost} from "../functions/_shared/blog-cms.js";
+import {esc,blogHtml,renderDepthEvidence,composePage,normalizeBlogPost} from "../functions/_shared/blog-renderer.js";
 const parts=[PART1,PART2,PART3];
 const all={...PART1.articles,...PART2.articles,...PART3.articles};
 assert.equal(Object.keys(all).length,15);

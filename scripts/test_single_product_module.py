@@ -4,8 +4,8 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from catalog_extensions import append_new_products,validate_new_product
-import site_renderer as site
-import build
+import legacy.site_renderer as site
+import legacy.build as build
 from product_content import details,add_schema
 BASE=len(site.SERIES)
 model="bottle-qa-demo"
@@ -55,3 +55,4 @@ finally:
  site.SERIES.pop(model,None)
 assert len(site.SERIES)==BASE
 print("XUYI_ONE_PRODUCT_MODULE_TEST_PASSED",BASE,"legacy models preserved; no production writes")
+

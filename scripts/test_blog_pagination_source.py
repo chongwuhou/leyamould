@@ -2,10 +2,10 @@
 from pathlib import Path
 import re
 ROOT=Path(__file__).resolve().parent.parent
-site=(ROOT/"site_renderer.py").read_text(encoding="utf8")
-build=(ROOT/"build.py").read_text(encoding="utf8")
+site=(ROOT/"legacy/site_renderer.py").read_text(encoding="utf8")
+build=(ROOT/"legacy/build.py").read_text(encoding="utf8")
 route=(ROOT/"functions/blog/[[path]].js").read_text(encoding="utf8")
-cms=(ROOT/"functions/_shared/blog-cms.js").read_text(encoding="utf8")
+cms=(ROOT/"functions/_shared/blog-renderer.js").read_text(encoding="utf8")
 source=(ROOT/"assets/blog-pagination.js").read_text(encoding="utf8")
 assert 'blog_pager=False' in site
 assert 'blog_pager=(slug=="blog")' in build

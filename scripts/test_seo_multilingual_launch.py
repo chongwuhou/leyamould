@@ -111,12 +111,12 @@ for rel,html in all_published_documents():
                     if len(obj.get("mainEntity",[]))!=5 or 'class="dark-faq"' not in html:
                         errors.append((route,"Localized homepage FAQPage mismatch"))
                 elif re.fullmatch(r"/(?:es|pt|ru|tr)/products/[a-z0-9_-]+/",route):
-                    from seo_structured_components import visible_faq
+                    from legacy.seo_structured_components import visible_faq
                     pairs=visible_faq(html)
                     if [x.get("name") for x in obj.get("mainEntity",[])]!=[q for q,a in pairs]:
                         errors.append((route,"Product FAQPage differs from visible translation"))
                 elif re.fullmatch(r"/"+re.escape(PREFIX[locale])+r"/blog/[a-z0-9-]+/",route):
-                    from seo_structured_components import visible_blog_faq
+                    from legacy.seo_structured_components import visible_blog_faq
                     pairs=visible_blog_faq(html)
                     if [x.get("name") for x in obj.get("mainEntity",[])]!=[q for q,a in pairs]:
                         errors.append((route,"Blog FAQPage differs from visible translation"))
@@ -165,3 +165,4 @@ for kind,values in warnings.items():
     print("ADVISORY",kind,len(values),"samples",values[:4])
 if errors:sys.exit(1)
 print("XUYI_SEO_HREFLANG_SITEMAP_SCHEMA_GATE_PASSED")
+

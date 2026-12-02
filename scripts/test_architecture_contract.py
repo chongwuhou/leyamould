@@ -19,12 +19,11 @@ def read(path: str) -> str:
 
 def main() -> None:
     leya_build = read("leya_build.py")
-    legacy_build = read("build.py")
+    legacy_build = read("legacy/build.py")
     release = read("scripts/build_release.py")
     workflow = read(".github/workflows/publish-leyamould.yml")
     readme = read("README.md")
     templates = read("templates/site/README.md")
-    legacy_routes = read("functions/_shared/xuyi-routes.js")
     blog_repository = read("functions/_shared/blog-repository.js")
     blog_validation = read("functions/_shared/blog-validation.js")
     blog_seo = read("functions/_shared/blog-seo.js")
@@ -33,14 +32,12 @@ def main() -> None:
     blog_cards = read("functions/_shared/blog-cards.js")
     blog_page = read("functions/_shared/blog-page.js")
     table_names = read("functions/_shared/table-names.js")
-    blog_cms = read("functions/_shared/blog-cms.js")
     translation = read("functions/_shared/translation.js")
     translation_core = read("functions/_shared/translation-core.js")
     translation_jobs = read("functions/_shared/translation-jobs.js")
     translation_approval = read("functions/_shared/translation-approval.js")
     translation_providers = read("functions/_shared/translation-providers.js")
     route_manifest = read("functions/_shared/route-manifest.js")
-    route_compat = read("functions/_shared/mould-routes.js")
     seo_schema = read("seo_schema.py")
     queue = read("functions/_shared/publish-queue.js")
     renderer = read("leya_renderer.py")
@@ -50,7 +47,7 @@ def main() -> None:
     locale_catalog = read("mould_locale_catalog.py")
     admin_manifest = read("admin/ADMIN_MODULES.md")
     sys.path.insert(0, str(ROOT / "scripts"))
-    from legacy_boundary_manifest import LEGACY_SURFACES, validate
+    from legacy_boundary_manifest import ARCHIVED_LEGACY_SURFACES, REMOVED_LEGACY_SURFACES, validate
     validate()
     legacy_manifest = read("scripts/legacy_boundary_manifest.py")
 
@@ -66,7 +63,6 @@ def main() -> None:
     assert "test_architecture_contract.py" in workflow, "workflow must run this guard"
     assert "ARCHITECTURE.md" in readme and "OWNERSHIP.md" in readme
     assert "production renderer is `leya_renderer.py`" in templates
-    assert "LEGACY COMPATIBILITY ONLY" in legacy_routes
     assert "export async function ensureBlogSchema" in blog_repository
     assert "HTML rendering, cards" in blog_repository
     assert "blog-validation.js" in blog_repository
@@ -94,7 +90,7 @@ def main() -> None:
         assert "xuyi_product_seo" not in source
         assert "xuyi_media_alt" not in source
         assert "xuyi_product_reviews" not in source
-    assert 'from "./blog-renderer.js"' in blog_cms
+    assert 'from "./blog-content.js"' in blog_renderer
     assert 'from "./translation-providers.js"' in translation
     assert "export async function machineTranslatePayload" in translation_providers
     assert "async function googleTranslate" not in translation
@@ -104,7 +100,6 @@ def main() -> None:
     assert "site-settings.js" in translation_core
     assert "translation-providers.js" in translation_jobs
     assert "translation-approval.js" in translation_jobs
-    assert "route-manifest.js" in route_compat
     assert "export const PRODUCT_FAMILIES" in route_manifest
     assert "LEGACY_ALIASES" in renderer
     assert "def build_json_ld" in seo_schema
@@ -118,7 +113,9 @@ def main() -> None:
     assert "publish-queue.js" in read("functions/api/admin/scheduler.js")
     assert "admin-structured-content.js" in admin_manifest
     assert "no timer/automatic publication" in admin_manifest
-    assert "LEGACY_SURFACES" in legacy_manifest
+    assert "REMOVED_LEGACY_SURFACES" in legacy_manifest
+    assert "ARCHIVED_LEGACY_SURFACES" in legacy_manifest
+    assert not any((ROOT / item).exists() for item in REMOVED_LEGACY_SURFACES)
     for path in (
         "leya_build.py",
         "leya_renderer.py",
@@ -137,7 +134,7 @@ def main() -> None:
         "functions/_shared/blog-seo.js",
     ):
         source = read(path)
-        for legacy in LEGACY_SURFACES:
+        for legacy in ARCHIVED_LEGACY_SURFACES:
             module = Path(legacy).stem
             assert f"from {module} import" not in source, (path, legacy)
             assert f"import {module}\n" not in source, (path, legacy)
@@ -158,5 +155,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 

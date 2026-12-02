@@ -7,7 +7,7 @@ is complete rendering of all core detail sections and valid model routes.
 from pathlib import Path
 import sys,re
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-import site_renderer as site
+import legacy.site_renderer as site
 ROOT=Path(__file__).resolve().parent.parent
 count=0
 for model,product in site.SERIES.items():

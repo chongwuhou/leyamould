@@ -15,7 +15,7 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 
 SOURCE_CAPACITY = {
     "2505":(800,False),"2513":(800,True),"2514":(1000,True),

@@ -6,7 +6,7 @@ from html import unescape
 import json,re,sys
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from sku_unique_openings import editor_intro
 from sku_unique_openings_phase2 import COPY,SELECTED_GROUP,CATEGORY
 LANGS=("en","es","pt","ru","tr")

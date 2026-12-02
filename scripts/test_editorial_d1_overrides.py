@@ -6,7 +6,7 @@ No cloud requests, D1 mutations or generated-file writes.
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-import site_renderer as site
+import legacy.site_renderer as site
 from editorial_support import for_route
 from blog_editorial import render_primary_evidence
 
@@ -47,3 +47,4 @@ finally:
  site.BODY_OVERRIDES.clear()
  site.BODY_OVERRIDES.update(saved)
 print("XUYI_EDITORIAL_D1_OVERLAY_PASSED",len(routes),"routes; original text retained, no duplicate references")
+

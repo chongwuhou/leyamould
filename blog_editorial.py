@@ -1,7 +1,7 @@
 """XUYI editorial page rendering. Article copy lives in data/blog-guides.json."""
 import json
 import re
-from site_renderer import BUILD_STATE, ROOT, e, photo, intro, SITE_ORIGIN
+from legacy.site_renderer import BUILD_STATE, ROOT, e, photo, intro, SITE_ORIGIN
 
 from blog_catalog_source import load_guides
 GUIDES = {post["slug"]:post for post in load_guides(ROOT)}
@@ -270,4 +270,5 @@ def enrich_article_html(document, slug):
     metadata+='<meta property="og:image" content="'+e(SITE_ORIGIN+cover_path(slug))+'">'
     metadata+='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")+'</script>'
     return document.replace("</head>",metadata+"</head>",1)
+
 

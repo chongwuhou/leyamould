@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 from blog_editorial_inline import POSTS,BASE,LANGS,reviewed_localized_article
 from blog_editorial import GUIDES,render_article
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from turkish_bottle_cap_source import reviewed_turkish_bottle_caps
 from spanish_reviewed_copy import reviewed_spanish_copy
 SNAP=json.loads((ROOT/"_local_ops/build-snapshot.json").read_text(encoding="utf8"))
@@ -101,3 +101,4 @@ for locale in LANGS:
 new='<article class="article blog-editorial__body"><p>New owner copy</p></article>'
 assert reviewed_localized_article(new,"/blog/future-2027-guide/","es",new)==new
 print("XUYI_16_PUBLISHED_ARTICLES_X_5_LOCALES_2_BODY_SKU_LINKS_3_END_RELATED_OWNER_FIRST_PASSED",accepted)
+

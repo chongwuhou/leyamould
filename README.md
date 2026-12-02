@@ -15,14 +15,14 @@ This repository reuses the verified static-site framework and Pages Functions fr
 
 - **Build entry:** `scripts/build_release.py` calls `leya_build.py` exactly once.
 - **Renderer:** `leya_renderer.py` is the current LEYA page renderer.
-- **Compatibility only:** `build.py`, `mould_build.py`, `site_renderer.py` and `functions/_shared/xuyi-routes.js`
-  remain only for historical tests or migration consumers; new code must not add
-  dependencies on them.
+- **Archived compatibility:** historical water-cup helpers live under `legacy/`;
+  old root and JS compatibility entry points have been removed. New code must
+  use the LEYA modules directly.
 - **Runtime content:** the authenticated D1 build snapshot is the content input;
   R2 stores media objects. Static HTML is an output, never an input.
 - **Route ownership:** `data/mould-route-manifest.json` is the editable source;
-  `route_manifest.py` and `functions/_shared/route-manifest.js` are its
-  generated adapters. `mould-routes.js` is compatibility-only.
+  `route_manifest.py` and `functions/_shared/route-manifest.js` are generated
+  adapters and are checked byte-for-byte before release.
 
 The project Bible [`项目圣经/LEYA统一执行手册.md`](项目圣经/LEYA统一执行手册.md)
 is the single human operating guide. `ARCHITECTURE.md`, `OWNERSHIP.md` and
@@ -60,4 +60,5 @@ python scripts/test_mould_release.py
 ```
 
 Do not deploy until DNS, independent bindings, CI credentials and a successful clean build are verified.
+
 

@@ -157,7 +157,7 @@ def render(product,locale,route,approved_routes=None):
     # with verified model facts. The combined material field NEVER assigns
     # body/lid/seal chemistry, nor establishes certification or test results.
     if product.get("slug") in PEERS:
-        from site_renderer import SERIES
+        from legacy.site_renderer import SERIES
         specific=sku_facts(product,locale,SERIES)
         source_variation=MATERIAL_VARIATION[locale].format(**specific)
         model_focus=FOCUS[product["slug"]][locale].split(". ",1)[0].rstrip(".")+"."
@@ -196,3 +196,4 @@ def inject(body,product,locale,route,approved_routes=None):
     if body.count(anchor)!=1:raise ValueError("Missing unique product-section insertion marker: "+route)
     return body.replace(anchor,'</section>'+render(product,locale,route,approved_routes)+
                         '<section class="section section--soft product-content">',1)
+

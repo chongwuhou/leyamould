@@ -57,14 +57,16 @@ for path in ("leya_renderer.py", "leya_renderer_shared.py", "leya_renderer_produ
     source = read(path)
     assert "seo_structured_components" not in source, path
 assert "from seo_schema import build_json_ld" in read("leya_renderer.py")
-assert "scripts.legacy.seo_structured_components" in read("seo_structured_components.py")
+assert not (ROOT / "seo_structured_components.py").exists()
+assert (ROOT / "legacy/seo_structured_components.py").is_file()
 assert (ROOT / "scripts/legacy/seo_structured_components.py").is_file()
 
-from legacy_boundary_manifest import LEGACY_SURFACES, validate  # noqa: E402
+from legacy_boundary_manifest import ARCHIVED_LEGACY_SURFACES, REMOVED_LEGACY_SURFACES, validate  # noqa: E402
 validate()
+assert not any((ROOT / path).exists() for path in REMOVED_LEGACY_SURFACES)
 for path in ("leya_build.py", "leya_renderer.py", "scripts/build_release.py"):
     source = read(path)
-    for legacy in LEGACY_SURFACES:
+    for legacy in ARCHIVED_LEGACY_SURFACES:
         module = Path(legacy).stem
         assert f"from {module} import" not in source, f"{path} imports legacy surface {legacy}"
         assert f"import {module}\n" not in source, f"{path} imports legacy surface {legacy}"

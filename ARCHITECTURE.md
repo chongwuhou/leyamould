@@ -63,22 +63,17 @@ editorial fixture. The source-boundary regression is
 
 ## Compatibility boundary
 
-The following are legacy compatibility surfaces:
+The following historical surfaces are archived outside the production path:
 
-- `build.py` — old helper import surface for tests;
-- `mould_build.py` — legacy import facade for the renderer;
-- `site_renderer.py` — retained water-cup renderer dependencies, explicitly
-  legacy-only;
-- `seo_structured_components.py` — root shim only; the regex implementation is
-  archived under `scripts/legacy/` and is never a LEYA production dependency;
-- `functions/_shared/xuyi-routes.js` — re-export for historical consumers;
+- `legacy/build.py`, `legacy/mould_build.py`, `legacy/site_renderer.py` and
+  `legacy/seo_structured_components.py` — water-cup audit helpers only;
+- `scripts/legacy/seo_structured_components.py` — old regex schema fixture;
 - `xuyi_*` D1 table names — database compatibility names, not permission to
   create new XUYI concepts;
 - scripts under `scripts/` that are not part of the release workflow.
 
-Do not add new imports to these surfaces. Migrate existing consumers to the
-LEYA modules first, then remove the compatibility file in a separate change.
-The machine-readable inventory and its contract are
+Production code cannot import these surfaces. The machine-readable inventory
+and its contract are
 `scripts/legacy_boundary_manifest.py` and the architecture contract test.
 
 ## Safe change recipe
@@ -90,18 +85,12 @@ The machine-readable inventory and its contract are
 5. Compare route, locale, schema and link checks.
 6. Deploy only the tested artifact through the normal workflow.
 
-## Known follow-up migrations
+## Migration status
 
-These are deliberately not hidden behind a compatibility alias:
-
-1. migrate old test imports from `build` to `leya_build`;
-2. migrate old `site_renderer` consumers to typed LEYA render helpers;
-3. keep the generated Python and JavaScript route helpers in parity with one
-   editable manifest;
-4. keep `leya_renderer.py` as a narrow compatibility facade; new rendering
-   code belongs in the four domain modules and their focused tests;
-5. migrate remaining legacy HTML cleanup to typed source models; the primary
-   page JSON-LD graph now comes from `seo_schema.py`.
+The historical imports are now explicitly namespaced under `legacy/`, old root
+and JS entry points are absent, and the generated route adapters plus typed SEO
+renderer are release-gated. The remaining archived helpers are read-only audit
+fixtures and are not part of the LEYA build or Pages Functions runtime.
 
 
 

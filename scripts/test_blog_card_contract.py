@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
-RENDERER = (ROOT / "site_renderer.py").read_text(encoding="utf-8")
+RENDERER = (ROOT / "legacy/site_renderer.py").read_text(encoding="utf-8")
 HEAD = (ROOT / "templates" / "site" / "head.html").read_text(encoding="utf-8")
 
 def fail(message):
@@ -41,3 +41,4 @@ if dist.exists():
                 fail("Blog card has no supported image wrapper: " + html_path.relative_to(dist).as_posix())
 
 print("XUYI_BLOG_CARD_CONTRACT_PASSED")
+

@@ -1,8 +1,8 @@
-"""Single inventory for historical compatibility surfaces.
+"""Final inventory of removed and archived compatibility surfaces.
 
-The manifest is intentionally small and source-only. It does not make legacy
-modules part of the release path; it gives maintainers one place to see why a
-surface still exists and what must be migrated before removal.
+The manifest is a machine check, not a second operating guide.  Removed root
+and JS entry points must stay absent; archived implementations remain outside
+the LEYA production path only for historical water-cup audits.
 """
 from __future__ import annotations
 
@@ -10,26 +10,36 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-LEGACY_SURFACES = {
-    "build.py": "old helper imports used by historical template tests",
-    "mould_build.py": "old renderer import facade",
-    "site_renderer.py": "water-cup/XUYI renderer retained for historical consumers",
-    "seo_structured_components.py": "root compatibility shim; implementation archived under scripts/legacy",
-    "scripts/legacy/seo_structured_components.py": "old HTML-regex schema fixtures; historical tests only",
-    "functions/_shared/mould-routes.js": "route compatibility adapter",
-    "functions/_shared/xuyi-routes.js": "historical route-name adapter",
-    "functions/_shared/blog-cms.js": "Blog compatibility facade",
-    "functions/_shared/publish-scheduler.js": "old scheduler import surface",
+REMOVED_LEGACY_SURFACES = {
+    "build.py",
+    "mould_build.py",
+    "site_renderer.py",
+    "seo_structured_components.py",
+    "functions/_shared/blog-cms.js",
+    "functions/_shared/mould-routes.js",
+    "functions/_shared/xuyi-routes.js",
+    "functions/_shared/publish-scheduler.js",
+}
+
+ARCHIVED_LEGACY_SURFACES = {
+    "legacy/build.py",
+    "legacy/mould_build.py",
+    "legacy/site_renderer.py",
+    "legacy/seo_structured_components.py",
+    "scripts/legacy/seo_structured_components.py",
 }
 
 
 def validate() -> None:
-    missing = [name for name in LEGACY_SURFACES if not (ROOT / name).is_file()]
+    present = [name for name in REMOVED_LEGACY_SURFACES if (ROOT / name).exists()]
+    missing = [name for name in ARCHIVED_LEGACY_SURFACES if not (ROOT / name).is_file()]
+    if present:
+        raise SystemExit("legacy surface still present: " + ", ".join(sorted(present)))
     if missing:
-        raise SystemExit("legacy surface missing: " + ", ".join(missing))
+        raise SystemExit("archived legacy surface missing: " + ", ".join(sorted(missing)))
 
 
 if __name__ == "__main__":
     validate()
-    print("LEYA_LEGACY_BOUNDARY_MANIFEST_OK", len(LEGACY_SURFACES))
+    print("LEYA_LEGACY_BOUNDARY_MANIFEST_OK", len(REMOVED_LEGACY_SURFACES), len(ARCHIVED_LEGACY_SURFACES))
 

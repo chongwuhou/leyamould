@@ -86,7 +86,7 @@ for lang in langs:
     for category in {p["category"] for p in items}:
         from sys import path
         sys.path.insert(0,str(ROOT))
-        from site_renderer import CAT
+        from legacy.site_renderer import CAT
         folder=CAT[category][1]
         category_html=(DIST/prefix/"collections"/folder/"index.html").read_text(encoding="utf8")
         cat_urls=card_urls(category_html)
@@ -113,3 +113,4 @@ assert re.search(r'\.lo-photo-details__figure img\s*\{[^}]*width:100%;height:aut
 assert '.product-content__cta a:not(.button){color:var(--red)}' in css
 assert '.product-content__cta a{color:var(--red)}' not in css
 print("XUYI_LO_LAUNCH_PASSED 8 models x 5 languages, 24 local photos, SEO/schema/catalog, explicit indexing gate followed")
+

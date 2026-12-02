@@ -11,9 +11,8 @@
 
 先读仓库根目录的 [`ARCHITECTURE.md`](../ARCHITECTURE.md) 和
 [`OWNERSHIP.md`](../OWNERSHIP.md)。它们定义当前唯一生产构建入口、D1/R2
-真源、模板/Functions/发布边界和字段负责人。`build.py`、`site_renderer.py`
-以及 `functions/_shared/xuyi-routes.js` 仅是历史兼容层；新代码不得继续扩展
-这些入口。若本手册与旧 XUYI/水杯脚本说明冲突，以本节和当前 release workflow
+真源、模板/Functions/发布边界和字段负责人。历史水杯辅助代码已归档到
+`legacy/`，旧根目录与旧 JS 入口已清除；新代码不得继续扩展这些历史面。若本手册与旧 XUYI/水杯脚本说明冲突，以本节和当前 release workflow
 为准。
 
 ## 1. 四个真源
@@ -103,7 +102,7 @@ LEYA D1/CMS + R2
 ### 模块职责
 
 - Blog 持久化：`functions/_shared/blog-repository.js`；只负责 D1 查询、校验和归一化；
-- Blog 内容职责分开：`functions/_shared/blog-content.js` 负责文章正文/证据/可编辑字段，`blog-cards.js` 负责列表卡片与 D1 顺序，`blog-page.js` 负责文档元数据，`blog-seo.js` 负责 JSON-LD；`blog-renderer.js` 只保留兼容导出，不负责 D1 schema；
+- Blog 内容职责分开：`functions/_shared/blog-content.js` 负责文章正文/证据/可编辑字段，`blog-cards.js` 负责列表卡片与 D1 顺序，`blog-page.js` 负责文档元数据，`blog-seo.js` 负责 JSON-LD；`blog-renderer.js` 只做窄公共导出，不负责 D1 schema；
 - Blog Schema：`functions/_shared/blog-seo.js`；只接收已归一化文章；
 - 翻译公共入口：`functions/_shared/translation.js`；基础工具与设置：`functions/_shared/translation-core.js`；队列编排：`functions/_shared/translation-jobs.js`；批准校验与条件写入：`functions/_shared/translation-approval.js`；D1 表结构和幂等建表：`functions/_shared/translation-schema.js`；供应商请求边界：`functions/_shared/translation-providers.js`；
 - D1 兼容表名：`functions/_shared/table-names.js` 的 `TABLES` 是共享核心模块的唯一表名常量；保留现有 `xuyi_*` 数据库标识，不改表、不迁移数据；
@@ -113,15 +112,15 @@ LEYA D1/CMS + R2
 
 ### 兼容边界
 
-以下文件只为历史测试、旧数据或迁移消费者保留，新生产代码不得新增引用：
+以下历史实现只在归档区保留，生产入口不得引用：
 
-- `build.py`、`mould_build.py`、`site_renderer.py`；
-- `seo_structured_components.py`（根目录只保留兼容转发，旧实现归档在 `scripts/legacy/`）；
-- `functions/_shared/mould-routes.js`、`xuyi-routes.js`、`blog-cms.js`、`publish-scheduler.js`。
+- `legacy/build.py`、`legacy/mould_build.py`、`legacy/site_renderer.py`；
+- `legacy/seo_structured_components.py`、`scripts/legacy/seo_structured_components.py`；
+- 已删除的旧根目录与旧 JS 入口由 `scripts/legacy_boundary_manifest.py` 负责编号和防回归。
 
-机器清单和门禁在 `scripts/legacy_boundary_manifest.py` 与
-`scripts/test_architecture_contract.py`。在历史引用清零、D1 兼容迁移完成、
-双周期生产回归通过之前，不得删除这些文件。
+机器清单和门禁在 `scripts/legacy_boundary_manifest.py`、
+`scripts/test_architecture_contract.py` 与
+`scripts/test_canonical_runtime_boundaries.py`。归档区不参与生产构建。
 
 `xuyi_*` D1 表名是数据库兼容名称，不代表存在第二套 LEYA 业务真源。重命名
 必须单独设计 D1 双读、回滚和线上验证，不能只改 JavaScript 字符串。
@@ -134,11 +133,11 @@ LEYA D1/CMS + R2
 4. 从同一审核快照执行两次干净构建；
 5. 只有 CI、Pages revision、代表 URL 和媒体回读齐全，才可报告完成。
 
-当前架构拆分已闭环：`leya_renderer.py` 是兼容外壳，正文职责位于四个
+当前架构拆分已闭环：`leya_renderer.py` 是窄兼容外壳，正文职责位于四个
 `leya_renderer_*` 域模块；翻译与 Blog 均按职责拆分；路由适配器由
 `data/mould-route-manifest.json` 生成；`scripts/` 由机器索引分类。历史
-`site_renderer.py`、旧 SEO 正则模块和旧 JS 入口仍只作为兼容面保留，不能被
-生产入口新增引用。`scripts/test_architecture_completion.py` 是这组边界的
+实现已移入 `legacy/` 归档区，旧 JS 入口已清除，不能被生产入口重新引入。
+`scripts/test_architecture_completion.py` 是这组边界的
 单一收口门禁；任何新拆分都必须保持入口兼容并通过双构建，禁止另造发布链。
 
 ## 4. LEYA 内容模块门禁
@@ -219,7 +218,7 @@ LEYA D1/CMS + R2
 - D1：LEYA MOULD Blog、询盘、后台安全、网站联系人及语言设置、发布修订记录的生产数据真源。
 - R2：现有真实产品、图库、集团已授权图片和 Blog 上传封面；静态图片走本域 `/media/`。
 - 版本化 `templates/site/`：四个共享结构模板；导航链接仍由LEYA MOULD的业务数据生成。
-- `scripts/build_release.py`：把 `build.py` 生成的网页和允许公开的资源组装到 `dist/`。
+- `scripts/build_release.py`：调用 `leya_build.py` 生成网页和允许公开的资源并组装到 `dist/`。
 - `scripts/preflight.py` 与 `scripts/test_release.py`：品牌/绑定/SEO/链接/文件数/模板一致性门禁。
 - `.github/workflows/publish-leyamould.yml`：对标德玛隆的定时 D1 revision 检查和 CI 构建/部署控制器，依赖本仓库专用 GitHub Actions 凭据。
 
@@ -632,7 +631,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 
 - `scripts/test_news_aggregate_parity.py`：在 CI 中逐语言比较 D1 published Blog、News/Machine 汇总卡片、详情文件和 sitemap。
 - `scripts/test_news_production_parity.py`：部署后从自定义域名回读 `build-meta.json` 和各语言汇总卡片，验证线上实际集合与同一 D1 snapshot 完全一致。
-- `mould_build.py`：汇总路由跳过旧的 D1 aggregate `mainHtml`，从当前 snapshot 重新生成卡片；普通页面仍遵循 D1 编辑优先。
+- `leya_build.py`：汇总路由跳过旧的 D1 aggregate `mainHtml`，从当前 snapshot 重新生成卡片；普通页面仍遵循 D1 编辑优先。
 - `.github/workflows/publish-leyamould.yml`：在详情 SEO 门禁后、部署前运行本地产物集合门禁；部署后再运行自定义域名集合门禁，任一失败都不得被视为发布完成。
 - 每次事故或回滚都追加到本文件，而不是在 renderer 中增加一次性 slug 特判。
 
@@ -645,7 +644,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 
 ## 目标
 
-前台 `templates/site`、`assets/site.css`、`assets/site.js` 和 `mould_build.py` 的版式是冻结的视觉源。后台只负责审核后的业务数据，不直接改写前台 CSS，也不把后台 HTML 当成新的模板。
+前台 `templates/site`、`assets/site.css`、`assets/site.js` 和 `leya_build.py` 的版式是冻结的视觉源。后台只负责审核后的业务数据，不直接改写前台 CSS，也不把后台 HTML 当成新的模板。
 
 ## 数据真源
 
@@ -658,7 +657,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 
 1. 管理后台写入 D1/R2，所有写入经过管理员认证、字段校验和发布版本号递增。
 2. GitHub Actions 在构建前调用只读 `/api/build-snapshot`，将当前已发布内容保存为 `_local_ops/build-snapshot.json`。
-3. `mould_build.py` 读取快照，覆盖品牌、导航标签、SEO、页面正文、分类内容、型号参考、Banner、新闻和 YouTube 视频；生产模式缺少已审核 D1 数据时直接失败，不回退到源模板。
+3. `leya_build.py` 读取快照，覆盖品牌、导航标签、SEO、页面正文、分类内容、型号参考、Banner、新闻和 YouTube 视频；生产模式缺少已审核 D1 数据时直接失败，不回退到源模板。
 4. 运行语法、隔离、路由、模板和双构建测试；通过后才部署 Pages。
 5. 第二次重新读取快照并清洁构建，确认构建结果不依赖旧的 `dist` 或旧快照。
 
@@ -681,7 +680,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 
 ## 安全与回滚
 
-- `functions/_shared/mould-routes.js` 是模具路由和九个分类的写入白名单；旧的 `xuyi-routes.js` 只保留兼容导出，不再接受水杯型号。
+- `functions/_shared/route-manifest.js` 是模具路由和分类的唯一生成白名单；不再接受水杯型号。
 - 构建快照只输出模具路由、九个模具分类和公开内容，不输出询盘、密钥或其他私有表。
 - 发布失败时不修改线上站点；修正数据后重新递增发布版本并重跑双构建。需要回滚模板时回滚 GitHub 提交，需要回滚业务内容时恢复 D1/R2 的已审核记录。
 
@@ -708,7 +707,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 - `mould_localization.py` 只负责西班牙语转换、HTML 保护和兼容导出；审核过的语言数据统一放在 `i18n/locale_catalog/`，`mould_locale_catalog.py` 仅保留兼容导出。`mould_static_catalog.py` 只保存样品、辅助设备和旧新闻卡片数据；`mould_ui_catalog.py` 只保存审核过的公共 UI 文案与共享 CTA 数据；新增文案先改对应目录，再补对应门禁。
 - 任何模块只能有一个职责：数据目录不执行渲染，`leya_renderer.py` 只做兼容外观，具体渲染分别归 `leya_renderer_shared.py`、`leya_renderer_product.py`、`leya_renderer_blog.py`、`leya_renderer_release.py`；渲染器不负责发布，发布脚本不写 D1/R2；公共导入名称可以保留兼容，但新代码不得把兼容外壳当业务入口。
 - D1 的历史表名只在 `functions/_shared/table-names.js` 的 `TABLES`/`INDEXES` 中定义；Functions SQL 必须插值这些常量，不得在业务 API 中重复写存储标识符。
-- `scripts/script_inventory.py` 是脚本分类的唯一机器索引；历史命令路径暂不移动，避免破坏 CI 和人工回滚，但新增脚本必须归入 release/tests/migrations/audits/content/legacy 类别。
+- `scripts/script_inventory.py` 是脚本分类的唯一机器索引；已确认的历史实现归档到 `scripts/legacy/`，其余维护/审计/测试脚本按机器索引归类，新增脚本必须归入 release/tests/migrations/audits/content/legacy 类别。
 - 拆分模块时必须保持公开导入兼容，并逐行核对迁移前后的数据；至少执行编译、翻译权威、产品内容、双语完整性、发布、路由和仓库卫生门禁。
 - 本地视觉构建使用 `leya_build.py` 时必须设置 `LEYA_OUTPUT_DIR` 或改用 `scripts/build_release.py`；正式产物只能来自隔离的 `dist/`，禁止把生成 HTML 写回源码根目录后提交。
 - 结构重构不改变 D1/CMS 字段所有者、路由、模板视觉或生产发布边界；若测试失败来自既有水杯兼容脚本，应标记为非 LEYA 门禁，不得借机改动水杯项目。
@@ -725,7 +724,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 1. 完成 112 条参考记录的 LEYA 自有资料审核，并补齐真实参数、PDF、图片来源和英语/西班牙语字段；没有资料的字段保持待确认。
 2. 在 LEYA D1/CMS 建立并审核 News/Blog、YouTube 视频、评价/案例和页面 SEO；不复制水杯固定批次或评价规则。
 3. 通过后台保存后先做 D1/R2 回读，再按统一双构建、媒体引用、SEO、多语和线上路由门禁发布；前台模板与 CSS 继续冻结。
-4. 新增模具类别先登记 `functions/_shared/mould-routes.js`、公开路由和详情模板，再从草稿转为发布状态。
+4. 新增模具类别先登记 `functions/_shared/route-manifest.js`、公开路由和详情模板，再从草稿转为发布状态。
 
 ## 禁止误操作
 

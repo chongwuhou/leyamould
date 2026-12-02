@@ -20,7 +20,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from scripts.cms_seo_curation_guard import current_field
 from scripts.verified_capacity_gradient_en import SOURCE_LO
 from product_locale_seo import TRANSPARENT
@@ -672,3 +672,4 @@ def add_to_heading(heading,numbers,locale="en"):
     modified=re.sub(r"(?<!\d)(\d+(?:\.\d+)?)\s*(?:ml|мл)\b",add,body,flags=re.I)
     if found==set(numbers):return modified
     return modified+' <small class="volume-heading-extra">('+escape(volume_terms(numbers,locale))+')</small>'
+

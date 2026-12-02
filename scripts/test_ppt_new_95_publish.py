@@ -13,7 +13,7 @@ if SNAPSHOT.is_file():
     os.environ["LEYA_PUBLISH_REVISION"] = str(int(_snapshot.get("publishRevision", 0)))
 sys.path.insert(0, str(ROOT))
 
-import site_renderer as site
+import legacy.site_renderer as site
 from catalog_extensions import append_new_products, is_factory_catalog_source_default
 from product_content import factory_catalog_seo_title
 

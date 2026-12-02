@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 from sku_unique_openings import COPY,EN,CATEGORY,LOCALES,OWNER,editor_intro
 from sku_unique_openings_phase2 import COPY as PHASE2_COPY
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 DIST=ROOT/"dist"
 from scripts.ci_current_owner_assertions import check_product_page
 langs=("en","es","pt","ru","tr")

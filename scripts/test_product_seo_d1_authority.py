@@ -11,7 +11,7 @@ if SNAPSHOT.is_file():os.environ["LEYA_BUILD_SNAPSHOT"]=str(SNAPSHOT)
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/"scripts"))
 from product_seo_d1_source import apply_d1_product_seo
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from factory_catalog_locales import _source_products
 from source_catalog_capacity_oz import catalog_volume_numbers,new_seo,new_seo_without_capacity,LOCALES,source_field_allowed
 from cms_seo_curation_guard import snapshot
@@ -105,3 +105,4 @@ extra={"productSeo":[{"slug":"new-2027","locale":"en","seoTitle":"Custom Factory
 assert "Custom Factory Bottle New 2027 | XUYI" in apply_d1_product_seo(sample_new,"new-2027","en",extra)
 print("XUYI_D1_PRODUCT_SEO_TITLE_DESCRIPTION_OG_OWNER_FINAL_5_LOCALES",
       "PAGES",checked,"D1_RECORDS",len(records),"PASS")
+

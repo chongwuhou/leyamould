@@ -6,9 +6,9 @@ import json
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from blog_catalog_source import load_guides
-from site_renderer import ROOT,BLOG_POSTS,ARTICLES,BUILD_STATE,render_d1_blog_index
+from legacy.site_renderer import ROOT,BLOG_POSTS,ARTICLES,BUILD_STATE,render_d1_blog_index
 from blog_editorial import GUIDES,BUYER_MATRICES
-from build import blog_index,blog_index_rows
+from legacy.build import blog_index,blog_index_rows
 from sitemap_modification import source_lastmod
 
 expected={
@@ -75,4 +75,5 @@ with TemporaryDirectory() as tmp:
  else:
   raise AssertionError("Duplicate future slug not rejected")
 print("XUYI_BLOG_SOURCE_CANONICAL_GROWTH_OK",len(BLOG_POSTS),"articles; canonical growth and duplicate rejection validated")
+
 

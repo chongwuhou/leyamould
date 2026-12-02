@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from product_material_performance import material_codes,render,inject
 from product_material_performance import catalog_purchase_facts
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 
 root=Path(__file__).resolve().parent.parent
 dist=root/"dist"
@@ -61,3 +61,4 @@ assert "60ml" not in catalog_purchase_facts(SERIES["2506"],"en")
 assert "500ml" in catalog_purchase_facts(SERIES["501"],"en")
 assert not catalog_purchase_facts(SERIES["G-01"],"en")
 print("XUYI_MATERIAL_DETAIL_5_LANGUAGES_PASSED",tested,"product pages; no extra CMS configuration")
+

@@ -32,8 +32,8 @@ The release workflow must not import them; the manifest and
 pretending that a database rename or a historical test migration is complete.
 
 The old SEO regex implementation is physically archived in
-`scripts/legacy/seo_structured_components.py`; the root module is only a thin
-import shim for historical water-cup fixtures.
+`scripts/legacy/seo_structured_components.py`; the former root module has been
+removed. Historical imports use the explicit `legacy/` namespace only.
 
 `script_inventory.py` is the machine-readable index for the existing flat
 paths. It classifies every Python/Node/PowerShell helper as `release`,

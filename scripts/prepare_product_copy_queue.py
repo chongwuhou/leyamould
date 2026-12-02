@@ -8,7 +8,7 @@ import csv,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from sku_unique_openings import COPY as PILOT
 from sku_unique_openings_phase2 import COPY as PHASE2
 PRIORITY=() # Only evidence-incomplete SKUs remain; request verified factory facts before copy.
@@ -47,3 +47,4 @@ def main():
  print("REMAINING_PRODUCT_EDITORIAL_QUEUE",len(rows),"manual_next",len(PRIORITY),"FACTORY_VERIFICATION_PENDING",sum(x["verificationStatus"]=="pending_factory" for x in pending))
  print("FILE",target)
 if __name__=="__main__":main()
+

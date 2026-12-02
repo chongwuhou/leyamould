@@ -10,7 +10,7 @@ from pathlib import Path
 from html import unescape
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from legacy.site_renderer import SERIES
 from gallery_catalog import GALLERY,UI_LABELS,LABELS
 from lo_catalog import LO_PRODUCTS
 from scripts.render_locales import BLOG_DATE_LABELS
@@ -107,3 +107,4 @@ for loc in LOCALES:
   dates_checked+=1
 assert products_checked>=505 and lo_checked==40 and g_checked==40 and dates_checked>=64, (products_checked,lo_checked,g_checked,dates_checked)
 print("XUYI_MULTILINGUAL_CONTENT_AUDIT_PASSED 756 English pages, 604 localized pages, 505 product pages, 40 LO badges, 40 G-series factory model pages, 64 localized blog timelines, SEO/alternate/robots approval")
+
