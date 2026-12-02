@@ -4,9 +4,7 @@ Data is grouped under ``i18n/locale_catalog`` by responsibility.  This module
 keeps existing imports stable; translation and HTML protection remain in
 ``mould_localization.py``.
 """
-from i18n.locale_catalog.es_common import ES_COMMON_COPY, ES_SHARED_CTA
-from i18n.locale_catalog.es_seo import ES_SEO
-from i18n.locale_catalog.es_replacements import (
+from i18n.catalog import (
     _MODEL_REPLACEMENTS,
     _EDITORIAL_REPLACEMENTS,
     _GENERAL_REPLACEMENTS,

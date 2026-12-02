@@ -3,6 +3,11 @@
 > 发布和维护规则以 `项目圣经/LEYA统一执行手册.md` 为唯一人工真源；本文件
 > 只列出脚本分类与发布门禁所需的机器索引。
 
+代码职责索引：渲染调用从 `leya_renderer.py` 进入，经
+`leya_renderer_api.py`/`leya_runtime_context.py` 分发到语义页面边界；发布
+队列经 `functions/_shared/publish-queue-{repository,runner}.js` 与
+`blog-publisher.js`，不得从脚本或定时器直接写入 D1。
+
 The release path has only these canonical entry points:
 
 - `preflight.py` — read-only repository and environment checks;
@@ -44,5 +49,4 @@ historical command paths used by CI. New files that do not fit a class fail
 Date-named or one-off scripts must not be added to the production workflow.
 When a script becomes reusable, migrate its logic into a canonical module and
 add a focused regression test before deleting or archiving the old helper.
-
 

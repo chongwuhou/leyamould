@@ -30,12 +30,12 @@ source of truth. A release must use the same snapshot for both clean builds.
 The single human handoff and maintenance reference is
 [`项目圣经/LEYA统一执行手册.md`](项目圣经/LEYA统一执行手册.md). This map remains a
 compact contract index for code and CI; it is not a second operating guide.
-`leya_renderer.py` is now a compatibility-preserving facade. Its domain
-implementations live in `leya_renderer_shared.py`,
-`leya_renderer_product.py`, `leya_renderer_blog.py` and
-`leya_renderer_release.py`. `leya_runtime_context.py` snapshots the build
-namespace once on the first domain call and binds the four domains once; the
-facade never performs per-card namespace copying.
+`leya_renderer.py` is the stable build entry and compatibility facade. Public
+calls pass through `leya_renderer_api.py` and one `leya_runtime_context.py`
+per build. Semantic boundaries are state, locale, chrome, SEO, site pages,
+product pages, News and generic pages; the historical renderer modules remain
+compatibility backends while call sites migrate. The facade never performs
+per-card namespace copying.
 
 ## Responsibilities
 
@@ -52,7 +52,7 @@ facade never performs per-card namespace copying.
 | Site settings | `functions/_shared/settings-repository.js`, `language-settings.js`, `contact-settings.js`, `translation-settings.js` + `settings-primitives.js` | D1 persistence and typed language/contact/translation configuration | Mix domain validation with SMTP or publishing |
 | Inquiry delivery | `functions/_shared/form-schema.js`, `form-crypto.js`, `form-mailer.js` + `forms.js` facade | Form schema/readiness, encrypted SMTP settings, and transport | Own page rendering or silently accept unverified enquiries |
 | Schema models | `seo_schema.py` | Typed Product/Article/FAQ/Breadcrumb graph from renderer models | Parse or regex-rewrite generated HTML |
-| Manual publishing | `functions/_shared/publish-queue.js` | Authenticated queue records and explicit actions | Run an automatic timer |
+| Manual publishing | `functions/_shared/publish-queue.js` + `publish-queue-{repository,runner}.js` | Authenticated queue records and explicit actions | Run an automatic timer |
 | Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
 | Verification | `scripts/test_*.py` | Contracts and regression checks | Silently rewrite production data |
 

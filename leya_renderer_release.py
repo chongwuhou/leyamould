@@ -66,7 +66,7 @@ def generate() -> dict:
             file_path = localized.strip("/") + "/index.html"
         page_override = page_override_for(locale, route)
         translated = localized_override(locale, route)
-        if STRICT_D1 and locale != "en":
+        if CONTENT_POLICY.strict_d1 and locale != "en":
             required = ("title", "description", "mainHtml")
             missing = [key for key in required if not str(translated.get(key) or "").strip()]
             if missing:

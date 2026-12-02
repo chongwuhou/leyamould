@@ -16,7 +16,7 @@ from pathlib import Path
 def localized_item_text(item: dict, locale: str, field: str) -> str:
     """Read an article's translated field without replacing CMS-owned values."""
     if locale == "es":
-        value = item.get(field + "Es") or ("" if STRICT_D1 else item.get(field, ""))
+        value = item.get(field + "Es") or ("" if CONTENT_POLICY.strict_d1 else item.get(field, ""))
         # D1 summaries/titles can contain the same legacy mixed-language
         # fragments as the rich editorial branch.  Apply the reviewed Spanish
         # glossary at the final render boundary so listing cards and the
@@ -35,7 +35,7 @@ def effective_news_items(category: str = "news") -> list[dict]:
     # The checked-in editorial registry is a local fixture only.  In a strict
     # production build the published D1 rows are the complete list; no deleted
     # or unpublished article may be resurrected from the repository.
-    reviewed = [] if STRICT_D1 else editorial_news_items(category)
+    reviewed = [] if CONTENT_POLICY.strict_d1 else editorial_news_items(category)
     rows = STATE.get("blogPosts") if isinstance(STATE.get("blogPosts"), list) else []
     mapped = []
     for row in rows:
@@ -83,7 +83,7 @@ def effective_news_items(category: str = "news") -> list[dict]:
         date = str(source.get("date") or source.get("publishedAt") or source.get("published_at") or source.get("updated_at") or "")[:10].replace("-", "/")
         image_src = str(source.get("image") or source.get("cover") or "/assets/mould-news-placeholder.svg")
         d1_editorial = source.get("editorial") if isinstance(source.get("editorial"), dict) else None
-        editorial = d1_editorial or ({} if STRICT_D1 else EDITORIAL_BY_SLUG.get(slug))
+        editorial = d1_editorial or ({} if CONTENT_POLICY.strict_d1 else EDITORIAL_BY_SLUG.get(slug))
         d1_category = str((editorial or {}).get("category") or source.get("category") or "news").strip().lower()
         machine_categories = {"machine", "machines", "cap-machine", "bottle-cap-machine", "capabilities"}
         if category == "news":
@@ -127,7 +127,7 @@ def effective_news_items(category: str = "news") -> list[dict]:
         return mapped
     # A strict D1 build must fail its completeness gate rather than resurrect
     # deleted/unpublished repository articles from a static fixture.
-    return [] if STRICT_D1 else (NEWS_ITEMS if category == "news" else MACHINE_NEWS_ITEMS)
+    return [] if CONTENT_POLICY.strict_d1 else (NEWS_ITEMS if category == "news" else MACHINE_NEWS_ITEMS)
 
 
 def published_editorial_by_slug() -> dict[str, dict]:
@@ -154,7 +154,7 @@ def published_editorial_by_slug() -> dict[str, dict]:
                 if item.get(key) and key not in row:
                     row[key] = item[key]
             index[slug] = row
-    if index or STRICT_D1:
+    if index or CONTENT_POLICY.strict_d1:
         return index
     # Local clean-checkout previews retain the reviewed source registry so
     # historical tools that render without a snapshot remain deterministic.

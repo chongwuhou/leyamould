@@ -43,6 +43,14 @@ assert_facade("functions/_shared/translation.js", 40, ("translation-schema.js", 
 assert_facade("functions/_shared/blog-renderer.js", 50, ("blog-content.js", "blog-cards.js", "blog-page.js", "blog-repository.js"))
 assert_facade("functions/_shared/forms.js", 20, ("form-schema.js", "form-crypto.js", "form-mailer.js"))
 assert_facade("functions/_shared/site-settings.js", 25, ("settings-repository.js", "language-settings.js", "contact-settings.js", "translation-settings.js"))
+assert_facade("functions/_shared/publish-queue-runtime.js", 40, ("publish-queue-repository.js", "publish-queue-runner.js", "blog-publisher.js"))
+for module in (
+    "leya_renderer_api.py", "leya_renderer_state.py", "leya_renderer_locale.py",
+    "leya_renderer_chrome.py", "leya_renderer_seo.py", "leya_renderer_site_pages.py",
+    "leya_renderer_product_pages.py", "leya_renderer_news.py", "leya_renderer_generic_page.py",
+    "content_source_policy.py", "i18n/catalog.py",
+):
+    assert (ROOT / module).is_file(), f"missing semantic boundary: {module}"
 
 # The route adapters must be byte-for-byte projections of the editable JSON.
 from generate_route_adapters import render_js, render_python  # noqa: E402
@@ -79,4 +87,3 @@ assert not classes.get("uncategorized"), classes.get("uncategorized")
 assert {"release", "tests", "migrations", "audits", "content", "legacy"} <= set(classes)
 
 print("LEYA_ARCHITECTURE_COMPLETION_OK")
-

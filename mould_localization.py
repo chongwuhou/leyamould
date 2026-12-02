@@ -13,7 +13,7 @@ import html
 import re
 from functools import lru_cache
 from typing import Any
-from mould_locale_catalog import (
+from i18n.catalog import (
     ES_COMMON_COPY,
     ES_SHARED_CTA,
     ES_SEO,

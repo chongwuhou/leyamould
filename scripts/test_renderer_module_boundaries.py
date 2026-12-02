@@ -18,6 +18,12 @@ EXPECTED = {
     },
     "leya_renderer_release.py": {"write", "add_alias_page", "generate"},
 }
+for filename in (
+    "leya_renderer_state.py", "leya_renderer_locale.py", "leya_renderer_chrome.py",
+    "leya_renderer_seo.py", "leya_renderer_site_pages.py", "leya_renderer_product_pages.py",
+    "leya_renderer_news.py", "leya_renderer_generic_page.py",
+):
+    assert (ROOT / filename).is_file(), f"missing semantic renderer module: {filename}"
 
 facade = (ROOT / "leya_renderer.py").read_text(encoding="utf-8")
 assert len(facade.splitlines()) < 1000, "facade is regrowing into a monolith"

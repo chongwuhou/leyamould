@@ -40,11 +40,13 @@ def main() -> None:
     route_manifest = read("functions/_shared/route-manifest.js")
     seo_schema = read("seo_schema.py")
     queue = read("functions/_shared/publish-queue.js")
+    queue_runtime = read("functions/_shared/publish-queue-runtime.js")
     renderer = read("leya_renderer.py")
     renderer_shared = read("leya_renderer_shared.py")
     renderer_blog = read("leya_renderer_blog.py")
     renderer_release = read("leya_renderer_release.py")
     locale_catalog = read("mould_locale_catalog.py")
+    policy = read("content_source_policy.py")
     admin_manifest = read("admin/ADMIN_MODULES.md")
     sys.path.insert(0, str(ROOT / "scripts"))
     from legacy_boundary_manifest import ARCHIVED_LEGACY_SURFACES, REMOVED_LEGACY_SURFACES, validate
@@ -103,13 +105,15 @@ def main() -> None:
     assert "export const PRODUCT_FAMILIES" in route_manifest
     assert "LEGACY_ALIASES" in renderer
     assert "def build_json_ld" in seo_schema
-    assert "rows = [] if STRICT_D1" in renderer
+    assert "CONTENT_POLICY" in renderer and "ContentSourcePolicy" in policy
     assert '"editorial_by_slug": {str(item.get("slug"))' in renderer_shared
     assert "def published_editorial_by_slug" in renderer_blog
     assert "published_editorial_for_slug" in renderer_blog
-    assert "i18n.locale_catalog.es_common" in locale_catalog
-    assert "i18n.locale_catalog.es_replacements" in locale_catalog
+    assert "i18n.catalog" in locale_catalog
     assert "Canonical manual publish-queue boundary" in queue
+    assert "publish-queue-repository.js" in queue_runtime
+    assert "publish-queue-runner.js" in queue_runtime
+    assert "blog-publisher.js" in queue_runtime
     assert "publish-queue.js" in read("functions/api/admin/scheduler.js")
     assert "admin-structured-content.js" in admin_manifest
     assert "no timer/automatic publication" in admin_manifest
@@ -144,10 +148,11 @@ def main() -> None:
         "functions/api/admin/blog-batch.js",
         "functions/api/admin/page-translations.js",
         "functions/api/admin/scheduler.js",
-        "functions/_shared/publish-queue-runtime.js",
+        "functions/_shared/publish-queue-engine.js",
         "functions/_shared/translation-approval.js",
     ):
         assert "blog-repository.js" in read(path), f"{path} must use the repository boundary"
+    assert "publish-queue-repository.js" in read("functions/_shared/publish-queue-runtime.js")
     for path in ("functions/blog/[[path]].js", "functions/api/admin/page-translations.js", "functions/api/admin/blog-batch.js", "functions/_shared/translation-jobs.js"):
         assert "blog-renderer.js" in read(path), f"{path} must use the canonical renderer"
     print("LEYA_ARCHITECTURE_CONTRACT_OK")
@@ -155,6 +160,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
 
 

@@ -193,7 +193,7 @@ def products_page(locale: str) -> str:
 
 def cap_product_page(locale: str, item: dict) -> str:
     helpers = {"esc": esc, "image": image, "localized_href": localized_href, "shared_cta": shared_cta,
-               "hmould_models": HMOULD_MODELS, "strict_d1": STRICT_D1,
+               "hmould_models": HMOULD_MODELS, "strict_d1": CONTENT_POLICY.strict_d1,
                "verified_reviews": _review_rows(locale, item.get("slug")),
                # Keep the visible FAQ list on the exact same D1-backed rows
                # used by Product/FAQPage JSON-LD.

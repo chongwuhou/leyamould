@@ -20,9 +20,9 @@ completeness = read("scripts/test_mould_d1_completeness.py")
 product_admin = read("functions/api/admin/product-content.js")
 
 assert "rows = [] if STRICT_D1" in renderer
-assert "reviewed = [] if STRICT_D1" in renderer_blog
+assert "reviewed = [] if CONTENT_POLICY.strict_d1" in renderer_blog
 assert "source = {} if STRICT_D1" in renderer
-assert "if not STRICT_D1:" in renderer
+assert "CONTENT_POLICY" in renderer_shared
 assert "Strict D1 product SEO missing" in renderer_shared
 assert '"verified_reviews"' in renderer_product
 assert "categoryCopyEs" in renderer

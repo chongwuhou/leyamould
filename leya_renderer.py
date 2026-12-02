@@ -16,6 +16,14 @@ import leya_renderer_shared as _renderer_shared
 import leya_renderer_product as _renderer_product
 import leya_renderer_blog as _renderer_blog
 import leya_renderer_release as _renderer_release
+import leya_renderer_state as _renderer_state
+import leya_renderer_locale as _renderer_locale
+import leya_renderer_chrome as _renderer_chrome
+import leya_renderer_seo as _renderer_seo
+import leya_renderer_site_pages as _renderer_site_pages
+import leya_renderer_product_pages as _renderer_product_pages
+import leya_renderer_news as _renderer_news
+import leya_renderer_generic_page as _renderer_generic_page
 from mould_static_catalog import (
     AUXILIARY_MACHINES,
     MACHINE_NEWS_ITEMS,
@@ -31,13 +39,18 @@ from mould_localization import ES_COMMON_COPY, ES_SEO, ES_SHARED_CTA, spanish_ed
 from route_manifest import LEGACY_ALIASES, PRODUCT_FAMILIES, PRODUCT_ROUTE_BY_SLUG, PRODUCT_SLUG_BY_ROUTE
 from seo_schema import build_json_ld
 from leya_runtime_context import RuntimeContext
+from content_source_policy import ContentSourcePolicy
+from leya_renderer_api import RendererAPI
 
 ROOT = Path(__file__).resolve().parent
 # The supplied logo is kept as a source asset so the published header can scale it without stretching.
 CONFIG = json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf-8"))
 ORIGIN = CONFIG["site"]["origin"]
 INDEXING_APPROVED = CONFIG["site"].get("indexingApproved") is True
-STRICT_D1 = os.environ.get("LEYA_REQUIRE_D1_SNAPSHOT", "").strip().lower() in {"1", "true", "yes"}
+CONTENT_POLICY = ContentSourcePolicy.from_environment()
+# Kept as a read-only compatibility name for existing tests and importers.
+# Domain modules use CONTENT_POLICY through the runtime context.
+STRICT_D1 = CONTENT_POLICY.strict_d1
 OUTPUT = ROOT / (os.environ.get("LEYA_OUTPUT_DIR") or ".")
 CATALOG = json.loads((ROOT / "data/mould-catalog.json").read_text(encoding="utf-8"))
 MODEL_DATA = json.loads((ROOT / "data/mould-models.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-models.json").is_file() else {"models": []}
@@ -496,10 +509,11 @@ LOGO_ALT = str(_header_logo.get("alt") or BRAND_DISPLAY)
 # before any public domain function is called. It is then bound once for the
 # build rather than copying the full renderer namespace for every call.
 _RUNTIME_CONTEXT: RuntimeContext | None = None
+_RENDERER_API: RendererAPI | None = None
 
 
 def _ensure_runtime_context() -> RuntimeContext:
-    global _RUNTIME_CONTEXT
+    global _RUNTIME_CONTEXT, _RENDERER_API
     if _RUNTIME_CONTEXT is None:
         _RUNTIME_CONTEXT = RuntimeContext.from_namespace(globals())
         _RUNTIME_CONTEXT.bind(
@@ -507,12 +521,40 @@ def _ensure_runtime_context() -> RuntimeContext:
             _renderer_product,
             _renderer_blog,
             _renderer_release,
+            _renderer_state,
+            _renderer_locale,
+            _renderer_chrome,
+            _renderer_seo,
+            _renderer_site_pages,
+            _renderer_product_pages,
+            _renderer_news,
+            _renderer_generic_page,
+        )
+        _RENDERER_API = RendererAPI(
+            _RUNTIME_CONTEXT,
+            {
+                "shared": _renderer_shared,
+                "product": _renderer_product,
+                "blog": _renderer_blog,
+                "release": _renderer_release,
+                "state": _renderer_state,
+                "locale": _renderer_locale,
+                "chrome": _renderer_chrome,
+                "seo": _renderer_seo,
+                "site_pages": _renderer_site_pages,
+                "product_pages": _renderer_product_pages,
+                "news": _renderer_news,
+                "generic_page": _renderer_generic_page,
+            },
         )
     return _RUNTIME_CONTEXT
 
 
 def _dispatch(module, name: str, *args, **kwargs):
     _ensure_runtime_context()
+    domain = next((key for key, value in (getattr(_RENDERER_API, "domains", {}) or {}).items() if value is module), None)
+    if domain and _RENDERER_API:
+        return _RENDERER_API.call(domain, name, *args, **kwargs)
     return getattr(module, name)(*args, **kwargs)
 
 def navigation_label(*args, **kwargs):
@@ -624,73 +666,73 @@ def _review_rows(*args, **kwargs):
     return _dispatch(_renderer_shared, '_review_rows', *args, **kwargs)
 
 def home(*args, **kwargs):
-    return _dispatch(_renderer_product, 'home', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'home', *args, **kwargs)
 
 def catalog_support_sections(*args, **kwargs):
-    return _dispatch(_renderer_product, 'catalog_support_sections', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'catalog_support_sections', *args, **kwargs)
 
 def products_page(*args, **kwargs):
-    return _dispatch(_renderer_product, 'products_page', *args, **kwargs)
+    return _dispatch(_renderer_product_pages, 'products_page', *args, **kwargs)
 
 def cap_product_page(*args, **kwargs):
-    return _dispatch(_renderer_product, 'cap_product_page', *args, **kwargs)
+    return _dispatch(_renderer_product_pages, 'cap_product_page', *args, **kwargs)
 
 def about_page(*args, **kwargs):
-    return _dispatch(_renderer_product, 'about_page', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'about_page', *args, **kwargs)
 
 def capabilities_page(*args, **kwargs):
-    return _dispatch(_renderer_product, 'capabilities_page', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'capabilities_page', *args, **kwargs)
 
 def service_page(*args, **kwargs):
-    return _dispatch(_renderer_product, 'service_page', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'service_page', *args, **kwargs)
 
 def contact_page(*args, **kwargs):
-    return _dispatch(_renderer_product, 'contact_page', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'contact_page', *args, **kwargs)
 
 def faq_page(*args, **kwargs):
-    return _dispatch(_renderer_product, 'faq_page', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'faq_page', *args, **kwargs)
 
 def samples_page(*args, **kwargs):
-    return _dispatch(_renderer_product, 'samples_page', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'samples_page', *args, **kwargs)
 
 def video_card(*args, **kwargs):
-    return _dispatch(_renderer_product, 'video_card', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'video_card', *args, **kwargs)
 
 def video_page(*args, **kwargs):
-    return _dispatch(_renderer_product, 'video_page', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'video_page', *args, **kwargs)
 
 def catalog_video_section(*args, **kwargs):
-    return _dispatch(_renderer_product, 'catalog_video_section', *args, **kwargs)
+    return _dispatch(_renderer_site_pages, 'catalog_video_section', *args, **kwargs)
 
 def localized_item_text(*args, **kwargs):
-    return _dispatch(_renderer_blog, 'localized_item_text', *args, **kwargs)
+    return _dispatch(_renderer_news, 'localized_item_text', *args, **kwargs)
 
 def effective_news_items(*args, **kwargs):
-    return _dispatch(_renderer_blog, 'effective_news_items', *args, **kwargs)
+    return _dispatch(_renderer_news, 'effective_news_items', *args, **kwargs)
 
 def published_editorial_by_slug(*args, **kwargs):
-    return _dispatch(_renderer_blog, 'published_editorial_by_slug', *args, **kwargs)
+    return _dispatch(_renderer_news, 'published_editorial_by_slug', *args, **kwargs)
 
 def published_editorial_for_slug(*args, **kwargs):
-    return _dispatch(_renderer_blog, 'published_editorial_for_slug', *args, **kwargs)
+    return _dispatch(_renderer_news, 'published_editorial_for_slug', *args, **kwargs)
 
 def news_card(*args, **kwargs):
-    return _dispatch(_renderer_blog, 'news_card', *args, **kwargs)
+    return _dispatch(_renderer_news, 'news_card', *args, **kwargs)
 
 def news_listing_page(*args, **kwargs):
-    return _dispatch(_renderer_blog, 'news_listing_page', *args, **kwargs)
+    return _dispatch(_renderer_news, 'news_listing_page', *args, **kwargs)
 
 def _editorial_route(*args, **kwargs):
-    return _dispatch(_renderer_blog, '_editorial_route', *args, **kwargs)
+    return _dispatch(_renderer_news, '_editorial_route', *args, **kwargs)
 
 def rich_news_body(*args, **kwargs):
-    return _dispatch(_renderer_blog, 'rich_news_body', *args, **kwargs)
+    return _dispatch(_renderer_news, 'rich_news_body', *args, **kwargs)
 
 def news_detail_page(*args, **kwargs):
-    return _dispatch(_renderer_blog, 'news_detail_page', *args, **kwargs)
+    return _dispatch(_renderer_news, 'news_detail_page', *args, **kwargs)
 
 def simple_page(*args, **kwargs):
-    return _dispatch(_renderer_blog, 'simple_page', *args, **kwargs)
+    return _dispatch(_renderer_generic_page, 'simple_page', *args, **kwargs)
 
 def write(*args, **kwargs):
     return _dispatch(_renderer_release, 'write', *args, **kwargs)
@@ -873,7 +915,6 @@ VIDEO_SEED = json.loads((ROOT / "data/leya-youtube-seed.json").read_text(encodin
 if __name__ == "__main__":
     result = generate()
     print("LEYA_MOULD_SOURCE_BUILD_OK", "HTML_FILES", len(result["routes"]), "LOCALES", ",".join(x["code"] for x in result["locales"]))
-
 
 
 

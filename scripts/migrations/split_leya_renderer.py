@@ -2,8 +2,8 @@
 """One-time mechanical split of the LEYA renderer into domain modules.
 
 The renderer keeps its public import surface in ``leya_renderer.py``.  The
-domain functions are moved verbatim and receive the facade namespace at call
-time; this preserves the long-standing test/CMS override contract while
+domain functions are moved verbatim and receive one immutable runtime context
+per build; this preserves the long-standing test/CMS override contract while
 removing the 2,600-line implementation from a single file.  Run once from
 the repository root, then use the normal architecture and clean-build gates.
 """
@@ -91,7 +91,7 @@ def _wrapper_block(assignments: dict[str, str]) -> str:
     lines = [
         "\n# Domain facades: public imports remain stable; implementations live in modules.",
         "def _dispatch(module, name: str, *args, **kwargs):",
-        "    module.bind_runtime(globals())",
+        "    _ensure_runtime_context()",
         "    return getattr(module, name)(*args, **kwargs)",
         "",
     ]

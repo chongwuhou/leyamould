@@ -28,8 +28,8 @@
 
 ### 1.1 代码职责边界（接手时按此导航）
 
-- `leya_renderer.py` 只保留稳定导入面；`leya_runtime_context.py` 在一次构建中只绑定一次共享运行时。
-- 页面域实现仍按 `leya_renderer_shared.py`、`leya_renderer_product.py`、`leya_renderer_blog.py`、`leya_renderer_release.py` 分域；新增页面逻辑先进入对应域，不在 facade 增长。
+- `leya_renderer.py` 只保留稳定导入面；`leya_renderer_api.py` 负责显式公开调用，`leya_runtime_context.py` 在一次构建中只绑定一次共享运行时。
+- 新页面逻辑按语义边界进入 `leya_renderer_state.py`、`leya_renderer_locale.py`、`leya_renderer_chrome.py`、`leya_renderer_seo.py`、`leya_renderer_site_pages.py`、`leya_renderer_product_pages.py`、`leya_renderer_news.py` 或 `leya_renderer_generic_page.py`；旧 `leya_renderer_shared.py`、`leya_renderer_product.py`、`leya_renderer_blog.py` 只作为兼容实现。
 - 站点设置按职责读取：`settings-repository.js` 负责 D1 持久化，`language-settings.js` 负责语种注册，`contact-settings.js` 负责联系人选择，`translation-settings.js` 负责翻译配置。`site-settings.js` 只是兼容 facade。
 - 表单按职责读取：`form-schema.js` 负责表结构和 fail-closed readiness，`form-crypto.js` 负责 SMTP 密文与校验，`form-mailer.js` 负责 Cloudflare SMTP 传输；`forms.js` 只是兼容 facade。
 - 兼容 facade 可以保留给现有 API/测试，但新生产代码不得把它当作业务实现文件；任何新导入必须指向语义模块。
@@ -110,10 +110,11 @@ LEYA D1/CMS + R2
 ### 模块职责
 
 - Blog 持久化：`functions/_shared/blog-repository.js`；只负责 D1 查询、校验和归一化；
+- 发布队列持久化：`functions/_shared/publish-queue-repository.js`；队列领取/配额：`publish-queue-runner.js`；Blog 发布校验：`blog-publisher.js`；`publish-queue-runtime.js` 与 `publish-queue.js` 只做兼容导出，自动发布恒为关闭。
 - Blog 内容职责分开：`functions/_shared/blog-content.js` 负责文章正文/证据/可编辑字段，`blog-cards.js` 负责列表卡片与 D1 顺序，`blog-page.js` 负责文档元数据，`blog-seo.js` 负责 JSON-LD；`blog-renderer.js` 只做窄公共导出，不负责 D1 schema；
 - Blog Schema：`functions/_shared/blog-seo.js`；只接收已归一化文章；
 - 翻译公共入口：`functions/_shared/translation.js`；基础工具与设置：`functions/_shared/translation-core.js`；队列编排：`functions/_shared/translation-jobs.js`；批准校验与条件写入：`functions/_shared/translation-approval.js`；D1 表结构和幂等建表：`functions/_shared/translation-schema.js`；供应商请求边界：`functions/_shared/translation-providers.js`；
-- D1 兼容表名：`functions/_shared/table-names.js` 的 `TABLES` 是共享核心模块的唯一表名常量；保留现有 `xuyi_*` 数据库标识，不改表、不迁移数据；
+- D1 兼容表名：`functions/_shared/table-names.js` 的 `LEGACY_D1_TABLES`（通过 `TABLES` 暴露）是共享核心模块的唯一表名常量；保留现有 `xuyi_*` 数据库标识，不改表、不迁移数据；
 - 翻译供应商 payload：`functions/_shared/translation-providers.js`；不写 D1、不参与发布构建；
 - 后台领域模块：`admin/ADMIN_MODULES.md`；每个模块只调用对应 `/api/admin/*`；
 - 脚本正式入口：`scripts/SCRIPT_MANIFEST.md`；一次性脚本不得进入发布链。
@@ -141,8 +142,8 @@ LEYA D1/CMS + R2
 4. 从同一审核快照执行两次干净构建；
 5. 只有 CI、Pages revision、代表 URL 和媒体回读齐全，才可报告完成。
 
-当前架构拆分已闭环：`leya_renderer.py` 是窄兼容外壳，正文职责位于四个
-`leya_renderer_*` 域模块；翻译与 Blog 均按职责拆分；路由适配器由
+当前架构拆分按显式语义边界收敛：`leya_renderer.py` 是窄兼容外壳，公开调用经过
+`leya_renderer_api.py` 和一次性 `RuntimeContext`；翻译、Blog、表单、设置和发布队列均按职责拆分；路由适配器由
 `data/mould-route-manifest.json` 生成；`scripts/` 由机器索引分类。历史
 实现已移入 `legacy/` 归档区，旧 JS 入口已清除，不能被生产入口重新引入。
 `scripts/test_architecture_completion.py` 是这组边界的
@@ -712,8 +713,8 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 
 ## 代码分层与接手规则（2026-12-02）
 
-- `mould_localization.py` 只负责西班牙语转换、HTML 保护和兼容导出；审核过的语言数据统一放在 `i18n/locale_catalog/`，`mould_locale_catalog.py` 仅保留兼容导出。`mould_static_catalog.py` 只保存样品、辅助设备和旧新闻卡片数据；`mould_ui_catalog.py` 只保存审核过的公共 UI 文案与共享 CTA 数据；新增文案先改对应目录，再补对应门禁。
-- 任何模块只能有一个职责：数据目录不执行渲染，`leya_renderer.py` 只做兼容外观，具体渲染分别归 `leya_renderer_shared.py`、`leya_renderer_product.py`、`leya_renderer_blog.py`、`leya_renderer_release.py`；渲染器不负责发布，发布脚本不写 D1/R2；公共导入名称可以保留兼容，但新代码不得把兼容外壳当业务入口。
+- `i18n/catalog.py` 是语言目录的唯一聚合入口；`mould_localization.py` 只负责西班牙语转换、HTML 保护，`mould_locale_catalog.py` 仅保留兼容导出。审核过的语言数据统一放在 `i18n/locale_catalog/`。`mould_static_catalog.py` 只保存样品、辅助设备和旧新闻卡片数据；`mould_ui_catalog.py` 只保存审核过的公共 UI 文案与共享 CTA 数据；新增文案先改对应目录，再补对应门禁。
+- 任何模块只能有一个职责：数据目录不执行渲染，`leya_renderer.py` 只做兼容外观，具体语义边界归 state/locale/chrome/seo/site-pages/product-pages/news/generic-page 模块；渲染器不负责发布，发布脚本不写 D1/R2；公共导入名称可以保留兼容，但新代码不得把兼容外壳当业务入口。
 - D1 的历史表名只在 `functions/_shared/table-names.js` 的 `TABLES`/`INDEXES` 中定义；Functions SQL 必须插值这些常量，不得在业务 API 中重复写存储标识符。
 - `scripts/script_inventory.py` 是脚本分类的唯一机器索引；已确认的历史实现归档到 `scripts/legacy/`，其余维护/审计/测试脚本按机器索引归类，新增脚本必须归入 release/tests/migrations/audits/content/legacy 类别。
 - 拆分模块时必须保持公开导入兼容，并逐行核对迁移前后的数据；至少执行编译、翻译权威、产品内容、双语完整性、发布、路由和仓库卫生门禁。
@@ -737,6 +738,5 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 ## 禁止误操作
 
 不得修改水杯项目，不得连接水杯项目 D1/R2，不得复制水杯项目业务数据或凭据，不得把参考资料写成 LEYA 事实，也不得在 D1/R2、CI、revision 和线上回读未完成前宣称内容已上线。
-
 
 

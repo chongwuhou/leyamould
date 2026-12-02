@@ -116,7 +116,7 @@ def product_slug_for_route(route: str) -> str:
 def page_override_for(locale: str, route: str) -> dict:
     """Return route metadata, preferring the product SEO row for this locale."""
     value = dict(PAGE_OVERRIDES.get(route, {}))
-    if locale == "es" and route in ES_SEO and not STRICT_D1:
+    if locale == "es" and route in ES_SEO and not CONTENT_POLICY.strict_d1:
         # site_pages stores the source-language SEO row.  Until a localized
         # page override exists, the reviewed Spanish SEO registry is the
         # correct locale-specific value; it must not inherit English metadata.
@@ -142,7 +142,7 @@ def page_override_for(locale: str, route: str) -> dict:
                     product = {"seoTitle": title, "metaDescription": description}
                 break
         if not product:
-            if not STRICT_D1:
+            if not CONTENT_POLICY.strict_d1:
                 fallback = PRODUCT_FALLBACK_SEO.get(slug) if locale == "es" else None
                 if fallback:
                     product = fallback
@@ -287,7 +287,7 @@ def text(locale: str, key: str) -> str:
         if locale == "en" and key == "hero_title" and "China" not in value and "Your Trusted" in value:
             value = value.replace("Your Trusted", "Your Trusted China", 1)
         return spanish_ui_text(value) if locale == "es" else value
-    if locale != "en" and STRICT_D1:
+    if locale != "en" and CONTENT_POLICY.strict_d1:
         raise RuntimeError("Strict D1 common copy missing for " + locale + ":" + key)
     if locale != "en":
         fallback_value = TEXT.get(locale, {}).get(key)
@@ -298,7 +298,7 @@ def text(locale: str, key: str) -> str:
         if locale == "en" and key == "hero_title" and "China" not in value and "Your Trusted" in value:
             value = value.replace("Your Trusted", "Your Trusted China", 1)
         return value
-    if STRICT_D1:
+    if CONTENT_POLICY.strict_d1:
         raise RuntimeError("Strict D1 common copy missing for " + locale + ":" + key)
     return str(TEXT.get(locale, TEXT["en"]).get(key, TEXT["en"].get(key, key)))
 
@@ -813,7 +813,7 @@ def shared_cta(locale: str, variant: str = "catalog", element_id: str = "", titl
     d1_locale = COMMON_COPY.get(lang, {}) if isinstance(COMMON_COPY.get(lang, {}), dict) else {}
     d1_ctas = d1_locale.get("shared_cta", {}) if isinstance(d1_locale.get("shared_cta", {}), dict) else {}
     d1_copy = d1_ctas.get(variant) if isinstance(d1_ctas.get(variant), dict) else {}
-    if STRICT_D1 and any(not str(d1_copy.get(key) or "").strip() for key in ("title", "description", "note")):
+    if CONTENT_POLICY.strict_d1 and any(not str(d1_copy.get(key) or "").strip() for key in ("title", "description", "note")):
         raise RuntimeError("Strict D1 shared CTA missing for " + lang + ":" + variant)
     copy = (
         str(d1_copy.get("title") or fallback[0]),

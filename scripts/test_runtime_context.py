@@ -28,4 +28,3 @@ for path in (
 assert '"./form-schema.js"' in (ROOT / "functions/_shared/forms.js").read_text(encoding="utf-8")
 assert '"./settings-repository.js"' in (ROOT / "functions/_shared/site-settings.js").read_text(encoding="utf-8")
 print("LEYA_RUNTIME_CONTEXT_AND_SEMANTIC_MODULES_OK")
-
