@@ -701,7 +701,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 
 ## 代码分层与接手规则（2026-12-02）
 
-- `mould_localization.py` 只负责西班牙语转换、HTML 保护和兼容导出；审核过的语言数据统一放在 `mould_locale_catalog.py`。`mould_static_catalog.py` 只保存样品、辅助设备和旧新闻卡片数据；新增文案先改对应目录，再补对应门禁。
+- `mould_localization.py` 只负责西班牙语转换、HTML 保护和兼容导出；审核过的语言数据统一放在 `mould_locale_catalog.py`。`mould_static_catalog.py` 只保存样品、辅助设备和旧新闻卡片数据；`mould_ui_catalog.py` 只保存审核过的公共 UI 文案与共享 CTA 数据；新增文案先改对应目录，再补对应门禁。
 - 任何模块只能有一个职责：数据目录不执行渲染，渲染器不负责发布，发布脚本不写 D1/R2；公共导入名称可以保留兼容，但新代码不得把兼容外壳当业务入口。
 - 拆分模块时必须保持公开导入兼容，并逐行核对迁移前后的数据；至少执行编译、翻译权威、产品内容、双语完整性、发布、路由和仓库卫生门禁。
 - 本地视觉构建使用 `leya_build.py` 时必须设置 `LEYA_OUTPUT_DIR` 或改用 `scripts/build_release.py`；正式产物只能来自隔离的 `dist/`，禁止把生成 HTML 写回源码根目录后提交。
