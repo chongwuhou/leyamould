@@ -14,7 +14,8 @@ LEGACY_SURFACES = {
     "build.py": "old helper imports used by historical template tests",
     "mould_build.py": "old renderer import facade",
     "site_renderer.py": "water-cup/XUYI renderer retained for historical consumers",
-    "seo_structured_components.py": "old HTML-regex schema fixtures",
+    "seo_structured_components.py": "root compatibility shim; implementation archived under scripts/legacy",
+    "scripts/legacy/seo_structured_components.py": "old HTML-regex schema fixtures; historical tests only",
     "functions/_shared/mould-routes.js": "route compatibility adapter",
     "functions/_shared/xuyi-routes.js": "historical route-name adapter",
     "functions/_shared/blog-cms.js": "Blog compatibility facade",
@@ -31,3 +32,4 @@ def validate() -> None:
 if __name__ == "__main__":
     validate()
     print("LEYA_LEGACY_BOUNDARY_MANIFEST_OK", len(LEGACY_SURFACES))
+

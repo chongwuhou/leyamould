@@ -69,6 +69,8 @@ The following are legacy compatibility surfaces:
 - `mould_build.py` — legacy import facade for the renderer;
 - `site_renderer.py` — retained water-cup renderer dependencies, explicitly
   legacy-only;
+- `seo_structured_components.py` — root shim only; the regex implementation is
+  archived under `scripts/legacy/` and is never a LEYA production dependency;
 - `functions/_shared/xuyi-routes.js` — re-export for historical consumers;
 - `xuyi_*` D1 table names — database compatibility names, not permission to
   create new XUYI concepts;
@@ -100,5 +102,6 @@ These are deliberately not hidden behind a compatibility alias:
    code belongs in the four domain modules and their focused tests;
 5. migrate remaining legacy HTML cleanup to typed source models; the primary
    page JSON-LD graph now comes from `seo_schema.py`.
+
 
 

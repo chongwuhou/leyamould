@@ -57,6 +57,8 @@ for path in ("leya_renderer.py", "leya_renderer_shared.py", "leya_renderer_produ
     source = read(path)
     assert "seo_structured_components" not in source, path
 assert "from seo_schema import build_json_ld" in read("leya_renderer.py")
+assert "scripts.legacy.seo_structured_components" in read("seo_structured_components.py")
+assert (ROOT / "scripts/legacy/seo_structured_components.py").is_file()
 
 from legacy_boundary_manifest import LEGACY_SURFACES, validate  # noqa: E402
 validate()

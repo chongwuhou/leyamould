@@ -116,7 +116,7 @@ LEYA D1/CMS + R2
 以下文件只为历史测试、旧数据或迁移消费者保留，新生产代码不得新增引用：
 
 - `build.py`、`mould_build.py`、`site_renderer.py`；
-- `seo_structured_components.py`；
+- `seo_structured_components.py`（根目录只保留兼容转发，旧实现归档在 `scripts/legacy/`）；
 - `functions/_shared/mould-routes.js`、`xuyi-routes.js`、`blog-cms.js`、`publish-scheduler.js`。
 
 机器清单和门禁在 `scripts/legacy_boundary_manifest.py` 与

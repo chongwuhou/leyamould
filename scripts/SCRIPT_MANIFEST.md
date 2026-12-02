@@ -31,6 +31,10 @@ The release workflow must not import them; the manifest and
 `test_architecture_contract.py` keep their removal conditions visible without
 pretending that a database rename or a historical test migration is complete.
 
+The old SEO regex implementation is physically archived in
+`scripts/legacy/seo_structured_components.py`; the root module is only a thin
+import shim for historical water-cup fixtures.
+
 `script_inventory.py` is the machine-readable index for the existing flat
 paths. It classifies every Python/Node/PowerShell helper as `release`,
 `tests`, `migrations`, `audits`, `content`, or `legacy` without breaking the
@@ -40,4 +44,5 @@ historical command paths used by CI. New files that do not fit a class fail
 Date-named or one-off scripts must not be added to the production workflow.
 When a script becomes reusable, migrate its logic into a canonical module and
 add a focused regression test before deleting or archiving the old helper.
+
 

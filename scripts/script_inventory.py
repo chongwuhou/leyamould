@@ -28,6 +28,8 @@ CONTENT_PREFIXES = (
 def category(path: str | Path) -> str:
     value = Path(path)
     name = value.name
+    if "legacy" in value.parts:
+        return "legacy"
     if "migrations" in value.parts:
         return "migrations"
     if name.startswith("test_"):
@@ -51,3 +53,4 @@ def inventory(root: Path) -> dict[str, list[str]]:
         relative = path.relative_to(root.parent).as_posix()
         result.setdefault(category(path), []).append(relative)
     return result
+
