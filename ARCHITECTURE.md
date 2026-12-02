@@ -1,0 +1,70 @@
+# LEYA MOULD architecture map
+
+This file is the ten-minute orientation guide for a new maintainer. It
+describes the current production path, not the historical water-cup/XUYI
+framework that remains in the repository for compatibility.
+
+## One production path
+
+```text
+Cloudflare D1/CMS + R2
+        │  authenticated build snapshot (read only)
+        ▼
+scripts/fetch_build_snapshot.py
+        ▼
+scripts/build_release.py
+        ▼
+leya_build.py
+        ▼
+mould_build.py  →  templates/site + assets  →  dist/
+        ▼
+Pages Functions bundle + Cloudflare Pages deployment
+```
+
+`dist/` and deployed HTML are build outputs. They must never be edited as a
+source of truth. A release must use the same snapshot for both clean builds.
+
+## Responsibilities
+
+| Layer | Canonical location | Responsibility | Must not do |
+| --- | --- | --- | --- |
+| Content input | D1 snapshot / R2 metadata | Published copy, SEO, locales, media references | Mutate D1 during a build |
+| Route contract | `functions/_shared/mould-routes.js` | Runtime route allow-list and model-route mapping | Define page copy |
+| Static renderer | `mould_build.py` | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
+| Shared structure | `templates/site/*.html` | Header, footer, shell, cards and form markup | Own business records |
+| Runtime APIs | `functions/api/` and `functions/_shared/` | Admin, snapshot and request-time features | Become a second static renderer |
+| Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
+| Verification | `scripts/test_*.py` | Contracts and regression checks | Silently rewrite production data |
+
+## Compatibility boundary
+
+The following are legacy compatibility surfaces:
+
+- `build.py` — old helper import surface for tests;
+- `site_renderer.py` — retained water-cup renderer dependencies;
+- `functions/_shared/xuyi-routes.js` — re-export for historical consumers;
+- `xuyi_*` D1 table names — database compatibility names, not permission to
+  create new XUYI concepts;
+- scripts under `scripts/` that are not part of the release workflow.
+
+Do not add new imports to these surfaces. Migrate existing consumers to the
+LEYA modules first, then remove the compatibility file in a separate change.
+
+## Safe change recipe
+
+1. Identify the field owner in `OWNERSHIP.md`.
+2. Change D1/CMS, R2 metadata, a shared template, or the canonical renderer.
+3. Run the focused contract test.
+4. Fetch one D1 snapshot and run two clean builds.
+5. Compare route, locale, schema and link checks.
+6. Deploy only the tested artifact through the normal workflow.
+
+## Known follow-up migrations
+
+These are deliberately not hidden behind a compatibility alias:
+
+1. migrate old test imports from `build` to `leya_build`;
+2. migrate old `site_renderer` consumers to typed LEYA render helpers;
+3. generate Python and JavaScript route helpers from one manifest;
+4. split blog repository, normalization, rendering and SEO responsibilities;
+5. replace HTML-regex Schema post-processing with typed JSON-LD models.

@@ -11,6 +11,23 @@ This repository reuses the verified static-site framework and Pages Functions fr
 - Shared page structure, rendering, tests and release rules: this repository.
 - Production target: Cloudflare Pages project `leyamould`, branch `main`.
 
+## Canonical architecture
+
+- **Build entry:** `scripts/build_release.py` calls `leya_build.py` exactly once.
+- **Renderer:** `mould_build.py` is the current LEYA page renderer.
+- **Compatibility only:** `build.py`, `site_renderer.py` and `functions/_shared/xuyi-routes.js`
+  remain only for historical tests or migration consumers; new code must not add
+  dependencies on them.
+- **Runtime content:** the authenticated D1 build snapshot is the content input;
+  R2 stores media objects. Static HTML is an output, never an input.
+- **Route ownership:** `functions/_shared/mould-routes.js` is the current JS
+  route allow-list. A future route-manifest migration must update both the
+  builder and Functions from one generated source.
+
+For a newcomer map, read [`ARCHITECTURE.md`](ARCHITECTURE.md) and
+[`OWNERSHIP.md`](OWNERSHIP.md) before changing a renderer, route, locale or
+release workflow.
+
 ## Isolation
 
 - D1: `leyamould-d1`, binding `LEYA_DB`.

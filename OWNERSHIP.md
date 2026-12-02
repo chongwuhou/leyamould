@@ -1,0 +1,27 @@
+# LEYA MOULD field and module ownership
+
+Use this table before editing. If a field is not listed, stop and identify its
+owner before changing it.
+
+| Concern | Authoritative owner | Read path | Write path | Main verifier |
+| --- | --- | --- | --- | --- |
+| Brand/contact/settings | D1 site settings | `functions/_shared/site-settings.js` → snapshot | Admin settings API | `test_leya_state_contract.py` |
+| Product-family content | D1 product content | `functions/api/build-snapshot.js` → `mould_build.py` | Product content admin API | `test_mould_product_d1_contract.py` |
+| Product routes | Route manifest + D1 slug | `functions/_shared/mould-routes.js` | Code review / route migration | `test_mould_release.py` |
+| Blog/news | D1 blog records | `blog-cms.js` / build snapshot | Blog admin API | `test_blog_card_contract.py` |
+| Media | R2 object + D1 media metadata | media helpers and snapshot | Media admin API | `test_mould_media_publish_contract.py` |
+| Languages | D1 language settings and locale rows | `site-settings.js`, snapshot | Language/translation admin APIs | `test_mould_translation_authority.py` |
+| SEO fields | D1 page/product SEO | snapshot → renderer | Page/product SEO admin APIs | `test_mould_d1_completeness.py` |
+| Shared layout | `templates/site/*.html` + renderer | `mould_build.py` | Source change + clean build | `test_shared_templates.py` |
+| JSON-LD | Renderer model (target state) | current build schema path | Renderer only | product JSON-LD tests |
+| Release artifact | `dist/` generated from snapshot | Pages deployment | `scripts/build_release.py` | release and production checks |
+
+## Rules
+
+- D1/CMS owner edits outrank historical constants and compatibility data.
+- R2 URLs are references, not content records.
+- A static HTML diff is evidence, not a source change.
+- A compatibility module may forward or adapt; it may not become a new source
+  of truth.
+- Any new module must state its authority, read/write mode, renderer and test
+  in its module header or adjacent documentation.

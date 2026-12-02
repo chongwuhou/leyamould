@@ -1,4 +1,4 @@
-# XUYI shared templates (shared structural contract)
+# LEYA MOULD shared templates (shared structural contract)
 
 These are the only sources for the shared structural shell. The production output is pre-rendered HTML, NOT JavaScript-based client-side assembly.
 
@@ -26,8 +26,15 @@ These are the only sources for the shared structural shell. The production outpu
 
 The four-column nav defaults now live in `data/site-navigation-defaults.json` (shared by desktop and mobile), with live D1 navigation settings layered on top. Single new products use `catalog_extensions.py`, the existing product templates, and D1 status review. Do not copy a product HTML page to create a new SKU.
 
-The content/data variables live in `site_renderer.py`, `data/`, and D1 runtime settings. `{{NAV_DESKTOP}}`, `{{PRODUCT_LINKS}}`, and SVG placeholders are strictly replaced during build. Unknown/unfilled placeholders fail the build.
+The production renderer is `mould_build.py`, entered through `leya_build.py`.
+Content/data variables come from the D1 build snapshot and the checked-in
+LEYA catalogue only where the release contract explicitly permits it.
+`{{NAV_DESKTOP}}`, `{{PRODUCT_LINKS}}`, and SVG placeholders are strictly
+replaced during build. Unknown/unfilled placeholders fail the build.
 
 `python scripts/build_release.py` writes a clean `dist/` artifact. Do not deploy repository root. Do not manually edit generated `index.html` copies.
 
-This is a XUYI-specific layout. Never import unrelated logos, contacts, catalog, database, or CI credentials.
+This is a LEYA-specific layout. Never import unrelated logos, contacts,
+catalogue data, database bindings, or CI credentials. `site_renderer.py` and
+water-cup/XUYI modules are legacy compatibility code, not the public mould
+rendering entry point.

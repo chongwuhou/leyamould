@@ -2,9 +2,9 @@
 """Build the isolated LEYA MOULD static release.
 
 This release step deliberately packages only this repository's templates,
-assets and admin UI.  A post-seed rebuild keeps the static revision aligned
-with the current D1 publish revision.  Cloudflare bindings and business data remain owned by
-the LEYA D1/R2 project; no remote API is called here.
+assets and admin UI. The build consumes one reviewed D1 snapshot; it never
+seeds, bootstraps or mutates D1. Cloudflare bindings and business data remain
+owned by the LEYA D1/R2 project; no remote API is called here.
 """
 from __future__ import annotations
 
@@ -56,7 +56,9 @@ def main() -> None:
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     env = {**os.environ, "LEYA_OUTPUT_DIR": "dist", "PYTHONDONTWRITEBYTECODE": "1"}
-    subprocess.run([sys.executable, "build.py"], cwd=ROOT, env=env, check=True)
+    # ``leya_build.py`` is the sole named LEYA build entry point. ``build.py``
+    # remains a compatibility module for legacy tests only.
+    subprocess.run([sys.executable, "leya_build.py"], cwd=ROOT, env=env, check=True)
     copy_tree(ROOT / "assets", DIST / "assets", ignore=shutil.ignore_patterns("*.md"))
     copy_tree(ROOT / "admin", DIST / "admin")
     for name in ("favicon.svg", "favicon.ico", "favicon-192.png", "favicon-16.png", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest", "_headers"):
