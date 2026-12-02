@@ -1,12 +1,11 @@
 """Canonical LEYA MOULD source-build entry point.
 
-The rendering implementation remains in :mod:`mould_build`; this small module
-gives the release pipeline one unambiguous LEYA entry point. ``build.py`` is
-kept only for legacy test/helper imports.
+The renderer boundary is :mod:`leya_renderer`; the old ``mould_build`` name is
+kept only as a compatibility facade for historical helpers.
 """
 from __future__ import annotations
 
-from mould_build import CATALOG, generate, render_template
+from leya_renderer import CATALOG, generate, render_template
 
 __all__ = ["CATALOG", "generate", "render_template"]
 

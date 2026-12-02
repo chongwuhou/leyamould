@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import html
 
-from mould_build import CATALOG, generate, render_template
+from leya_renderer import CATALOG, generate, render_template
 
 
 def sec(title, desc="", eyebrow="LEYA MOULD"):

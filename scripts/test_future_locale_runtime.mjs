@@ -24,7 +24,7 @@ assert.equal(modelKey("/fr/private/2501/"),"");
 assert.equal(modelKey("/admin/products/2501/"),"");
 assert(!load("assets/site-settings.js").includes("^(en|es|pt|ru|tr)$"),
   "Front-end selector must derive supported locales dynamically");
-assert(!load("assets/admin-content.js").includes(
+assert(!load("assets/admin-structured-content.js").includes(
   '<option value="es">Español</option><option value="pt">'),
   "New locales must be editable in the D1 CMS without hardcoded selectors");
 console.log("XUYI_FUTURE_LOCALE_RUNTIME_TEST_PASSED dynamic banner and R2/JS language handling");

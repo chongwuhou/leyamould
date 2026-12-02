@@ -27,12 +27,12 @@ assert "quickAnswers" in page_data and "groups" in page_data
 blog_admin = read("functions/api/admin/blog.js")
 assert "ensureRouteRegistry" in blog_admin and '\"/blog/\"+post.slug+\"/\"' in blog_admin
 
-renderer = read("mould_build.py")
+renderer = read("leya_renderer.py")
 for marker in ("PAGE_COPY = STATE.get(\"pageCopy\")", "def structured_page_copy", "structured_page_value", "d1_ctas", "structured_eyebrow"):
     assert marker in renderer, marker
 
 sys.path.insert(0, str(ROOT))
-import mould_build  # noqa: E402
+import leya_renderer as mould_build  # noqa: E402
 
 # Simulate an owner edit from the same public snapshot shape used in CI.
 mould_build.PAGE_COPY = {

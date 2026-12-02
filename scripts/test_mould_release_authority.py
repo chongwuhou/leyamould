@@ -20,7 +20,7 @@ snapshot_fetch = read("scripts/fetch_build_snapshot.py")
 assert "read_d1_translations" not in snapshot_fetch
 assert "wrangler" not in snapshot_fetch
 
-renderer = read("mould_build.py")
+renderer = read("leya_renderer.py")
 for marker in ("structured_section(locale, \"/\", \"advantages\"", "structured_section(locale, \"/\", \"products\"", "structured_section(locale, \"/\", \"technology\"", "STATE.get(\"productReviews\", [])"):
     assert marker in renderer, marker
 assert "3 million shots with zero defects" not in renderer
@@ -38,7 +38,7 @@ product = read("functions/api/admin/product-content.js")
 for marker in ('"bodyEs"', '"sectionsEs"', '"faqsEs"'):
     assert marker in product, marker
 
-admin = read("assets/admin-content.js")
+admin = read("assets/admin-structured-content.js")
 assert "state.structuredCopy?.routes" in admin
 assert "bodyEs" in admin and "sectionsEs" in admin and "faqsEs" in admin
 assert "if(tab===\"structured-copy\")" in admin

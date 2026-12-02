@@ -12,6 +12,7 @@ on:
       - ".github/workflows/publish-leyamould.yml"
       - "mould_build.py"
       - "leya_build.py"
+      - "leya_renderer.py"
       - "build.py"
       - "mould_category_pages.py"
       - "mould_localization.py"
@@ -21,7 +22,9 @@ on:
       - "functions/_shared/route-manifest.js"
       - "functions/_shared/blog-validation.js"
       - "functions/_shared/blog-seo.js"
+      - "functions/_shared/blog-renderer.js"
       - "functions/_shared/publish-queue.js"
+      - "functions/_shared/publish-queue-runtime.js"
       - "templates/**"
       - "assets/**"
       - "data/mould-catalog.json"
@@ -44,6 +47,7 @@ on:
       - "scripts/test_editorial_source_boundary.py"
       - "scripts/test_route_manifest.py"
       - "scripts/test_script_inventory.py"
+      - "scripts/test_canonical_runtime_boundaries.py"
       - "scripts/test_mould_release.py"
       - "scripts/test_mould_static_source_hygiene.py"
       - "scripts/test_mould_rail.py"
@@ -123,6 +127,8 @@ jobs:
         run: python scripts/test_route_manifest.py
       - name: Script inventory boundary
         run: python scripts/test_script_inventory.py
+      - name: Canonical runtime boundaries
+        run: python scripts/test_canonical_runtime_boundaries.py
       - name: Verify LEYA MOULD backend module boundary
         run: python scripts/test_mould_backend_contract.py
       - name: Verify LEYA MOULD admin UI/API contract

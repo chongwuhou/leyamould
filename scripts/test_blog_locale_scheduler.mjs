@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {scheduleBlogLocalePost} from "../functions/_shared/publish-scheduler.js";
+import {scheduleBlogLocalePost} from "../functions/_shared/publish-queue-runtime.js";
 
 class MockD1 {
   constructor(){this.localeRows=new Map();}

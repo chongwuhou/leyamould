@@ -16,7 +16,7 @@ scripts/build_release.py
         ▼
 leya_build.py
         ▼
-mould_build.py  →  templates/site + assets  →  dist/
+leya_renderer.py  →  templates/site + assets  →  dist/
         ▼
 Pages Functions bundle + Cloudflare Pages deployment
 ```
@@ -30,18 +30,18 @@ source of truth. A release must use the same snapshot for both clean builds.
 | --- | --- | --- | --- |
 | Content input | D1 snapshot / R2 metadata | Published copy, SEO, locales, media references | Mutate D1 during a build |
 | Route contract | `data/mould-route-manifest.json` → `route_manifest.py` / `functions/_shared/route-manifest.js` | One product/site/legacy route manifest; runtime adapter is compatibility-only | Define page copy |
-| Static renderer | `mould_build.py` | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
+| Static renderer | `leya_renderer.py` | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
 | Shared structure | `templates/site/*.html` | Header, footer, shell, cards and form markup | Own business records |
 | Runtime APIs | `functions/api/` and `functions/_shared/` | Admin, snapshot and request-time features | Become a second static renderer |
 | Blog persistence | `functions/_shared/blog-repository.js` | D1 blog schema, queries and input normalization | Render HTML, cards or editorial evidence |
-| Blog presentation | `functions/_shared/blog-cms.js` + `blog-seo.js` | Blog HTML, cards, editorial evidence and JSON-LD composition | Own D1 schema/query code |
+| Blog presentation | `functions/_shared/blog-renderer.js` + `blog-seo.js` | Blog HTML, cards, editorial evidence and JSON-LD composition | Own D1 schema/query code |
 | Schema models | `seo_schema.py` | Typed Product/Article/FAQ/Breadcrumb graph from renderer models | Parse or regex-rewrite generated HTML |
 | Manual publishing | `functions/_shared/publish-queue.js` | Authenticated queue records and explicit actions | Run an automatic timer |
 | Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
 | Verification | `scripts/test_*.py` | Contracts and regression checks | Silently rewrite production data |
 
 Article source boundary:
-`mould_build.py::effective_news_items()` is the single build projection for
+`leya_renderer.py::effective_news_items()` is the single build projection for
 published News and machine articles. `published_editorial_by_slug()` derives
 article metadata from that projection, so strict D1 builds cannot classify a
 new article, image, route or last-modified date from the stale checked-in
@@ -53,6 +53,7 @@ editorial fixture. The source-boundary regression is
 The following are legacy compatibility surfaces:
 
 - `build.py` — old helper import surface for tests;
+- `mould_build.py` — legacy import facade for the renderer;
 - `site_renderer.py` — retained water-cup renderer dependencies, explicitly
   legacy-only;
 - `functions/_shared/xuyi-routes.js` — re-export for historical consumers;

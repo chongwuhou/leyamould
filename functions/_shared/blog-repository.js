@@ -1,7 +1,7 @@
 // Blog persistence boundary.
 //
 // This module owns D1 schema/query/normalization only. HTML rendering, cards,
-// editorial evidence and SEO belong to blog-cms.js. The xuyi_* table names are
+// editorial evidence and SEO belong to blog-renderer.js. The xuyi_* table names are
 // retained for database compatibility; do not add new tables here.
 import {normalizeBuyerDecisionTable,str,vettedBlogPerson} from "./blog-validation.js";
 

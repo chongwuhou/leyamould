@@ -27,15 +27,16 @@ def main() -> None:
     blog_repository = read("functions/_shared/blog-repository.js")
     blog_validation = read("functions/_shared/blog-validation.js")
     blog_seo = read("functions/_shared/blog-seo.js")
+    blog_renderer = read("functions/_shared/blog-renderer.js")
     blog_cms = read("functions/_shared/blog-cms.js")
     route_manifest = read("functions/_shared/route-manifest.js")
     route_compat = read("functions/_shared/mould-routes.js")
     seo_schema = read("seo_schema.py")
     queue = read("functions/_shared/publish-queue.js")
-    renderer = read("mould_build.py")
+    renderer = read("leya_renderer.py")
     admin_manifest = read("admin/ADMIN_MODULES.md")
 
-    assert "from mould_build import" in leya_build, "leya_build must delegate to mould_build"
+    assert "from leya_renderer import" in leya_build, "leya_build must delegate to leya_renderer"
     assert 'subprocess.run([sys.executable, "leya_build.py"]' in release, (
         "release must call the canonical LEYA entry point"
     )
@@ -46,14 +47,15 @@ def main() -> None:
     assert 'build.py is a legacy import surface' in legacy_build
     assert "test_architecture_contract.py" in workflow, "workflow must run this guard"
     assert "ARCHITECTURE.md" in readme and "OWNERSHIP.md" in readme
-    assert "production renderer is `mould_build.py`" in templates
+    assert "production renderer is `leya_renderer.py`" in templates
     assert "LEGACY COMPATIBILITY ONLY" in legacy_routes
     assert "export async function ensureBlogSchema" in blog_repository
     assert "HTML rendering, cards" in blog_repository
     assert "blog-validation.js" in blog_repository
     assert "vettedBlogPerson" in blog_validation
     assert "export function blogStructuredScripts" in blog_seo
-    assert "import {vettedBlogPerson}" in blog_cms
+    assert "import {vettedBlogPerson}" in blog_renderer
+    assert 'from "./blog-renderer.js"' in blog_cms
     assert "route-manifest.js" in route_compat
     assert "export const PRODUCT_FAMILIES" in route_manifest
     assert "LEGACY_ALIASES" in renderer
@@ -64,7 +66,7 @@ def main() -> None:
     assert "published_editorial_for_slug" in renderer
     assert "Canonical manual publish-queue boundary" in queue
     assert "publish-queue.js" in read("functions/api/admin/scheduler.js")
-    assert "admin-content.js" in admin_manifest
+    assert "admin-structured-content.js" in admin_manifest
     assert "no timer/automatic publication" in admin_manifest
     for path in (
         "functions/blog/[[path]].js",
@@ -72,10 +74,12 @@ def main() -> None:
         "functions/api/admin/blog-batch.js",
         "functions/api/admin/page-translations.js",
         "functions/api/admin/scheduler.js",
-        "functions/_shared/publish-scheduler.js",
+        "functions/_shared/publish-queue-runtime.js",
         "functions/_shared/translation.js",
     ):
         assert "blog-repository.js" in read(path), f"{path} must use the repository boundary"
+    for path in ("functions/blog/[[path]].js", "functions/api/admin/page-translations.js", "functions/api/admin/blog-batch.js", "functions/_shared/translation.js"):
+        assert "blog-renderer.js" in read(path), f"{path} must use the canonical renderer"
     print("LEYA_ARCHITECTURE_CONTRACT_OK")
 
 

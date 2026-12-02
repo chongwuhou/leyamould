@@ -1,4 +1,4 @@
-import { blogCard, blogHtml, sortLocalizedBlogIndexByD1Order } from "./blog-cms.js";
+import { blogCard, blogHtml, sortLocalizedBlogIndexByD1Order } from "./blog-renderer.js";
 import { listBlogPosts } from "./blog-repository.js";
 import {
   bumpPublishRevision,

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {taskPublishedToday,dailyRemaining} from "../functions/_shared/publish-scheduler.js";
+import {taskPublishedToday,dailyRemaining} from "../functions/_shared/publish-queue-runtime.js";
 const runs=[
  {task_id:"blog-a",started_at:"2026-11-02 15:00:00",published_count:1,status:"partial"},
  {task_id:"blog-a",started_at:"2026-11-02 16:30:00",published_count:2,status:"success"},

@@ -3,7 +3,7 @@
 // Existing D1 records are never overwritten by a batch rerun.
 import { authorizedReviewedBlogBatchRequest } from "../../_shared/build-auth.js";
 import { ensureBlogSchema, listBlogPosts } from "../../_shared/blog-repository.js";
-import { sortLocalizedBlogIndexByD1Order } from "../../_shared/blog-cms.js";
+import { sortLocalizedBlogIndexByD1Order } from "../../_shared/blog-renderer.js";
 import { ensureTranslationSchema } from "../../_shared/translation.js";
 import { bumpPublishRevision, loadLanguageConfig, publicLanguages } from "../../_shared/site-settings.js";
 

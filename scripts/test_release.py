@@ -179,7 +179,7 @@ for row in blog_snapshot.get("translations",[]):
 for rel,content in factory_catalog_pages:
     for marker in ("Factory Catalog Source","Factory Catalog Page","Factory Catalog Capacity"):
         if marker not in content:broken.append((rel,"missing factory source/spec marker",marker))
-admin_import=(ROOT/"assets/admin-content.js").read_text(encoding="utf-8")
+admin_import=(ROOT/"assets/admin-structured-content.js").read_text(encoding="utf-8")
 product_api=(ROOT/"functions/api/admin/product-content.js").read_text(encoding="utf-8")
 if 'action==="new-product-bulk"' not in admin_import:broken.append(("admin CMS","missing factory bulk import action"))
 if ("createOnly:!selectedExisting" not in admin_import or "createOnly:true" not in admin_import

@@ -4,7 +4,7 @@ import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import { bumpPublishRevision,loadSiteSetting,defaultLanguageConfig,normalizeLanguageConfig } from "../../_shared/site-settings.js";
 import { MOULD_ROUTES, mouldModelFromRoute } from "../../_shared/mould-routes.js";
 import {ensureProductSeo,canonicalProductSlug} from "../../_shared/product-seo.js";
-import {blogCard,esc,sortLocalizedBlogIndexByD1Order} from "../../_shared/blog-cms.js";
+import {blogCard,esc,sortLocalizedBlogIndexByD1Order} from "../../_shared/blog-renderer.js";
 import {listBlogPosts} from "../../_shared/blog-repository.js";
 const respond=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 const clean=(v,n)=>String(v??"").trim().slice(0,n);
