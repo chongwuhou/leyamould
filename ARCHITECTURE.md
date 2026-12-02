@@ -1,5 +1,8 @@
 # LEYA MOULD architecture map
 
+> 人工执行规则唯一以 `项目圣经/LEYA统一执行手册.md` 为准。本文件只保留
+> 机器契约和代码边界索引，不新增第二套流程说明。
+
 This file is the ten-minute orientation guide for a new maintainer. It
 describes the current production path, not the historical water-cup/XUYI
 framework that remains in the repository for compatibility.
@@ -24,7 +27,9 @@ Pages Functions bundle + Cloudflare Pages deployment
 `dist/` and deployed HTML are build outputs. They must never be edited as a
 source of truth. A release must use the same snapshot for both clean builds.
 
-The formal handoff checklist is [`docs/LEYA_ONBOARDING.md`](docs/LEYA_ONBOARDING.md).
+The single human handoff and maintenance reference is
+[`项目圣经/LEYA统一执行手册.md`](项目圣经/LEYA统一执行手册.md). This map remains a
+compact contract index for code and CI; it is not a second operating guide.
 The current renderer is intentionally still a single compatibility-preserving
 module while its domain functions are migrated; the size is a known
 refactoring target, not a second production entry point.

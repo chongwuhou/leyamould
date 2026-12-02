@@ -66,6 +66,77 @@ LEYA MOULD 后续所有内容发布统一使用这一条链路，不能临时换
 
 AI、脚本和自动化只能调用这条正式发布链，不能用浏览器操作代替 API，也不能把局部页面打开当作上线验收。
 
+## 3.2 工程接手地图（唯一人工指南）
+
+后续所有工程师、AI 和自动化只以本项目圣经为人工执行入口；不要再新增
+单独的“指南”“接手手册”或重复流程文档。`ARCHITECTURE.md`、`OWNERSHIP.md`
+和 `scripts/SCRIPT_MANIFEST.md` 只保留机器契约、字段索引和测试所需的短说明，
+详细规则以本节及本手册其他章节为准。
+
+### 生产链路
+
+```text
+LEYA D1/CMS + R2
+    -> scripts/fetch_build_snapshot.py（只读快照）
+    -> scripts/build_release.py（唯一发布入口）
+    -> leya_build.py（唯一 LEYA 源码构建入口）
+    -> leya_renderer.py
+    -> templates/site + assets
+    -> Pages Functions bundle
+    -> Cloudflare Pages
+```
+
+生产构建必须设置 `LEYA_REQUIRE_D1_SNAPSHOT=1`。缺少 D1 业务字段时必须失败，
+不得用仓库 JSON、旧 HTML 或默认英文悄悄补齐。发布链路中的第二次干净构建是
+可复现性门禁，不是第二次部署，不得为了缩短日志而删除。
+
+### 字段归属
+
+| 内容 | 唯一真源 | 代码边界 |
+| --- | --- | --- |
+| 品牌、导航、页面、产品、Blog、翻译、SEO、发布状态 | LEYA D1/CMS 快照 | `leya_renderer.py` 与 Functions repository |
+| 图片、PDF、ALT、引用关系 | LEYA R2 + D1 媒体记录 | 媒体模块、`r2_usage_index.py` |
+| 布局、页眉、页脚、卡片和表单 | `templates/site/` 与共享渲染器 | 不由 D1 提供 HTML/CSS |
+| 产品和站点路由 | `data/mould-route-manifest.json` | `route_manifest.py`、`functions/_shared/route-manifest.js` |
+| Product/Article/FAQ/Breadcrumb JSON-LD | 渲染器结构化模型 | `seo_schema.py`、`blog-seo.js` |
+
+### 模块职责
+
+- Blog 持久化：`functions/_shared/blog-repository.js`；只负责 D1 查询、校验和归一化；
+- Blog HTML 与证据：`functions/_shared/blog-renderer.js`；不负责 D1 schema；
+- Blog Schema：`functions/_shared/blog-seo.js`；只接收已归一化文章；
+- 翻译队列与审核：`functions/_shared/translation.js`；
+- 翻译供应商 payload：`functions/_shared/translation-providers.js`；不写 D1、不参与发布构建；
+- 后台领域模块：`admin/ADMIN_MODULES.md`；每个模块只调用对应 `/api/admin/*`；
+- 脚本正式入口：`scripts/SCRIPT_MANIFEST.md`；一次性脚本不得进入发布链。
+
+### 兼容边界
+
+以下文件只为历史测试、旧数据或迁移消费者保留，新生产代码不得新增引用：
+
+- `build.py`、`mould_build.py`、`site_renderer.py`；
+- `seo_structured_components.py`；
+- `functions/_shared/mould-routes.js`、`xuyi-routes.js`、`blog-cms.js`、`publish-scheduler.js`。
+
+机器清单和门禁在 `scripts/legacy_boundary_manifest.py` 与
+`scripts/test_architecture_contract.py`。在历史引用清零、D1 兼容迁移完成、
+双周期生产回归通过之前，不得删除这些文件。
+
+`xuyi_*` D1 表名是数据库兼容名称，不代表存在第二套 LEYA 业务真源。重命名
+必须单独设计 D1 双读、回滚和线上验证，不能只改 JavaScript 字符串。
+
+### 接手顺序
+
+1. 先读本项目圣经，再读 `ARCHITECTURE.md`、`OWNERSHIP.md` 的契约索引；
+2. 修改前先确定字段所有者，不改生成 HTML；
+3. 运行架构、路由、多语、SEO、媒体和数据真源门禁；
+4. 从同一审核快照执行两次干净构建；
+5. 只有 CI、Pages revision、代表 URL 和媒体回读齐全，才可报告完成。
+
+当前主要认知债务是 `leya_renderer.py`（约 2800 行）、
+`mould_localization.py`（约 1460 行）和 `scripts/` 平铺历史脚本。后续拆分
+必须保持当前入口兼容、逐模块迁移、每批双构建；禁止一次性删除或另造发布链。
+
 ## 4. LEYA 内容模块门禁
 
 ### 型号参考库和产品族
