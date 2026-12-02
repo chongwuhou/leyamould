@@ -2,7 +2,7 @@
 // this module owns reviewed route metadata and publish revisions.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import { ensureProductSeo, canonicalProductSlug } from "../../_shared/product-seo.js";
-import { MOULD_ROUTES, MOULD_PUBLIC_ROUTES } from "../../_shared/mould-routes.js";
+import { MOULD_ROUTES, MOULD_PUBLIC_ROUTES } from "../../_shared/route-manifest.js";
 
 const clean = value => String(value ?? "").trim();
 const ROBOTS = new Set(["index,follow", "noindex,follow", "noindex,nofollow"]);

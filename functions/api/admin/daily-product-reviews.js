@@ -1,5 +1,5 @@
 import {authorizedDailyProductReviewRequest} from "../../_shared/build-auth.js";
-import {MANAGED_MODELS} from "../../_shared/mould-routes.js";
+import {MANAGED_MODELS} from "../../_shared/route-manifest.js";
 import {ensureProductReviews} from "../../_shared/product-reviews.js";
 import {bumpPublishRevision} from "../../_shared/site-settings.js";
 import {ensurePublishScheduler} from "../../_shared/publish-queue.js";

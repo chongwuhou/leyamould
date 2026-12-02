@@ -1,7 +1,7 @@
 // Unified, owner-editable SEO title/description records in the existing D1
 // CMS. Each product × locale is an independent authoritative row.
 import {authorizeAdminRequest} from "../../_shared/admin-security.js";
-import {MANAGED_MODELS} from "../../_shared/mould-routes.js";
+import {MANAGED_MODELS} from "../../_shared/route-manifest.js";
 import {bumpPublishRevision,loadLanguageConfig,publicLanguages} from "../../_shared/site-settings.js";
 import {ensureProductSeo,canonicalProductSlug,normalizeProductSeo,upsertProductSeo} from "../../_shared/product-seo.js";
 

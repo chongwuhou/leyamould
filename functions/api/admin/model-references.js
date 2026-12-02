@@ -7,7 +7,7 @@
 import {authorizeAdminRequest} from "../../_shared/admin-security.js";
 import {bumpPublishRevision,loadLanguageConfig,publicLanguages} from "../../_shared/site-settings.js";
 import {imageKey} from "../../_shared/r2-usage.js";
-import {isMouldModel} from "../../_shared/mould-routes.js";
+import {isMouldModel} from "../../_shared/route-manifest.js";
 
 const respond=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 const clean=(value,max=500)=>String(value??"").trim().slice(0,max);

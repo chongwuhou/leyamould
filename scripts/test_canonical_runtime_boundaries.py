@@ -28,6 +28,25 @@ for path in (
     assert "blog-renderer.js" in source, f"{path} must use blog-renderer.js"
     assert "blog-cms.js" not in source, f"{path} still uses legacy blog-cms.js"
 
+for path in (
+    "functions/_shared/new-product.js",
+    "functions/api/build-snapshot.js",
+    "functions/api/admin/blog.js",
+    "functions/api/admin/daily-product-reviews.js",
+    "functions/api/admin/model-references.js",
+    "functions/api/admin/page-translations.js",
+    "functions/api/admin/page-content.js",
+    "functions/api/admin/product-content.js",
+    "functions/api/admin/pages.js",
+    "functions/api/admin/product-seo.js",
+    "functions/api/admin/product-reviews.js",
+    "functions/api/admin/site-config.js",
+    "functions/api/admin/structured-copy.js",
+):
+    source = read(path)
+    assert "route-manifest.js" in source, f"{path} must use route-manifest.js"
+    assert "mould-routes.js" not in source, f"{path} still uses compatibility route adapter"
+
 queue = read("functions/_shared/publish-queue.js")
 assert "publish-queue-runtime.js" in queue
 assert 'from "./publish-scheduler.js"' not in queue

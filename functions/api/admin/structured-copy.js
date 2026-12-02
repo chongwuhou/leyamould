@@ -2,7 +2,7 @@
 // This endpoint stores text/arrays only; HTML, CSS and layout remain template-owned.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import { bumpPublishRevision, loadLanguageConfig, publicLanguages } from "../../_shared/site-settings.js";
-import { MOULD_ROUTES } from "../../_shared/mould-routes.js";
+import { MOULD_ROUTES } from "../../_shared/route-manifest.js";
 
 const respond=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 const clean=(value,limit)=>String(value??"").trim().slice(0,limit);

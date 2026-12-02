@@ -1,6 +1,6 @@
 // D1 CRUD for authentic, SKU-associated testimonials. Existing admin login.
 import {authorizeAdminRequest} from "../../_shared/admin-security.js";
-import {MANAGED_MODELS} from "../../_shared/mould-routes.js";
+import {MANAGED_MODELS} from "../../_shared/route-manifest.js";
 import {bumpPublishRevision} from "../../_shared/site-settings.js";
 import {ensureProductReviews,normalizeProductReview} from "../../_shared/product-reviews.js";
 const json=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
