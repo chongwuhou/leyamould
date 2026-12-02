@@ -15,6 +15,8 @@ from pathlib import Path
 from locale_registry import approved_locales
 from mould_category_pages import render_category_page, render_model_reference_section
 from mould_localization import ES_COMMON_COPY, ES_SEO, ES_SHARED_CTA, spanish_editorial_copy, spanish_html_text, spanish_model_description, spanish_model_text, spanish_ui_copy, spanish_ui_text
+from route_manifest import LEGACY_ALIASES, PRODUCT_FAMILIES, PRODUCT_ROUTE_BY_SLUG, PRODUCT_SLUG_BY_ROUTE
+from seo_schema import build_json_ld
 
 ROOT = Path(__file__).resolve().parent
 # The supplied logo is kept as a source asset so the published header can scale it without stretching.
@@ -457,6 +459,14 @@ def _catalog_from_state() -> list[dict]:
             for field in ("faqs", "faqsEs", "sections", "sectionsEs", "projectBrief", "projectBriefEs", "category", "categoryEs", "structured", "structuredEs"):
                 if field not in item and field in draft:
                     item[field] = json.loads(json.dumps(draft[field]))
+    # Route ownership is a code contract, not a mutable copy field.  Existing
+    # families always use the manifest route; genuinely new D1 families may
+    # introduce only a safe lowercase /product/<slug>.html route.
+    for item in rows:
+        slug = str(item.get("slug") or "").strip().lower()
+        if slug in PRODUCT_ROUTE_BY_SLUG:
+            item["slug"] = slug
+            item["route"] = PRODUCT_ROUTE_BY_SLUG[slug]
     return rows
 
 CATALOG["categories"] = _catalog_from_state()
@@ -552,6 +562,9 @@ def localized_override(locale: str, route: str) -> dict:
 
 def product_slug_for_route(route: str) -> str:
     """Resolve a public product route to the catalogue's canonical slug."""
+    manifest_slug = PRODUCT_SLUG_BY_ROUTE.get(str(route or ""))
+    if manifest_slug:
+        return manifest_slug
     for item in CATALOG.get("categories", []):
         if not isinstance(item, dict):
             continue
@@ -997,21 +1010,7 @@ def editorial_news_items(category: str) -> list[dict]:
 # home cards, navigation, footer and every dedicated product route.  The
 # explicit order keeps the reference cap menu first, then the adjacent bottle
 # and preform product families added from the HMould catalogue review.
-CAP_MOULD_ORDER = [
-    "mineral-water-closure-cap-molds",
-    "five-gallon-water-cap-mould",
-    "oil-bottle-cap-mould",
-    "flip-top-caps-mould",
-    "engine-oil-cap-mould",
-    "food-packaging-cap-mould",
-    "medical-cap-mould",
-    "personal-care-cap-mould",
-    "functional-cap-mould",
-    "plastic-handle-cap-mould",
-    "wine-cap-mould",
-    "pet-preform-mould",
-    "blow-bottle-mould",
-]
+CAP_MOULD_ORDER = [str(row.get("slug")) for row in PRODUCT_FAMILIES]
 CAP_MOULD_SERIES = sorted(CATALOG["categories"], key=lambda item: (CAP_MOULD_ORDER.index(item["slug"]) if item.get("slug") in CAP_MOULD_ORDER else 1000, str(item.get("slug") or "")))
 
 def header(locale: str, route: str) -> str:
@@ -1125,8 +1124,9 @@ def _absolute_social_image(route: str) -> str:
     if product_image:
         return product_image
     detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", str(route or ""))
-    if detail and detail.group(1) in EDITORIAL_BY_SLUG:
-        cover = str(EDITORIAL_BY_SLUG[detail.group(1)].get("cover") or "")
+    editorial = published_editorial_for_slug(detail.group(1)) if detail else {}
+    if detail and editorial:
+        cover = str(editorial.get("cover") or editorial.get("image") or "")
         if cover.startswith("/"):
             return ORIGIN + cover
     row = page_override_for("en", route)
@@ -1161,6 +1161,24 @@ def _product_faq_pairs(item: dict | None, locale: str) -> list[tuple[str, str]]:
 
 
 def _json_ld(locale: str, title: str, description: str, route: str, canonical: str, image_url: str) -> str:
+    return build_json_ld({
+        "locale": locale, "title": title, "description": description, "route": route,
+        "canonical": canonical, "image_url": image_url, "origin": ORIGIN,
+        "brand_legal": BRAND_LEGAL, "brand_display": BRAND_DISPLAY, "email": EMAIL,
+        "whatsapp": WHATSAPP, "address": ADDRESS, "logo_src": LOGO_SRC,
+        # Strict builds derive article identity from the same published D1
+        # projection used by the listing/detail renderer; the checked-in
+        # editorial registry is only a local preview source.
+        "editorial_by_slug": {str(item.get("slug")): item for category in ("news", "machine") for item in effective_news_items(category) if item.get("slug")},
+        "product_item_for_route": _product_item_for_route,
+        "product_image_url": _product_image_url,
+        "product_faq_pairs": _product_faq_pairs,
+        "cap_mould_series": CAP_MOULD_SERIES,
+        "catalog_text": catalog_text, "localized_href": localized_href,
+        "text": text, "route_for": route_for,
+    })
+    # The former inline graph is retained below only as a migration reference;
+    # all production calls return the typed graph above.
     organization_id = ORIGIN + "/#organization"
     graph = [
         {
@@ -1308,7 +1326,7 @@ def head(locale: str, title: str, description: str, route: str) -> str:
     alternates += '<link rel="alternate" hreflang="x-default" href="' + esc(ORIGIN + route_for(default_locale["code"], route)) + '">'
     image_url = _absolute_social_image(route)
     detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", str(route or ""))
-    if detail and detail.group(1) in EDITORIAL_BY_SLUG and not article_visual_status({"slug": detail.group(1)})["approved"]:
+    if detail and published_editorial_for_slug(detail.group(1)) and not article_visual_status({"slug": detail.group(1)})["approved"]:
         # Do not expose a graphic/illustration as a social preview while a
         # verified natural project photograph is still pending.
         image_url = ""
@@ -2197,7 +2215,7 @@ def effective_news_items(category: str = "news") -> list[dict]:
         date = str(source.get("date") or source.get("publishedAt") or source.get("published_at") or source.get("updated_at") or "")[:10].replace("-", "/")
         image_src = str(source.get("image") or source.get("cover") or "/assets/mould-news-placeholder.svg")
         d1_editorial = source.get("editorial") if isinstance(source.get("editorial"), dict) else None
-        editorial = d1_editorial or EDITORIAL_BY_SLUG.get(slug)
+        editorial = d1_editorial or ({} if STRICT_D1 else EDITORIAL_BY_SLUG.get(slug))
         d1_category = str((editorial or {}).get("category") or source.get("category") or "news").strip().lower()
         machine_categories = {"machine", "machines", "cap-machine", "bottle-cap-machine", "capabilities"}
         if category == "news":
@@ -2237,7 +2255,46 @@ def effective_news_items(category: str = "news") -> list[dict]:
         merged.extend(row for row in mapped if row["slug"] not in known)
         merged.sort(key=lambda row: (str(row.get("date") or ""), str(row.get("slug") or "")), reverse=True)
         return merged
-    return mapped or (NEWS_ITEMS if category == "news" else MACHINE_NEWS_ITEMS)
+    if mapped:
+        return mapped
+    # A strict D1 build must fail its completeness gate rather than resurrect
+    # deleted/unpublished repository articles from a static fixture.
+    return [] if STRICT_D1 else (NEWS_ITEMS if category == "news" else MACHINE_NEWS_ITEMS)
+
+
+def published_editorial_by_slug() -> dict[str, dict]:
+    """Return the editorial index for the *current* build projection.
+
+    The old renderer looked up article metadata from the checked-in editorial
+    registry even after a strict D1 snapshot had supplied a different set of
+    published rows. That made article detection, canonical images, route
+    selection and last-modified dates disagree with the News cards. Keep the
+    registry as a local-preview fallback only; production derives this index
+    from the same effective D1 projection used by the page renderer.
+    """
+    index: dict[str, dict] = {}
+    for category in ("news", "machine"):
+        for item in effective_news_items(category):
+            slug = str(item.get("slug") or "").strip()
+            if not slug:
+                continue
+            editorial = item.get("editorial") if isinstance(item.get("editorial"), dict) else {}
+            row = dict(editorial)
+            row.setdefault("slug", slug)
+            row.setdefault("category", category)
+            for key in ("title", "titleEs", "summary", "summaryEs", "date", "image", "alt", "altEs"):
+                if item.get(key) and key not in row:
+                    row[key] = item[key]
+            index[slug] = row
+    if index or STRICT_D1:
+        return index
+    # Local clean-checkout previews retain the reviewed source registry so
+    # historical tools that render without a snapshot remain deterministic.
+    return dict(EDITORIAL_BY_SLUG)
+
+
+def published_editorial_for_slug(slug: str) -> dict:
+    return published_editorial_by_slug().get(str(slug or "").strip(), {})
 
 def news_card(locale: str, item: dict, detail_prefix: str, category_label: str) -> str:
     detail_route = detail_prefix + item["slug"] + ".html"
@@ -2262,7 +2319,7 @@ def news_listing_page(locale: str, route: str, title: str, subtitle: str, items:
     return intro(locale, title, subtitle, route) + '<section class="section news-listing-page"><div class="shell"><div class="blog-listing__grid">' + cards + '</div></div></section>'
 
 def _editorial_route(slug: str) -> str:
-    row = EDITORIAL_BY_SLUG.get(slug) or {}
+    row = published_editorial_for_slug(slug)
     if not row:
         for candidate in STATE.get("blogPosts", []) if isinstance(STATE.get("blogPosts"), list) else []:
             if str(candidate.get("slug") or "") != str(slug):
@@ -2331,7 +2388,7 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     related_title = "Related reading" if lang == "en" else "Lecturas relacionadas"
     related_cards = []
     for slug in related_slugs[:3]:
-        related = EDITORIAL_BY_SLUG.get(str(slug))
+        related = published_editorial_for_slug(str(slug))
         if not related:
             continue
         if lang == "es":
@@ -2411,24 +2468,11 @@ def generate() -> dict:
     routes: dict[str, str] = {}
     route_lastmod: dict[str, str] = {}
     redirects: list[str] = []
-    legacy_aliases = (
-        ("/about/about_us.html", "/about/"),
-        ("/about/ABOUT_US.html", "/about/"),
-        ("/machine/Cap-Auxiliary-Machines.html", "/capabilities/"),
-        ("/contact/contact_us.html", "/contact/"),
-        ("/cap-samples/Sample.html", "/samples/"),
-        ("/news/news.html", "/news/"),
-        ("/videolist/Cap-Mold-Video.html", "/video/"),
-        ("/about/FAQs.html", "/faq/"),
-    )
+    legacy_aliases = tuple((str(row.get("from")), str(row.get("to"))) for row in LEGACY_ALIASES if row.get("from") and row.get("to"))
     for locale in LOCALES:
         code = locale["code"]
         for source_route, target_route in legacy_aliases:
             redirects.append(route_for(code, source_route) + " " + route_for(code, target_route) + " 301")
-        # /blog/ belonged to the copied water-cup template.  LEYA's public
-        # editorial hub is /news/; emit a permanent redirect and never create
-        # a placeholder page or sitemap entry for the retired alias.
-        redirects.append(route_for(code, "/blog/") + " " + route_for(code, "/news/") + " 301")
     news_items = effective_news_items("news")
     machine_news_items = effective_news_items("machine")
     def normalized_lastmod(value: object) -> str:
@@ -2438,7 +2482,7 @@ def generate() -> dict:
     def lastmod_for(route: str, page_override: dict) -> str:
         detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
         if detail:
-            editorial = EDITORIAL_BY_SLUG.get(detail.group(1))
+            editorial = published_editorial_for_slug(detail.group(1))
             if editorial:
                 return normalized_lastmod(editorial.get("lastReviewed") or editorial.get("date"))
         item = _product_item_for_route(route)
@@ -2748,6 +2792,7 @@ def generate() -> dict:
 if __name__ == "__main__":
     result = generate()
     print("LEYA_MOULD_SOURCE_BUILD_OK", "HTML_FILES", len(result["routes"]), "LOCALES", ",".join(x["code"] for x in result["locales"]))
+
 
 
 

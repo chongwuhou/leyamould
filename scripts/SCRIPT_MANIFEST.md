@@ -1,0 +1,27 @@
+# Script ownership map
+
+The release path has only these canonical entry points:
+
+- `preflight.py` — read-only repository and environment checks;
+- `fetch_build_snapshot.py` — authenticated, read-only D1/CMS snapshot fetch;
+- `build_release.py` — clean package build using `leya_build.py`;
+- `verify_production_release.py` — post-build artifact and source checks;
+- `test_*.py` / `test_*.mjs` — regression gates only.
+
+The release workflow includes `test_editorial_source_boundary.py`, which
+ensures strict D1 article metadata is derived from the same published rows as
+the News listing instead of the local editorial fixture.
+
+Everything else is one of the following explicitly non-release classes:
+
+1. `migrations/` and import helpers: manual, idempotent data work only;
+2. `audits/` and `diagnostics/`: read-only investigation;
+3. `legacy/` compatibility: historical water-cup/XUYI behavior, never a new
+   production dependency;
+4. content/editorial preparation: produces review material, never publishes
+   by itself.
+
+Date-named or one-off scripts must not be added to the production workflow.
+When a script becomes reusable, migrate its logic into a canonical module and
+add a focused regression test before deleting or archiving the old helper.
+

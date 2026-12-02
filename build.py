@@ -1,9 +1,9 @@
-"""Compatibility entry point for the LEYA MOULD source build.
+"""Legacy compatibility module for the LEYA MOULD source build.
 
 The copied water-cup project exposed a large set of helper functions that are
-still imported by the shared-template regression test.  The public mould
-pages now come from :mod:`mould_build`; these small helpers keep the existing
-template contract available without importing or modifying water-cup data.
+still imported by the shared-template regression test.  The canonical release
+entry point is :mod:`leya_build`; new runtime code and release scripts must
+not import ``build``.
 """
 from __future__ import annotations
 
@@ -36,6 +36,8 @@ def generate_site():
 
 
 if __name__ == "__main__":
-    generate_site()
+    raise SystemExit("build.py is a legacy import surface; run scripts/build_release.py instead")
+
+
 
 

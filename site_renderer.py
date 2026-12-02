@@ -1,3 +1,10 @@
+"""LEGACY COMPATIBILITY ONLY.
+
+The LEYA production renderer is ``mould_build.py`` through ``leya_build.py``.
+This module remains for historical XUYI/water-cup audits and must not receive
+new production behavior.
+"""
+
 from pathlib import Path
 from functools import lru_cache
 import json,html,re,collections,os,hashlib
@@ -742,5 +749,6 @@ for _d1_post in BUILD_STATE.get("blogPosts",[]):
  if _slug in BLOG_POSTS and isinstance(_d1_post.get("sections"),list) and len(_d1_post["sections"])>=2:
   BLOG_POSTS[_slug]={**BLOG_POSTS[_slug],**_d1_post}
 ARTICLES=[(post["slug"],post["title"],post["description"]) for post in reversed(list(BLOG_POSTS.values()))]
+
 
 

@@ -1,4 +1,10 @@
-"""Source-rendered Product, WebPage, Breadcrumb, FAQ and collection ItemList JSON-LD.
+"""LEGACY XUYI compatibility schema helper.
+
+LEYA production pages use :mod:`seo_schema` and render JSON-LD from source
+models. This module remains only for historical water-cup audit fixtures and
+must not be imported by the LEYA mould build path.
+
+Source-rendered Product, WebPage, Breadcrumb, FAQ and collection ItemList JSON-LD.
 
 Only visible page content and reviewed catalog fields are used. No offers,
 prices, stock, ratings, certification or performance claims are inferred.
@@ -384,3 +390,4 @@ def add_at_render(page,route,locale):
                        ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
     tag='<script type="application/ld+json">'+payload+'</script>'
     return page.replace("</head>",tag+"</head>",1)
+

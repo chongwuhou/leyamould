@@ -1,44 +1,18 @@
-// LEYA MOULD route and category ownership.  This is the backend allow-list;
-// the checked-in Python catalogue remains the visual/content fallback.
-export const MOULD_MODELS = new Set([
-  "mineral-water-closure-cap-molds", "oil-bottle-cap-mould", "flip-top-caps-mould",
-  "engine-oil-cap-mould", "food-packaging-cap-mould", "medical-cap-mould",
-  "personal-care-cap-mould", "functional-cap-mould", "plastic-handle-cap-mould",
-  "five-gallon-water-cap-mould", "wine-cap-mould", "pet-preform-mould", "blow-bottle-mould"
-]);
-// The checked-in catalogue keeps the reference site's public filename casing.
-// Admin/D1 records use the stable lowercase model slug; keep this mapping in
-// one module so SEO, translations, snapshot filtering and admin links agree.
-export const MOULD_PUBLIC_ROUTES = new Map([
-  ["mineral-water-closure-cap-molds", "/product/Mineral-Water-Closure-cap-Molds.html"],
-  ["oil-bottle-cap-mould", "/product/Oil-bottle-cap-mould.html"],
-  ["flip-top-caps-mould", "/product/Flip-top-caps-mould.html"],
-  ["engine-oil-cap-mould", "/product/Engine-Oil-Cap-Mould.html"],
-  ["food-packaging-cap-mould", "/product/Food-Packaging-Cap-Mould.html"],
-  ["medical-cap-mould", "/product/Medical-Cap-Mould.html"],
-  ["personal-care-cap-mould", "/product/Personal-Care-Cap-Mould.html"],
-  ["functional-cap-mould", "/product/Functional-Cap-Mould.html"],
-  ["plastic-handle-cap-mould", "/product/Plastic-Handle-Cap-mould.html"],
-  ["five-gallon-water-cap-mould", "/product/5-Gallon-Water-Cap-Mould.html"],
-  ["wine-cap-mould", "/product/Wine-Cap-Mould.html"],
-  ["pet-preform-mould", "/product/PET-Preform-Mould.html"],
-  ["blow-bottle-mould", "/product/Blow-Bottle-Mould.html"]
-]);
-export function mouldRoute(model) { return MOULD_PUBLIC_ROUTES.get(String(model || "")) || "/product/" + String(model || "") + ".html"; }
+// Compatibility surface: new code imports route-manifest.js directly.
+import {PRODUCT_FAMILIES,PRODUCT_ROUTE_BY_SLUG,PRODUCT_SLUG_BY_ROUTE,SITE_ROUTES} from "./route-manifest.js";
+export const MOULD_MODELS = new Set(PRODUCT_FAMILIES.map(row=>row.slug));
+export const MOULD_PUBLIC_ROUTES = PRODUCT_ROUTE_BY_SLUG;
+export function mouldRoute(model) { return PRODUCT_ROUTE_BY_SLUG.get(String(model || "").toLowerCase()) || "/product/" + String(model || "") + ".html"; }
 export function mouldModelFromRoute(route) {
   const value=String(route || "");
-  for (const [model,publicRoute] of MOULD_PUBLIC_ROUTES) {
-    if (value===publicRoute || value==="/product/"+model+".html") return model;
-  }
+  const direct=PRODUCT_SLUG_BY_ROUTE.get(value);
+  if (direct) return direct;
+  const match=value.match(/^\/product\/([a-z0-9][a-z0-9-]{1,63})\.html$/i);
+  if (match) return match[1].toLowerCase();
   return "";
 }
 export const MOULD_ROUTES = new Set([
-  "/", "/about/", "/products/", "/Plastic-cap-mold.html", "/capabilities/",
-  "/capabilities/mould-design/", "/capabilities/precision-manufacturing/",
-  "/capabilities/trial-sampling/", "/manufacturing/", "/quality-control/",
-  "/request-sample/", "/contact/", "/samples/", "/news/",
-  "/news/Bottle-cap-molds.html", "/Bottle-Cap-Machine/Bottle-Cap-Machine.html",
-  "/video/", "/faq/", "/privacy-policy/",
+  ...SITE_ROUTES,
   ...[...MOULD_PUBLIC_ROUTES.values()],
   ...[...MOULD_MODELS].map(slug => "/product/" + slug + ".html")
 ]);
@@ -60,5 +34,6 @@ export function isMouldRoute(value) {
   const route = String(value || "");
   return MOULD_ROUTES.has(route) || isMouldProductRoute(route);
 }
+
 
 

@@ -11,9 +11,17 @@ on:
     paths:
       - ".github/workflows/publish-leyamould.yml"
       - "mould_build.py"
+      - "leya_build.py"
+      - "build.py"
       - "mould_category_pages.py"
       - "mould_localization.py"
-      - "build.py"
+      - "route_manifest.py"
+      - "seo_schema.py"
+      - "data/mould-route-manifest.json"
+      - "functions/_shared/route-manifest.js"
+      - "functions/_shared/blog-validation.js"
+      - "functions/_shared/blog-seo.js"
+      - "functions/_shared/publish-queue.js"
       - "templates/**"
       - "assets/**"
       - "data/mould-catalog.json"
@@ -32,6 +40,10 @@ on:
       - "locale_registry.py"
       - "deployment/site.config.json"
       - "scripts/build_release.py"
+      - "scripts/test_architecture_contract.py"
+      - "scripts/test_editorial_source_boundary.py"
+      - "scripts/test_route_manifest.py"
+      - "scripts/test_script_inventory.py"
       - "scripts/test_mould_release.py"
       - "scripts/test_mould_static_source_hygiene.py"
       - "scripts/test_mould_rail.py"
@@ -69,6 +81,7 @@ on:
       - "scripts/verify_production_release.py"
       - "functions/**"
       - "admin/**"
+      - "scripts/test_admin_module_manifest.py"
       - "AGENTS.md"
       - "PROJECT_CHANGE_POLICY.md"
       - "项目圣经/**"
@@ -102,10 +115,20 @@ jobs:
         run: python scripts/test_pages_functions_syntax.py
       - name: Verify repository hygiene and generic entrypoints
         run: python scripts/test_repository_hygiene.py
+      - name: Verify LEYA architecture entrypoints and ownership map
+        run: python scripts/test_architecture_contract.py
+      - name: Verify strict D1 editorial source boundary
+        run: python scripts/test_editorial_source_boundary.py
+      - name: Route manifest contract
+        run: python scripts/test_route_manifest.py
+      - name: Script inventory boundary
+        run: python scripts/test_script_inventory.py
       - name: Verify LEYA MOULD backend module boundary
         run: python scripts/test_mould_backend_contract.py
       - name: Verify LEYA MOULD admin UI/API contract
         run: python scripts/test_mould_admin_contract.py
+      - name: Verify admin domain module manifest
+        run: python scripts/test_admin_module_manifest.py
       - name: Verify LEYA media and publish revision contract
         run: python scripts/test_mould_media_publish_contract.py
       - name: Verify legacy media migration contract
@@ -196,4 +219,5 @@ jobs:
           echo "::error::CLOUDFLARE_API_TOKEN is not configured; source build passed but production was not deployed."
           exit 1
 # Reviewed D1 batch publish handoff 2026-12-01
+
 

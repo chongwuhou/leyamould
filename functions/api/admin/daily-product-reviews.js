@@ -2,7 +2,7 @@ import {authorizedDailyProductReviewRequest} from "../../_shared/build-auth.js";
 import {MANAGED_MODELS} from "../../_shared/mould-routes.js";
 import {ensureProductReviews} from "../../_shared/product-reviews.js";
 import {bumpPublishRevision} from "../../_shared/site-settings.js";
-import {ensurePublishScheduler} from "../../_shared/publish-scheduler.js";
+import {ensurePublishScheduler} from "../../_shared/publish-queue.js";
 
 const json=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 const LEGACY_SQL=[
@@ -118,3 +118,4 @@ export async function onRequestPost(c){
  return json({success:true,date:today,inserted:candidates.length,skipped:records.length-candidates.length,
   todayCount:finalState.ledger.filter(x=>x.published_date===today).length,recorded:finalState.ledger,...revision});
 }
+

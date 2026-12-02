@@ -7,6 +7,15 @@
 
 本手册把水杯项目已经验证的工程原则转换为 LEYA MOULD 的执行规则。它只约束本仓库，水杯项目全程只读。前台视觉模板已经冻结；后续工作优先放在 D1/CMS、R2、共享渲染器、测试和发布链路，不通过生成后的 HTML 打补丁。
 
+## 0. 新接手工程师先读什么
+
+先读仓库根目录的 [`ARCHITECTURE.md`](../ARCHITECTURE.md) 和
+[`OWNERSHIP.md`](../OWNERSHIP.md)。它们定义当前唯一生产构建入口、D1/R2
+真源、模板/Functions/发布边界和字段负责人。`build.py`、`site_renderer.py`
+以及 `functions/_shared/xuyi-routes.js` 仅是历史兼容层；新代码不得继续扩展
+这些入口。若本手册与旧 XUYI/水杯脚本说明冲突，以本节和当前 release workflow
+为准。
+
 ## 1. 四个真源
 
 | 内容 | 唯一真源 | 验收方式 |
