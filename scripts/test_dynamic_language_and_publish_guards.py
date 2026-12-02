@@ -7,7 +7,12 @@ ROOT = Path(__file__).resolve().parent.parent
 def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
-settings = read("functions/_shared/site-settings.js")
+settings = "\n".join(read(path) for path in (
+    "functions/_shared/settings-primitives.js",
+    "functions/_shared/settings-repository.js",
+    "functions/_shared/language-settings.js",
+    "functions/_shared/translation-settings.js",
+))
 locale_registry = read("locale_registry.py")
 scheduler = read("functions/_shared/publish-queue-runtime.js")
 batch = read("functions/api/admin/blog-batch.js")
@@ -47,6 +52,7 @@ assert "已配置语种的图片 ALT" in content_admin
 assert 'models.includes("2292")' not in product_seo_admin
 
 print("XUYI_DYNAMIC_LANGUAGE_AND_SINGLE_BLOG_PUBLISH_GUARDS_PASS")
+
 
 
 

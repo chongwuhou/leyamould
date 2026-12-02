@@ -1,6 +1,6 @@
 // Explicit full-site rebuild request; based on the LEYA D1 revision contract.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
-import { bumpPublishRevision } from "../../_shared/site-settings.js";
+import { bumpPublishRevision } from "../../_shared/settings-repository.js";
 
 const reply=(data,status=200)=>Response.json(data,{status,headers:{
   "cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"
@@ -28,3 +28,4 @@ export async function onRequestPost(context){
   return reply({queued:true,...result,
     message:"Revision queued. Deployment depends on the LEYA MOULD GitHub Actions controller being enabled."});
 }
+

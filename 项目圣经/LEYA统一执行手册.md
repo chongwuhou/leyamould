@@ -26,6 +26,14 @@
 
 `dist/`、线上 HTML、浏览器缓存、聊天记录和临时 JSON 只能用于诊断，不能作为发布源。数量、语种、排序和公开状态不能写死为历史数字。
 
+### 1.1 代码职责边界（接手时按此导航）
+
+- `leya_renderer.py` 只保留稳定导入面；`leya_runtime_context.py` 在一次构建中只绑定一次共享运行时。
+- 页面域实现仍按 `leya_renderer_shared.py`、`leya_renderer_product.py`、`leya_renderer_blog.py`、`leya_renderer_release.py` 分域；新增页面逻辑先进入对应域，不在 facade 增长。
+- 站点设置按职责读取：`settings-repository.js` 负责 D1 持久化，`language-settings.js` 负责语种注册，`contact-settings.js` 负责联系人选择，`translation-settings.js` 负责翻译配置。`site-settings.js` 只是兼容 facade。
+- 表单按职责读取：`form-schema.js` 负责表结构和 fail-closed readiness，`form-crypto.js` 负责 SMTP 密文与校验，`form-mailer.js` 负责 Cloudflare SMTP 传输；`forms.js` 只是兼容 facade。
+- 兼容 facade 可以保留给现有 API/测试，但新生产代码不得把它当作业务实现文件；任何新导入必须指向语义模块。
+
 News/Blog 的 Title、关键词、GEO 正文、真实图片、ALT、结构化数据和线上验收统一以本手册“附录 D：文章 SEO/GEO/图片固定标准”为硬门禁；不得临时另定一套标准。
 
 ## 2. 先判定任务边界

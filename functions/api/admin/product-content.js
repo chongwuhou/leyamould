@@ -5,7 +5,8 @@ import { TABLES } from "../../_shared/table-names.js";
 // "draft-only until its LEYA route and detail template are registered" is now
 // closed by the generic route registration performed on publish.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
-import { bumpPublishRevision,loadLanguageConfig } from "../../_shared/site-settings.js";
+import { bumpPublishRevision } from "../../_shared/settings-repository.js";
+import { loadLanguageConfig } from "../../_shared/language-settings.js";
 import { MANAGED_MODELS, MOULD_PUBLIC_ROUTES, isMouldModel, mouldRoute } from "../../_shared/route-manifest.js";
 import { authorizeAdminRequest } from "../../_shared/admin-security.js";
 import { normalizeNewProduct,CATEGORY_OPTIONS } from "../../_shared/new-product.js";
@@ -257,6 +258,7 @@ export async function onRequestPost(context){
   const revision=await bumpPublishRevision(db);
   return respond({saved:true,model,status,route:mouldRoute(model),...revision});
 }
+
 
 
 

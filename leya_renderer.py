@@ -30,6 +30,7 @@ from mould_category_pages import render_category_page, render_model_reference_se
 from mould_localization import ES_COMMON_COPY, ES_SEO, ES_SHARED_CTA, spanish_editorial_copy, spanish_html_text, spanish_model_description, spanish_model_text, spanish_ui_copy, spanish_ui_text
 from route_manifest import LEGACY_ALIASES, PRODUCT_FAMILIES, PRODUCT_ROUTE_BY_SLUG, PRODUCT_SLUG_BY_ROUTE
 from seo_schema import build_json_ld
+from leya_runtime_context import RuntimeContext
 
 ROOT = Path(__file__).resolve().parent
 # The supplied logo is kept as a source asset so the published header can scale it without stretching.
@@ -491,8 +492,27 @@ LOGO_ALT = str(_header_logo.get("alt") or BRAND_DISPLAY)
 
 
 # Domain facades: public imports remain stable; implementations live in modules.
+# The context is lazy because the renderer finishes loading all state tables
+# before any public domain function is called. It is then bound once for the
+# build rather than copying the full renderer namespace for every call.
+_RUNTIME_CONTEXT: RuntimeContext | None = None
+
+
+def _ensure_runtime_context() -> RuntimeContext:
+    global _RUNTIME_CONTEXT
+    if _RUNTIME_CONTEXT is None:
+        _RUNTIME_CONTEXT = RuntimeContext.from_namespace(globals())
+        _RUNTIME_CONTEXT.bind(
+            _renderer_shared,
+            _renderer_product,
+            _renderer_blog,
+            _renderer_release,
+        )
+    return _RUNTIME_CONTEXT
+
+
 def _dispatch(module, name: str, *args, **kwargs):
-    module.bind_runtime(globals())
+    _ensure_runtime_context()
     return getattr(module, name)(*args, **kwargs)
 
 def navigation_label(*args, **kwargs):
@@ -853,6 +873,7 @@ VIDEO_SEED = json.loads((ROOT / "data/leya-youtube-seed.json").read_text(encodin
 if __name__ == "__main__":
     result = generate()
     print("LEYA_MOULD_SOURCE_BUILD_OK", "HTML_FILES", len(result["routes"]), "LOCALES", ",".join(x["code"] for x in result["locales"]))
+
 
 
 

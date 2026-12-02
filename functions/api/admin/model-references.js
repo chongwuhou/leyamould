@@ -5,7 +5,8 @@
 // Draft rows may be prepared before their compressed R2 image is uploaded;
 // only R2-backed rows can be published into the build snapshot.
 import {authorizeAdminRequest} from "../../_shared/admin-security.js";
-import {bumpPublishRevision,loadLanguageConfig,publicLanguages} from "../../_shared/site-settings.js";
+import {bumpPublishRevision} from "../../_shared/settings-repository.js";
+import {loadLanguageConfig,publicLanguages} from "../../_shared/language-settings.js";
 import {imageKey} from "../../_shared/r2-usage.js";
 import {isMouldModel} from "../../_shared/route-manifest.js";
 
@@ -256,4 +257,5 @@ export async function onRequestPost(c){
   if(saved.length)revision=await bumpPublishRevision(db);
   return respond({saved,existing,failed,...revision},saved.length?200:400);
 }
+
 

@@ -97,7 +97,7 @@ def main() -> None:
     assert "async function deeplTranslate" not in translation
     assert "blog-repository.js" in translation_approval
     assert "translation-schema.js" in translation_approval
-    assert "site-settings.js" in translation_core
+    assert "settings-repository.js" in translation_core
     assert "translation-providers.js" in translation_jobs
     assert "translation-approval.js" in translation_jobs
     assert "export const PRODUCT_FAMILIES" in route_manifest

@@ -1,4 +1,4 @@
-import {loadSiteSetting} from "./site-settings.js";
+import {loadSiteSetting} from "./settings-repository.js";
 
 export const PRODUCT_ADMIN_CONFIG_KEY = "product_admin_config";
 const DEFAULT_CATEGORIES = [
@@ -56,3 +56,4 @@ export async function loadProductAdminConfig(db){
  const saved=await loadSiteSetting(db,PRODUCT_ADMIN_CONFIG_KEY,defaultProductAdminConfig());
  return {config:normalizeProductAdminConfig(saved.value),updatedAt:saved.updatedAt||""};
 }
+

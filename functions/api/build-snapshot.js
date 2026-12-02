@@ -3,7 +3,7 @@ import { TABLES } from "../_shared/table-names.js";
 // Requires a verified LEYA build/admin token. Never exposes submissions, secrets
 // or other private tables; responses are no-store and not indexable.
 import { authorizedBuildRequest } from "../_shared/build-auth.js";
-import { defaultLanguageConfig, normalizeLanguageConfig, publicLanguages } from "../_shared/site-settings.js";
+import { defaultLanguageConfig, normalizeLanguageConfig, publicLanguages } from "../_shared/language-settings.js";
 import { MOULD_MODELS, MOULD_ROUTES, isMouldModel, isMouldProductRoute, isMouldRoute, mouldModelFromRoute } from "../_shared/route-manifest.js";
 
 const BLOG_DETAIL_ROUTE_RE=/^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
@@ -283,6 +283,7 @@ export async function onRequestGet(context){
     });
   }catch(error){return json({error:"LEYA build snapshot unavailable"},503)}
 }
+
 
 
 

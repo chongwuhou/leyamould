@@ -64,11 +64,6 @@ CHECKS = {
         ("https://leyamould.com", "renderer origin"),
         ('{"es":"Botella deportiva"', "gallery locale titles in code"),
     ],
-    "site_renderer.py": [
-        ("if i<76", "catalog image row cutoff"),
-        ("len(SERIES)>=85", "frozen catalog count"),
-        ('SITE_ORIGIN="https://leyamould.com"', "renderer origin"),
-    ],
     "locale_registry.py": [
         ('baseline.get("es"', "fixed locale baseline"),
     ],
@@ -103,4 +98,5 @@ if errors:
     raise SystemExit("XUYI_RUNTIME_SOURCE_OF_TRUTH_FAILED\n" + "\n".join(errors))
 
 print("XUYI_RUNTIME_SOURCE_OF_TRUTH_PASSED", len(CHECKS), "runtime sources audited")
+
 

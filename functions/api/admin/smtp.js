@@ -1,7 +1,7 @@
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
-import {
-  clean, encryptSetting, ensureFormSchema, loadSmtpSettings, sendSmtp, validateSmtpSettings
-} from "../../_shared/forms.js";
+import { clean, ensureFormSchema } from "../../_shared/form-schema.js";
+import { encryptSetting, loadSmtpSettings, validateSmtpSettings } from "../../_shared/form-crypto.js";
+import { sendSmtp } from "../../_shared/form-mailer.js";
 
 function response(data, status = 200) {
   return Response.json(data, { status, headers: { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow, noarchive" } });
@@ -73,3 +73,4 @@ export async function onRequestPost(context) {
     return response({ error: clean(error?.message || error, 2000) }, 400);
   }
 }
+

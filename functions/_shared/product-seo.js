@@ -1,5 +1,5 @@
 // D1 is the product metadata source of truth for every locale and SKU.
-import {loadLanguageConfig,publicLanguages} from "./site-settings.js";
+import {loadLanguageConfig,publicLanguages} from "./language-settings.js";
 import {TABLES} from "./table-names.js";
 export const SEO_TABLE=`CREATE TABLE IF NOT EXISTS ${TABLES.productSeo} (
   slug TEXT NOT NULL,
@@ -39,5 +39,6 @@ export async function upsertProductSeo(db,item){
    "seo_title=excluded.seo_title,meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP")
    .bind(slug,locale,title,description).run();
 }
+
 
 

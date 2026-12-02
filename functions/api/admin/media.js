@@ -4,7 +4,8 @@ import {authorizeAdminRequest} from "../../_shared/admin-security.js";
 import {checkedImage} from "../../_shared/media-image.js";
 import {KINDS,readUsageIndex,findMediaUsage,imageKey} from "../../_shared/r2-usage.js";
 import {normalizeAltMap,ensureMediaAlt,upsertMediaAlt} from "../../_shared/media-alt.js";
-import {bumpPublishRevision,loadLanguageConfig,publicLanguages} from "../../_shared/site-settings.js";
+import {bumpPublishRevision} from "../../_shared/settings-repository.js";
+import {loadLanguageConfig,publicLanguages} from "../../_shared/language-settings.js";
 const PREFIX="site-media/";
 const MAX_BYTES=1024*1024*1024;
 const reply=(data,status=200)=>Response.json(data,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
@@ -148,5 +149,6 @@ export async function onRequestDelete(c){
  catch{return reply({deleted:true,path,warning:"ALT cleanup pending"})}
  return reply({deleted:true,path,usageStatus:"unused"});
 }
+
 
 

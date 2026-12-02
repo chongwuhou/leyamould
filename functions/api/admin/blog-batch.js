@@ -6,7 +6,8 @@ import { authorizedReviewedBlogBatchRequest } from "../../_shared/build-auth.js"
 import { ensureBlogSchema, listBlogPosts } from "../../_shared/blog-repository.js";
 import { sortLocalizedBlogIndexByD1Order } from "../../_shared/blog-renderer.js";
 import { ensureTranslationSchema } from "../../_shared/translation.js";
-import { bumpPublishRevision, loadLanguageConfig, publicLanguages } from "../../_shared/site-settings.js";
+import { bumpPublishRevision } from "../../_shared/settings-repository.js";
+import { loadLanguageConfig, publicLanguages } from "../../_shared/language-settings.js";
 
 const reply = (body, status = 200) => Response.json(body, {
   status,
@@ -330,5 +331,6 @@ export async function onRequestPost(context) {
     return reply({ error: "D1 batch operation failed: " + String(error?.message || "unknown error").slice(0, 240) }, 500);
   }
 }
+
 
 

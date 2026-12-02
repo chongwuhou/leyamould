@@ -1,15 +1,15 @@
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
+import { defaultContactConfig, normalizeContactConfig } from "../../_shared/contact-settings.js";
+import { defaultLanguageConfig, normalizeLanguageConfig } from "../../_shared/language-settings.js";
+import {
+  defaultTranslationConfig,
+  normalizeTranslationConfig
+} from "../../_shared/translation-settings.js";
 import {
   bumpPublishRevision,
-  defaultContactConfig,
-  defaultLanguageConfig,
-  defaultTranslationConfig,
   loadSiteSetting,
-  normalizeContactConfig,
-  normalizeLanguageConfig,
-  normalizeTranslationConfig,
   saveSiteSetting
-} from "../../_shared/site-settings.js";
+} from "../../_shared/settings-repository.js";
 
 const clean = (value) => String(value ?? "").trim();
 
@@ -102,3 +102,4 @@ export async function onRequestPost(context) {
     return response({ error: clean(error?.message || error) }, 400);
   }
 }
+

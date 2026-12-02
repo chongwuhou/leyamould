@@ -1,6 +1,7 @@
 import { TABLES } from "./table-names.js";
 // LEGACY COMPATIBILITY ONLY: import publish-queue.js for the canonical name.
-import {bumpPublishRevision,publishableLanguageCodes} from "./site-settings.js";
+import {bumpPublishRevision} from "./settings-repository.js";
+import {publishableLanguageCodes} from "./language-settings.js";
 import {ensureBlogSchema} from "./blog-repository.js";const TASKS_SQL=`CREATE TABLE IF NOT EXISTS ${TABLES.publishTasks} (id TEXT PRIMARY KEY,content_type TEXT NOT NULL CHECK(content_type IN ('reviews','blog')),name TEXT NOT NULL,enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)),timezone TEXT NOT NULL DEFAULT 'Asia/Shanghai',schedule_time TEXT NOT NULL,daily_limit INTEGER NOT NULL DEFAULT 1,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`;
 const RUNS_SQL=`CREATE TABLE IF NOT EXISTS ${TABLES.publishRuns} (id TEXT PRIMARY KEY,task_id TEXT NOT NULL,scheduled_for TEXT NOT NULL,started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,finished_at TEXT,status TEXT NOT NULL CHECK(status IN ('running','success','partial','failed')),published_count INTEGER NOT NULL DEFAULT 0,skipped_count INTEGER NOT NULL DEFAULT 0,error TEXT NOT NULL DEFAULT '',UNIQUE(task_id,scheduled_for))`;
 const BLOG_QUEUE_SQL=`CREATE TABLE IF NOT EXISTS ${TABLES.blogSchedule} (slug TEXT PRIMARY KEY,scheduled_at TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'scheduled' CHECK(status IN ('scheduled','published','cancelled','needs_review')),approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)),content_sha256 TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,published_at TEXT)`;
@@ -259,6 +260,7 @@ export async function cancelBlogSchedule(db,slug){
  await db.prepare(`UPDATE ${TABLES.blogLocaleSchedule} SET status='cancelled',approved=0,updated_at=CURRENT_TIMESTAMP WHERE slug=? AND status='scheduled'`).bind(slug).run();
  return {cancelled:Number(r.meta?.changes||0)===1};
 }
+
 
 
 

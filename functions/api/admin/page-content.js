@@ -2,7 +2,7 @@ import { TABLES } from "../../_shared/table-names.js";
 // D1-managed, reviewed English page bodies for LEYA MOULD static pages.
 // Uses the shared admin auth/revision pattern; does not touch Blog or catalog sources.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
-import { bumpPublishRevision } from "../../_shared/site-settings.js";
+import { bumpPublishRevision } from "../../_shared/settings-repository.js";
 import { MOULD_ROUTES } from "../../_shared/route-manifest.js";
 
 const respond=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
@@ -72,3 +72,4 @@ export async function onRequestPost(c){
   const revision=await bumpPublishRevision(db);
   return respond({saved:true,route,status,...revision});
 }
+

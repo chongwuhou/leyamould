@@ -1,21 +1,20 @@
-import { isInquiryFormReady } from "../_shared/forms.js";
+import { isInquiryFormReady } from "../_shared/form-schema.js";
 import {
-  defaultContactConfig,
   defaultLanguageConfig,
-  loadSiteSetting,
-  normalizeContactConfig,
   normalizeLanguageConfig,
   publicLanguages
-} from "../_shared/site-settings.js";
+} from "../_shared/language-settings.js";
+import { defaultContactConfig, normalizeContactConfig, selectExternalContact } from "../_shared/contact-settings.js";
+import { loadSiteSetting as loadSetting } from "../_shared/settings-repository.js";
 
 export async function onRequestGet(context) {
   const db = context.env.LEYA_DB;
   if (!db) return Response.json({ error: "LEYA_DB binding missing" }, { status: 503 });
   try {
     const brand = { config: {} };
-    const languageRaw = await loadSiteSetting(db, "language_config", defaultLanguageConfig());
+    const languageRaw = await loadSetting(db, "language_config", defaultLanguageConfig());
     const languageConfig = normalizeLanguageConfig(languageRaw.value);
-    const contactRaw = await loadSiteSetting(db, "contact_config", defaultContactConfig(brand?.config || {}));
+    const contactRaw = await loadSetting(db, "contact_config", defaultContactConfig(brand?.config || {}));
     const contactConfig = normalizeContactConfig(contactRaw.value, brand?.config || {});
     const acceptsForm = await isInquiryFormReady(db, context.env);
     return Response.json({
@@ -51,3 +50,4 @@ export async function onRequestGet(context) {
     return Response.json({ error: String(error?.message || error) }, { status: 500 });
   }
 }
+

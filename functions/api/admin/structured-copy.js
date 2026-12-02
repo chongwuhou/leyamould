@@ -1,7 +1,8 @@
 // Structured page copy editor for the LEYA MOULD shared renderer.
 // This endpoint stores text/arrays only; HTML, CSS and layout remain template-owned.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
-import { bumpPublishRevision, loadLanguageConfig, publicLanguages } from "../../_shared/site-settings.js";
+import { bumpPublishRevision } from "../../_shared/settings-repository.js";
+import { loadLanguageConfig, publicLanguages } from "../../_shared/language-settings.js";
 import { MOULD_ROUTES } from "../../_shared/route-manifest.js";
 
 const respond=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
@@ -72,3 +73,4 @@ export async function onRequestPost(c){
   await db.prepare("INSERT INTO site_state(key,value,updated_at) VALUES('page_copy',?,CURRENT_TIMESTAMP) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP").bind(JSON.stringify(state)).run();
   return respond({saved:true,locale,route,...(await bumpPublishRevision(db))});
 }
+

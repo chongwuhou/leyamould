@@ -2,7 +2,8 @@ import { TABLES } from "../../_shared/table-names.js";
 // Reviewed full-page HTML translations, stored in LEYA MOULD's translation
 // override table. Translation drafts must be reviewed before publication.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
-import { bumpPublishRevision,loadSiteSetting,defaultLanguageConfig,normalizeLanguageConfig } from "../../_shared/site-settings.js";
+import { bumpPublishRevision,loadSiteSetting } from "../../_shared/settings-repository.js";
+import { defaultLanguageConfig,normalizeLanguageConfig } from "../../_shared/language-settings.js";
 import { MOULD_ROUTES, mouldModelFromRoute } from "../../_shared/route-manifest.js";
 import {ensureProductSeo,canonicalProductSlug} from "../../_shared/product-seo.js";
 import {blogCard,esc,sortLocalizedBlogIndexByD1Order} from "../../_shared/blog-renderer.js";
@@ -166,3 +167,4 @@ export async function onRequestPost(c){
   const revision=await bumpPublishRevision(db);
   return respond({saved:true,reviewed:true,route,locale,...revision});
 }
+

@@ -5,10 +5,10 @@
 import {
   defaultLanguageConfig,
   defaultTranslationConfig,
-  loadSiteSetting,
   normalizeLanguageConfig,
   normalizeTranslationConfig
-} from "./site-settings.js";
+} from "./translation-settings.js";
+import { loadSiteSetting } from "./settings-repository.js";
 
 export const clean = (value, max = 12000) => String(value ?? "").replace(/\0/g, "").trim().slice(0, max);
 export const json = (value, fallback) => {
@@ -29,5 +29,6 @@ export async function languageAndTranslationSettings(db) {
   const translation = normalizeTranslationConfig(translationRaw.value, languages);
   return { languages, translation };
 }
+
 
 

@@ -1,5 +1,7 @@
-import { clean, emailRe, ensureFormSchema, isInquiryFormReady, sendSubmissionNotification } from "../_shared/forms.js";
-import { defaultContactConfig, loadSiteSetting, normalizeContactConfig, selectExternalContact } from "../_shared/site-settings.js";
+import { clean, emailRe, ensureFormSchema, isInquiryFormReady } from "../_shared/form-schema.js";
+import { sendSubmissionNotification } from "../_shared/form-mailer.js";
+import { defaultContactConfig, normalizeContactConfig, selectExternalContact } from "../_shared/contact-settings.js";
+import { loadSiteSetting } from "../_shared/settings-repository.js";
 
 function response(data, status = 200) {
   return Response.json(data, {
@@ -108,3 +110,4 @@ export async function onRequestPost(context) {
   if (context.waitUntil) context.waitUntil(task); else await task;
   return response({ ok: true, saved: true, id, notification: "queued", assignedContactId: assignedContact?.id || "" }, 201);
 }
+

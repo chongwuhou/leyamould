@@ -32,9 +32,10 @@ const db={
 const apiSource=read("functions/api/admin/home-banners.js")
  .replace('import {authorizedBuildRequest} from "../../_shared/build-auth.js";','const authorizedBuildRequest=async()=>true;')
  .replace('import {authorizeAdminRequest} from "../../_shared/admin-security.js";','const authorizeAdminRequest=async()=>globalThis.__adminAllowed.value;')
- .replace('import {bumpPublishRevision,loadSiteSetting,defaultLanguageConfig,normalizeLanguageConfig,publicLanguages} from "../../_shared/site-settings.js";',
+ .replace('import {bumpPublishRevision,loadSiteSetting} from "../../_shared/settings-repository.js";',
   'const bumpPublishRevision=async()=>({revision:++globalThis.__rev.value});'+
-  'const loadSiteSetting=async()=>({value:defaultLanguageConfig()});'+
+  'const loadSiteSetting=async()=>({value:defaultLanguageConfig()});')
+ .replace('import {defaultLanguageConfig,normalizeLanguageConfig,publicLanguages} from "../../_shared/language-settings.js";',
   'const defaultLanguageConfig=()=>({defaultLocale:"en",sourceLocale:"en",languages:['+
   '"en","es","pt","ru","tr"].map(code=>({code,enabled:true,publishReady:true}))});'+
   'const normalizeLanguageConfig=x=>x;'+
@@ -43,7 +44,7 @@ const apiSource=read("functions/api/admin/home-banners.js")
 globalThis.__adminAllowed={value:false};
 globalThis.__rev={value:revision};
 const api=await import(uri(apiSource));
-const env={ADMIN_TOKEN:"example",XUYI_DB:db,XUYI_ASSETS:{head:async()=>mediaPresent?{size:1000}:null},ASSETS:{fetch:async()=>new Response("",{status:200})}};
+const env={ADMIN_TOKEN:"example",LEYA_DB:db,LEYA_ASSETS:{head:async()=>mediaPresent?{size:1000}:null},ASSETS:{fetch:async()=>new Response("",{status:200})}};
 const request=(payload)=>({request:new Request("https://leyamould.com/api/admin/home-banners",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({config:payload})}),env});
 assert.equal((await api.onRequestPost(request(config))).status,401,"CI cannot publish home banners");
 globalThis.__adminAllowed.value=true;
@@ -58,3 +59,4 @@ mediaPresent=true;
 assert.equal((await api.onRequestPost(request(changed))).status,200,"Existing R2 image accepted");
 assert.equal(globalThis.__rev.value,11);
 console.log("XUYI_HOME_BANNERS_API_TESTS_PASSED",18,"assertions, mock D1/R2 only");
+

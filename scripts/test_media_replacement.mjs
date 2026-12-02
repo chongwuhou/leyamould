@@ -4,7 +4,9 @@ import {createHash} from "node:crypto";
 const file=name=>new URL("../"+name,import.meta.url);
 const uri=s=>"data:text/javascript;base64,"+Buffer.from(s).toString("base64");
 const dims=await import(uri(readFileSync(file("functions/_shared/image-dimensions.js"),"utf8")));
-const usage=readFileSync(file("functions/_shared/r2-usage.js"),"utf8");
+const tables=readFileSync(file("functions/_shared/table-names.js"),"utf8");
+const usage=readFileSync(file("functions/_shared/r2-usage.js"),"utf8")
+  .replace('import { TABLES } from "./table-names.js";',`const TABLES=await import("${uri(tables)}").then(m=>m.TABLES);`);
 const checked=readFileSync(file("functions/_shared/media-image.js"),"utf8");
 let src=readFileSync(file("functions/api/admin/media-replace.js"),"utf8");
 src=src.replace('import {authorizeAdminRequest} from "../../_shared/admin-security.js";',
@@ -15,7 +17,7 @@ src=src.replace('import {authorizeAdminRequest} from "../../_shared/admin-securi
   'import {KINDS,imageKey} from "'+uri(usage)+'";')
  .replace('import {imageDimensions,mimeOfName} from "../../_shared/image-dimensions.js";',
   'import {imageDimensions,mimeOfName} from "'+uri(readFileSync(file("functions/_shared/image-dimensions.js"),"utf8"))+'";')
- .replace('import {bumpPublishRevision} from "../../_shared/site-settings.js";',
+ .replace('import {bumpPublishRevision} from "../../_shared/settings-repository.js";',
   'const bumpPublishRevision=async()=>({revision:++globalThis.__testRevision.value});');
 const api=await import(uri(src));
 function png(width,height){
@@ -107,3 +109,4 @@ assert.equal(response.status,200,"Legacy R2 images are replaceable with an appro
 assert.equal((await api.onRequestPut(ctx(new Request(url("shared","invalid.png"),{method:"PUT",headers,body:form})))).status,400);
 assert.equal((await api.onRequestPut(ctx(new Request(url("ppt","slide-059.webp"),{method:"PUT",headers,body:new FormData()})))).status,400);
 console.log("XUYI_R2_REPLACE_AND_ROLLBACK_TESTS_PASSED",19,"assertions; mock R2 only");
+

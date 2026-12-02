@@ -2,10 +2,14 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const base=(file)=>new URL("../"+file,import.meta.url);
 const uri=s=>"data:text/javascript;base64,"+Buffer.from(s).toString("base64");
+const tablesHelper=readFileSync(base("functions/_shared/table-names.js"),"utf8");
 const imageHelper=readFileSync(base("functions/_shared/media-image.js"),"utf8");
-const usageHelper=readFileSync(base("functions/_shared/r2-usage.js"),"utf8");
-const altHelper=readFileSync(base("functions/_shared/media-alt.js"),"utf8");
+const usageHelper=readFileSync(base("functions/_shared/r2-usage.js"),"utf8")
+ .replace('import { TABLES } from "./table-names.js";',`const TABLES=await import("${uri(tablesHelper)}").then(m=>m.TABLES);`);
+const altHelper=readFileSync(base("functions/_shared/media-alt.js"),"utf8")
+ .replace('import {TABLES} from "./table-names.js";',`const {TABLES}=await import("${uri(tablesHelper)}");`);
 const raw=readFileSync(base("functions/api/admin/media.js"),"utf8")
+ .replace('import { TABLES } from "../../_shared/table-names.js";',`const {TABLES}=await import("${uri(tablesHelper)}");`)
  .replace('import {authorizeAdminRequest} from "../../_shared/admin-security.js";',
    'const authorizeAdminRequest=async(request)=>request.headers.get("x-test-admin")==="yes";')
  .replace('import {KINDS,readUsageIndex,findMediaUsage,imageKey} from "../../_shared/r2-usage.js";',
@@ -14,8 +18,10 @@ const raw=readFileSync(base("functions/api/admin/media.js"),"utf8")
    'import { checkedImage } from "'+uri(imageHelper)+'";')
  .replace('import {normalizeAltMap,ensureMediaAlt,upsertMediaAlt} from "../../_shared/media-alt.js";',
    'import {normalizeAltMap,ensureMediaAlt,upsertMediaAlt} from "'+uri(altHelper)+'";')
- .replace('import {bumpPublishRevision,loadLanguageConfig,publicLanguages} from "../../_shared/site-settings.js";',
-   'const bumpPublishRevision=async()=>({revision:++globalThis.__testMediaRevision.value});const loadLanguageConfig=async()=>({sourceLocale:"en",languages:[{code:"en",nativeName:"English"},{code:"es",nativeName:"Español"}]});const publicLanguages=config=>config.languages;');
+ .replace('import {bumpPublishRevision} from "../../_shared/settings-repository.js";',
+   'const bumpPublishRevision=async()=>({revision:++globalThis.__testMediaRevision.value});')
+ .replace('import {loadLanguageConfig,publicLanguages} from "../../_shared/language-settings.js";',
+   'const loadLanguageConfig=async()=>({sourceLocale:"en",languages:[{code:"en",nativeName:"English"},{code:"es",nativeName:"Español"}]});const publicLanguages=config=>config.languages;');
 const {onRequestGet,onRequestPost,onRequestDelete}=await import(uri(raw));
 const objects=new Map();
 const storage={
@@ -122,5 +128,6 @@ const savedAssets=env.ASSETS;delete env.ASSETS;
 assert.equal((await onRequestDelete(deleteRequest())).status,503,"missing released reference index must fail closed");
 env.ASSETS=savedAssets;
 console.log("XUYI_R2_SHARED_MEDIA_REGRESSION_PASSED",14,"assertions, no remote writes");
+
 
 

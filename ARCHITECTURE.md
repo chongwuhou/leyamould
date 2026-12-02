@@ -33,8 +33,9 @@ compact contract index for code and CI; it is not a second operating guide.
 `leya_renderer.py` is now a compatibility-preserving facade. Its domain
 implementations live in `leya_renderer_shared.py`,
 `leya_renderer_product.py`, `leya_renderer_blog.py` and
-`leya_renderer_release.py`; the facade binds the current snapshot before each
-call so existing CMS/test imports remain safe.
+`leya_renderer_release.py`. `leya_runtime_context.py` snapshots the build
+namespace once on the first domain call and binds the four domains once; the
+facade never performs per-card namespace copying.
 
 ## Responsibilities
 
@@ -48,6 +49,8 @@ call so existing CMS/test imports remain safe.
 | Blog persistence | `functions/_shared/blog-repository.js` | D1 blog schema, queries and input normalization | Render HTML, cards or editorial evidence |
 | Blog presentation | `functions/_shared/blog-content.js`, `blog-cards.js`, `blog-page.js` + `blog-seo.js` | Article body/evidence, listing cards/order, document metadata and JSON-LD; `blog-renderer.js` remains a compatibility facade | Own D1 schema/query code |
 | Translation workflow | `functions/_shared/translation.js` + `translation-*.js` | Queue/approval state versus provider payloads | Run during a release build |
+| Site settings | `functions/_shared/settings-repository.js`, `language-settings.js`, `contact-settings.js`, `translation-settings.js` + `settings-primitives.js` | D1 persistence and typed language/contact/translation configuration | Mix domain validation with SMTP or publishing |
+| Inquiry delivery | `functions/_shared/form-schema.js`, `form-crypto.js`, `form-mailer.js` + `forms.js` facade | Form schema/readiness, encrypted SMTP settings, and transport | Own page rendering or silently accept unverified enquiries |
 | Schema models | `seo_schema.py` | Typed Product/Article/FAQ/Breadcrumb graph from renderer models | Parse or regex-rewrite generated HTML |
 | Manual publishing | `functions/_shared/publish-queue.js` | Authenticated queue records and explicit actions | Run an automatic timer |
 | Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |

@@ -4,7 +4,7 @@ import {authorizeAdminRequest} from "../../_shared/admin-security.js";
 import {checkedImage} from "../../_shared/media-image.js";
 import {KINDS,imageKey} from "../../_shared/r2-usage.js";
 import {imageDimensions,mimeOfName} from "../../_shared/image-dimensions.js";
-import {bumpPublishRevision} from "../../_shared/site-settings.js";
+import {bumpPublishRevision} from "../../_shared/settings-repository.js";
 const MAX=6*1024*1024;
 const HISTORY_ROOT="site-image-versions/";
 const response=(obj,status=200)=>Response.json(obj,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
@@ -153,4 +153,5 @@ export async function onRequestPost(c){
     ...revision,cacheNote:"Current viewers may see a cached version for up to one hour."});
  }catch(error){return response({error:"Restore failed: "+String(error.message||error)},503)}
 }
+
 

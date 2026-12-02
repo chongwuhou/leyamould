@@ -3,7 +3,8 @@ import { TABLES } from "../../_shared/table-names.js";
 // CMS. Each product × locale is an independent authoritative row.
 import {authorizeAdminRequest} from "../../_shared/admin-security.js";
 import {MANAGED_MODELS} from "../../_shared/route-manifest.js";
-import {bumpPublishRevision,loadLanguageConfig,publicLanguages} from "../../_shared/site-settings.js";
+import {bumpPublishRevision} from "../../_shared/settings-repository.js";
+import {loadLanguageConfig,publicLanguages} from "../../_shared/language-settings.js";
 import {ensureProductSeo,canonicalProductSlug,normalizeProductSeo,upsertProductSeo} from "../../_shared/product-seo.js";
 
 const respond=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
@@ -44,5 +45,6 @@ export async function onRequestPost(c){
  const revision=await bumpPublishRevision(db);
  return respond({saved:true,slug:value.slug,locale:value.locale,...revision});
 }
+
 
 

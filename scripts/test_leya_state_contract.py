@@ -11,7 +11,7 @@ assert "site_state" in system
 assert "leya_schema_migrations" in system
 assert "leya_content_audit" not in system
 
-settings = read("functions/_shared/site-settings.js")
+settings = read("functions/_shared/settings-repository.js")
 assert "ensureLeyaSystemSchema" in settings
 assert "bumpPublishRevision" in settings
 assert "recordContentAudit" not in settings
@@ -30,4 +30,5 @@ assert "data-admin-target=\"audit\"" not in admin
 assert "admin-audit.js" not in admin
 
 print("LEYA_LIGHTWEIGHT_STATE_CONTRACT_PASSED")
+
 

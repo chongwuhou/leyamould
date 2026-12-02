@@ -1,6 +1,6 @@
 import { authorizeAdminRequest } from "../../_shared/admin-security.js";
 import { ensureYoutubeVideos, normalizeYoutubeUrl } from "../../_shared/youtube-videos.js";
-import { bumpPublishRevision } from "../../_shared/site-settings.js";
+import { bumpPublishRevision } from "../../_shared/settings-repository.js";
 
 const json = (body, status = 200) => Response.json(body, {
   status,
@@ -85,5 +85,6 @@ export async function onRequestPost(context) {
     return json({ error: "Unable to save YouTube video" }, 503);
   }
 }
+
 
 

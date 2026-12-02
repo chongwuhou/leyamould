@@ -41,6 +41,8 @@ def assert_facade(path: str, max_lines: int, required: tuple[str, ...]) -> None:
 assert_facade("leya_renderer.py", 1000, ("_dispatch",))
 assert_facade("functions/_shared/translation.js", 40, ("translation-schema.js", "translation-jobs.js", "translation-providers.js"))
 assert_facade("functions/_shared/blog-renderer.js", 50, ("blog-content.js", "blog-cards.js", "blog-page.js", "blog-repository.js"))
+assert_facade("functions/_shared/forms.js", 20, ("form-schema.js", "form-crypto.js", "form-mailer.js"))
+assert_facade("functions/_shared/site-settings.js", 25, ("settings-repository.js", "language-settings.js", "contact-settings.js", "translation-settings.js"))
 
 # The route adapters must be byte-for-byte projections of the editable JSON.
 from generate_route_adapters import render_js, render_python  # noqa: E402

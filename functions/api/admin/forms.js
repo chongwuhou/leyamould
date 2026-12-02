@@ -1,5 +1,7 @@
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
-import { clean, ensureFormSchema, loadSmtpSettings, sendSubmissionNotification } from "../../_shared/forms.js";
+import { clean, ensureFormSchema } from "../../_shared/form-schema.js";
+import { loadSmtpSettings } from "../../_shared/form-crypto.js";
+import { sendSubmissionNotification } from "../../_shared/form-mailer.js";
 
 function response(data, status = 200) {
   return Response.json(data, { status, headers: { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow, noarchive" } });
@@ -106,3 +108,4 @@ export async function onRequestDelete(context) {
   const result = await context.env.LEYA_DB.prepare("DELETE FROM form_submissions WHERE id=?").bind(id).run();
   return response({ deleted: true, changes: result.meta?.changes || 0 });
 }
+

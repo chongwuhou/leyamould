@@ -5,7 +5,7 @@
 
 import { blogCard, sortLocalizedBlogIndexByD1Order } from "./blog-renderer.js";
 import { listBlogPosts } from "./blog-repository.js";
-import { bumpPublishRevision } from "./site-settings.js";
+import { bumpPublishRevision } from "./settings-repository.js";
 import { ensureTranslationSchema } from "./translation-schema.js";
 import { TABLES } from "./table-names.js";
 
@@ -70,5 +70,6 @@ export async function applyTranslationOverride(db, job, translatedPayload) {
     throw new Error("Target language Blog index changed during translation approval; no overwrite was applied");
   return bumpPublishRevision(db);
 }
+
 
 

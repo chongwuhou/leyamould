@@ -1,7 +1,8 @@
 // Human-reviewed homepage carousel controls, stored in XUYI's existing D1 site_state.
 import {authorizedBuildRequest} from "../../_shared/build-auth.js";
 import {authorizeAdminRequest} from "../../_shared/admin-security.js";
-import {bumpPublishRevision,loadSiteSetting,defaultLanguageConfig,normalizeLanguageConfig,publicLanguages} from "../../_shared/site-settings.js";
+import {bumpPublishRevision,loadSiteSetting} from "../../_shared/settings-repository.js";
+import {defaultLanguageConfig,normalizeLanguageConfig,publicLanguages} from "../../_shared/language-settings.js";
 import {normalizeBanners} from "../../_shared/home-banners.js";
 const json=(v,status=200)=>Response.json(v,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 async function bannerLanguageOptions(db){
@@ -61,3 +62,4 @@ export async function onRequestPost(c){
   return json({saved:true,revision,slides:3,publish:"queued"});
  }catch(error){return json({error:"Could not save homepage banner: "+String(error?.message||error)},503)}
 }
+
