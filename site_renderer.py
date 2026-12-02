@@ -1,6 +1,6 @@
 """LEGACY COMPATIBILITY ONLY.
 
-The LEYA production renderer is ``mould_build.py`` through ``leya_build.py``.
+The LEYA production renderer is ``leya_renderer.py`` through ``leya_build.py``.
 This module remains for historical XUYI/water-cup audits and must not receive
 new production behavior.
 """

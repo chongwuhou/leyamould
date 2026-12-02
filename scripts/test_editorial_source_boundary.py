@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import mould_build as renderer  # noqa: E402
+import leya_renderer as renderer  # noqa: E402
 
 
 original_state = renderer.STATE

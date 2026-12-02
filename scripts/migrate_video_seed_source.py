@@ -2,7 +2,7 @@
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-path = root / "mould_build.py"
+path = root / "leya_renderer.py"
 text = path.read_text(encoding="utf-8")
 start = text.index("VIDEO_SEED = [")
 end = text.index("\ndef video_card", start)

@@ -14,8 +14,8 @@ This repository reuses the verified static-site framework and Pages Functions fr
 ## Canonical architecture
 
 - **Build entry:** `scripts/build_release.py` calls `leya_build.py` exactly once.
-- **Renderer:** `mould_build.py` is the current LEYA page renderer.
-- **Compatibility only:** `build.py`, `site_renderer.py` and `functions/_shared/xuyi-routes.js`
+- **Renderer:** `leya_renderer.py` is the current LEYA page renderer.
+- **Compatibility only:** `build.py`, `mould_build.py`, `site_renderer.py` and `functions/_shared/xuyi-routes.js`
   remain only for historical tests or migration consumers; new code must not add
   dependencies on them.
 - **Runtime content:** the authenticated D1 build snapshot is the content input;

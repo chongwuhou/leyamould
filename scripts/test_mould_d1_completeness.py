@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from mould_build import ES_SEO  # noqa: E402
+from leya_renderer import ES_SEO  # noqa: E402
 snapshot_path = ROOT / "_local_ops" / "build-snapshot.json"
 if not snapshot_path.is_file():
     if os.environ.get("LEYA_REQUIRE_D1_SNAPSHOT") in {"1", "true", "yes"}:

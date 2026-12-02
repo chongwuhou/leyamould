@@ -18,7 +18,7 @@ checks={
  "Independent Pages Functions":all((ROOT/p).is_file() for p in ("functions/blog/[[path]].js","functions/api/admin/blog.js","functions/api/admin/publish.js","functions/api/publish-state.js")),
  "GitHub Actions configured":(ROOT/".github/workflows/publish-leyamould.yml").is_file(),
  "Build artifact isolated":(ROOT/"scripts/build_release.py").is_file(),
- "Scheduler locale count is D1-driven":"prepared.length!==locales.length" in (ROOT/"functions/_shared/publish-scheduler.js").read_text(encoding="utf-8"),
+ "Scheduler locale count is D1-driven":"prepared.length!==locales.length" in (ROOT/"functions/_shared/publish-queue-runtime.js").read_text(encoding="utf-8"),
 }
 for name,ok in checks.items():print(("PASS" if ok else "FAIL"),name)
 if not all(checks.values()):sys.exit("LEYA_PREFLIGHT_FAILED")

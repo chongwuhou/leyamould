@@ -9,14 +9,14 @@ def read(path):
 
 settings = read("functions/_shared/site-settings.js")
 locale_registry = read("locale_registry.py")
-scheduler = read("functions/_shared/publish-scheduler.js")
+scheduler = read("functions/_shared/publish-queue-runtime.js")
 batch = read("functions/api/admin/blog-batch.js")
 auth = read("functions/_shared/build-auth.js")
-cms = read("functions/_shared/blog-cms.js")
+cms = read("functions/_shared/blog-renderer.js")
 repository = read("functions/_shared/blog-repository.js")
 snapshot = read("functions/api/build-snapshot.js")
 admin = read("admin/index.html")
-content_admin = read("assets/admin-content.js")
+content_admin = read("assets/admin-structured-content.js")
 product_seo_admin = read("assets/admin-product-seo.js")
 
 assert "export async function loadLanguageConfig" in settings

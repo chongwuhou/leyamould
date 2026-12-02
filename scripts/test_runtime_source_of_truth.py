@@ -11,11 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 CHECKS = {
-    "functions/_shared/publish-scheduler.js": [
+    "functions/_shared/publish-queue-runtime.js": [
         ("const locales=[\"es\",\"pt\",\"ru\",\"tr\"]", "scheduler locale array"),
         ("locale IN ('es','pt','ru','tr')", "scheduler locale CHECK"),
     ],
-    "functions/_shared/blog-cms.js": [
+    "functions/_shared/blog-renderer.js": [
         ("(?:en|es|pt|ru|tr)", "Blog card locale regex"),
         ("https://leyamould.com", "Blog canonical origin"),
     ],
@@ -46,7 +46,7 @@ CHECKS = {
         ('LANGS=("en","es","pt","ru","tr")', "Blog editorial locale tuple"),
         ('locale=="en"', "Blog editorial source locale"),
     ],
-    "assets/admin-content.js": [
+    "assets/admin-structured-content.js": [
         ('["en","es","pt","ru","tr"]', "CMS product ALT locale list"),
     ],
     "functions/api/admin/product-content.js": [
@@ -78,7 +78,7 @@ CHECKS = {
     "assets/admin-product-seo.js": [
         ('models.includes("2292")', "fixed admin product default"),
     ],
-    "assets/admin-content.js": [
+    "assets/admin-structured-content.js": [
         ('bannerLocale="en"', "fixed CMS source locale"),
         ('bannerLocale==="en"', "fixed CMS source locale check"),
         ("五语", "fixed CMS language count"),

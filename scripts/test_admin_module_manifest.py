@@ -9,7 +9,7 @@ manifest = (ROOT / "admin/ADMIN_MODULES.md").read_text(encoding="utf-8")
 required = (
     "admin-forms.js", "admin-blog.js", "admin-media.js",
     "admin-media-replace.js", "admin-youtube-videos.js", "admin-security.js",
-    "admin-site-settings.js", "admin-content.js", "admin-reviews.js",
+    "admin-site-settings.js", "admin-structured-content.js", "admin-reviews.js",
     "admin-scheduler.js", "admin-product-seo.js", "admin-model-references.js",
     "admin-publish.js",
 )

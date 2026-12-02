@@ -41,7 +41,7 @@ categories = catalog.get("categories") or []
 assert categories
 assert len({item["slug"] for item in categories}) == len(categories)
 
-renderer = source("mould_build.py")
+renderer = source("leya_renderer.py")
 for field in ("titleEs", "navTitleEs", "descriptionEs", "shortEs", "detailEs", "metaEs", "body", "sections", "faqs"):
     assert f'"{field}"' in renderer
 assert "_catalog_from_state" in renderer and "STATE.get(" in renderer
@@ -62,7 +62,7 @@ assert 'seoTitleEs:clean("seoTitleEs",90)' in new_product
 # baseline on a clean renderer import, including a localized field.
 import sys
 sys.path.insert(0, str(ROOT))
-import mould_build  # noqa: E402
+import leya_renderer as mould_build  # noqa: E402
 
 mould_build.STATE = {
     "products": [{

@@ -1,7 +1,7 @@
 // Canonical manual publish-queue boundary.
 //
 // The historical publish-scheduler.js filename is retained as a compatibility
-// adapter because existing Pages Functions and admin bundles still import it.
+// adapter. New runtime code imports this canonical queue facade.
 // There is no automatic timer here: queue entries are saved, reviewed and
 // explicitly acted on by an authenticated operator.
 export {
@@ -11,5 +11,5 @@ export {
   ensurePublishScheduler,
   scheduleBlogPost,
   cancelBlogSchedule,
-} from "./publish-scheduler.js";
+} from "./publish-queue-runtime.js";
 

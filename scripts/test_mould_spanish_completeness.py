@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
-from mould_build import HMOULD_MODELS  # noqa: E402
+from leya_renderer import HMOULD_MODELS  # noqa: E402
 
 
 class VisibleText(HTMLParser):

@@ -6,6 +6,8 @@ The release path has only these canonical entry points:
 - `fetch_build_snapshot.py` — authenticated, read-only D1/CMS snapshot fetch;
 - `build_release.py` — clean package build using `leya_build.py`;
 - `verify_production_release.py` — post-build artifact and source checks;
+- `test_canonical_runtime_boundaries.py` — prevents legacy adapters from being
+  reintroduced as active production imports;
 - `test_*.py` / `test_*.mjs` — regression gates only.
 
 The release workflow includes `test_editorial_source_boundary.py`, which

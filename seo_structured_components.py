@@ -391,3 +391,10 @@ def add_at_render(page,route,locale):
     tag='<script type="application/ld+json">'+payload+'</script>'
     return page.replace("</head>",tag+"</head>",1)
 
+"""LEGACY compatibility helpers for the historical XUYI renderer.
+
+LEYA production JSON-LD is generated from typed renderer models in
+``seo_schema.py`` and ``leya_renderer.py``.  This module must not be imported
+by the production build or used to regex-rewrite generated HTML.
+"""
+

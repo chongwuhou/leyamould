@@ -1,5 +1,5 @@
 import { ensureBlogSchema, listBlogPosts, findBlogPost } from "../_shared/blog-repository.js";
-import { esc, blogCard, blogHtml, composePage } from "../_shared/blog-cms.js";
+import { esc, blogCard, blogHtml, composePage } from "../_shared/blog-renderer.js";
 import {englishAltFor} from "../_shared/media-alt.js";
 import COVER_OVERRIDES from "../../data/blog-cover-overrides.json";
 import PHOTO_CORRECTIONS from "../../data/blog-photo-corrections.json";

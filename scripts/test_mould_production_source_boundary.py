@@ -10,7 +10,7 @@ def read(path: str) -> str:
     return (ROOT / path).read_text(encoding="utf-8")
 
 
-renderer = read("mould_build.py")
+renderer = read("leya_renderer.py")
 category = read("mould_category_pages.py")
 snapshot = read("functions/api/build-snapshot.js")
 completeness = read("scripts/test_mould_d1_completeness.py")
