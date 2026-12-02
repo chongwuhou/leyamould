@@ -31,6 +31,8 @@ def main() -> None:
     blog_renderer = read("functions/_shared/blog-renderer.js")
     blog_cms = read("functions/_shared/blog-cms.js")
     translation = read("functions/_shared/translation.js")
+    translation_core = read("functions/_shared/translation-core.js")
+    translation_jobs = read("functions/_shared/translation-jobs.js")
     translation_approval = read("functions/_shared/translation-approval.js")
     translation_providers = read("functions/_shared/translation-providers.js")
     route_manifest = read("functions/_shared/route-manifest.js")
@@ -70,6 +72,9 @@ def main() -> None:
     assert "async function deeplTranslate" not in translation
     assert "blog-repository.js" in translation_approval
     assert "translation-schema.js" in translation_approval
+    assert "site-settings.js" in translation_core
+    assert "translation-providers.js" in translation_jobs
+    assert "translation-approval.js" in translation_jobs
     assert "route-manifest.js" in route_compat
     assert "export const PRODUCT_FAMILIES" in route_manifest
     assert "LEGACY_ALIASES" in renderer
@@ -107,7 +112,7 @@ def main() -> None:
         "functions/_shared/translation-approval.js",
     ):
         assert "blog-repository.js" in read(path), f"{path} must use the repository boundary"
-    for path in ("functions/blog/[[path]].js", "functions/api/admin/page-translations.js", "functions/api/admin/blog-batch.js", "functions/_shared/translation.js"):
+    for path in ("functions/blog/[[path]].js", "functions/api/admin/page-translations.js", "functions/api/admin/blog-batch.js", "functions/_shared/translation-jobs.js"):
         assert "blog-renderer.js" in read(path), f"{path} must use the canonical renderer"
     print("LEYA_ARCHITECTURE_CONTRACT_OK")
 
