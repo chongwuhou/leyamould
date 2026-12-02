@@ -24,6 +24,11 @@ Pages Functions bundle + Cloudflare Pages deployment
 `dist/` and deployed HTML are build outputs. They must never be edited as a
 source of truth. A release must use the same snapshot for both clean builds.
 
+The formal handoff checklist is [`docs/LEYA_ONBOARDING.md`](docs/LEYA_ONBOARDING.md).
+The current renderer is intentionally still a single compatibility-preserving
+module while its domain functions are migrated; the size is a known
+refactoring target, not a second production entry point.
+
 ## Responsibilities
 
 | Layer | Canonical location | Responsibility | Must not do |
@@ -35,6 +40,7 @@ source of truth. A release must use the same snapshot for both clean builds.
 | Runtime APIs | `functions/api/` and `functions/_shared/` | Admin, snapshot and request-time features | Become a second static renderer |
 | Blog persistence | `functions/_shared/blog-repository.js` | D1 blog schema, queries and input normalization | Render HTML, cards or editorial evidence |
 | Blog presentation | `functions/_shared/blog-renderer.js` + `blog-seo.js` | Blog HTML, cards, editorial evidence and JSON-LD composition | Own D1 schema/query code |
+| Translation workflow | `functions/_shared/translation.js` + `translation-providers.js` | Queue/approval state versus provider payloads | Run during a release build |
 | Schema models | `seo_schema.py` | Typed Product/Article/FAQ/Breadcrumb graph from renderer models | Parse or regex-rewrite generated HTML |
 | Manual publishing | `functions/_shared/publish-queue.js` | Authenticated queue records and explicit actions | Run an automatic timer |
 | Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
@@ -63,6 +69,8 @@ The following are legacy compatibility surfaces:
 
 Do not add new imports to these surfaces. Migrate existing consumers to the
 LEYA modules first, then remove the compatibility file in a separate change.
+The machine-readable inventory and its contract are
+`scripts/legacy_boundary_manifest.py` and the architecture contract test.
 
 ## Safe change recipe
 

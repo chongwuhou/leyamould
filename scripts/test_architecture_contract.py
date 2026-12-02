@@ -7,6 +7,7 @@ or documenting ``site_renderer.py`` as the current renderer.
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,12 +30,18 @@ def main() -> None:
     blog_seo = read("functions/_shared/blog-seo.js")
     blog_renderer = read("functions/_shared/blog-renderer.js")
     blog_cms = read("functions/_shared/blog-cms.js")
+    translation = read("functions/_shared/translation.js")
+    translation_providers = read("functions/_shared/translation-providers.js")
     route_manifest = read("functions/_shared/route-manifest.js")
     route_compat = read("functions/_shared/mould-routes.js")
     seo_schema = read("seo_schema.py")
     queue = read("functions/_shared/publish-queue.js")
     renderer = read("leya_renderer.py")
     admin_manifest = read("admin/ADMIN_MODULES.md")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from legacy_boundary_manifest import LEGACY_SURFACES, validate
+    validate()
+    legacy_manifest = read("scripts/legacy_boundary_manifest.py")
 
     assert "from leya_renderer import" in leya_build, "leya_build must delegate to leya_renderer"
     assert 'subprocess.run([sys.executable, "leya_build.py"]' in release, (
@@ -56,6 +63,10 @@ def main() -> None:
     assert "export function blogStructuredScripts" in blog_seo
     assert "import {vettedBlogPerson}" in blog_renderer
     assert 'from "./blog-renderer.js"' in blog_cms
+    assert 'from "./translation-providers.js"' in translation
+    assert "export async function machineTranslatePayload" in translation_providers
+    assert "async function googleTranslate" not in translation
+    assert "async function deeplTranslate" not in translation
     assert "route-manifest.js" in route_compat
     assert "export const PRODUCT_FAMILIES" in route_manifest
     assert "LEGACY_ALIASES" in renderer
@@ -68,6 +79,21 @@ def main() -> None:
     assert "publish-queue.js" in read("functions/api/admin/scheduler.js")
     assert "admin-structured-content.js" in admin_manifest
     assert "no timer/automatic publication" in admin_manifest
+    assert "LEGACY_SURFACES" in legacy_manifest
+    for path in (
+        "leya_build.py",
+        "leya_renderer.py",
+        "scripts/build_release.py",
+        "functions/_shared/route-manifest.js",
+        "functions/_shared/blog-repository.js",
+        "functions/_shared/blog-renderer.js",
+        "functions/_shared/blog-seo.js",
+    ):
+        source = read(path)
+        for legacy in LEGACY_SURFACES:
+            module = Path(legacy).stem
+            assert f"from {module} import" not in source, (path, legacy)
+            assert f"import {module}\n" not in source, (path, legacy)
     for path in (
         "functions/blog/[[path]].js",
         "functions/api/admin/blog.js",

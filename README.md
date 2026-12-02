@@ -27,6 +27,9 @@ This repository reuses the verified static-site framework and Pages Functions fr
 For a newcomer map, read [`ARCHITECTURE.md`](ARCHITECTURE.md) and
 [`OWNERSHIP.md`](OWNERSHIP.md) before changing a renderer, route, locale or
 release workflow.
+The one-page handoff path is [`docs/LEYA_ONBOARDING.md`](docs/LEYA_ONBOARDING.md);
+it also lists the compatibility surfaces that must not receive new production
+dependencies.
 
 ## Isolation
 

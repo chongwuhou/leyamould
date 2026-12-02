@@ -23,6 +23,11 @@ Everything else is one of the following explicitly non-release classes:
 4. content/editorial preparation: produces review material, never publishes
    by itself.
 
+Historical compatibility files are listed in `legacy_boundary_manifest.py`.
+The release workflow must not import them; the manifest and
+`test_architecture_contract.py` keep their removal conditions visible without
+pretending that a database rename or a historical test migration is complete.
+
 Date-named or one-off scripts must not be added to the production workflow.
 When a script becomes reusable, migrate its logic into a canonical module and
 add a focused regression test before deleting or archiving the old helper.
