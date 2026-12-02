@@ -44,12 +44,12 @@
 1. AGENTS.md。
 2. PROJECT_CHANGE_POLICY.md。
 3. 本手册 docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md。
-4. 项目圣经/目录.md。
+4. 项目圣经/LEYA统一执行手册.md。
 5. 与任务对应的专题标准：
    - Blog 正文：docs/BLOG_EDITORIAL_PUBLISH_CHECKLIST.md。
    - Blog 图片：docs/BLOG_COVER_VISUAL_STANDARD.md。
    - 产品容量和 oz：项目圣经中的容量标准和 data/retail-oz-size-classes.json。
-   - 迁移或部署：项目圣经/系统架构与数据真源.md、项目圣经/部署与回滚.md。
+   - 迁移或部署：项目圣经/LEYA统一执行手册.md 的附录 A、附录 B。
 6. 读取 D1 当前快照、语言配置、publish revision、目标记录和字段所有者。
 
 如果当前仓库与任务要求的仓库、Cloudflare 项目或 D1/R2 绑定不一致，立即停止。

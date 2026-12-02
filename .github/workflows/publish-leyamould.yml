@@ -46,6 +46,7 @@ on:
       - "scripts/test_route_manifest.py"
       - "scripts/test_script_inventory.py"
       - "scripts/test_canonical_runtime_boundaries.py"
+      - "scripts/test_source_of_truth_policy.py"
       - "scripts/test_mould_release.py"
       - "scripts/test_mould_static_source_hygiene.py"
       - "scripts/test_mould_rail.py"
@@ -113,6 +114,8 @@ jobs:
           node-version: "22"
       - name: Verify canonical human and AI operating runbook
         run: python scripts/test_operating_runbook.py
+      - name: Verify single project Bible and source-of-truth policy
+        run: python scripts/test_source_of_truth_policy.py
       - name: Fail fast on Pages Function syntax
         run: python scripts/test_pages_functions_syntax.py
       - name: Verify repository hygiene and generic entrypoints

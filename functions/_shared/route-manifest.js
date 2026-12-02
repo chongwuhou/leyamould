@@ -1,5 +1,6 @@
 // Generated runtime adapter for data/mould-route-manifest.json.
 // The JSON file is the editable source; keep this adapter in parity with it.
+// Manifest SHA256: 70099b07f10146dd7b72a3b16b15785591c05240d0bdbe47de0d24caa203b4ef
 export const PRODUCT_FAMILIES = Object.freeze([
   Object.freeze({slug:"mineral-water-closure-cap-molds",route:"/product/Mineral-Water-Closure-cap-Molds.html"}),
   Object.freeze({slug:"five-gallon-water-cap-mould",route:"/product/5-Gallon-Water-Cap-Mould.html"}),

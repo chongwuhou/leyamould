@@ -11,6 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = json.loads((ROOT / "data/mould-route-manifest.json").read_text(encoding="utf-8"))
+# Regenerated whenever data/mould-route-manifest.json changes.  The runtime
+# adapter test rejects stale Python/JS route projections before a release.
+MANIFEST_SHA256 = "70099b07f10146dd7b72a3b16b15785591c05240d0bdbe47de0d24caa203b4ef"
 PRODUCT_FAMILIES = tuple(row for row in MANIFEST.get("productFamilies", []) if isinstance(row, dict))
 PRODUCT_ROUTE_BY_SLUG = {str(row.get("slug")): str(row.get("route")) for row in PRODUCT_FAMILIES}
 PRODUCT_SLUG_BY_ROUTE = {route: slug for slug, route in PRODUCT_ROUTE_BY_SLUG.items() if route}

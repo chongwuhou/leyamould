@@ -1,6 +1,6 @@
 # XUYI website mandatory change policy
 
-> **唯一执行入口：** 具体操作统一按 [XUYI 网站统一执行手册](docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md)。本文件的原则优先级不变；带日期的历史说明仅供追溯。
+> **唯一执行入口：** 具体操作统一按 [LEYA 项目圣经](项目圣经/LEYA统一执行手册.md)。本文件的原则优先级不变；带日期的历史说明仅供追溯。水杯项目手册仅作为只读兼容约束。
 
 Before editing this project, read [PROJECT_CHANGE_POLICY.md](PROJECT_CHANGE_POLICY.md).
 This applies to localGPT, Codex, other coding agents and human maintainers.
@@ -59,7 +59,7 @@ test reproducing a realistic owner/CMS update before publishing.
 
 ### AI/工具发布与 D1/R2 唯一写入门禁（2026-11-05）
 
-产品、博客、评价、翻译和图片等业务数据必须写入 Cloudflare D1/CMS；图片必须先进入 R2，再由 D1 保存路径、ALT、语言和引用关系。AI 只能生成待审核草稿、翻译初稿和审计结果，不能直接发布或编造事实；工具只能使用已鉴权的正式 D1/CMS、R2 入口，默认 dry-run，条件写入，保留人工值，记录 publish revision。严禁直接改 dist、线上 HTML、Pages 成品或 R2 缓存。完整门禁见 [项目圣经/统一内容发布与翻译审计标准.md](项目圣经/统一内容发布与翻译审计标准.md)。
+产品、博客、评价、翻译和图片等业务数据必须写入 Cloudflare D1/CMS；图片必须先进入 R2，再由 D1 保存路径、ALT、语言和引用关系。AI 只能生成待审核草稿、翻译初稿和审计结果，不能直接发布或编造事实；工具只能使用已鉴权的正式 D1/CMS、R2 入口，默认 dry-run，条件写入，保留人工值，记录 publish revision。严禁直接改 dist、线上 HTML、Pages 成品或 R2 缓存。完整门禁见 [LEYA 项目圣经](项目圣经/LEYA统一执行手册.md)。
 
 
 ### 产品 SEO
@@ -101,4 +101,4 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 
 ## 近期问题的固定复盘入口
 
-遇到重复 Bug、返工、回滚、缓存错觉、构建失败或多次修改同一问题，必须按 [XUYI 网站统一执行手册](docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md) 第 12 节的根因分类和门禁执行；不能只做局部补丁。
+遇到重复 Bug、返工、回滚、缓存错觉、构建失败或多次修改同一问题，必须按 [LEYA 项目圣经](项目圣经/LEYA统一执行手册.md) 的根因分类和门禁执行；不能只做局部补丁。

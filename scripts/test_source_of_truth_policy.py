@@ -13,7 +13,7 @@ agents=(ROOT/"AGENTS.md").read_text(encoding="utf8")
 policy=(ROOT/"PROJECT_CHANGE_POLICY.md").read_text(encoding="utf8")
 readme=(ROOT/"README.md").read_text(encoding="utf8")
 workflow=(ROOT/".github/workflows/publish-leyamould.yml").read_text(encoding="utf8")
-standard=(ROOT/"项目圣经/统一内容发布与翻译审计标准.md").read_text(encoding="utf8")
+standard=(ROOT/"项目圣经/LEYA统一执行手册.md").read_text(encoding="utf8")
 ignore=(ROOT/".gitignore").read_text(encoding="utf8").splitlines()
 
 assert agents.startswith("# XUYI website mandatory change policy")
@@ -35,10 +35,10 @@ assert "两次干净构建" in standard
 assert "翻译审计门禁" in standard
 assert "dist/" in ignore or "/dist/" in ignore
 for expected in (
-    "python scripts/test_source_of_truth_policy.py",
-    "python scripts/test_cms_seo_rebuild_policy.py",
-    "python scripts/test_source_modules_survive_owner_rebuild.py",
-    "python scripts/test_verified_trust_technical_seo.py",
+    "python scripts/test_operating_runbook.py",
+    "python scripts/test_repository_hygiene.py",
+    "python scripts/test_architecture_contract.py",
+    "python scripts/test_canonical_runtime_boundaries.py",
 ):
     assert expected in workflow,("Missing required release gate",expected)
 
