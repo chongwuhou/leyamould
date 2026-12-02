@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Final, single-gate proof that the architecture migration is closed.
+
+This check is deliberately small and deterministic.  It does not publish or
+mutate D1; it prevents the completed split from silently regressing into a
+renderer/translation/blog monolith or a second route/SEO source of truth.
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+
+def read(path: str) -> str:
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def normalized(value: str) -> str:
+    """Ignore repository line-ending policy, not generated content."""
+    return value.replace("\r\n", "\n").rstrip() + "\n"
+
+
+def assert_facade(path: str, max_lines: int, required: tuple[str, ...]) -> None:
+    source = read(path)
+    assert len(source.splitlines()) <= max_lines, f"{path} regressed into a monolith"
+    tree = ast.parse(source) if path.endswith(".py") else None
+    if tree is not None:
+        names = {node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
+        assert set(required) <= names, f"{path} missing domain exports"
+    else:
+        for name in required:
+            assert name in source, f"{path} missing export {name}"
+
+
+assert_facade("leya_renderer.py", 1000, ("_dispatch",))
+assert_facade("functions/_shared/translation.js", 40, ("translation-schema.js", "translation-jobs.js", "translation-providers.js"))
+assert_facade("functions/_shared/blog-renderer.js", 50, ("blog-content.js", "blog-cards.js", "blog-page.js", "blog-repository.js"))
+
+# The route adapters must be byte-for-byte projections of the editable JSON.
+from generate_route_adapters import render_js, render_python  # noqa: E402
+
+manifest_path = ROOT / "data" / "mould-route-manifest.json"
+manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+assert normalized(read("route_manifest.py")) == normalized(render_python(manifest, digest))
+assert normalized(read("functions/_shared/route-manifest.js")) == normalized(render_js(manifest, digest))
+
+# The production renderer uses typed SEO models.  The regex-era module is a
+# compatibility surface only and must not be referenced by the production path.
+for path in ("leya_renderer.py", "leya_renderer_shared.py", "leya_renderer_product.py", "leya_renderer_blog.py", "leya_renderer_release.py", "scripts/build_release.py"):
+    source = read(path)
+    assert "seo_structured_components" not in source, path
+assert "from seo_schema import build_json_ld" in read("leya_renderer.py")
+
+from legacy_boundary_manifest import LEGACY_SURFACES, validate  # noqa: E402
+validate()
+for path in ("leya_build.py", "leya_renderer.py", "scripts/build_release.py"):
+    source = read(path)
+    for legacy in LEGACY_SURFACES:
+        module = Path(legacy).stem
+        assert f"from {module} import" not in source, f"{path} imports legacy surface {legacy}"
+        assert f"import {module}\n" not in source, f"{path} imports legacy surface {legacy}"
+
+from script_inventory import inventory  # noqa: E402
+classes = inventory(ROOT / "scripts")
+assert not classes.get("uncategorized"), classes.get("uncategorized")
+assert {"release", "tests", "migrations", "audits", "content", "legacy"} <= set(classes)
+
+print("LEYA_ARCHITECTURE_COMPLETION_OK")
+

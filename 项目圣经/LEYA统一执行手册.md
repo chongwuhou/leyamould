@@ -134,9 +134,12 @@ LEYA D1/CMS + R2
 4. 从同一审核快照执行两次干净构建；
 5. 只有 CI、Pages revision、代表 URL 和媒体回读齐全，才可报告完成。
 
-当前主要认知债务是 `leya_renderer.py`（约 2800 行）、
-`mould_localization.py`（约 1460 行）和 `scripts/` 平铺历史脚本。后续拆分
-必须保持当前入口兼容、逐模块迁移、每批双构建；禁止一次性删除或另造发布链。
+当前架构拆分已闭环：`leya_renderer.py` 是兼容外壳，正文职责位于四个
+`leya_renderer_*` 域模块；翻译与 Blog 均按职责拆分；路由适配器由
+`data/mould-route-manifest.json` 生成；`scripts/` 由机器索引分类。历史
+`site_renderer.py`、旧 SEO 正则模块和旧 JS 入口仍只作为兼容面保留，不能被
+生产入口新增引用。`scripts/test_architecture_completion.py` 是这组边界的
+单一收口门禁；任何新拆分都必须保持入口兼容并通过双构建，禁止另造发布链。
 
 ## 4. LEYA 内容模块门禁
 
@@ -727,5 +730,6 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 ## 禁止误操作
 
 不得修改水杯项目，不得连接水杯项目 D1/R2，不得复制水杯项目业务数据或凭据，不得把参考资料写成 LEYA 事实，也不得在 D1/R2、CI、revision 和线上回读未完成前宣称内容已上线。
+
 
 
