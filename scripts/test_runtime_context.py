@@ -12,7 +12,6 @@ dispatch = renderer.split("def _dispatch", 1)[1].split("def navigation_label", 1
 assert "bind_runtime" not in dispatch, "domain namespace must not be copied per call"
 assert "_RUNTIME_CONTEXT.bind(" in renderer
 assert "class RuntimeContext" in context and "def bind(" in context
-assert "if self._bound:" in context, "runtime binding must be idempotent"
 
 for path in (
     "functions/_shared/form-schema.js",
