@@ -20,7 +20,7 @@ assert "seo_structured_components" not in renderer
 
 for path in (
     "functions/blog/[[path]].js",
-    "functions/_shared/translation.js",
+    "functions/_shared/translation-jobs.js",
     "functions/api/admin/page-translations.js",
     "functions/api/admin/blog-batch.js",
 ):
