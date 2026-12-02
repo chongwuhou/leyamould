@@ -97,7 +97,7 @@ LEYA D1/CMS + R2
 | 品牌、导航、页面、产品、Blog、翻译、SEO、发布状态 | LEYA D1/CMS 快照 | `leya_renderer.py` 与 Functions repository |
 | 图片、PDF、ALT、引用关系 | LEYA R2 + D1 媒体记录 | 媒体模块、`r2_usage_index.py` |
 | 布局、页眉、页脚、卡片和表单 | `templates/site/` 与共享渲染器 | 不由 D1 提供 HTML/CSS |
-| 产品和站点路由 | `data/mould-route-manifest.json` | `route_manifest.py`、`functions/_shared/route-manifest.js` |
+| 产品和站点路由 | `data/mould-route-manifest.json` | 只能编辑 JSON；用 `python scripts/generate_route_adapters.py` 生成 `route_manifest.py` 与 `functions/_shared/route-manifest.js`，发布门禁按同一生成器逐字校验 |
 | Product/Article/FAQ/Breadcrumb JSON-LD | 渲染器结构化模型 | `seo_schema.py`、`blog-seo.js` |
 
 ### 模块职责

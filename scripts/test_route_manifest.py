@@ -5,9 +5,13 @@ from __future__ import annotations
 import json
 import hashlib
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from generate_route_adapters import render_js, render_python
+
 manifest = json.loads((ROOT / "data/mould-route-manifest.json").read_text(encoding="utf-8"))
 manifest_sha = hashlib.sha256((ROOT / "data/mould-route-manifest.json").read_bytes()).hexdigest()
 catalog = json.loads((ROOT / "data/mould-catalog.json").read_text(encoding="utf-8"))
@@ -19,6 +23,10 @@ if missing or wrong:
     raise SystemExit(f"route manifest/catalog mismatch missing={missing} wrong={wrong}")
 runtime = (ROOT / "functions/_shared/route-manifest.js").read_text(encoding="utf-8")
 py = (ROOT / "route_manifest.py").read_text(encoding="utf-8")
+if py != render_python(manifest, manifest_sha):
+    raise SystemExit("python route adapter differs from the generated projection")
+if runtime != render_js(manifest, manifest_sha):
+    raise SystemExit("Pages route adapter differs from the generated projection")
 if f'MANIFEST_SHA256 = "{manifest_sha}"' not in py:
     raise SystemExit("python route adapter is stale; regenerate from data/mould-route-manifest.json")
 if f"Manifest SHA256: {manifest_sha}" not in runtime:
@@ -32,4 +40,5 @@ for row in manifest["legacyAliases"]:
 if "PRODUCT_ROUTE_BY_SLUG" not in py or "LEGACY_ALIASES" not in py:
     raise SystemExit("python route adapter is incomplete")
 print(f"LEYA_ROUTE_MANIFEST_OK families={len(families)} legacy_aliases={len(manifest['legacyAliases'])}")
+
 
