@@ -105,7 +105,7 @@ LEYA D1/CMS + R2
 - Blog 持久化：`functions/_shared/blog-repository.js`；只负责 D1 查询、校验和归一化；
 - Blog HTML 与证据：`functions/_shared/blog-renderer.js`；不负责 D1 schema；
 - Blog Schema：`functions/_shared/blog-seo.js`；只接收已归一化文章；
-- 翻译队列与审核：`functions/_shared/translation.js`；D1 表结构和幂等建表：`functions/_shared/translation-schema.js`；
+- 翻译队列：`functions/_shared/translation.js`；批准校验与条件写入：`functions/_shared/translation-approval.js`；D1 表结构和幂等建表：`functions/_shared/translation-schema.js`；
 - 翻译供应商 payload：`functions/_shared/translation-providers.js`；不写 D1、不参与发布构建；
 - 后台领域模块：`admin/ADMIN_MODULES.md`；每个模块只调用对应 `/api/admin/*`；
 - 脚本正式入口：`scripts/SCRIPT_MANIFEST.md`；一次性脚本不得进入发布链。
