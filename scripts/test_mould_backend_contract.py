@@ -38,7 +38,7 @@ route_modules = (
 for rel in route_modules:
     text = source(rel)
     assert "xuyi-routes.js" not in text, rel
-    assert "mould-routes.js" in text, rel
+    assert "route-manifest.js" in text, rel
 
 page_content = source("functions/api/admin/page-content.js")
 assert "EDITABLE_PAGE_ROUTES" in page_content

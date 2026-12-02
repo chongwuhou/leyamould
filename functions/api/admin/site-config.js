@@ -1,5 +1,5 @@
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
-import { MOULD_ROUTES, isMouldRoute } from "../../_shared/mould-routes.js";
+import { MOULD_ROUTES, isMouldRoute } from "../../_shared/route-manifest.js";
 
 const clean = (value) => String(value ?? "").trim();
 

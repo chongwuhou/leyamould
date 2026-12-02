@@ -20,9 +20,9 @@ This repository reuses the verified static-site framework and Pages Functions fr
   dependencies on them.
 - **Runtime content:** the authenticated D1 build snapshot is the content input;
   R2 stores media objects. Static HTML is an output, never an input.
-- **Route ownership:** `functions/_shared/mould-routes.js` is the current JS
-  route allow-list. A future route-manifest migration must update both the
-  builder and Functions from one generated source.
+- **Route ownership:** `data/mould-route-manifest.json` is the editable source;
+  `route_manifest.py` and `functions/_shared/route-manifest.js` are its
+  generated adapters. `mould-routes.js` is compatibility-only.
 
 For a newcomer map, read [`ARCHITECTURE.md`](ARCHITECTURE.md) and
 [`OWNERSHIP.md`](OWNERSHIP.md) before changing a renderer, route, locale or

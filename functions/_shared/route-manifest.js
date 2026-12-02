@@ -37,3 +37,35 @@ export const LEGACY_ALIASES = Object.freeze([
 export const PRODUCT_ROUTE_BY_SLUG = new Map(PRODUCT_FAMILIES.map(row=>[row.slug,row.route]));
 export const PRODUCT_SLUG_BY_ROUTE = new Map(PRODUCT_FAMILIES.map(row=>[row.route,row.slug]));
 
+// Canonical runtime route API.  Keep every public route decision in this
+// generated manifest; mould-routes.js is only a compatibility adapter for
+// historical callers and must not become a second source of truth.
+export const MOULD_MODELS = new Set(PRODUCT_FAMILIES.map(row=>row.slug));
+export const MOULD_PUBLIC_ROUTES = PRODUCT_ROUTE_BY_SLUG;
+export function mouldRoute(model) {
+  const key=String(model || "").toLowerCase();
+  return PRODUCT_ROUTE_BY_SLUG.get(key) || "/product/" + key + ".html";
+}
+export function mouldModelFromRoute(route) {
+  const value=String(route || "");
+  const direct=PRODUCT_SLUG_BY_ROUTE.get(value);
+  if (direct) return direct;
+  const match=value.match(/^\/product\/([a-z0-9][a-z0-9-]{1,63})\.html$/i);
+  return match ? match[1].toLowerCase() : "";
+}
+export const MOULD_ROUTES = new Set([
+  ...SITE_ROUTES,
+  ...[...MOULD_PUBLIC_ROUTES.values()],
+  ...[...MOULD_MODELS].map(slug => "/product/" + slug + ".html")
+]);
+export const MANAGED_MODELS = MOULD_MODELS;
+export const MANAGED_ROUTES = MOULD_ROUTES;
+export const DYNAMIC_MODEL_RE = /^[a-z0-9][a-z0-9-]{1,63}$/;
+export const DYNAMIC_PRODUCT_ROUTE_RE = /^\/product\/[a-z0-9][a-z0-9-]{1,63}\.html$/;
+export function isMouldModel(value) { return DYNAMIC_MODEL_RE.test(String(value || "")); }
+export function isMouldProductRoute(value) { return DYNAMIC_PRODUCT_ROUTE_RE.test(String(value || "")); }
+export function isMouldRoute(value) {
+  const route=String(value || "");
+  return MOULD_ROUTES.has(route) || isMouldProductRoute(route);
+}
+

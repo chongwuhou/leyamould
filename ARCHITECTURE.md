@@ -79,7 +79,8 @@ These are deliberately not hidden behind a compatibility alias:
 
 1. migrate old test imports from `build` to `leya_build`;
 2. migrate old `site_renderer` consumers to typed LEYA render helpers;
-3. generate Python and JavaScript route helpers from one manifest;
+3. keep the generated Python and JavaScript route helpers in parity with one
+   editable manifest;
 4. continue splitting blog rendering, related-content and SEO responsibilities;
    D1 persistence and validation now have separate boundaries;
 5. migrate remaining legacy HTML cleanup to typed source models; the primary

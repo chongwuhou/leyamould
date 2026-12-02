@@ -2,7 +2,7 @@
 // Uses the shared admin auth/revision pattern; does not touch Blog or catalog sources.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import { bumpPublishRevision } from "../../_shared/site-settings.js";
-import { MOULD_ROUTES } from "../../_shared/mould-routes.js";
+import { MOULD_ROUTES } from "../../_shared/route-manifest.js";
 
 const respond=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 const clean=(value,limit)=>String(value??"").trim().slice(0,limit);

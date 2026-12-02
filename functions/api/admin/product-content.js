@@ -5,7 +5,7 @@
 // closed by the generic route registration performed on publish.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import { bumpPublishRevision,loadLanguageConfig } from "../../_shared/site-settings.js";
-import { MANAGED_MODELS, MOULD_PUBLIC_ROUTES, isMouldModel, mouldRoute } from "../../_shared/mould-routes.js";
+import { MANAGED_MODELS, MOULD_PUBLIC_ROUTES, isMouldModel, mouldRoute } from "../../_shared/route-manifest.js";
 import { authorizeAdminRequest } from "../../_shared/admin-security.js";
 import { normalizeNewProduct,CATEGORY_OPTIONS } from "../../_shared/new-product.js";
 import { imageKey } from "../../_shared/r2-usage.js";
