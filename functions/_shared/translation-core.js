@@ -3,11 +3,10 @@
 // These helpers contain no queue writes or provider-specific HTTP calls.
 
 import {
-  defaultLanguageConfig,
   defaultTranslationConfig,
-  normalizeLanguageConfig,
   normalizeTranslationConfig
 } from "./translation-settings.js";
+import { defaultLanguageConfig, normalizeLanguageConfig } from "./language-settings.js";
 import { loadSiteSetting } from "./settings-repository.js";
 
 export const clean = (value, max = 12000) => String(value ?? "").replace(/\0/g, "").trim().slice(0, max);
@@ -29,6 +28,7 @@ export async function languageAndTranslationSettings(db) {
   const translation = normalizeTranslationConfig(translationRaw.value, languages);
   return { languages, translation };
 }
+
 
 
 
