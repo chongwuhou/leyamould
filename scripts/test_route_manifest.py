@@ -23,9 +23,14 @@ if missing or wrong:
     raise SystemExit(f"route manifest/catalog mismatch missing={missing} wrong={wrong}")
 runtime = (ROOT / "functions/_shared/route-manifest.js").read_text(encoding="utf-8")
 py = (ROOT / "route_manifest.py").read_text(encoding="utf-8")
-if py != render_python(manifest, manifest_sha):
+def normalized_adapter(value: str) -> str:
+    # GitHub contents writes may normalize CRLF or add one terminal newline;
+    # neither changes the generated projection.
+    return value.replace("\r\n", "\n").rstrip() + "\n"
+
+if normalized_adapter(py) != normalized_adapter(render_python(manifest, manifest_sha)):
     raise SystemExit("python route adapter differs from the generated projection")
-if runtime != render_js(manifest, manifest_sha):
+if normalized_adapter(runtime) != normalized_adapter(render_js(manifest, manifest_sha)):
     raise SystemExit("Pages route adapter differs from the generated projection")
 if f'MANIFEST_SHA256 = "{manifest_sha}"' not in py:
     raise SystemExit("python route adapter is stale; regenerate from data/mould-route-manifest.json")
