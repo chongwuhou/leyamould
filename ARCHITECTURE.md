@@ -95,5 +95,8 @@ and JS entry points are absent, and the generated route adapters plus typed SEO
 renderer are release-gated. The remaining archived helpers are read-only audit
 fixtures and are not part of the LEYA build or Pages Functions runtime.
 
+Every production architecture change is accepted only after the canonical
+workflow rebuilds from the reviewed D1 snapshot and reports the resulting
+revision in `build-meta.json`.
 
 
