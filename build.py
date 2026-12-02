@@ -36,7 +36,8 @@ def generate_site():
 
 
 if __name__ == "__main__":
-    generate_site()
+    raise SystemExit("build.py is a legacy import surface; run scripts/build_release.py instead")
+
 
 
 

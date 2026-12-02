@@ -8,7 +8,7 @@ owner before changing it.
 | Brand/contact/settings | D1 site settings | `functions/_shared/site-settings.js` → snapshot | Admin settings API | `test_leya_state_contract.py` |
 | Product-family content | D1 product content | `functions/api/build-snapshot.js` → `mould_build.py` | Product content admin API | `test_mould_product_d1_contract.py` |
 | Product routes | `data/mould-route-manifest.json` | generated Python/Pages adapters; `mould-routes.js` is compatibility-only | Code review / route migration | `test_architecture_contract.py` |
-| Blog/news | D1 blog records | `blog-repository.js` for D1 reads; `blog-cms.js` for rendering/SEO / build snapshot | Blog admin API | `test_blog_card_contract.py` |
+| Blog/news | D1 blog records | `blog-repository.js` for D1 reads; `mould_build.py::effective_news_items()` for the static projection; `blog-cms.js`/`blog-seo.js` for runtime rendering | Blog admin API | `test_blog_card_contract.py`, `test_editorial_source_boundary.py` |
 | Media | R2 object + D1 media metadata | media helpers and snapshot | Media admin API | `test_mould_media_publish_contract.py` |
 | Languages | D1 language settings and locale rows | `site-settings.js`, snapshot | Language/translation admin APIs | `test_mould_translation_authority.py` |
 | SEO fields | D1 page/product SEO | snapshot → renderer | Page/product SEO admin APIs | `test_mould_d1_completeness.py` |

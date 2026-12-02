@@ -12,6 +12,7 @@ on:
       - ".github/workflows/publish-leyamould.yml"
       - "mould_build.py"
       - "leya_build.py"
+      - "build.py"
       - "mould_category_pages.py"
       - "mould_localization.py"
       - "route_manifest.py"
@@ -40,6 +41,7 @@ on:
       - "deployment/site.config.json"
       - "scripts/build_release.py"
       - "scripts/test_architecture_contract.py"
+      - "scripts/test_editorial_source_boundary.py"
       - "scripts/test_route_manifest.py"
       - "scripts/test_script_inventory.py"
       - "scripts/test_mould_release.py"
@@ -114,6 +116,8 @@ jobs:
         run: python scripts/test_repository_hygiene.py
       - name: Verify LEYA architecture entrypoints and ownership map
         run: python scripts/test_architecture_contract.py
+      - name: Verify strict D1 editorial source boundary
+        run: python scripts/test_editorial_source_boundary.py
       - name: Route manifest contract
         run: python scripts/test_route_manifest.py
       - name: Script inventory boundary

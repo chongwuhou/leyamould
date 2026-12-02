@@ -34,11 +34,19 @@ source of truth. A release must use the same snapshot for both clean builds.
 | Shared structure | `templates/site/*.html` | Header, footer, shell, cards and form markup | Own business records |
 | Runtime APIs | `functions/api/` and `functions/_shared/` | Admin, snapshot and request-time features | Become a second static renderer |
 | Blog persistence | `functions/_shared/blog-repository.js` | D1 blog schema, queries and input normalization | Render HTML, cards or editorial evidence |
-| Blog presentation | `functions/_shared/blog-cms.js` | Blog HTML, cards, editorial evidence and JSON-LD composition | Own D1 schema/query code |
+| Blog presentation | `functions/_shared/blog-cms.js` + `blog-seo.js` | Blog HTML, cards, editorial evidence and JSON-LD composition | Own D1 schema/query code |
 | Schema models | `seo_schema.py` | Typed Product/Article/FAQ/Breadcrumb graph from renderer models | Parse or regex-rewrite generated HTML |
 | Manual publishing | `functions/_shared/publish-queue.js` | Authenticated queue records and explicit actions | Run an automatic timer |
 | Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
 | Verification | `scripts/test_*.py` | Contracts and regression checks | Silently rewrite production data |
+
+Article source boundary:
+`mould_build.py::effective_news_items()` is the single build projection for
+published News and machine articles. `published_editorial_by_slug()` derives
+article metadata from that projection, so strict D1 builds cannot classify a
+new article, image, route or last-modified date from the stale checked-in
+editorial fixture. The source-boundary regression is
+`scripts/test_editorial_source_boundary.py`.
 
 ## Compatibility boundary
 

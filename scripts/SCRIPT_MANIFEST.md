@@ -8,6 +8,10 @@ The release path has only these canonical entry points:
 - `verify_production_release.py` — post-build artifact and source checks;
 - `test_*.py` / `test_*.mjs` — regression gates only.
 
+The release workflow includes `test_editorial_source_boundary.py`, which
+ensures strict D1 article metadata is derived from the same published rows as
+the News listing instead of the local editorial fixture.
+
 Everything else is one of the following explicitly non-release classes:
 
 1. `migrations/` and import helpers: manual, idempotent data work only;

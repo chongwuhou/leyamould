@@ -18,6 +18,7 @@ def read(path: str) -> str:
 
 def main() -> None:
     leya_build = read("leya_build.py")
+    legacy_build = read("build.py")
     release = read("scripts/build_release.py")
     workflow = read(".github/workflows/publish-leyamould.yml")
     readme = read("README.md")
@@ -41,6 +42,7 @@ def main() -> None:
         "release must not call the legacy build.py entry point"
     )
     assert "leya_build.py" in workflow, "workflow must track the canonical entry point"
+    assert 'build.py is a legacy import surface' in legacy_build
     assert "test_architecture_contract.py" in workflow, "workflow must run this guard"
     assert "ARCHITECTURE.md" in readme and "OWNERSHIP.md" in readme
     assert "production renderer is `mould_build.py`" in templates
@@ -57,6 +59,8 @@ def main() -> None:
     assert "def build_json_ld" in seo_schema
     assert "return [] if STRICT_D1" in renderer
     assert '"editorial_by_slug": {str(item.get("slug"))' in renderer
+    assert "def published_editorial_by_slug" in renderer
+    assert "published_editorial_for_slug" in renderer
     assert "Canonical manual publish-queue boundary" in queue
     assert "publish-queue.js" in read("functions/api/admin/scheduler.js")
     for path in (
