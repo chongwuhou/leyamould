@@ -12,7 +12,6 @@ on:
       - ".github/workflows/publish-leyamould.yml"
       - "leya_build.py"
       - "leya_renderer.py"
-      - "build.py"
       - "mould_category_pages.py"
       - "mould_localization.py"
       - "route_manifest.py"
