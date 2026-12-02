@@ -15,8 +15,10 @@ CHECKS = {
         ("const locales=[\"es\",\"pt\",\"ru\",\"tr\"]", "scheduler locale array"),
         ("locale IN ('es','pt','ru','tr')", "scheduler locale CHECK"),
     ],
-    "functions/_shared/blog-renderer.js": [
+    "functions/_shared/blog-cards.js": [
         ("(?:en|es|pt|ru|tr)", "Blog card locale regex"),
+    ],
+    "functions/_shared/blog-page.js": [
         ("https://leyamould.com", "Blog canonical origin"),
     ],
     "functions/api/admin/page-translations.js": [
@@ -101,3 +103,4 @@ if errors:
     raise SystemExit("XUYI_RUNTIME_SOURCE_OF_TRUTH_FAILED\n" + "\n".join(errors))
 
 print("XUYI_RUNTIME_SOURCE_OF_TRUTH_PASSED", len(CHECKS), "runtime sources audited")
+

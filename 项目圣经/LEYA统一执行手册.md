@@ -103,7 +103,7 @@ LEYA D1/CMS + R2
 ### 模块职责
 
 - Blog 持久化：`functions/_shared/blog-repository.js`；只负责 D1 查询、校验和归一化；
-- Blog HTML 与证据：`functions/_shared/blog-renderer.js`；不负责 D1 schema；
+- Blog 内容职责分开：`functions/_shared/blog-content.js` 负责文章正文/证据/可编辑字段，`blog-cards.js` 负责列表卡片与 D1 顺序，`blog-page.js` 负责文档元数据，`blog-seo.js` 负责 JSON-LD；`blog-renderer.js` 只保留兼容导出，不负责 D1 schema；
 - Blog Schema：`functions/_shared/blog-seo.js`；只接收已归一化文章；
 - 翻译公共入口：`functions/_shared/translation.js`；基础工具与设置：`functions/_shared/translation-core.js`；队列编排：`functions/_shared/translation-jobs.js`；批准校验与条件写入：`functions/_shared/translation-approval.js`；D1 表结构和幂等建表：`functions/_shared/translation-schema.js`；供应商请求边界：`functions/_shared/translation-providers.js`；
 - 翻译供应商 payload：`functions/_shared/translation-providers.js`；不写 D1、不参与发布构建；
@@ -724,4 +724,5 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 ## 禁止误操作
 
 不得修改水杯项目，不得连接水杯项目 D1/R2，不得复制水杯项目业务数据或凭据，不得把参考资料写成 LEYA 事实，也不得在 D1/R2、CI、revision 和线上回读未完成前宣称内容已上线。
+
 

@@ -29,6 +29,9 @@ def main() -> None:
     blog_validation = read("functions/_shared/blog-validation.js")
     blog_seo = read("functions/_shared/blog-seo.js")
     blog_renderer = read("functions/_shared/blog-renderer.js")
+    blog_content = read("functions/_shared/blog-content.js")
+    blog_cards = read("functions/_shared/blog-cards.js")
+    blog_page = read("functions/_shared/blog-page.js")
     blog_cms = read("functions/_shared/blog-cms.js")
     translation = read("functions/_shared/translation.js")
     translation_core = read("functions/_shared/translation-core.js")
@@ -64,7 +67,10 @@ def main() -> None:
     assert "blog-validation.js" in blog_repository
     assert "vettedBlogPerson" in blog_validation
     assert "export function blogStructuredScripts" in blog_seo
-    assert "import {vettedBlogPerson}" in blog_renderer
+    assert 'from "./blog-content.js"' in blog_renderer
+    assert "vettedBlogPerson" in blog_content
+    assert "sortLocalizedBlogIndexByD1Order" in blog_cards
+    assert "blogStructuredScripts" in blog_page
     assert 'from "./blog-renderer.js"' in blog_cms
     assert 'from "./translation-providers.js"' in translation
     assert "export async function machineTranslatePayload" in translation_providers
@@ -95,6 +101,9 @@ def main() -> None:
         "functions/_shared/route-manifest.js",
         "functions/_shared/blog-repository.js",
         "functions/_shared/blog-renderer.js",
+        "functions/_shared/blog-content.js",
+        "functions/_shared/blog-cards.js",
+        "functions/_shared/blog-page.js",
         "functions/_shared/blog-seo.js",
     ):
         source = read(path)
@@ -119,4 +128,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
