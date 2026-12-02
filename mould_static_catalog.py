@@ -94,4 +94,3 @@ MACHINE_NEWS_ITEMS = [
     {"slug": "managing-cap-shrinkage", "title": "Managing Cap Shrinkage from Mold Design to Production", "titleEs": "Control de la contracción de las tapas desde el diseño del molde hasta la producción", "date": "2026/05/08", "image": "/assets/mould-news-placeholder.svg", "summary": "Material, cooling and measurement controls for predictable cap dimensions.", "summaryEs": "Controles de material, refrigeración y medición para obtener dimensiones previsibles."},
     {"slug": "zero-defect-cap-sealing-surfaces", "title": "Achieving Zero-Defect Cap Sealing Surfaces", "titleEs": "Cómo lograr superficies de sellado de tapas sin defectos", "date": "2026/05/01", "image": "/media/page/4615de874a47d710336a20072fc3760f.webp", "summary": "A practical inspection sequence for threads, plugs and sealing lips.", "summaryEs": "Secuencia práctica de inspección para roscas, tapones y labios de sellado."},
 ]
-
