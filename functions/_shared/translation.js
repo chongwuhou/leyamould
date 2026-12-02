@@ -10,6 +10,10 @@ import {
 } from "./site-settings.js";
 import { machineTranslatePayload } from "./translation-providers.js";
 
+// Keep the historical import surface stable while provider implementation
+// lives in its own module.
+export { machineTranslatePayload } from "./translation-providers.js";
+
 const clean = (value, max = 12000) => String(value ?? "").replace(/\0/g, "").trim().slice(0, max);
 const json = (value, fallback) => {
   try { return typeof value === "string" ? JSON.parse(value || JSON.stringify(fallback)) : (value ?? fallback); }
