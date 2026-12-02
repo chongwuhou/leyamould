@@ -23,6 +23,8 @@ This repository reuses the verified static-site framework and Pages Functions fr
 - **Route ownership:** `data/mould-route-manifest.json` is the editable source;
   `route_manifest.py` and `functions/_shared/route-manifest.js` are generated
   adapters and are checked byte-for-byte before release.
+- Production acceptance also requires the workflow's `build-meta.json` revision
+  to match the reviewed `main` commit.
 
 The project Bible [`项目圣经/LEYA统一执行手册.md`](项目圣经/LEYA统一执行手册.md)
 is the single human operating guide. `ARCHITECTURE.md`, `OWNERSHIP.md` and
@@ -60,5 +62,4 @@ python scripts/test_mould_release.py
 ```
 
 Do not deploy until DNS, independent bindings, CI credentials and a successful clean build are verified.
-
 
