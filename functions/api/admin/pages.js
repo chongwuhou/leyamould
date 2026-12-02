@@ -1,3 +1,4 @@
+import { TABLES } from "../../_shared/table-names.js";
 // LEYA MOULD page/SEO registry. The public renderer owns the visual shell;
 // this module owns reviewed route metadata and publish revisions.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
@@ -60,7 +61,7 @@ export async function onRequestPost(context) {
       const old = priorByRoute.get(page.route);
       if (old && page.route.startsWith("/product/") && page.seoTitle && page.metaDescription && (old.seo_title !== page.seoTitle || old.meta_description !== page.metaDescription)) {
         const slug = canonicalProductSlug(page.route.split("/")[2].replace(/\.html$/, ""));
-        statements.push(db.prepare(`INSERT INTO xuyi_product_seo(slug,locale,seo_title,meta_description,updated_at) VALUES(?,'en',?,?,CURRENT_TIMESTAMP) ON CONFLICT(slug,locale) DO UPDATE SET seo_title=excluded.seo_title,meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP`).bind(slug, page.seoTitle, page.metaDescription));
+        statements.push(db.prepare(`INSERT INTO ${TABLES.productSeo}(slug,locale,seo_title,meta_description,updated_at) VALUES(?,'en',?,?,CURRENT_TIMESTAMP) ON CONFLICT(slug,locale) DO UPDATE SET seo_title=excluded.seo_title,meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP`).bind(slug, page.seoTitle, page.metaDescription));
       }
     }
     await db.batch(statements); return response({ saved: true, count: pages.length, ...(await queuePublish(db)) });

@@ -21,8 +21,10 @@ assert "read_d1_translations" not in snapshot_fetch
 assert "wrangler" not in snapshot_fetch
 
 renderer = read("leya_renderer.py")
+renderer_product = read("leya_renderer_product.py")
+renderer_shared = read("leya_renderer_shared.py")
 for marker in ("structured_section(locale, \"/\", \"advantages\"", "structured_section(locale, \"/\", \"products\"", "structured_section(locale, \"/\", \"technology\"", "STATE.get(\"productReviews\", [])"):
-    assert marker in renderer, marker
+    assert marker in (renderer_product + renderer_shared), marker
 assert "3 million shots with zero defects" not in renderer
 assert "FDA validation effortlessly" not in renderer
 assert "ISO 9001:2015 Quality System" not in renderer

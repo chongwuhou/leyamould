@@ -28,8 +28,11 @@ blog_admin = read("functions/api/admin/blog.js")
 assert "ensureRouteRegistry" in blog_admin and '\"/blog/\"+post.slug+\"/\"' in blog_admin
 
 renderer = read("leya_renderer.py")
-for marker in ("PAGE_COPY = STATE.get(\"pageCopy\")", "def structured_page_copy", "structured_page_value", "d1_ctas", "structured_eyebrow"):
+renderer_shared = read("leya_renderer_shared.py")
+for marker in ("PAGE_COPY = STATE.get(\"pageCopy\")", "def structured_page_copy", "structured_page_value"):
     assert marker in renderer, marker
+for marker in ("d1_ctas", "structured_eyebrow"):
+    assert marker in renderer_shared, marker
 
 sys.path.insert(0, str(ROOT))
 import leya_renderer as mould_build  # noqa: E402

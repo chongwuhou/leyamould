@@ -1,3 +1,4 @@
+import { TABLES } from "../../_shared/table-names.js";
 // Single reviewed Blog batch writer. D1 remains the only content authority.
 // The endpoint is generic and follows the configured publish-ready locales.
 // Existing D1 records are never overwritten by a batch rerun.
@@ -183,14 +184,14 @@ async function publishMouldBatch(db, payload) {
   for (const item of payload.posts) {
     const post = item.post;
     const content = JSON.stringify(post);
-    const existing = await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(item.slug).first();
+    const existing = await db.prepare(`SELECT status,content_json FROM ${TABLES.blogPosts} WHERE slug=?`).bind(item.slug).first();
     if (existing && existing.status === "retired") {
       throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
     }
     const promotableExisting = Boolean(existing && existing.status !== "retired" && promoteDrafts);
-    if (!existing) newPostStatements.push(db.prepare("INSERT INTO xuyi_blog_posts(slug,status,content_json,published_at) VALUES(?,'published',?,?)").bind(item.slug, content, item.publishedAt || new Date().toISOString()));
+    if (!existing) newPostStatements.push(db.prepare(`INSERT INTO ${TABLES.blogPosts}(slug,status,content_json,published_at) VALUES(?,'published',?,?)`).bind(item.slug, content, item.publishedAt || new Date().toISOString()));
     else if (existing.content_json !== content && !promotableExisting) throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
-    else if (promotableExisting) newPostStatements.push(db.prepare("UPDATE xuyi_blog_posts SET status='published',content_json=?,published_at=COALESCE(published_at,?),updated_at=CURRENT_TIMESTAMP WHERE slug=? AND status<> 'retired'").bind(content, item.publishedAt || new Date().toISOString(), item.slug));
+    else if (promotableExisting) newPostStatements.push(db.prepare(`UPDATE ${TABLES.blogPosts} SET status='published',content_json=?,published_at=COALESCE(published_at,?),updated_at=CURRENT_TIMESTAMP WHERE slug=? AND status<> 'retired'`).bind(content, item.publishedAt || new Date().toISOString(), item.slug));
     const route = mouldRouteForPost(post);
     routeStatements.push(db.prepare(`INSERT INTO site_pages(route,label,seo_title,meta_description,robots,sitemap_enabled,updated_at)
       VALUES(?,?,?,?,'noindex,nofollow',0,CURRENT_TIMESTAMP)
@@ -215,18 +216,18 @@ async function publishMouldBatch(db, payload) {
         String(item?.mainHtml || "").length < 5000) {
       throw Error("LEYA mould translation content is incomplete: " + match[1]);
     }
-    const existing = await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale=?").bind("page:" + canonicalRoute, locale).first();
+    const existing = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id=? AND locale=?`).bind("page:" + canonicalRoute, locale).first();
     if (existing && existing.translated_json !== translated && !promoteDrafts) {
       throw Error("Existing D1 mould translation was changed; batch preserved the owner edit: page:" + canonicalRoute + "|" + locale);
     }
     if (!existing) {
       mouldTranslationStatements.push(
-        db.prepare("INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json,reviewed_at) VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(resource_id,locale) DO NOTHING")
+        db.prepare(`INSERT INTO ${TABLES.translationOverrides}(resource_id,locale,translated_json,reviewed_at) VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(resource_id,locale) DO NOTHING`)
           .bind("page:" + canonicalRoute, locale, translated)
       );
     } else if (existing.translated_json !== translated && promoteDrafts) {
       mouldTranslationStatements.push(
-        db.prepare("UPDATE xuyi_translation_overrides SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id=? AND locale=?")
+        db.prepare(`UPDATE ${TABLES.translationOverrides} SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id=? AND locale=?`)
           .bind(translated, "page:" + canonicalRoute, locale)
       );
     }
@@ -267,11 +268,11 @@ export async function onRequestPost(context) {
     const newPostStatements = [];
     for (const item of payload.posts) {
       const content = JSON.stringify(item.post);
-      const existing = await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(item.slug).first();
+      const existing = await db.prepare(`SELECT status,content_json FROM ${TABLES.blogPosts} WHERE slug=?`).bind(item.slug).first();
       if (existing && existing.status !== "published") {
         return reply({ error: "Existing D1 article was changed; batch preserved the owner edit: " + item.slug }, 409);
       }
-      if (!existing) newPostStatements.push(db.prepare("INSERT INTO xuyi_blog_posts(slug,status,content_json,published_at) VALUES(?,'published',?,?)").bind(item.slug, content, item.publishedAt || now));
+      if (!existing) newPostStatements.push(db.prepare(`INSERT INTO ${TABLES.blogPosts}(slug,status,content_json,published_at) VALUES(?,'published',?,?)`).bind(item.slug, content, item.publishedAt || now));
       else if (existing.content_json !== content) return reply({ error: "Existing D1 article was changed; batch preserved the owner edit: " + item.slug }, 409);
     }
 
@@ -279,11 +280,11 @@ export async function onRequestPost(context) {
     for (const item of payload.translations) {
       const resource = "page:" + item.route;
       const translated = contentForTranslation(item);
-      const existing = await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale=?").bind(resource, item.locale).first();
+      const existing = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id=? AND locale=?`).bind(resource, item.locale).first();
       if (existing && existing.translated_json !== translated) {
         return reply({ error: "Existing D1 translation was changed; batch preserved the owner edit: " + resource + "|" + item.locale }, 409);
       }
-      if (!existing) newTranslationStatements.push(db.prepare("INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json,reviewed_at) VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(resource_id,locale) DO NOTHING").bind(resource, item.locale, translated));
+      if (!existing) newTranslationStatements.push(db.prepare(`INSERT INTO ${TABLES.translationOverrides}(resource_id,locale,translated_json,reviewed_at) VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(resource_id,locale) DO NOTHING`).bind(resource, item.locale, translated));
     }
     const insertResults = (newPostStatements.length || newTranslationStatements.length)
       ? await db.batch([...newPostStatements, ...newTranslationStatements]) : [];
@@ -298,25 +299,25 @@ export async function onRequestPost(context) {
     const indexCards = new Map(payload.indexCards.map(item => [item.locale + "|" + item.slug, item.html]));
     const orderStatements = [];
     for (const locale of locales) {
-      const row = await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id='page:/blog/' AND locale=?").bind(locale).first();
+      const row = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id='page:/blog/' AND locale=?`).bind(locale).first();
       if (!row?.translated_json) return reply({ error: "Localized Blog index override missing: " + locale }, 409);
       let index; try { index = JSON.parse(row.translated_json); } catch { return reply({ error: "Localized Blog index JSON invalid: " + locale }, 409); }
       const replacements = new Map(slugs.map(slug => [slug, indexCards.get(locale + "|" + slug)]));
       if ([...replacements.values()].some(value => !value)) return reply({ error: "Localized Blog index card missing: " + locale }, 409);
       const ordered = sortLocalizedBlogIndexByD1Order(String(index.mainHtml || ""), d1Order, replacements);
       if (ordered !== index.mainHtml) {
-        orderStatements.push(db.prepare("UPDATE xuyi_translation_overrides SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id='page:/blog/' AND locale=? AND translated_json=?").bind(JSON.stringify({ ...index, mainHtml: ordered }), locale, row.translated_json));
+        orderStatements.push(db.prepare(`UPDATE ${TABLES.translationOverrides} SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id='page:/blog/' AND locale=? AND translated_json=?`).bind(JSON.stringify({ ...index, mainHtml: ordered }), locale, row.translated_json));
       }
     }
     const orderResults = orderStatements.length ? await db.batch(orderStatements) : [];
     if (orderResults.some(row => Number(row?.meta?.changes || 0) !== 1)) return reply({ error: "Localized Blog index changed during the conditional D1-order update" }, 409);
 
     for (const locale of locales) {
-      const row = await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id='page:/blog/' AND locale=?").bind(locale).first();
+      const row = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id='page:/blog/' AND locale=?`).bind(locale).first();
       let index; try { index = JSON.parse(row?.translated_json || "{}"); } catch { return reply({ error: "Final localized Blog index JSON invalid: " + locale }, 409); }
       if (sortLocalizedBlogIndexByD1Order(String(index.mainHtml || ""), d1Order) !== index.mainHtml) return reply({ error: "Localized Blog index does not match D1 order: " + locale }, 409);
       for (const slug of slugs) {
-        const detail = await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale=?").bind("page:/blog/" + slug + "/", locale).first();
+        const detail = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id=? AND locale=?`).bind("page:/blog/" + slug + "/", locale).first();
         let detailJson; try { detailJson = JSON.parse(detail?.translated_json || "{}"); } catch { return reply({ error: "Final article translation JSON invalid: " + slug + "|" + locale }, 409); }
         const body = String(detailJson.mainHtml || "");
         if (body.length < 5000 || count(body, 'class="blog-section"') !== 7 || count(body, 'class="blog-editorial__product-link"') !== 3 || count(body, 'class="blog-related__item"') !== 3 || count(body, 'class="blog-buyer-matrix"') !== 1 || count(body, "<details>") !== 4) return reply({ error: "Final article translation is incomplete: " + slug + "|" + locale }, 409);

@@ -1,6 +1,6 @@
 // D1 compatibility names. These are legacy-compatible identifiers, not a
-// second data source. New shared modules import TABLES instead of repeating
-// xuyi_* strings across SQL statements.
+// second data source. Application SQL imports this module instead of
+// repeating storage identifiers across request handlers.
 export const TABLES=Object.freeze({
  translationSources:"xuyi_translation_sources",
  translationOverrides:"xuyi_translation_overrides",
@@ -9,6 +9,7 @@ export const TABLES=Object.freeze({
  blogDrafts:"xuyi_blog_drafts",
  blogSchedule:"xuyi_blog_schedule",
  blogLocaleSchedule:"xuyi_blog_locale_schedule",
+ pageContent:"xuyi_page_content",
  productContent:"xuyi_product_content",
  productSeo:"xuyi_product_seo",
  productReviews:"xuyi_product_reviews",
@@ -18,4 +19,5 @@ export const TABLES=Object.freeze({
  publishTasks:"xuyi_publish_tasks",
  publishRuns:"xuyi_publish_runs"
 });
+export const INDEXES=Object.freeze({blogStatus:"idx_xuyi_blog_status"});
 

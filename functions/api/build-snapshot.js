@@ -1,3 +1,4 @@
+import { TABLES } from "../_shared/table-names.js";
 // Build-time public-content snapshot for LEYA MOULD's D1 truth model.
 // Requires a verified LEYA build/admin token. Never exposes submissions, secrets
 // or other private tables; responses are no-store and not indexable.
@@ -62,7 +63,7 @@ function validMetaDescription(value){
 function effectiveProductSeoRows(rows,products,localeCodes,sourceLocale){
   // The dedicated SEO table remains the first owner. Older published product
   // rows seeded before the SEO table existed may still carry reviewed
-  // localized title/description fields in xuyi_product_content; expose those
+  // localized title/description fields in the product content table; expose those
   // D1-owned fields as effective SEO rows. No repository catalogue fallback is
   // allowed in the production snapshot.
   const byKey=new Map();
@@ -72,7 +73,7 @@ function effectiveProductSeoRows(rows,products,localeCodes,sourceLocale){
     const seoTitle=validSeoTitle(row.seo_title);
     const metaDescription=validMetaDescription(row.meta_description);
     if(!isMouldModel(slug)||!localeCodes.has(locale)||!seoTitle||!metaDescription)continue;
-    byKey.set(slug+"\u0000"+locale,{slug,locale,seoTitle,metaDescription,updatedAt:row.updated_at||"",source:"xuyi_product_seo"});
+    byKey.set(slug+"\u0000"+locale,{slug,locale,seoTitle,metaDescription,updatedAt:row.updated_at||"",source:`${TABLES.productSeo}`});
   }
   for(const product of products){
     const slug=String(product.model||"").trim().toLowerCase();
@@ -89,7 +90,7 @@ function effectiveProductSeoRows(rows,products,localeCodes,sourceLocale){
         ||validMetaDescription(content[locale==="es"?"descriptionEs":"description"])
         ||validMetaDescription(content[locale==="es"?"shortEs":"short"]);
       if(title&&metaDescription)
-        byKey.set(key,{slug,locale,seoTitle:title,metaDescription,updatedAt:product.updated_at||"",source:"xuyi_product_content"});
+        byKey.set(key,{slug,locale,seoTitle:title,metaDescription,updatedAt:product.updated_at||"",source:`${TABLES.productContent}`});
     }
   }
   return [...byKey.values()].sort((a,b)=>a.slug.localeCompare(b.slug)||a.locale.localeCompare(b.locale));
@@ -103,7 +104,7 @@ export async function onRequestGet(context){
     // newly added optional column; the snapshot must still read safely rather
     // than migrating the database from a GET request.
     const [navigationColumns,reviewColumns,videoColumns,modelReferenceColumns]=await Promise.all([
-      tableColumns(db,"site_navigation"),tableColumns(db,"xuyi_product_reviews"),
+      tableColumns(db,"site_navigation"),tableColumns(db,`${TABLES.productReviews}`),
       tableColumns(db,"leya_youtube_videos"),tableColumns(db,"leya_model_references")
     ]);
     const navigationTranslations=optionalColumn(navigationColumns,"translations_json","'{}'");
@@ -118,16 +119,16 @@ export async function onRequestGet(context){
       list(db,"SELECT route,label,seo_title,meta_description,robots,sitemap_enabled FROM site_pages ORDER BY route"),
       list(db,"SELECT id,parent_id,label,url,sort_order,new_window,"+navigationTranslations+" FROM site_navigation WHERE enabled=1 ORDER BY sort_order,id"),
       list(db,"SELECT source_path,target_path,status_code FROM site_redirects WHERE enabled=1 ORDER BY source_path"),
-      list(db,"SELECT model,content_json,publication_status FROM xuyi_product_content WHERE publication_status='published' ORDER BY model"),
-      list(db,"SELECT resource_id,locale,translated_json FROM xuyi_translation_overrides ORDER BY locale,resource_id"),
-      list(db,"SELECT route,main_html FROM xuyi_page_content WHERE publication_status='published' ORDER BY route"),
-      list(db,"SELECT path,alt_json FROM xuyi_media_alt ORDER BY path LIMIT 12000"),
-      list(db,"SELECT id,model,rating,author,review_date,content,"+reviewSourceUrl+","+reviewSourceVerifiedAt+",status FROM xuyi_product_reviews WHERE status='published' ORDER BY model,review_date DESC,id"),
-      list(db,"SELECT slug,locale,seo_title,meta_description,updated_at FROM xuyi_product_seo ORDER BY slug,locale"),
+      list(db,`SELECT model,content_json,publication_status FROM ${TABLES.productContent} WHERE publication_status='published' ORDER BY model`),
+      list(db,`SELECT resource_id,locale,translated_json FROM ${TABLES.translationOverrides} ORDER BY locale,resource_id`),
+      list(db,`SELECT route,main_html FROM ${TABLES.pageContent} WHERE publication_status='published' ORDER BY route`),
+      list(db,`SELECT path,alt_json FROM ${TABLES.mediaAlt} ORDER BY path LIMIT 12000`),
+      list(db,"SELECT id,model,rating,author,review_date,content,"+reviewSourceUrl+","+reviewSourceVerifiedAt+`,status FROM ${TABLES.productReviews} WHERE status='published' ORDER BY model,review_date DESC,id`),
+      list(db,`SELECT slug,locale,seo_title,meta_description,updated_at FROM ${TABLES.productSeo} ORDER BY slug,locale`),
       // Keep the build snapshot in the same deterministic order as the live
       // English Blog route. Localized static indexes are rendered from this
       // D1 order so every language presents the same article sequence.
-      list(db,"SELECT slug,status,content_json,updated_at,published_at FROM xuyi_blog_posts WHERE status='published' ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC"),
+      list(db,`SELECT slug,status,content_json,updated_at,published_at FROM ${TABLES.blogPosts} WHERE status='published' ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC`),
       list(db,"SELECT id,video_id,youtube_url,title,title_en,title_es,description,category,thumbnail_url,"+videoSource+",status,published_at,sort_order,updated_at FROM leya_youtube_videos WHERE status='published' ORDER BY sort_order ASC,created_at DESC,id ASC LIMIT 500"),
       // Model references are reviewed catalogue records. Only formally
       // published rows enter the immutable build snapshot.
@@ -239,7 +240,7 @@ export async function onRequestGet(context){
          return {model:r.model,route:String(content.route||"/product/"+r.model+".html"),content,structured,contentSchemaVersion:1};
        }),
       blogPosts:onlyBlogPosts,
-       // D1 remains the only source: explicit xuyi_product_seo rows win, and
+       // D1 remains the only source: explicit product SEO rows win, and
        // legacy product content fields are promoted into the same snapshot
        // contract without inventing copy or touching owner data.
        productSeo:effectiveProductSeo,

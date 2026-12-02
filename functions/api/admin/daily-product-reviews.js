@@ -1,3 +1,4 @@
+import { TABLES } from "../../_shared/table-names.js";
 import {authorizedDailyProductReviewRequest} from "../../_shared/build-auth.js";
 import {MANAGED_MODELS} from "../../_shared/route-manifest.js";
 import {ensureProductReviews} from "../../_shared/product-reviews.js";
@@ -6,14 +7,14 @@ import {ensurePublishScheduler} from "../../_shared/publish-queue.js";
 
 const json=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 const LEGACY_SQL=[
- "CREATE TABLE IF NOT EXISTS xuyi_review_publication_ledger (",
+ `CREATE TABLE IF NOT EXISTS ${TABLES.reviewLedger} (`,
  "model TEXT PRIMARY KEY, source_row INTEGER NOT NULL UNIQUE,",
  "source_model TEXT NOT NULL, source_fingerprint TEXT NOT NULL UNIQUE,",
  "published_date TEXT NOT NULL, review_id TEXT NOT NULL UNIQUE,",
  "recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"
 ].join(" ");
 const LEDGER_V2_SQL=[
- "CREATE TABLE IF NOT EXISTS xuyi_review_publication_ledger_v2 (",
+ `CREATE TABLE IF NOT EXISTS ${TABLES.reviewLedgerV2} (`,
  "review_id TEXT PRIMARY KEY, model TEXT NOT NULL, source_file TEXT NOT NULL,",
  "source_row INTEGER NOT NULL, source_model TEXT NOT NULL, source_fingerprint TEXT NOT NULL UNIQUE,",
  "published_date TEXT NOT NULL, recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,",
@@ -32,11 +33,11 @@ const dayOK=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&new Date(v+"T00:00:00Z").toISOStri
 async function ensureLedger(db){
  await db.prepare(LEGACY_SQL).run();
  await db.prepare(LEDGER_V2_SQL).run();
- await db.prepare("INSERT OR IGNORE INTO xuyi_review_publication_ledger_v2 "+
+ await db.prepare(`INSERT OR IGNORE INTO ${TABLES.reviewLedgerV2} `+
   "(review_id,model,source_file,source_row,source_model,source_fingerprint,published_date) "+
-  "SELECT review_id,model,'legacy-unmapped',source_row,source_model,source_fingerprint,published_date FROM xuyi_review_publication_ledger").run();
- const check=await db.prepare("SELECT COUNT(*) AS missing FROM xuyi_review_publication_ledger old "+
-  "LEFT JOIN xuyi_review_publication_ledger_v2 v2 ON v2.review_id=old.review_id "+
+  `SELECT review_id,model,'legacy-unmapped',source_row,source_model,source_fingerprint,published_date FROM ${TABLES.reviewLedger}`).run();
+ const check=await db.prepare(`SELECT COUNT(*) AS missing FROM ${TABLES.reviewLedger} old `+
+  `LEFT JOIN ${TABLES.reviewLedgerV2} v2 ON v2.review_id=old.review_id `+
   "WHERE v2.review_id IS NULL OR v2.model<>old.model OR v2.source_row<>old.source_row "+
   "OR v2.source_model<>old.source_model OR v2.source_fingerprint<>old.source_fingerprint OR v2.published_date<>old.published_date").first();
  if(Number(check?.missing||0)!==0)throw Error("Legacy review ledger migration incomplete");
@@ -58,9 +59,9 @@ async function fingerprint(r){
 }
 async function getExisting(db){
  const [ledger,reviews,published]=await Promise.all([
-  db.prepare("SELECT review_id,model,source_file,source_row,source_model,source_fingerprint,published_date FROM xuyi_review_publication_ledger_v2 ORDER BY published_date,source_file,source_row,review_id").all(),
-  db.prepare("SELECT DISTINCT model FROM xuyi_product_reviews").all(),
-  db.prepare("SELECT model,rating,author,content FROM xuyi_product_reviews WHERE status='published'").all()
+  db.prepare(`SELECT review_id,model,source_file,source_row,source_model,source_fingerprint,published_date FROM ${TABLES.reviewLedgerV2} ORDER BY published_date,source_file,source_row,review_id`).all(),
+  db.prepare(`SELECT DISTINCT model FROM ${TABLES.productReviews}`).all(),
+  db.prepare(`SELECT model,rating,author,content FROM ${TABLES.productReviews} WHERE status='published'`).all()
  ]);
  const publishedFingerprints=await Promise.all((published.results||[]).map(fingerprint));
  return {ledger:ledger.results||[],models:new Set((reviews.results||[]).map(x=>x.model)),publishedFingerprints:[...new Set(publishedFingerprints)]};
@@ -91,7 +92,7 @@ export async function validateDailyInput(input,today=beijingDate()){
 export async function onRequestGet(c){
  const {db,error}=await requireDb(c);if(error)return error;
   const state=await getExisting(db);
-  const tasks=(await db.prepare("SELECT daily_limit FROM xuyi_publish_tasks WHERE content_type='reviews' AND enabled=1").all()).results||[];
+  const tasks=(await db.prepare(`SELECT daily_limit FROM ${TABLES.publishTasks} WHERE content_type='reviews' AND enabled=1`).all()).results||[];
   const maxPerDay=tasks.reduce((sum,x)=>sum+Number(x.daily_limit||0),0);
   return json({today:beijingDate(),recorded:state.ledger,existingModels:[...state.models].sort(),publishedFingerprints:state.publishedFingerprints,maxPerDay,publicationSchema:2});}
 export async function onRequestPost(c){
@@ -99,7 +100,7 @@ export async function onRequestPost(c){
  let input;try{input=await c.request.json()}catch{return json({error:"Invalid JSON"},400)}
  let records;try{records=await validateDailyInput(input)}catch(e){return json({error:e.message},400)}
   const state=await getExisting(db),today=beijingDate();
-  const tasks=(await db.prepare("SELECT daily_limit FROM xuyi_publish_tasks WHERE content_type='reviews' AND enabled=1").all()).results||[];
+  const tasks=(await db.prepare(`SELECT daily_limit FROM ${TABLES.publishTasks} WHERE content_type='reviews' AND enabled=1`).all()).results||[];
   const maxPerDay=tasks.reduce((sum,x)=>sum+Number(x.daily_limit||0),0);
   if(maxPerDay<1)return json({error:"产品评价自动发布任务当前已暂停"},409);
   const todayCount=state.ledger.filter(x=>x.published_date===today).length;
@@ -109,8 +110,8 @@ export async function onRequestPost(c){
  const statements=[];
  for(const r of candidates){
   const id=crypto.randomUUID();
-  statements.push(db.prepare("INSERT INTO xuyi_product_reviews (id,model,rating,author,review_date,content,status) VALUES(?,?,?,?,?,?,'published')").bind(id,r.model,r.rating,r.author,today,r.content));
-  statements.push(db.prepare("INSERT INTO xuyi_review_publication_ledger_v2 (review_id,model,source_file,source_row,source_model,source_fingerprint,published_date) VALUES(?,?,?,?,?,?,?)").bind(id,r.model,r.sourceFile,r.sourceRow,r.sourceModel,r.sourceFingerprint,today));
+  statements.push(db.prepare(`INSERT INTO ${TABLES.productReviews} (id,model,rating,author,review_date,content,status) VALUES(?,?,?,?,?,?,'published')`).bind(id,r.model,r.rating,r.author,today,r.content));
+  statements.push(db.prepare(`INSERT INTO ${TABLES.reviewLedgerV2} (review_id,model,source_file,source_row,source_model,source_fingerprint,published_date) VALUES(?,?,?,?,?,?,?)`).bind(id,r.model,r.sourceFile,r.sourceRow,r.sourceModel,r.sourceFingerprint,today));
  }
  const result=await db.batch(statements);
  if(!Array.isArray(result)||result.length!==statements.length||result.some(x=>x.meta?.changes!==1))return json({error:"Unexpected insert result; inspect the D1 ledger before retry"},500);

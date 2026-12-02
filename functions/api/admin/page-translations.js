@@ -1,3 +1,4 @@
+import { TABLES } from "../../_shared/table-names.js";
 // Reviewed full-page HTML translations, stored in LEYA MOULD's translation
 // override table. Translation drafts must be reviewed before publication.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
@@ -26,7 +27,7 @@ async function saveBlogTranslationBatch(c,items){
   const languageConfig=normalizeLanguageConfig(languageRow.value);
   const allowedLocales=new Set(languageConfig.languages.filter(lang=>lang.code!==languageConfig.sourceLocale).map(lang=>lang.code));
   let publishedRows;
-  try{publishedRows=(await db.prepare("SELECT slug FROM xuyi_blog_posts WHERE status='published' LIMIT 5000").all()).results||[]}
+  try{publishedRows=(await db.prepare(`SELECT slug FROM ${TABLES.blogPosts} WHERE status='published' LIMIT 5000`).all()).results||[]}
   catch{return respond({error:"Unable to read published D1 Blog source"},503)}
   const published=new Set(publishedRows.map(row=>String(row.slug||"")));
   const seen=new Set(),statements=[];
@@ -43,7 +44,7 @@ async function saveBlogTranslationBatch(c,items){
       return respond({error:"Full translated title, description and main HTML required",route,locale},400);
     if(/<\s*(?:script|iframe|object|embed|form|style|link|base|meta|svg|math|template)\b|\bon[a-z-]+\s*=|\bsrcdoc\s*=|(?:javascript|vbscript|data)\s*:/i.test(html))
       return respond({error:"Unsafe HTML in translated content",route,locale},400);
-    statements.push(db.prepare(`INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json,reviewed_at)
+    statements.push(db.prepare(`INSERT INTO ${TABLES.translationOverrides}(resource_id,locale,translated_json,reviewed_at)
       VALUES(?,?,?,CURRENT_TIMESTAMP)
       ON CONFLICT(resource_id,locale) DO UPDATE SET translated_json=excluded.translated_json,reviewed_at=CURRENT_TIMESTAMP`)
       .bind("page:"+route,locale,JSON.stringify({title,description,mainHtml:html})));
@@ -60,7 +61,7 @@ async function saveBlogTranslationBatch(c,items){
 export async function onRequestGet(c){
   const denied=await requireAdmin(c);if(denied)return denied;
   const rows=(await c.env.LEYA_DB.prepare(
-    "SELECT resource_id,locale,translated_json,reviewed_at FROM xuyi_translation_overrides WHERE resource_id LIKE 'page:%' ORDER BY locale,resource_id LIMIT 12000"
+    `SELECT resource_id,locale,translated_json,reviewed_at FROM ${TABLES.translationOverrides} WHERE resource_id LIKE 'page:%' ORDER BY locale,resource_id LIMIT 12000`
   ).all()).results||[];
   return respond({items:rows.map(x=>({route:x.resource_id.slice(5),locale:x.locale,
     content:JSON.parse(x.translated_json),reviewedAt:x.reviewed_at}))});
@@ -90,7 +91,7 @@ export async function onRequestPost(c){
   const productMatch=/^\/product\/([A-Za-z0-9][A-Za-z0-9-]{1,80})\.html$/.exec(route);
   if(blogMatch){
     let blogRow;
-    try{blogRow=await db.prepare("SELECT status FROM xuyi_blog_posts WHERE slug=?")
+    try{blogRow=await db.prepare(`SELECT status FROM ${TABLES.blogPosts} WHERE slug=?`)
       .bind(blogMatch[1]).first()}
     catch{return respond({error:"Unable to validate D1 Blog route"},503)}
     if(blogRow?.status!=="published")
@@ -102,7 +103,7 @@ export async function onRequestPost(c){
     const aliases=[model];
     const marks=aliases.map(()=>"?").join(",");
     let record;
-    try{record=await db.prepare("SELECT publication_status FROM xuyi_product_content WHERE model IN ("+marks+") LIMIT 1")
+    try{record=await db.prepare(`SELECT publication_status FROM ${TABLES.productContent} WHERE model IN (`+marks+") LIMIT 1")
       .bind(...aliases).first()}
     catch{return respond({error:"Unable to validate D1 product route"},503)}
     if(record?.publication_status!=="published")
@@ -112,14 +113,14 @@ export async function onRequestPost(c){
   }
   const translatedJson=JSON.stringify({title,description,mainHtml:html});
   let indexStatement=null;
-  const statements=[db.prepare(`INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json,reviewed_at)
+  const statements=[db.prepare(`INSERT INTO ${TABLES.translationOverrides}(resource_id,locale,translated_json,reviewed_at)
      VALUES(?,?,?,CURRENT_TIMESTAMP)
      ON CONFLICT(resource_id,locale) DO UPDATE SET translated_json=excluded.translated_json,reviewed_at=CURRENT_TIMESTAMP`)
     .bind("page:"+route,locale,translatedJson)];
   if(blogMatch){
-    let sourceRow;try{sourceRow=await db.prepare("SELECT content_json FROM xuyi_blog_posts WHERE slug=? AND status='published'").bind(blogMatch[1]).first()}catch{return respond({error:"Unable to read published D1 Blog source"},503)}
+    let sourceRow;try{sourceRow=await db.prepare(`SELECT content_json FROM ${TABLES.blogPosts} WHERE slug=? AND status='published'`).bind(blogMatch[1]).first()}catch{return respond({error:"Unable to read published D1 Blog source"},503)}
     let sourcePost;try{sourcePost=JSON.parse(sourceRow?.content_json||"")}catch{return respond({error:"Published D1 Blog source JSON is invalid"},409)}
-    const indexRow=await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id='page:/blog/' AND locale=?").bind(locale).first();
+    const indexRow=await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id='page:/blog/' AND locale=?`).bind(locale).first();
     if(!indexRow?.translated_json)return respond({error:"The target language Blog index is not initialized"},409);
     let index;try{index=JSON.parse(indexRow.translated_json)}catch{return respond({error:"Target language Blog index JSON is invalid"},409)}
     const slug=blogMatch[1],localePrefixes=new Set(languageConfig.languages.map(lang=>lang.pathPrefix).filter(Boolean));
@@ -149,13 +150,13 @@ export async function onRequestPost(c){
     }
     let ordered;try{ordered=sortLocalizedBlogIndexByD1Order(nextIndex,d1Order)}catch(error){return respond({error:"Target language Blog index failed D1 order validation: "+String(error.message||error)},409)}
     const nextIndexJson=JSON.stringify({...index,mainHtml:ordered});
-    indexStatement=db.prepare("UPDATE xuyi_translation_overrides SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id='page:/blog/' AND locale=? AND translated_json=?").bind(nextIndexJson,locale,indexRow.translated_json);
+    indexStatement=db.prepare(`UPDATE ${TABLES.translationOverrides} SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id='page:/blog/' AND locale=? AND translated_json=?`).bind(nextIndexJson,locale,indexRow.translated_json);
     statements.push(indexStatement);
   }
   if(route.startsWith("/product/")){
     await ensureProductSeo(db);
     const slug=canonicalProductSlug(route.split("/")[2].replace(/\.html$/,""));
-    statements.push(db.prepare("INSERT INTO xuyi_product_seo(slug,locale,seo_title,meta_description,updated_at) VALUES(?,?,?,?,CURRENT_TIMESTAMP) "+
+    statements.push(db.prepare(`INSERT INTO ${TABLES.productSeo}(slug,locale,seo_title,meta_description,updated_at) VALUES(?,?,?,?,CURRENT_TIMESTAMP) `+
       "ON CONFLICT(slug,locale) DO UPDATE SET seo_title=excluded.seo_title,meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP")
       .bind(slug,locale,title,description));
   }

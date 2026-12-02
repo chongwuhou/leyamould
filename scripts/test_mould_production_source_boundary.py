@@ -11,17 +11,20 @@ def read(path: str) -> str:
 
 
 renderer = read("leya_renderer.py")
+renderer_blog = read("leya_renderer_blog.py")
+renderer_shared = read("leya_renderer_shared.py")
+renderer_product = read("leya_renderer_product.py")
 category = read("mould_category_pages.py")
 snapshot = read("functions/api/build-snapshot.js")
 completeness = read("scripts/test_mould_d1_completeness.py")
 product_admin = read("functions/api/admin/product-content.js")
 
 assert "rows = [] if STRICT_D1" in renderer
-assert "reviewed = [] if STRICT_D1" in renderer
+assert "reviewed = [] if STRICT_D1" in renderer_blog
 assert "source = {} if STRICT_D1" in renderer
 assert "if not STRICT_D1:" in renderer
-assert "Strict D1 product SEO missing" in renderer
-assert '"verified_reviews"' in renderer
+assert "Strict D1 product SEO missing" in renderer_shared
+assert '"verified_reviews"' in renderer_product
 assert "categoryCopyEs" in renderer
 assert "strict_d1 = bool(helpers.get(\"strict_d1\"))" in category
 assert "testimonial_rows = list(helpers.get(\"verified_reviews\") or [])" in category

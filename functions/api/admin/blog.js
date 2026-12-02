@@ -1,3 +1,4 @@
+import { TABLES } from "../../_shared/table-names.js";
 import { authorizedBuildRequest, authorizedExplicitPublishRequest } from "../../_shared/build-auth.js";
 import { ensureBlogSchema, normalizeBlogPost, listBlogPosts, findEditableBlogPost } from "../../_shared/blog-repository.js";
 import {scheduleBlogPost,cancelBlogSchedule,ensurePublishScheduler} from "../../_shared/publish-queue.js";
@@ -13,7 +14,7 @@ const productLinks=post=>[...new Set(post.sections.flatMap(section=>[
 async function publishedProductSlugs(db){
  const known=new Set([...MANAGED_MODELS].map(model=>canonicalProductSlug(model).toLowerCase()));
  try{
-  const rows=(await db.prepare("SELECT model,publication_status,content_json FROM xuyi_product_content WHERE publication_status='published'").all()).results||[];
+  const rows=(await db.prepare(`SELECT model,publication_status,content_json FROM ${TABLES.productContent} WHERE publication_status='published'`).all()).results||[];
   for(const row of rows){if(row.publication_status!=="published")continue;known.add(canonicalProductSlug(row.model).toLowerCase());try{const content=JSON.parse(row.content_json||"{}");if(content?.factoryModel)known.add(canonicalProductSlug(content.factoryModel).toLowerCase())}catch{}}
  }catch{}
  return known;
@@ -34,7 +35,7 @@ async function editorialError(db,post){
  if(!Array.isArray(post.related)||post.related.length<2||post.related.length>3)return "必须选择 2–3 篇相关阅读";
  const related=[...new Set(post.related)];
  if(related.length!==post.related.length)return "相关阅读不能重复";
- const relatedRows=(await db.prepare("SELECT slug FROM xuyi_blog_posts WHERE status='published' AND slug IN ("+related.map(()=>"?").join(",")+")").bind(...related).all()).results||[];
+ const relatedRows=(await db.prepare(`SELECT slug FROM ${TABLES.blogPosts} WHERE status='published' AND slug IN (`+related.map(()=>"?").join(",")+")").bind(...related).all()).results||[];
  if(new Set(relatedRows.map(row=>row.slug)).size!==related.length)return "相关阅读必须全部指向已发布文章";
  return "";
 }
@@ -52,11 +53,11 @@ export async function onRequestGet(context){
    const post=await findEditableBlogPost(context.env.LEYA_DB,slug);
    if(!post)return reply({error:"Article not found"},404);
    await ensurePublishScheduler(context.env.LEYA_DB);
-   const q=await context.env.LEYA_DB.prepare("SELECT scheduled_at,status FROM xuyi_blog_schedule WHERE slug=?").bind(slug).first();
+   const q=await context.env.LEYA_DB.prepare(`SELECT scheduled_at,status FROM ${TABLES.blogSchedule} WHERE slug=?`).bind(slug).first();
    return reply({post:{...post,scheduled_at:q?.scheduled_at||"",schedule_status:q?.status||""}});
   }
   await ensureBlogSchema(context.env.LEYA_DB);const posts=await listBlogPosts(context.env.LEYA_DB);await ensurePublishScheduler(context.env.LEYA_DB);
-  const queued=(await context.env.LEYA_DB.prepare("SELECT slug,scheduled_at,status FROM xuyi_blog_schedule").all()).results||[];
+  const queued=(await context.env.LEYA_DB.prepare(`SELECT slug,scheduled_at,status FROM ${TABLES.blogSchedule}`).all()).results||[];
   const scheduleBySlug=new Map(queued.map(x=>[x.slug,x]));
   return reply({posts:posts.map(p=>{const q=scheduleBySlug.get(p.slug);return {slug:p.slug,title:p.title,status:p.status,has_draft:p.has_draft,group:p.group,updated_at:p.updated_at,published_at:p.published_at,cover:p.cover,scheduled_at:q?.scheduled_at||"",schedule_status:q?.status||""}}),count:posts.length});}
 export async function onRequestPost(context){
@@ -72,7 +73,7 @@ export async function onRequestPost(context){
  }
  if(action==="save"||action==="publish"){
   let post;try{post=normalizeBlogPost(payload.post)}catch(error){return reply({error:String(error.message||error)},400)}
-  const exists=await db.prepare("SELECT status FROM xuyi_blog_posts WHERE slug=?").bind(post.slug).first();
+  const exists=await db.prepare(`SELECT status FROM ${TABLES.blogPosts} WHERE slug=?`).bind(post.slug).first();
   if(exists?.status==="retired"&&action==="publish")return reply({error:"Restore the retired post to draft first."},409);
   const status=action==="publish"?"published":"draft";
    if(status==="published"&&!post.sections.some(s=>s.paragraph.length>=120))return reply({error:"Cannot publish without substantive article content."},400);
@@ -81,11 +82,11 @@ export async function onRequestPost(context){
   if(content.length>100000)return reply({error:"Article content is too large"},413);
   if(action==="save"&&exists?.status==="published"){
    // Editing a live article must not unpublish the customer-facing version.
-   await db.prepare("INSERT INTO xuyi_blog_drafts(slug,draft_json) VALUES(?,?) ON CONFLICT(slug) DO UPDATE SET draft_json=excluded.draft_json,updated_at=CURRENT_TIMESTAMP")
+   await db.prepare(`INSERT INTO ${TABLES.blogDrafts}(slug,draft_json) VALUES(?,?) ON CONFLICT(slug) DO UPDATE SET draft_json=excluded.draft_json,updated_at=CURRENT_TIMESTAMP`)
      .bind(post.slug,content).run();
    return reply({saved:true,status:"draft",slug:post.slug,liveUnchanged:true});
   }
-  await db.prepare("INSERT INTO xuyi_blog_posts(slug,status,content_json,published_at) VALUES(?,?,?,?) ON CONFLICT(slug) DO UPDATE SET status=excluded.status,content_json=excluded.content_json,updated_at=CURRENT_TIMESTAMP,published_at=CASE WHEN excluded.status='published' THEN COALESCE(xuyi_blog_posts.published_at,excluded.published_at) ELSE xuyi_blog_posts.published_at END")
+  await db.prepare(`INSERT INTO ${TABLES.blogPosts}(slug,status,content_json,published_at) VALUES(?,?,?,?) ON CONFLICT(slug) DO UPDATE SET status=excluded.status,content_json=excluded.content_json,updated_at=CURRENT_TIMESTAMP,published_at=CASE WHEN excluded.status='published' THEN COALESCE(${TABLES.blogPosts}.published_at,excluded.published_at) ELSE ${TABLES.blogPosts}.published_at END`)
     .bind(post.slug,status,content,status==="published"?new Date().toISOString():null).run();
   if(action==="publish"){
     await ensureRouteRegistry(db);
@@ -94,19 +95,19 @@ export async function onRequestPost(context){
       ON CONFLICT(route) DO UPDATE SET label=excluded.label,seo_title=excluded.seo_title,
       meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP`)
       .bind("/blog/"+post.slug+"/",post.title,post.title,post.description).run();
-    await db.prepare("DELETE FROM xuyi_blog_drafts WHERE slug=?").bind(post.slug).run();
+    await db.prepare(`DELETE FROM ${TABLES.blogDrafts} WHERE slug=?`).bind(post.slug).run();
     await cancelBlogSchedule(db,post.slug);
   }
   return reply({saved:true,status,slug:post.slug,url:status==="published"?"/blog/"+post.slug+"/":null});
  }
   if(action==="schedule"){
    let post;try{post=normalizeBlogPost(payload.post)}catch(error){return reply({error:String(error.message||error)},400)}
-   const existing=await db.prepare("SELECT status FROM xuyi_blog_posts WHERE slug=?").bind(post.slug).first();
+   const existing=await db.prepare(`SELECT status FROM ${TABLES.blogPosts} WHERE slug=?`).bind(post.slug).first();
    if(existing?.status==="published"||existing?.status==="retired")return reply({error:"只能给尚未发布的草稿记录计划时间"},409);
    if(!post.sections.some(s=>s.paragraph.length>=120))return reply({error:"文章正文不够完整，不能保存发布计划"},400);
     const editorial=await editorialError(db,post);if(editorial)return reply({error:editorial},400);
    const content=JSON.stringify(post);if(content.length>100000)return reply({error:"Article content is too large"},413);
-   await db.prepare("INSERT INTO xuyi_blog_posts(slug,status,content_json,published_at) VALUES(?,'draft',?,NULL) ON CONFLICT(slug) DO UPDATE SET status='draft',content_json=excluded.content_json,updated_at=CURRENT_TIMESTAMP").bind(post.slug,content).run();
+   await db.prepare(`INSERT INTO ${TABLES.blogPosts}(slug,status,content_json,published_at) VALUES(?,'draft',?,NULL) ON CONFLICT(slug) DO UPDATE SET status='draft',content_json=excluded.content_json,updated_at=CURRENT_TIMESTAMP`).bind(post.slug,content).run();
    const scheduled=await scheduleBlogPost(db,{slug:post.slug,scheduledAt:payload.scheduledAt,approved:payload.editorialApproved===true,contentJson:content});
    return reply({scheduled:true,status:"scheduled",...scheduled});
   }
@@ -116,7 +117,7 @@ export async function onRequestPost(context){
   }
   if(action==="retire"){  const slug=clean(payload.slug);
   if(!/^[a-z0-9-]{2,120}$/.test(slug))return reply({error:"Invalid slug"},400);
-  const result=await db.prepare("UPDATE xuyi_blog_posts SET status='retired',updated_at=CURRENT_TIMESTAMP WHERE slug=?").bind(slug).run();
+  const result=await db.prepare(`UPDATE ${TABLES.blogPosts} SET status='retired',updated_at=CURRENT_TIMESTAMP WHERE slug=?`).bind(slug).run();
   return reply({retired:Number(result.meta?.changes||0)===1,slug});
  }
  return reply({error:"Unknown action"},400);

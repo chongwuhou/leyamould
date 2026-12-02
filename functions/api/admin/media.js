@@ -1,3 +1,4 @@
+import { TABLES } from "../../_shared/table-names.js";
 // LEYA R2 media manager: safe inventory, live references and fail-closed delete.
 import {authorizeAdminRequest} from "../../_shared/admin-security.js";
 import {checkedImage} from "../../_shared/media-image.js";
@@ -16,7 +17,7 @@ async function guard(c){
 }
 async function allDescriptions(db,kind){
  await ensureMediaAlt(db);
- const rows=(await db.prepare("SELECT path,alt_json FROM xuyi_media_alt WHERE path LIKE ?")
+ const rows=(await db.prepare(`SELECT path,alt_json FROM ${TABLES.mediaAlt} WHERE path LIKE ?`)
   .bind("/media/"+kind+"/%").all()).results||[];
  const found={};
  for(const row of rows){
@@ -143,7 +144,7 @@ export async function onRequestDelete(c){
  if(!stored)return reply({error:"Image not found"},404);
  await c.env.LEYA_ASSETS.delete(key);
  try{await ensureMediaAlt(c.env.LEYA_DB);
-   await c.env.LEYA_DB.prepare("DELETE FROM xuyi_media_alt WHERE path=?").bind(path).run()}
+   await c.env.LEYA_DB.prepare(`DELETE FROM ${TABLES.mediaAlt} WHERE path=?`).bind(path).run()}
  catch{return reply({deleted:true,path,warning:"ALT cleanup pending"})}
  return reply({deleted:true,path,usageStatus:"unused"});
 }

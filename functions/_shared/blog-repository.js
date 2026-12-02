@@ -1,17 +1,17 @@
 // Blog persistence boundary.
 //
 // This module owns D1 schema/query/normalization only. HTML rendering, cards,
-// editorial evidence and SEO belong to blog-renderer.js. The xuyi_* table names are
+// editorial evidence and SEO belong to blog-renderer.js. D1 identifiers remain
 // retained for database compatibility; do not add new tables here.
 import {normalizeBuyerDecisionTable,str,vettedBlogPerson} from "./blog-validation.js";
-import {TABLES} from "./table-names.js";
+import {INDEXES,TABLES} from "./table-names.js";
 
 const slugOk=value=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)&&value.length<=120;
 const IMAGE=/^(\/media\/(?:ppt\/slide-\d{3}\.webp|excel\/row-\d{3}\.webp|group\/[a-z0-9-]+\.webp|blog\/[a-z0-9_-]+\.(?:webp|png|jpg|jpeg))|\/assets\/[a-zA-Z0-9/_-]+\.(?:webp|png|jpg|jpeg))$/;
 
 export async function ensureBlogSchema(db){
  await db.prepare(`CREATE TABLE IF NOT EXISTS ${TABLES.blogPosts} (slug TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'draft',content_json TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,published_at TEXT)`).run();
- await db.prepare(`CREATE INDEX IF NOT EXISTS idx_xuyi_blog_status ON ${TABLES.blogPosts}(status,updated_at)`).run();
+ await db.prepare(`CREATE INDEX IF NOT EXISTS ${INDEXES.blogStatus} ON ${TABLES.blogPosts}(status,updated_at)`).run();
  await db.prepare(`CREATE TABLE IF NOT EXISTS ${TABLES.blogDrafts} (slug TEXT PRIMARY KEY,draft_json TEXT NOT NULL,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`).run();
 }
 

@@ -1,3 +1,4 @@
+import { TABLES } from "../../_shared/table-names.js";
 // LEYA MOULD category copy/SEO CMS. Original categories keep their stable
 // routes; newly-created categories use the same safe slug contract and become
 // part of the D1 catalogue without a code deploy. The old compatibility note
@@ -82,7 +83,7 @@ function validatePublishedProductContent(content){
   if(!Array.isArray(content.sections)||content.sections.length<2||!Array.isArray(content.sectionsEs)||content.sectionsEs.length<2)throw Error("Published product requires English and Spanish sections");
   if(!Array.isArray(content.faqs)||content.faqs.length<4||!Array.isArray(content.faqsEs)||content.faqsEs.length<4)throw Error("Published product requires four English and four Spanish FAQs");
 }
-async function ensure(db){await db.prepare(`CREATE TABLE IF NOT EXISTS xuyi_product_content(
+async function ensure(db){await db.prepare(`CREATE TABLE IF NOT EXISTS ${TABLES.productContent}(
   model TEXT PRIMARY KEY,
   content_json TEXT NOT NULL DEFAULT '{}',
   publication_status TEXT NOT NULL DEFAULT 'draft' CHECK(publication_status IN ('draft','published')),
@@ -106,7 +107,7 @@ async function auth(c){
 export async function onRequestGet(context){
   const denied=await auth(context);if(denied)return denied;
   const db=context.env.LEYA_DB;await ensure(db);
-  const rows=(await db.prepare("SELECT model,content_json,publication_status,updated_at FROM xuyi_product_content ORDER BY model LIMIT 1000").all()).results||[];
+  const rows=(await db.prepare(`SELECT model,content_json,publication_status,updated_at FROM ${TABLES.productContent} ORDER BY model LIMIT 1000`).all()).results||[];
   // D1 stores reviewed category overrides, not the checked-in catalogue.
   const dynamicModels=rows.map(r=>String(r.model||"")).filter(model=>isMouldModel(model));
   return respond({categories:CATEGORY_OPTIONS,catalogModels:[...new Set([...MANAGED_MODELS,...dynamicModels])].sort(),
@@ -129,7 +130,7 @@ export async function onRequestPost(context){
     if(!content.title)content.title=content.name;
     if(!content.description)content.description=content.description||"";
     const db=context.env.LEYA_DB;await ensure(db);
-    const prior=await db.prepare("SELECT content_json FROM xuyi_product_content WHERE model=?").bind(model).first();
+    const prior=await db.prepare(`SELECT content_json FROM ${TABLES.productContent} WHERE model=?`).bind(model).first();
     if(prior){
       if(p.createOnly===true)return respond({error:"Model already exists; create-only import will not overwrite"},409);
       let previous;
@@ -147,9 +148,9 @@ export async function onRequestPost(context){
       if(!object)return respond({error:"Product image not present in LEYA R2"},409);
     }
     const saveSql=p.createOnly===true
-      ? `INSERT INTO xuyi_product_content(model,content_json,publication_status,updated_at)
+      ? `INSERT INTO ${TABLES.productContent}(model,content_json,publication_status,updated_at)
          VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(model) DO NOTHING`
-      : `INSERT INTO xuyi_product_content(model,content_json,publication_status,updated_at)
+      : `INSERT INTO ${TABLES.productContent}(model,content_json,publication_status,updated_at)
          VALUES(?,?,?,CURRENT_TIMESTAMP)
          ON CONFLICT(model) DO UPDATE SET content_json=excluded.content_json,
          publication_status=excluded.publication_status,updated_at=CURRENT_TIMESTAMP`;
@@ -196,7 +197,7 @@ export async function onRequestPost(context){
   const db=context.env.LEYA_DB;await ensure(db);
   const allowed=["title","titleEs","navTitle","navTitleEs","name","description","descriptionEs","short","shortEs","detail","detailEs","meta","metaEs","route","checks","capacity","material","colors","packing","dimensions","carton_quantity","carton_size","image","seoTitle","seoDescription","seoTitleEs","seoDescriptionEs","body","bodyEs","sections","sectionsEs","faqs","faqsEs","category","structured","categoryEs","structuredEs"];
   let content={};
-  const previousRow=await db.prepare("SELECT content_json FROM xuyi_product_content WHERE model=?").bind(model).first();
+  const previousRow=await db.prepare(`SELECT content_json FROM ${TABLES.productContent} WHERE model=?`).bind(model).first();
   try{content=previousRow?.content_json?JSON.parse(previousRow.content_json):{};}catch{return respond({error:"Existing product JSON invalid"},409)}
   for(const key of allowed)if(Object.hasOwn(v,key)){
     if(key==="checks"){
@@ -229,7 +230,7 @@ export async function onRequestPost(context){
     const seoUpdates=[];
     for(const locale of new Set([sourceLocale,"en","es"])){
       const suffix=locale==="es"?"Es":"";
-      const previous=await db.prepare("SELECT seo_title,meta_description FROM xuyi_product_seo WHERE slug=? AND locale=?").bind(slug,locale).first();
+      const previous=await db.prepare(`SELECT seo_title,meta_description FROM ${TABLES.productSeo} WHERE slug=? AND locale=?`).bind(slug,locale).first();
       const title=content["seoTitle"+suffix]||previous?.seo_title;
       const desc=content["seoDescription"+suffix]||previous?.meta_description;
       if(!title&&!desc)continue;
@@ -240,7 +241,7 @@ export async function onRequestPost(context){
     }
     for(const item of seoUpdates)await upsertProductSeo(db,item);
   }
-  await db.prepare(`INSERT INTO xuyi_product_content(model,content_json,publication_status,updated_at) VALUES(?,?,?,CURRENT_TIMESTAMP)
+  await db.prepare(`INSERT INTO ${TABLES.productContent}(model,content_json,publication_status,updated_at) VALUES(?,?,?,CURRENT_TIMESTAMP)
     ON CONFLICT(model) DO UPDATE SET content_json=excluded.content_json,publication_status=excluded.publication_status,updated_at=CURRENT_TIMESTAMP`)
     .bind(model,JSON.stringify(content),status).run();
   if(status==="published"&&!MANAGED_MODELS.has(model)){

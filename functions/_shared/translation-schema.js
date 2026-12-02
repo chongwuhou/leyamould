@@ -35,8 +35,8 @@ export const TRANSLATION_SCHEMA = [
     reviewed_at TEXT,
     UNIQUE(resource_type, resource_id, source_locale, target_locale)
   )`,
-  `CREATE INDEX IF NOT EXISTS idx_translation_jobs_status ON ${TABLES.translationJobs}(status, updated_at DESC)`,
-  `CREATE INDEX IF NOT EXISTS idx_translation_jobs_resource ON ${TABLES.translationJobs}(resource_type, resource_id)`
+  `CREATE INDEX IF NOT EXISTS idx_${TABLES.translationJobs}_status ON ${TABLES.translationJobs}(status, updated_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_${TABLES.translationJobs}_resource ON ${TABLES.translationJobs}(resource_type, resource_id)`
 ];
 
 export async function ensureTranslationSchema(db) {

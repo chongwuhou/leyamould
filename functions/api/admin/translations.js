@@ -1,3 +1,4 @@
+import { TABLES } from "../../_shared/table-names.js";
 import {
   applyTranslationOverride,
   autoTranslateQueuedBlogJobs,
@@ -17,7 +18,7 @@ function response(data, status = 200) {
 }
 
 async function loadJob(db, id) {
-  return db.prepare("SELECT * FROM translation_jobs WHERE id=?").bind(id).first();
+  return db.prepare(`SELECT * FROM ${TABLES.translationJobs} WHERE id=?`).bind(id).first();
 }
 
 export async function onRequestGet(context) {
@@ -29,8 +30,8 @@ export async function onRequestGet(context) {
   const limit = Math.min(300, Math.max(10, Number(url.searchParams.get("limit")) || 100));
   const status = clean(url.searchParams.get("status"), 30);
   const query = status
-    ? db.prepare("SELECT * FROM translation_jobs WHERE status=? ORDER BY updated_at DESC LIMIT ?").bind(status, limit)
-    : db.prepare("SELECT * FROM translation_jobs ORDER BY updated_at DESC LIMIT ?").bind(limit);
+    ? db.prepare(`SELECT * FROM ${TABLES.translationJobs} WHERE status=? ORDER BY updated_at DESC LIMIT ?`).bind(status, limit)
+    : db.prepare(`SELECT * FROM ${TABLES.translationJobs} ORDER BY updated_at DESC LIMIT ?`).bind(limit);
   const jobs = await query.all();
   const settings = await languageAndTranslationSettings(db);
   return response({
@@ -77,7 +78,7 @@ export async function onRequestPost(context) {
       const job = await loadJob(db, clean(payload.id, 100));
       if (!job) return response({ error: "Translation job not found" }, 404);
       const translated = payload.translated && typeof payload.translated === "object" ? payload.translated : {};
-      await db.prepare("UPDATE translation_jobs SET translated_json=?,status='review',error_message='',updated_at=CURRENT_TIMESTAMP WHERE id=?")
+      await db.prepare(`UPDATE ${TABLES.translationJobs} SET translated_json=?,status='review',error_message='',updated_at=CURRENT_TIMESTAMP WHERE id=?`)
         .bind(JSON.stringify(translated), job.id).run();
       return response({ saved: true, id: job.id, status: "review" });
     }
@@ -85,20 +86,20 @@ export async function onRequestPost(context) {
       const job = await loadJob(db, clean(payload.id, 100));
       if (!job) return response({ error: "Translation job not found" }, 404);
       const { translation } = await languageAndTranslationSettings(db);
-      await db.prepare("UPDATE translation_jobs SET status='translating',provider=?,error_message='',updated_at=CURRENT_TIMESTAMP WHERE id=?")
+      await db.prepare(`UPDATE ${TABLES.translationJobs} SET status='translating',provider=?,error_message='',updated_at=CURRENT_TIMESTAMP WHERE id=?`)
         .bind(translation.provider, job.id).run();
       try {
         const source = JSON.parse(job.source_json || "{}");
         const translated = await machineTranslatePayload(source, job.source_locale, job.target_locale, translation, context.env);
         if (translation.requireHumanReview) {
-          await db.prepare("UPDATE translation_jobs SET translated_json=?,status='review',provider=?,updated_at=CURRENT_TIMESTAMP WHERE id=?")
+          await db.prepare(`UPDATE ${TABLES.translationJobs} SET translated_json=?,status='review',provider=?,updated_at=CURRENT_TIMESTAMP WHERE id=?`)
             .bind(JSON.stringify(translated), translation.provider, job.id).run();
           return response({ translated: true, id: job.id, status: "review", payload: translated });
         }
         const revision = await applyTranslationOverride(db, { ...job, provider: translation.provider }, translated);
         return response({ translated: true, approved: true, id: job.id, ...revision });
       } catch (error) {
-        await db.prepare("UPDATE translation_jobs SET status='error',error_message=?,updated_at=CURRENT_TIMESTAMP WHERE id=?")
+        await db.prepare(`UPDATE ${TABLES.translationJobs} SET status='error',error_message=?,updated_at=CURRENT_TIMESTAMP WHERE id=?`)
           .bind(clean(error?.message || error, 2000), job.id).run();
         throw error;
       }
@@ -115,7 +116,7 @@ export async function onRequestPost(context) {
     }
     if (action === "requeue_job") {
       const id = clean(payload.id, 100);
-      await db.prepare("UPDATE translation_jobs SET status='queued',error_message='',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(id).run();
+      await db.prepare(`UPDATE ${TABLES.translationJobs} SET status='queued',error_message='',updated_at=CURRENT_TIMESTAMP WHERE id=?`).bind(id).run();
       return response({ saved: true, id, status: "queued" });
     }
     return response({ error: "Unknown action" }, 400);

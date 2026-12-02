@@ -1,3 +1,4 @@
+import { TABLES } from "./table-names.js";
 // Protected LEYA R2 image usage checks. Fail closed when checks are unavailable.
 export const KINDS={
   product:{prefix:"site-media/product/",editable:true},
@@ -11,11 +12,11 @@ export const KINDS={
   blog:{prefix:"site-blog/",editable:false}
 };
 const SQL=[
-  ["产品内容（草稿及正式）","SELECT model AS ref FROM xuyi_product_content WHERE instr(content_json,?)>0 LIMIT 12"],
-  ["页面正文（草稿及正式）","SELECT route AS ref FROM xuyi_page_content WHERE instr(main_html,?)>0 LIMIT 12"],
-  ["翻译覆盖","SELECT resource_id||' ['||locale||']' AS ref FROM xuyi_translation_overrides WHERE instr(translated_json,?)>0 LIMIT 12"],
-  ["博客内容","SELECT slug AS ref FROM xuyi_blog_posts WHERE instr(content_json,?)>0 LIMIT 12"],
-  ["博客未发布草稿","SELECT slug AS ref FROM xuyi_blog_drafts WHERE instr(draft_json,?)>0 LIMIT 12"],
+  ["产品内容（草稿及正式）",`SELECT model AS ref FROM ${TABLES.productContent} WHERE instr(content_json,?)>0 LIMIT 12`],
+  ["页面正文（草稿及正式）",`SELECT route AS ref FROM ${TABLES.pageContent} WHERE instr(main_html,?)>0 LIMIT 12`],
+  ["翻译覆盖",`SELECT resource_id||' ['||locale||']' AS ref FROM ${TABLES.translationOverrides} WHERE instr(translated_json,?)>0 LIMIT 12`],
+  ["博客内容",`SELECT slug AS ref FROM ${TABLES.blogPosts} WHERE instr(content_json,?)>0 LIMIT 12`],
+  ["博客未发布草稿",`SELECT slug AS ref FROM ${TABLES.blogDrafts} WHERE instr(draft_json,?)>0 LIMIT 12`],
   ["品牌与联系人","SELECT key AS ref FROM site_state WHERE instr(value,?)>0 LIMIT 12"]
 ];
 export async function readUsageIndex(env,url){
@@ -49,7 +50,9 @@ export async function findMediaUsage(env,path,index){
       for(const row of rows)locations.add(description+": "+String(row.ref||"unknown"));
     }catch(error){
       // CMS tables may not exist before the first record is created.
-      if(/no such table:\s*(xuyi_product_content|xuyi_page_content|xuyi_translation_overrides|xuyi_blog_posts|xuyi_blog_drafts|site_state)\b/i.test(String(error?.message||error)))continue;
+      const optionalTables=new Set([...Object.values(TABLES),"site_state"]);
+      const missing=String(error?.message||error).match(/no such table:\s*([^\s]+)/i)?.[1];
+      if(missing&&optionalTables.has(missing))continue;
       throw error;
     }
   }

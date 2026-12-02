@@ -31,6 +31,12 @@ The release workflow must not import them; the manifest and
 `test_architecture_contract.py` keep their removal conditions visible without
 pretending that a database rename or a historical test migration is complete.
 
+`script_inventory.py` is the machine-readable index for the existing flat
+paths. It classifies every Python/Node/PowerShell helper as `release`,
+`tests`, `migrations`, `audits`, `content`, or `legacy` without breaking the
+historical command paths used by CI. New files that do not fit a class fail
+`test_script_inventory.py` before release.
+
 Date-named or one-off scripts must not be added to the production workflow.
 When a script becomes reusable, migrate its logic into a canonical module and
 add a focused regression test before deleting or archiving the old helper.

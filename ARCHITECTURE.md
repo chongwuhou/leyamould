@@ -30,9 +30,11 @@ source of truth. A release must use the same snapshot for both clean builds.
 The single human handoff and maintenance reference is
 [`项目圣经/LEYA统一执行手册.md`](项目圣经/LEYA统一执行手册.md). This map remains a
 compact contract index for code and CI; it is not a second operating guide.
-The current renderer is intentionally still a single compatibility-preserving
-module while its domain functions are migrated; the size is a known
-refactoring target, not a second production entry point.
+`leya_renderer.py` is now a compatibility-preserving facade. Its domain
+implementations live in `leya_renderer_shared.py`,
+`leya_renderer_product.py`, `leya_renderer_blog.py` and
+`leya_renderer_release.py`; the facade binds the current snapshot before each
+call so existing CMS/test imports remain safe.
 
 ## Responsibilities
 
@@ -40,12 +42,12 @@ refactoring target, not a second production entry point.
 | --- | --- | --- | --- |
 | Content input | D1 snapshot / R2 metadata | Published copy, SEO, locales, media references | Mutate D1 during a build |
 | Route contract | `data/mould-route-manifest.json` → `route_manifest.py` / `functions/_shared/route-manifest.js` | One product/site/legacy route manifest; runtime adapter is compatibility-only | Define page copy |
-| Static renderer | `leya_renderer.py` | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
+| Static renderer | `leya_renderer.py` facade + `leya_renderer_*.py` domains | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
 | Shared structure | `templates/site/*.html` | Header, footer, shell, cards and form markup | Own business records |
 | Runtime APIs | `functions/api/` and `functions/_shared/` | Admin, snapshot and request-time features | Become a second static renderer |
 | Blog persistence | `functions/_shared/blog-repository.js` | D1 blog schema, queries and input normalization | Render HTML, cards or editorial evidence |
 | Blog presentation | `functions/_shared/blog-content.js`, `blog-cards.js`, `blog-page.js` + `blog-seo.js` | Article body/evidence, listing cards/order, document metadata and JSON-LD; `blog-renderer.js` remains a compatibility facade | Own D1 schema/query code |
-| Translation workflow | `functions/_shared/translation.js` + `translation-providers.js` | Queue/approval state versus provider payloads | Run during a release build |
+| Translation workflow | `functions/_shared/translation.js` + `translation-*.js` | Queue/approval state versus provider payloads | Run during a release build |
 | Schema models | `seo_schema.py` | Typed Product/Article/FAQ/Breadcrumb graph from renderer models | Parse or regex-rewrite generated HTML |
 | Manual publishing | `functions/_shared/publish-queue.js` | Authenticated queue records and explicit actions | Run an automatic timer |
 | Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
@@ -94,8 +96,8 @@ These are deliberately not hidden behind a compatibility alias:
 2. migrate old `site_renderer` consumers to typed LEYA render helpers;
 3. keep the generated Python and JavaScript route helpers in parity with one
    editable manifest;
-4. continue splitting blog rendering, related-content and SEO responsibilities;
-   D1 persistence and validation now have separate boundaries;
+4. keep `leya_renderer.py` as a narrow compatibility facade; new rendering
+   code belongs in the four domain modules and their focused tests;
 5. migrate remaining legacy HTML cleanup to typed source models; the primary
    page JSON-LD graph now comes from `seo_schema.py`.
 

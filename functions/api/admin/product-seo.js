@@ -1,3 +1,4 @@
+import { TABLES } from "../../_shared/table-names.js";
 // Unified, owner-editable SEO title/description records in the existing D1
 // CMS. Each product × locale is an independent authoritative row.
 import {authorizeAdminRequest} from "../../_shared/admin-security.js";
@@ -14,15 +15,15 @@ async function ready(c){
 }
 async function hasProduct(db,slug){
  if([...MANAGED_MODELS].some(model=>canonicalProductSlug(model)===slug))return true;
- const product=await db.prepare("SELECT content_json,publication_status FROM xuyi_product_content WHERE model=?")
+ const product=await db.prepare(`SELECT content_json,publication_status FROM ${TABLES.productContent} WHERE model=?`)
    .bind(slug).first();
  try{return product?.publication_status==="published"&&JSON.parse(product.content_json)?.newProduct===true}
  catch{return false}
 }
 export async function onRequestGet(c){
  const {db,error}=await ready(c);if(error)return error;
- const rows=(await db.prepare("SELECT slug,locale,seo_title,meta_description,updated_at FROM xuyi_product_seo ORDER BY slug,locale LIMIT 2000").all()).results||[];
-  const productRows=(await db.prepare("SELECT model,publication_status FROM xuyi_product_content WHERE publication_status='published' ORDER BY model").all().catch(()=>({results:[]}))).results||[];
+ const rows=(await db.prepare(`SELECT slug,locale,seo_title,meta_description,updated_at FROM ${TABLES.productSeo} ORDER BY slug,locale LIMIT 2000`).all()).results||[];
+  const productRows=(await db.prepare(`SELECT model,publication_status FROM ${TABLES.productContent} WHERE publication_status='published' ORDER BY model`).all().catch(()=>({results:[]}))).results||[];
   const models=[...new Set([
    ...[...MANAGED_MODELS].map(canonicalProductSlug),
    ...productRows.map(row=>canonicalProductSlug(row.model))

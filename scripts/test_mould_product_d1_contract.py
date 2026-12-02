@@ -26,7 +26,7 @@ for slug in (
     assert f'slug:"{slug}"' in routes, slug
 
 snapshot = source("functions/api/build-snapshot.js")
-assert "xuyi_product_content WHERE publication_status='published'" in snapshot
+assert "TABLES.productContent" in snapshot and "publication_status='published'" in snapshot
 assert "onlyProducts=products.filter" in snapshot
 assert "ensureYoutubeVideos(db)" not in snapshot
 assert "ALTER TABLE" not in snapshot and "CREATE TABLE" not in snapshot

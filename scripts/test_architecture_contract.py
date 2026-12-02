@@ -44,6 +44,10 @@ def main() -> None:
     seo_schema = read("seo_schema.py")
     queue = read("functions/_shared/publish-queue.js")
     renderer = read("leya_renderer.py")
+    renderer_shared = read("leya_renderer_shared.py")
+    renderer_blog = read("leya_renderer_blog.py")
+    renderer_release = read("leya_renderer_release.py")
+    locale_catalog = read("mould_locale_catalog.py")
     admin_manifest = read("admin/ADMIN_MODULES.md")
     sys.path.insert(0, str(ROOT / "scripts"))
     from legacy_boundary_manifest import LEGACY_SURFACES, validate
@@ -104,10 +108,12 @@ def main() -> None:
     assert "export const PRODUCT_FAMILIES" in route_manifest
     assert "LEGACY_ALIASES" in renderer
     assert "def build_json_ld" in seo_schema
-    assert "return [] if STRICT_D1" in renderer
-    assert '"editorial_by_slug": {str(item.get("slug"))' in renderer
-    assert "def published_editorial_by_slug" in renderer
-    assert "published_editorial_for_slug" in renderer
+    assert "rows = [] if STRICT_D1" in renderer
+    assert '"editorial_by_slug": {str(item.get("slug"))' in renderer_shared
+    assert "def published_editorial_by_slug" in renderer_blog
+    assert "published_editorial_for_slug" in renderer_blog
+    assert "i18n.locale_catalog.es_common" in locale_catalog
+    assert "i18n.locale_catalog.es_replacements" in locale_catalog
     assert "Canonical manual publish-queue boundary" in queue
     assert "publish-queue.js" in read("functions/api/admin/scheduler.js")
     assert "admin-structured-content.js" in admin_manifest
@@ -116,6 +122,10 @@ def main() -> None:
     for path in (
         "leya_build.py",
         "leya_renderer.py",
+        "leya_renderer_shared.py",
+        "leya_renderer_product.py",
+        "leya_renderer_blog.py",
+        "leya_renderer_release.py",
         "scripts/build_release.py",
         "functions/_shared/route-manifest.js",
         "functions/_shared/blog-repository.js",

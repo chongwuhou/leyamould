@@ -1,3 +1,4 @@
+import { TABLES } from "../../_shared/table-names.js";
 // D1-managed, reviewed English page bodies for LEYA MOULD static pages.
 // Uses the shared admin auth/revision pattern; does not touch Blog or catalog sources.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
@@ -24,7 +25,7 @@ async function configuredRoutes(db){
    .map(row=>String(row.route||"")).filter(Boolean)}catch{return []}
 }
 async function ensure(db){
-  await db.prepare(`CREATE TABLE IF NOT EXISTS xuyi_page_content(
+  await db.prepare(`CREATE TABLE IF NOT EXISTS ${TABLES.pageContent}(
     route TEXT PRIMARY KEY,
     main_html TEXT NOT NULL DEFAULT '',
     publication_status TEXT NOT NULL DEFAULT 'draft'
@@ -42,7 +43,7 @@ export async function onRequestGet(c){
   const denied=await deny(c);if(denied)return denied;
   const db=c.env.LEYA_DB;await ensure(db);
   const rows=(await db.prepare(
-    "SELECT route,main_html,publication_status,updated_at FROM xuyi_page_content ORDER BY route LIMIT 200"
+    `SELECT route,main_html,publication_status,updated_at FROM ${TABLES.pageContent} ORDER BY route LIMIT 200`
   ).all()).results||[];
   const knownRoutes=new Set([...MOULD_ROUTES,...await configuredRoutes(db)]);
   return respond({editableRoutes:[...knownRoutes].filter(route=>allowedRoute(route,knownRoutes)).sort(),
@@ -62,7 +63,7 @@ export async function onRequestPost(c){
   if(/<\s*(?:script|iframe|object|embed|form|style|link|base|meta|svg|math|template)\b|\bon[a-z-]+\s*=|\bsrcdoc\s*=|(?:javascript|vbscript|data)\s*:/i.test(mainHtml))
     return respond({error:"Unsafe HTML in edited page body"},400);
   const db=c.env.LEYA_DB;await ensure(db);
-  await db.prepare(`INSERT INTO xuyi_page_content(route,main_html,publication_status,updated_at)
+  await db.prepare(`INSERT INTO ${TABLES.pageContent}(route,main_html,publication_status,updated_at)
     VALUES(?,?,?,CURRENT_TIMESTAMP)
     ON CONFLICT(route) DO UPDATE SET
     main_html=excluded.main_html,publication_status=excluded.publication_status,
