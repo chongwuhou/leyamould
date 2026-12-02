@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Protect live URLs, layout, links, identity and SEO flags during template migration."""
+"""LEGACY water-cup release audit; not part of the LEYA production gate.
+
+Use ``scripts/test_mould_release.py`` for the LEYA MOULD release contract.
+This file remains only for historical water-cup investigations and is not
+called by the deployment workflow.
+"""
 from __future__ import annotations
 from pathlib import Path
 from html.parser import HTMLParser

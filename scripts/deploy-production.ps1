@@ -21,7 +21,7 @@ RunChecked "python" @("scripts/preflight.py")
 
 if ($DryRun) {
   RunChecked "python" @("scripts/build_release.py")
-  RunChecked "python" @("scripts/test_release.py")
+  RunChecked "python" @("scripts/test_mould_release.py")
   Write-Host "LEYA DRY RUN PASSED. No Cloudflare deployment was performed."
   exit 0
 }
@@ -30,7 +30,7 @@ if ($DryRun) {
 # snapshot or local JSON fixtures. Fail closed without independent LEYA CI credentials.
 RunChecked "python" @("scripts/fetch_build_snapshot.py")
 RunChecked "python" @("scripts/build_release.py")
-RunChecked "python" @("scripts/test_release.py")
+RunChecked "python" @("scripts/test_mould_release.py")
 
 $node = Join-Path $root "_local_ops/.tooling/node/node.exe"
 $wrangler = Join-Path $root "_local_ops/.tooling/wrangler/node_modules/wrangler/bin/wrangler.js"
@@ -44,5 +44,5 @@ if (-not (Test-Path $wrangler)) {
 }
 
 RunChecked $node @($wrangler,"pages","deploy","dist","--project-name","leyamould","--branch","main")
-RunChecked "python" @("scripts/verify_live.py")
+RunChecked "python" @("scripts/verify_production_release.py")
 Write-Host "LEYA PRODUCTION DEPLOYMENT VERIFIED."

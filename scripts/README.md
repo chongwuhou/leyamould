@@ -6,7 +6,8 @@
 python scripts/preflight.py
 python scripts/fetch_build_snapshot.py
 python scripts/build_release.py
-python scripts/test_release.py
+python scripts/test_mould_release.py
+python scripts/verify_production_release.py
 python scripts/test_repository_hygiene.py
 ```
 
