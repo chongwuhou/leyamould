@@ -733,7 +733,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 - 运行时上下文必须通过 `RenderContext` 和 `DomainBindings` 以命名字段传入；禁止 `bind_state(globals())`、`bind_context(globals(), ...)`、`namespace[...]` 或其他隐式模块注入。
 - 页面域按单一路由职责维护：`renderer_domains/about_page.py`、`capabilities_page.py`、`service_page.py`、`contact_page.py`、`faq_page.py` 各自负责一个页面；`company_pages.py` 只做兼容转发，不再承载页面正文。
 - 产品族页面按数据、内容规范化和 HTML 组合三层维护：`renderer_domains/product_category_data.py` 只保存审核过的产品族常量与媒体引用，`product_category_content.py` 只负责 D1 字段、FAQ 和采购简报的规范化，`product_category.py` 只负责页面组合；不得把新的产品事实直接塞回渲染函数。
-- 状态域按数据来源维护：`renderer_state_snapshot_loader.py` 负责快照/媒体来源，`renderer_state_content_snapshot.py` 负责结构化正文，`renderer_state_catalog_state.py` 负责产品目录，`renderer_state_brand_state.py` 负责品牌与联系方式；`renderer_state_assembly.py` 是唯一状态总装配器，`leya_renderer_state.py` 只做显式兼容导出，不再绑定全局或动态注入。
+- 状态域按数据来源维护：`renderer_state_snapshot_loader.py` 负责快照/媒体来源，`renderer_state_content_snapshot.py` 负责结构化正文，`renderer_state_catalog_state.py` 负责产品目录，`renderer_state_brand_state.py` 负责品牌与联系方式；`renderer_state_assembly.py` 是唯一状态总装配器，`leya_renderer_state.py` 只做显式兼容导出，不再绑定全局或动态注入。 状态域的规范化函数必须只接收命名参数并返回新值；不得通过 `configure()`、`global` 或运行时重绑隐藏依赖。
 - 脚本必须物理归档到 `scripts/release/`、`tests/`、`content/`、`audits/`、`migrations/` 或 `legacy/`；`scripts/` 根目录不得新增可执行脚本。路径变更必须同步 workflow、package scripts、门禁和维护文档。
 
 ## 当前缺口
