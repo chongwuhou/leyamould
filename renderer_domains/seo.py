@@ -282,7 +282,7 @@ def head(locale: str, title: str, description: str, route: str) -> str:
     # Bump the shared stylesheet cache key whenever the global mould shell
     # changes.  Cloudflare may retain the previous immutable asset URL, so
     # deploying CSS under the same query string can leave live headers stale.
-    base = render_template("head", TITLE=esc(title), DESCRIPTION=esc(description)[:240], ASSET_VERSION="mould-v58")
+    base = render_template("head", TITLE=esc(title), DESCRIPTION=esc(description)[:240], ASSET_VERSION="mould-v59")
     if route.startswith("/product/"):
         base = base.replace('</head>', '<link rel="stylesheet" href="/assets/mould-category.css?v=mould-detail-8"></head>', 1)
     social_image = ('<meta property="og:image" content="' + esc(image_url) + '"><meta property="og:image:alt" content="' + esc(BRAND_DISPLAY) + '">' +
@@ -300,5 +300,6 @@ def head(locale: str, title: str, description: str, route: str) -> str:
 
 def set_context(context) -> None:
     bind_context(globals(), context)
+
 
 
