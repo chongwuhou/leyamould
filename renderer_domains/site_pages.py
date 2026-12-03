@@ -1,7 +1,8 @@
 """Compatibility facade for split site-page domains.
 
 Canonical implementations live in home_page, catalog_page, company_pages and
-media_pages. This module preserves the historical import surface.
+media_pages. This module preserves the historical import surface and remains
+the production site-page entrypoint watched by the release workflow.
 """
 from __future__ import annotations
 from . import home_page as _home
