@@ -60,12 +60,12 @@ not regressions merely because a legacy rewrite no longer finds its old input.
 - 现在与未来核实的产品容量，须在所有当前配置的公开语言详情、型号卡片及允许改写的 SEO 中展示 **工厂真实 ml + 海外常用 oz 规格档位**，不再机械整数换算。海外销售档位明确标注 **size class/approximate**，不得将 1000ml 与 32 US fl oz 写成等式，真实容量以源表 ml 为准。全部现有规格用 `data/retail-oz-size-classes.json` 中经审核映射；多容量如 5247/5248 分别对应；未来容量优先匹配有界偏差的常见档位，不合适时明确标注 approx。
 - 未经核实的容量不可臆测。G 系列仍是**工厂型号**，但其容量资料未齐，2506 标有异常 60ml，确认前不应追加对应 oz 参数。
 - 用户提供 Tritan 与 BPA Free 作为可询价的定制业务方向：所有产品允许展示**定制材料询盘关键词**，但不得把旧目录 PC/PP/ABS 材质直接改为 Tritan、不得称已有成品已获得 BPA Free 认证。询盘时须核对树脂、盖体密封件、样品与测试。
-- 唯一入口：`scripts/source_catalog_capacity_oz.py`、`data/volume-oz-cms-baseline-*.json` 和自动化测试。D1/CMS 后台主动改写的 SEO 原文优先；新型号在无后台独立 SEO 文案时自动补充 ml/oz，已有文案则保留。
+- 唯一入口：`scripts/content/source_catalog_capacity_oz.py`、`data/volume-oz-cms-baseline-*.json` 和自动化测试。D1/CMS 后台主动改写的 SEO 原文优先；新型号在无后台独立 SEO 文案时自动补充 ml/oz，已有文案则保留。
 
 
 ## P0 博客场景图片不可再乱配 / Permanent B2B photo relevance gate（2026-10-29）
 
-每篇新 B 端文章选图须以**标题+买家行业+采购/使用场景**为主，实际看图片并写出具体场景契合理由；不能仅因为含水杯、图片漂亮或自动化检测通过就发稿。同批不复用图片；禁止虚构工厂/客户/真实型号证据。详见 `docs/BLOG_COVER_VISUAL_STANDARD.md`。从 2026-10-29 参考图起，今后审核证据与图片 SHA-256 必须留在 `data/blog-cover-editorial-approvals.json`，通过 `scripts/test_blog_cover_editorial_standard.py` 和 CI；新稿缺完整视觉审核或不匹配时禁止自动发布。真实视觉适配和版权仍需要编辑负责，CI 只验证可机检证据。不得覆盖站长 D1/CMS 图片编辑，不得通过改生成 HTML 兜底。
+每篇新 B 端文章选图须以**标题+买家行业+采购/使用场景**为主，实际看图片并写出具体场景契合理由；不能仅因为含水杯、图片漂亮或自动化检测通过就发稿。同批不复用图片；禁止虚构工厂/客户/真实型号证据。详见 `docs/BLOG_COVER_VISUAL_STANDARD.md`。从 2026-10-29 参考图起，今后审核证据与图片 SHA-256 必须留在 `data/blog-cover-editorial-approvals.json`，通过 `scripts/legacy/tests/test_blog_cover_editorial_standard.py` 和 CI；新稿缺完整视觉审核或不匹配时禁止自动发布。真实视觉适配和版权仍需要编辑负责，CI 只验证可机检证据。不得覆盖站长 D1/CMS 图片编辑，不得通过改生成 HTML 兜底。
 
 ## 永久执行标准（2026-11-05 定稿：简单、统一、可重复）
 
@@ -106,3 +106,4 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 ## 2026-11-18 根因加固：禁止重复支付同一类成本
 
 近期复盘结论和永久门禁统一见 [docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md](docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md) 第 12 节。正式 workflow 只允许通用发布入口；Pages Functions 必须先做语法检查；共享渲染器不得依赖历史 HTML 精确替换；旧新组件契约、静态资源版本和并发取消策略必须有自动门禁。任何修复若没有对应回归测试、两次干净构建和线上证据，不得标记完成。
+

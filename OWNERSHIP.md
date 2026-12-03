@@ -14,7 +14,7 @@ owner before changing it.
 | SEO fields | D1 page/product SEO | snapshot → renderer | Page/product SEO admin APIs | `test_mould_d1_completeness.py` |
 | Shared layout | `templates/site/*.html` + renderer facade/domains | `leya_renderer.py` + `leya_renderer_*.py` | Source change + clean build | `test_shared_templates.py`, `test_renderer_module_boundaries.py` |
 | JSON-LD | Renderer model | `seo_schema.py` → `leya_renderer.py` | Renderer only | product JSON-LD tests |
-| Release artifact | `dist/` generated from snapshot | Pages deployment | `scripts/build_release.py` | release and production checks |
+| Release artifact | `dist/` generated from snapshot | Pages deployment | `scripts/release/build_release.py` | release and production checks |
 
 ## Rules
 
@@ -25,6 +25,7 @@ owner before changing it.
   of truth.
 - Any new module must state its authority, read/write mode, renderer and test
   in its module header or adjacent documentation.
+
 
 
 

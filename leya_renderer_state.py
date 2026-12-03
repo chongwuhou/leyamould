@@ -6,11 +6,7 @@ source pages.  It never reads or writes the water-cup repository or its data.
 """
 from __future__ import annotations
 
-import html
 import json
-import os
-import re
-from pathlib import Path
 
 from mould_static_catalog import (
     AUXILIARY_MACHINES,
@@ -30,9 +26,13 @@ from i18n.seo import ES_SEO
 from i18n.ui import spanish_html_text, spanish_ui_copy, spanish_ui_text
 from route_manifest import LEGACY_ALIASES, PRODUCT_FAMILIES, PRODUCT_ROUTE_BY_SLUG, PRODUCT_SLUG_BY_ROUTE
 from seo_schema import build_json_ld
-from content_source_policy import ContentSourcePolicy
-import renderer_state_content as _content
-from renderer_state_content import (
+import renderer_state_content_snapshot as _content
+from renderer_state_content_snapshot import (
+    build_body_overrides as _build_body_overrides,
+    build_page_overrides as _build_page_overrides,
+    load_page_source,
+    migrate_legacy_media_urls,
+    migrate_legacy_route_urls,
     _merge_copy as _content_merge_copy,
     structured_page_copy as _structured_page_copy,
     structured_page_value as _structured_page_value,
@@ -40,77 +40,34 @@ from renderer_state_content import (
     structured_section_items as _structured_section_items,
 )
 
-from renderer_state_snapshot import (
+from renderer_state_snapshot_loader import (
     ABOUT_MEDIA, CATALOG, CONFIG, CONTENT_POLICY, EDITORIAL_BY_SLUG,
     EDITORIAL_DATA, INDEXING_APPROVED, LEGACY_MEDIA_MANIFEST, LEGACY_MEDIA_MAP,
     MODEL_DATA, NEWS_SOURCE_REGISTRY, NEWS_VISUAL_GATE, ORIGIN, OUTPUT,
     PRODUCT_CONTENT_DRAFT, ROOT, SNAPSHOT, STATE, STATIC_HMOULD_MODELS,
     article_source_links, article_visual_status, legacy_media_url,
 )
-from renderer_state_brand import TOPBAR_ICONS, resolve_brand_state, topbar_icon
-import renderer_state_catalog as _catalog_domain
-from renderer_state_catalog import build_catalog as _build_catalog
-def _normalise_model_reference(row: dict) -> dict:
-    """Normalise the D1 snapshot without allowing it to change layout code.
+from renderer_state_brand_state import TOPBAR_ICONS, resolve_brand_state, snapshot_brand_configs, topbar_icon
+import renderer_state_catalog_state as _catalog_domain
+from renderer_state_catalog_state import build_catalog as _build_catalog, build_model_state, build_product_seo_overrides
 
-    D1 owns reviewed business fields; the checked-in HMould catalogue remains
-    the deterministic fallback until the first published R2-backed snapshot.
-    """
-    value = dict(row)
-    value["slug"] = str(row.get("slug") or "").strip().lower()
-    value["family"] = str(row.get("family") or "").strip().lower()
-    value["title"] = str(row.get("title") or "").strip()
-    value["alt"] = str(row.get("alt") or value["title"]).strip()
-    value["sourceUrl"] = str(row.get("sourceUrl") or row.get("source_url") or "").strip()
-    value["sourceImage"] = str(row.get("sourceImage") or row.get("source_image") or "").strip()
-    value["image"] = str(row.get("image") or row.get("imagePath") or row.get("image_path") or "").strip()
-    value["description"] = str(row.get("description") or "").strip()
-    value["reviewedAt"] = str(row.get("reviewedAt") or row.get("reviewed_at") or "").strip()
-    value["pdfUrl"] = str(row.get("pdfUrl") or row.get("pdf_url") or "").strip()
-    value["pdfSha256"] = str(row.get("pdfSha256") or row.get("pdf_sha256") or "").strip().lower()
-    try:
-        value["pdfPages"] = int(row.get("pdfPages") or row.get("pdf_pages") or 0)
-    except (TypeError, ValueError):
-        value["pdfPages"] = 0
-    translations = row.get("translations")
-    value["translations"] = translations if isinstance(translations, dict) else {}
-    # Published D1 rows may predate the Spanish model fields.  Add a
-    # deterministic translation only when the owner has not supplied one;
-    # source numbers, family and verified media remain unchanged.
-    if not isinstance(value["translations"].get("es"), dict):
-        value["translations"]["es"] = {}
-    es = value["translations"]["es"]
-    es.setdefault("title", spanish_model_text(value["title"]))
-    es.setdefault("alt", spanish_model_text(value["alt"]))
-    es.setdefault("description", spanish_model_description(value["description"]))
-    return value
-
-STATIC_HMOULD_MODELS = [_normalise_model_reference(row) for row in STATIC_HMOULD_MODELS]
-_SNAPSHOT_MODEL_REFERENCES = [
-    _normalise_model_reference(row) for row in STATE.get("modelReferences", [])
-    if isinstance(row, dict) and row.get("slug") and row.get("family") and row.get("image")
-]
-# D1/CMS is authoritative in production.  An authenticated production
-# snapshot that contains no reviewed rows must not silently repopulate the
-# public catalogue from the checked-in import.  The source catalogue remains a
-# deterministic fallback only for local clean-checkout work.
-HMOULD_MODELS = _SNAPSHOT_MODEL_REFERENCES if CONTENT_POLICY.strict_d1 else (_SNAPSHOT_MODEL_REFERENCES or STATIC_HMOULD_MODELS)
-MODEL_REFERENCE_SOURCE = "cloudflare-d1:leya_model_references" if CONTENT_POLICY.strict_d1 or _SNAPSHOT_MODEL_REFERENCES else "source-fallback:data/mould-models.json"
-
+STATIC_HMOULD_MODELS, _SNAPSHOT_MODEL_REFERENCES, HMOULD_MODELS, MODEL_REFERENCE_SOURCE = build_model_state(
+    STATE,
+    STATIC_HMOULD_MODELS,
+    strict_d1=CONTENT_POLICY.strict_d1,
+    spanish_model_text=spanish_model_text,
+    spanish_model_description=spanish_model_description,
+)
 # The static renderer remains the visual source of truth.  These small
 # adapters make its business inputs data-driven in the same way as the
 # water-cup project: a reviewed D1 snapshot can override content, while a
 # clean checkout still has an auditable source fallback.  No CSS or layout is
 # selected from D1, so a CMS edit cannot silently redesign the public site.
-BRAND_CONFIG = STATE.get("brand") if isinstance(STATE.get("brand"), dict) else {}
-CONTACT_CONFIG = STATE.get("contacts") if isinstance(STATE.get("contacts"), dict) else {}
+BRAND_CONFIG, CONTACT_CONFIG = snapshot_brand_configs(STATE)
 NAVIGATION = [row for row in STATE.get("navigation", []) if isinstance(row, dict)]
 COMMON_COPY = STATE.get("commonCopy") if isinstance(STATE.get("commonCopy"), dict) else {}
 PAGE_COPY = STATE.get("pageCopy") if isinstance(STATE.get("pageCopy"), dict) else {}
-try:
-    _PAGE_SOURCE = json.loads((ROOT / "data" / "mould-page-structured.json").read_text(encoding="utf-8"))
-except (OSError, ValueError):
-    _PAGE_SOURCE = {}
+_PAGE_SOURCE = load_page_source(ROOT)
 
 def _bind_content_domain() -> None:
     """Refresh the content domain from current state values.
@@ -119,7 +76,13 @@ def _bind_content_domain() -> None:
     runtime; rebinding at the compatibility boundary keeps those edits visible
     without reintroducing implicit globals in renderer domains.
     """
-    _content.bind_state(globals())
+    _content.configure(
+        page_copy=PAGE_COPY,
+        page_source=_PAGE_SOURCE,
+        content_policy=CONTENT_POLICY,
+        spanish_copy=spanish_ui_copy,
+        spanish_text=spanish_ui_text,
+    )
 
 
 def _merge_copy(base: dict, override: dict) -> dict:
@@ -145,49 +108,8 @@ def structured_section_items(locale: str, route: str, section_id: str, fallback:
     _bind_content_domain()
     return _structured_section_items(locale, route, section_id, fallback)
 
-def _normalise_page_row(row: dict) -> dict:
-    """Accept the D1 snapshot's snake_case fields and the admin API's camelCase.
-
-    The build snapshot is deliberately a thin D1 export, so it currently carries
-    ``seo_title``/``meta_description``/``sitemap_enabled``.  Normalising here
-    keeps the renderer independent from the storage naming convention and makes
-    the page SEO controls authoritative at build time.
-    """
-    value = dict(row)
-    def boolish(raw):
-        if isinstance(raw, str):
-            return raw.strip().lower() not in {"", "0", "false", "no", "off"}
-        return bool(raw)
-    value["seoTitle"] = str(row.get("seoTitle") or row.get("seo_title") or "")
-    value["metaDescription"] = str(row.get("metaDescription") or row.get("meta_description") or "")
-    value["robots"] = str(row.get("robots") or "")
-    if "sitemapEnabled" in row:
-        value["sitemapEnabled"] = boolish(row.get("sitemapEnabled"))
-    elif "sitemap_enabled" in row:
-        value["sitemapEnabled"] = boolish(row.get("sitemap_enabled"))
-    else:
-        value["sitemapEnabled"] = None
-    return value
-
-
-PAGE_OVERRIDES = {
-    str(row.get("route")): _normalise_page_row(row)
-    for row in STATE.get("pages", [])
-    if isinstance(row, dict) and row.get("route")
-}
-PRODUCT_SEO_OVERRIDES = {}
-for _seo in STATE.get("productSeo", []):
-    if not isinstance(_seo, dict) or not _seo.get("slug"):
-        continue
-    _slug = str(_seo.get("slug")).strip().lower()
-    _locale = str(_seo.get("locale") or "en").strip().lower()
-    _title = str(_seo.get("seoTitle") or _seo.get("seo_title") or "").strip()
-    _description = str(_seo.get("metaDescription") or _seo.get("meta_description") or "").strip()
-    if _title or _description:
-        PRODUCT_SEO_OVERRIDES[(_slug, _locale)] = {
-            "seoTitle": _title,
-            "metaDescription": _description,
-        }
+PAGE_OVERRIDES = _build_page_overrides(STATE)
+PRODUCT_SEO_OVERRIDES = build_product_seo_overrides(STATE)
 
 # Reviewed source fallback for the two currently published locales. This is
 # derived from the canonical catalogue only when D1 has no row; an editor's
@@ -203,72 +125,11 @@ CANONICAL_ALIASES = {
     "/contact/contact_us.html", "/cap-samples/Sample.html", "/news/news.html",
     "/videolist/Cap-Mold-Video.html", "/about/FAQs.html",
 }
-def migrate_legacy_media_urls(value: str) -> str:
-    result = str(value or "")
-    for source, target in LEGACY_MEDIA_MAP.items():
-        result = result.replace(source, target)
-    return result
-
-
-def migrate_legacy_route_urls(value: str) -> str:
-    """Keep imported editor HTML from linking back to the retired /blog/ tree."""
-    result = str(value or "")
-    def article_target(slug: str, spanish: bool, host: str = "") -> str:
-        row = EDITORIAL_BY_SLUG.get(slug) if isinstance(EDITORIAL_BY_SLUG, dict) else None
-        section = "/Bottle-Cap-Machine/" if isinstance(row, dict) and str(row.get("category") or "") == "machine" else "/news/"
-        prefix = "/es" if spanish else ""
-        return host + prefix + section + slug + ".html"
-    # D1 translations can retain either a relative route or an absolute LEYA
-    # URL from the copied water-cup template.  Both must resolve to the public
-    # LEYA /news/ hub; the /blog/ redirect remains only as a compatibility
-    # boundary and is never emitted as an internal content link.
-    # Imported cards often used `/blog/<slug>/`; LEYA article files are
-    # canonical `.html` routes, so migrate the complete detail path rather
-    # than leaving a broken `/news/<slug>/` link behind.
-    result = re.sub(
-        r"(?i)(https?://(?:www\.)?leyamould\.com)?/es/blog/([a-z0-9-]+)/",
-        lambda match: article_target(match.group(2), True, match.group(1) or ""),
-        result,
-    )
-    result = re.sub(
-        r"(?i)(https?://(?:www\.)?leyamould\.com)?/blog/([a-z0-9-]+)/",
-        lambda match: article_target(match.group(2), False, match.group(1) or ""),
-        result,
-    )
-    # A prior migration pass may already have changed `/blog/<slug>/` to
-    # `/news/<slug>.html`; correct machine-category slugs to their canonical
-    # section as well.
-    result = re.sub(
-        r"(?i)(https?://(?:www\.)?leyamould\.com)?/es/news/([a-z0-9-]+)\.html",
-        lambda match: article_target(match.group(2), True, match.group(1) or "")
-        if isinstance(EDITORIAL_BY_SLUG.get(match.group(2)), dict)
-        and str(EDITORIAL_BY_SLUG.get(match.group(2), {}).get("category") or "") == "machine"
-        else match.group(0),
-        result,
-    )
-    result = re.sub(
-        r"(?i)(https?://(?:www\.)?leyamould\.com)?/news/([a-z0-9-]+)\.html",
-        lambda match: article_target(match.group(2), False, match.group(1) or "")
-        if isinstance(EDITORIAL_BY_SLUG.get(match.group(2)), dict)
-        and str(EDITORIAL_BY_SLUG.get(match.group(2), {}).get("category") or "") == "machine"
-        else match.group(0),
-        result,
-    )
-    for source, target in (
-        ("https://www.leyamould.com/es/blog/", "https://leyamould.com/es/news/"),
-        ("https://leyamould.com/es/blog/", "https://leyamould.com/es/news/"),
-        ("https://www.leyamould.com/blog/", "https://leyamould.com/news/"),
-        ("https://leyamould.com/blog/", "https://leyamould.com/news/"),
-        ("/es/blog/", "/es/news/"),
-        ("/blog/", "/news/"),
-    ):
-        result = result.replace(source, target)
-    return result
-
-BODY_OVERRIDES = {
-    str(row.get("route")): migrate_legacy_route_urls(migrate_legacy_media_urls(str(row.get("mainHtml", ""))))
-    for row in STATE.get("pageBodies", []) if isinstance(row, dict) and row.get("route")
-}
+BODY_OVERRIDES = _build_body_overrides(
+    STATE,
+    media_map=LEGACY_MEDIA_MAP,
+    editorial_by_slug=EDITORIAL_BY_SLUG,
+)
 TRANSLATION_OVERRIDES = {(str(row.get("resourceId")), str(row.get("locale"))): row.get("content") for row in STATE.get("translations", []) if isinstance(row, dict)}
 BANNER_CONFIG = STATE.get("banners") if isinstance(STATE.get("banners"), dict) else {}
 
@@ -288,7 +149,13 @@ def _published_content(row: object) -> dict:
 
 
 def _catalog_from_state() -> list[dict]:
-    _catalog_domain.bind_state(globals())
+    _catalog_domain.configure(
+        catalog=CATALOG,
+        state=STATE,
+        content_policy=CONTENT_POLICY,
+        draft=PRODUCT_CONTENT_DRAFT,
+        route_by_slug=PRODUCT_ROUTE_BY_SLUG,
+    )
     return _build_catalog()
 
 CATALOG["categories"] = _catalog_from_state()
@@ -464,6 +331,7 @@ __all__ = [
     "structured_page_copy", "structured_page_value", "structured_section",
     "structured_section_items", "topbar_icon",
 ]
+
 
 
 

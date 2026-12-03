@@ -23,12 +23,12 @@ on:
       - "leya_renderer_release.py"
       - "leya_renderer_api.py"
       - "leya_runtime_context.py"
+      - "renderer_state_*.py"
       - "content_source_policy.py"
       - "legacy_d1_tables.py"
       - "renderer_domains/**"
       - "mould_category_pages.py"
-      - "mould_localization.py"
-      - "mould_locale_catalog.py"
+      - "i18n/**"
       - "i18n/locale_catalog/**"
       - "route_manifest.py"
       - "seo_schema.py"
@@ -60,61 +60,61 @@ on:
       - "data/site-navigation-defaults.json"
       - "locale_registry.py"
       - "deployment/site.config.json"
-      - "scripts/build_release.py"
-      - "scripts/test_architecture_contract.py"
-      - "scripts/test_architecture_completion.py"
-      - "scripts/script_inventory.py"
+      - "scripts/release/build_release.py"
+      - "scripts/tests/test_architecture_contract.py"
+      - "scripts/tests/test_architecture_completion.py"
+      - "scripts/release/script_inventory.py"
       - "scripts/legacy/**"
-      - "scripts/legacy_boundary_manifest.py"
-      - "scripts/generate_route_adapters.py"
+      - "scripts/legacy/legacy_boundary_manifest.py"
+      - "scripts/release/generate_route_adapters.py"
       - "scripts/SCRIPT_MANIFEST.md"
-      - "scripts/test_table_name_centralization.py"
-      - "scripts/test_renderer_module_boundaries.py"
-      - "scripts/test_runtime_context.py"
-      - "scripts/test_editorial_source_boundary.py"
-      - "scripts/test_route_manifest.py"
-      - "scripts/test_script_inventory.py"
-      - "scripts/test_canonical_runtime_boundaries.py"
-      - "scripts/test_source_of_truth_policy.py"
-      - "scripts/test_mould_release.py"
-      - "scripts/test_mould_static_source_hygiene.py"
-      - "scripts/test_mould_rail.py"
-      - "scripts/test_mould_navigation.py"
-      - "scripts/test_mould_spanish_completeness.py"
-      - "scripts/test_mould_news_editorial.py"
-      - "scripts/r2_usage_index.py"
-      - "scripts/test_r2_usage_index.py"
-      - "scripts/test_mould_backend_contract.py"
-      - "scripts/test_mould_admin_contract.py"
-      - "scripts/test_mould_media_publish_contract.py"
-      - "scripts/test_mould_model_references.py"
-      - "scripts/regrade_mould_references.py"
-      - "scripts/test_mould_d1_source_authority.py"
-      - "scripts/test_mould_page_copy_d1_contract.py"
-      - "scripts/test_mould_product_d1_contract.py"
-      - "scripts/test_mould_product_content_quality.py"
-      - "scripts/test_mould_product_content_migration.py"
-      - "scripts/publish_mould_product_content.py"
-      - "scripts/publish_mould_page_seo.py"
-      - "scripts/test_mould_production_source_boundary.py"
-      - "scripts/test_mould_release_authority.py"
-      - "scripts/test_mould_d1_completeness.py"
-      - "scripts/test_mould_product_jsonld.py"
-      - "scripts/test_mould_translation_authority.py"
-      - "scripts/test_publish_scheduler_disabled.mjs"
-      - "scripts/fetch_build_snapshot.py"
-      - "scripts/test_phase2_blog_seo.py"
-      - "scripts/test_blog_card_contract.py"
-      - "scripts/test_news_aggregate_parity.py"
-      - "scripts/test_news_production_parity.py"
-      - "scripts/test_leya_state_contract.py"
-      - "scripts/generate_mould_page_bodies.py"
-      - "scripts/test_legacy_media_migration.py"
-      - "scripts/prepare_model_reference_import.py"
-      - "scripts/verify_production_release.py"
+      - "scripts/tests/test_table_name_centralization.py"
+      - "scripts/tests/test_renderer_module_boundaries.py"
+      - "scripts/tests/test_runtime_context.py"
+      - "scripts/tests/test_editorial_source_boundary.py"
+      - "scripts/tests/test_route_manifest.py"
+      - "scripts/tests/test_script_inventory.py"
+      - "scripts/tests/test_canonical_runtime_boundaries.py"
+      - "scripts/tests/test_source_of_truth_policy.py"
+      - "scripts/tests/test_mould_release.py"
+      - "scripts/tests/test_mould_static_source_hygiene.py"
+      - "scripts/tests/test_mould_rail.py"
+      - "scripts/tests/test_mould_navigation.py"
+      - "scripts/tests/test_mould_spanish_completeness.py"
+      - "scripts/tests/test_mould_news_editorial.py"
+      - "scripts/release/r2_usage_index.py"
+      - "scripts/tests/test_r2_usage_index.py"
+      - "scripts/tests/test_mould_backend_contract.py"
+      - "scripts/tests/test_mould_admin_contract.py"
+      - "scripts/tests/test_mould_media_publish_contract.py"
+      - "scripts/tests/test_mould_model_references.py"
+      - "scripts/audits/regrade_mould_references.py"
+      - "scripts/tests/test_mould_d1_source_authority.py"
+      - "scripts/tests/test_mould_page_copy_d1_contract.py"
+      - "scripts/tests/test_mould_product_d1_contract.py"
+      - "scripts/tests/test_mould_product_content_quality.py"
+      - "scripts/tests/test_mould_product_content_migration.py"
+      - "scripts/content/publish_mould_product_content.py"
+      - "scripts/content/publish_mould_page_seo.py"
+      - "scripts/tests/test_mould_production_source_boundary.py"
+      - "scripts/tests/test_mould_release_authority.py"
+      - "scripts/tests/test_mould_d1_completeness.py"
+      - "scripts/tests/test_mould_product_jsonld.py"
+      - "scripts/tests/test_mould_translation_authority.py"
+      - "scripts/tests/test_publish_scheduler_disabled.mjs"
+      - "scripts/release/fetch_build_snapshot.py"
+      - "scripts/tests/test_phase2_blog_seo.py"
+      - "scripts/tests/test_blog_card_contract.py"
+      - "scripts/tests/test_news_aggregate_parity.py"
+      - "scripts/tests/test_news_production_parity.py"
+      - "scripts/tests/test_leya_state_contract.py"
+      - "scripts/content/generate_mould_page_bodies.py"
+      - "scripts/tests/test_legacy_media_migration.py"
+      - "scripts/content/prepare_model_reference_import.py"
+      - "scripts/release/verify_production_release.py"
       - "functions/**"
       - "admin/**"
-      - "scripts/test_admin_module_manifest.py"
+      - "scripts/tests/test_admin_module_manifest.py"
       - "AGENTS.md"
       - "PROJECT_CHANGE_POLICY.md"
       - "README.md"
@@ -145,125 +145,125 @@ jobs:
         with:
           node-version: "22"
       - name: Verify canonical human and AI operating runbook
-        run: python scripts/test_operating_runbook.py
+        run: python scripts/tests/test_operating_runbook.py
       - name: Verify single project Bible and source-of-truth policy
-        run: python scripts/test_source_of_truth_policy.py
+        run: python scripts/tests/test_source_of_truth_policy.py
       - name: Fail fast on Pages Function syntax
-        run: python scripts/test_pages_functions_syntax.py
+        run: python scripts/tests/test_pages_functions_syntax.py
       - name: Verify repository hygiene and generic entrypoints
-        run: python scripts/test_repository_hygiene.py
+        run: python scripts/tests/test_repository_hygiene.py
       - name: Verify LEYA architecture entrypoints and ownership map
-        run: python scripts/test_architecture_contract.py
+        run: python scripts/tests/test_architecture_contract.py
       - name: Final architecture completion gate
-        run: python scripts/test_architecture_completion.py
+        run: python scripts/tests/test_architecture_completion.py
       - name: Verify renderer domain module boundaries
-        run: python scripts/test_renderer_module_boundaries.py
+        run: python scripts/tests/test_renderer_module_boundaries.py
       - name: Verify explicit renderer context and semantic modules
-        run: python scripts/test_runtime_context.py
+        run: python scripts/tests/test_runtime_context.py
       - name: Verify strict D1 editorial source boundary
-        run: python scripts/test_editorial_source_boundary.py
+        run: python scripts/tests/test_editorial_source_boundary.py
       - name: Route manifest contract
-        run: python scripts/test_route_manifest.py
+        run: python scripts/tests/test_route_manifest.py
       - name: Script inventory boundary
-        run: python scripts/test_script_inventory.py
+        run: python scripts/tests/test_script_inventory.py
       - name: Canonical runtime boundaries
-        run: python scripts/test_canonical_runtime_boundaries.py
+        run: python scripts/tests/test_canonical_runtime_boundaries.py
       - name: Verify LEYA MOULD backend module boundary
-        run: python scripts/test_mould_backend_contract.py
+        run: python scripts/tests/test_mould_backend_contract.py
       - name: Verify LEYA MOULD admin UI/API contract
-        run: python scripts/test_mould_admin_contract.py
+        run: python scripts/tests/test_mould_admin_contract.py
       - name: Verify admin domain module manifest
-        run: python scripts/test_admin_module_manifest.py
+        run: python scripts/tests/test_admin_module_manifest.py
       - name: Verify LEYA media and publish revision contract
-        run: python scripts/test_mould_media_publish_contract.py
+        run: python scripts/tests/test_mould_media_publish_contract.py
       - name: Verify legacy media migration contract
-        run: python scripts/test_legacy_media_migration.py
+        run: python scripts/tests/test_legacy_media_migration.py
       - name: Verify LEYA model-reference D1/R2 contract
-        run: python scripts/test_mould_model_references.py
+        run: python scripts/tests/test_mould_model_references.py
       - name: Report model-reference publication readiness
-        run: python scripts/regrade_mould_references.py
+        run: python scripts/audits/regrade_mould_references.py
       - name: Verify LEYA D1 content-source authority
-        run: python scripts/test_mould_d1_source_authority.py
+        run: python scripts/tests/test_mould_d1_source_authority.py
       - name: Verify LEYA product catalog D1 authority
-        run: python scripts/test_mould_product_d1_contract.py
+        run: python scripts/tests/test_mould_product_d1_contract.py
       - name: Verify bilingual product-family content draft
-        run: python scripts/test_mould_product_content_quality.py
+        run: python scripts/tests/test_mould_product_content_quality.py
       - name: Verify owner-preserving product content migration
-        run: python scripts/test_mould_product_content_migration.py
+        run: python scripts/tests/test_mould_product_content_migration.py
       - name: Verify product-family JSON-LD image, FAQ and breadcrumb contract
-        run: python scripts/test_mould_product_jsonld.py
+        run: python scripts/tests/test_mould_product_jsonld.py
       - name: Verify strict production source boundary and growth-safe gates
-        run: python scripts/test_mould_production_source_boundary.py
+        run: python scripts/tests/test_mould_production_source_boundary.py
       - name: Verify LEYA structured page copy and shared CTA D1 authority
-        run: python scripts/test_mould_page_copy_d1_contract.py
+        run: python scripts/tests/test_mould_page_copy_d1_contract.py
       - name: Verify LEYA release authority and owner-edit safety
-        run: python scripts/test_mould_release_authority.py
+        run: python scripts/tests/test_mould_release_authority.py
       - name: Verify LEYA lightweight state and media pipeline contract
-        run: python scripts/test_leya_state_contract.py
+        run: python scripts/tests/test_leya_state_contract.py
       - name: Validate site isolation
-        run: python scripts/preflight.py
+        run: python scripts/release/preflight.py
       - name: Verify tracked public HTML hygiene
-        run: python scripts/test_mould_static_source_hygiene.py
+        run: python scripts/tests/test_mould_static_source_hygiene.py
       - name: Verify D1-driven language and publish guards
-        run: python scripts/test_dynamic_language_and_publish_guards.py
+        run: python scripts/tests/test_dynamic_language_and_publish_guards.py
       - name: Verify strict production translation authority
-        run: python scripts/test_mould_translation_authority.py
+        run: python scripts/tests/test_mould_translation_authority.py
       - name: Verify automatic publication remains disabled
-        run: node scripts/test_publish_scheduler_disabled.mjs
+        run: node scripts/tests/test_publish_scheduler_disabled.mjs
       # D1 is an external content source, not a build target.  Fetch it once
       # before the first clean build; there is deliberately no bootstrap
       # deploy and no seed/migration request in the normal release path.
       - name: Fetch reviewed LEYA D1 build snapshot
-        run: python scripts/fetch_build_snapshot.py
+        run: python scripts/release/fetch_build_snapshot.py
       - name: Verify complete D1 SEO and multilingual content
-        run: python scripts/test_mould_d1_completeness.py
+        run: python scripts/tests/test_mould_d1_completeness.py
       - name: Build mould source release
         # Rebuild static mould routes from the latest reviewed D1 snapshot (including the latest cache-busting photo paths).
-        run: python scripts/build_release.py
+        run: python scripts/release/build_release.py
       - name: Bundle Pages Functions into the production artifact
         run: |
           mkdir -p .pages-functions
           npx --yes wrangler@4.148.0 pages functions build functions --outdir .pages-functions --build-output-directory dist --output-routes-path dist/_routes.json
           cp .pages-functions/index.js dist/_worker.js
       - name: Validate mould routes, configured locales and contacts
-        run: python scripts/test_mould_release.py
+        run: python scripts/tests/test_mould_release.py
       - name: Validate cap-molds floating contact rail parity
-        run: python scripts/test_mould_rail.py
+        run: python scripts/tests/test_mould_rail.py
       - name: Validate shared English and Spanish mould navigation
-        run: python scripts/test_mould_navigation.py
+        run: python scripts/tests/test_mould_navigation.py
       - name: Validate rendered Spanish completeness and legacy redirects
-        run: python scripts/test_mould_spanish_completeness.py
+        run: python scripts/tests/test_mould_spanish_completeness.py
       - name: Validate published News SEO, language pages and media geometry
-        run: python scripts/test_phase2_blog_seo.py
+        run: python scripts/tests/test_phase2_blog_seo.py
       - name: Validate D1 News aggregate parity
-        run: python scripts/test_news_aggregate_parity.py
+        run: python scripts/tests/test_news_aggregate_parity.py
       - name: Validate shared Blog card contract
-        run: python scripts/test_blog_card_contract.py
+        run: python scripts/tests/test_blog_card_contract.py
       - name: Generate and validate public R2 reference index
         run: |
-          python scripts/r2_usage_index.py
-          python scripts/test_r2_usage_index.py
+          python scripts/release/r2_usage_index.py
+          python scripts/tests/test_r2_usage_index.py
       - name: Verify shared templates
-        run: python scripts/test_shared_templates.py
+        run: python scripts/tests/test_shared_templates.py
       - name: Verify second clean source rebuild from the same D1 snapshot
         run: |
-          python scripts/build_release.py
-          python scripts/test_mould_release.py
-          python scripts/r2_usage_index.py
-          python scripts/test_r2_usage_index.py
+          python scripts/release/build_release.py
+          python scripts/tests/test_mould_release.py
+          python scripts/release/r2_usage_index.py
+          python scripts/tests/test_r2_usage_index.py
       - name: Deploy Leyamould production
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx --yes wrangler@4.148.0 pages deploy dist --project-name leyamould --branch main
       - name: Verify deployed build metadata and R2 reference index
         if: env.CLOUDFLARE_API_TOKEN != ''
-        run: python scripts/verify_production_release.py
+        run: python scripts/release/verify_production_release.py
       - name: Verify production News aggregate parity
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: |
           # Pages/custom-domain edge propagation can lag the deployment by a
           # few seconds. Retry the read-only parity check; never skip it.
           for attempt in 1 2 3 4 5; do
-            if python scripts/test_news_production_parity.py; then
+            if python scripts/tests/test_news_production_parity.py; then
               exit 0
             fi
             if [ "$attempt" -lt 5 ]; then
@@ -277,6 +277,7 @@ jobs:
           echo "::error::CLOUDFLARE_API_TOKEN is not configured; source build passed but production was not deployed."
           exit 1
 # Reviewed D1 batch publish handoff 2026-12-01
+
 
 
 

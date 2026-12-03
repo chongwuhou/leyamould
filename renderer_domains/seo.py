@@ -299,7 +299,30 @@ def head(locale: str, title: str, description: str, route: str) -> str:
 
 
 def set_context(context) -> None:
-    bind_context(globals(), context)
+    global ADDRESS, BRAND_DISPLAY, BRAND_LEGAL, CAP_MOULD_SERIES, CATALOG
+    global CONFIG, EDITORIAL_BY_SLUG, EMAIL, LEGACY_MEDIA_MAP, LOCALES
+    global LOGO_SRC, ORIGIN, WHATSAPP, article_visual_status, build_json_ld
+    global effective_news_items, published_editorial_for_slug, spanish_ui_text
+    bindings = bind_context(context)
+    ADDRESS = bindings.ADDRESS
+    BRAND_DISPLAY = bindings.BRAND_DISPLAY
+    BRAND_LEGAL = bindings.BRAND_LEGAL
+    CAP_MOULD_SERIES = bindings.CAP_MOULD_SERIES
+    CATALOG = bindings.CATALOG
+    CONFIG = bindings.CONFIG
+    EDITORIAL_BY_SLUG = bindings.EDITORIAL_BY_SLUG
+    EMAIL = bindings.EMAIL
+    LEGACY_MEDIA_MAP = bindings.LEGACY_MEDIA_MAP
+    LOCALES = bindings.LOCALES
+    LOGO_SRC = bindings.LOGO_SRC
+    ORIGIN = bindings.ORIGIN
+    WHATSAPP = bindings.WHATSAPP
+    article_visual_status = bindings.article_visual_status
+    build_json_ld = bindings.build_json_ld
+    effective_news_items = bindings.effective_news_items
+    published_editorial_for_slug = bindings.published_editorial_for_slug
+    spanish_ui_text = bindings.spanish_ui_text
+
 
 
 

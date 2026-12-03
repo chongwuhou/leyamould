@@ -26,7 +26,7 @@
 
 1. 读取 `AGENTS.md`、`PROJECT_CHANGE_POLICY.md` 和当前项目圣经。
 2. 确认字段所有者与 D1 当前值；业务修改使用正式 API/CMS，图片先写 R2 再写 D1 引用。
-3. 使用 `scripts/preflight.py`、`scripts/build_release.py`、`scripts/test_release.py` 和相关回归脚本。
+3. 使用 `scripts/release/preflight.py`、`scripts/release/build_release.py`、`scripts/legacy/tests/test_release.py` 和相关回归脚本。
 4. 构建至少验证两次，确认后台编辑优先、重复执行幂等、语言/产品/文章增长不被旧数量卡住。
 5. CI 通过后才部署；生产状态以 build-meta、publish revision 和线上路由回读为准。
 
@@ -67,3 +67,4 @@ AI、localGPT、脚本和自动化发布默认 API-only；人工可以使用正�
 \`functions/_shared/leya-routes.js\` 中的来源目录路由/型号清单是旧目录页面的兼容索引，不再作为后台数量提示或多语言数量判断。它暂时不能删除，否则旧目录产品会失去来源页和人工编辑兜底；待旧目录完整迁移为 D1 产品记录后再单独迁移并删除。新产品、语言、分类、页面字段和公开状态不得继续追加到运行时代码常量。
 
 验收时必须以 D1/config、R2 对象、两次干净构建、CI、build-meta.json、publish revision 和线上回读为准。dist/、线上 HTML、Pages 成品和 R2 缓存不可直接编辑。
+

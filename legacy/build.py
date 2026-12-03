@@ -47,7 +47,8 @@ def catalog():
 
 
 if __name__ == "__main__":
-    raise SystemExit("build.py is a legacy import surface; run scripts/build_release.py instead")
+    raise SystemExit("build.py is a legacy import surface; run scripts/release/build_release.py instead")
+
 
 
 

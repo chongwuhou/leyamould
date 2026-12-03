@@ -319,6 +319,29 @@ def image(path: str, alt: str, loading: str = "lazy") -> str:
 
 
 def set_context(context) -> None:
-    bind_context(globals(), context)
+    global BANNER_CONFIG, CANONICAL_ALIASES, CAP_MOULD_SERIES, CATALOG, COMMON_COPY
+    global CONTENT_POLICY, ES_SEO, INDEXING_APPROVED, LOCALES, NAVIGATION
+    global PAGE_OVERRIDES, PRODUCT_FALLBACK_SEO, PRODUCT_SEO_OVERRIDES
+    global PRODUCT_SLUG_BY_ROUTE, STATE, TEXT, TRANSLATION_OVERRIDES, spanish_ui_text
+    bindings = bind_context(context)
+    BANNER_CONFIG = bindings.BANNER_CONFIG
+    CANONICAL_ALIASES = bindings.CANONICAL_ALIASES
+    CAP_MOULD_SERIES = bindings.CAP_MOULD_SERIES
+    CATALOG = bindings.CATALOG
+    COMMON_COPY = bindings.COMMON_COPY
+    CONTENT_POLICY = bindings.CONTENT_POLICY
+    ES_SEO = bindings.ES_SEO
+    INDEXING_APPROVED = bindings.INDEXING_APPROVED
+    LOCALES = bindings.LOCALES
+    NAVIGATION = bindings.NAVIGATION
+    PAGE_OVERRIDES = bindings.PAGE_OVERRIDES
+    PRODUCT_FALLBACK_SEO = bindings.PRODUCT_FALLBACK_SEO
+    PRODUCT_SEO_OVERRIDES = bindings.PRODUCT_SEO_OVERRIDES
+    PRODUCT_SLUG_BY_ROUTE = bindings.PRODUCT_SLUG_BY_ROUTE
+    STATE = bindings.STATE
+    TEXT = bindings.TEXT
+    TRANSLATION_OVERRIDES = bindings.TRANSLATION_OVERRIDES
+    spanish_ui_text = bindings.spanish_ui_text
+
 
 

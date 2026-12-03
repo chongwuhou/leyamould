@@ -11,7 +11,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 import locale_registry as registry
 import home_banner_config as banner
 ROOT=Path(__file__).resolve().parent.parent
-spec=importlib.util.spec_from_file_location("future_locale_renderer",ROOT/"scripts/render_locales.py")
+spec=importlib.util.spec_from_file_location("future_locale_renderer",ROOT/"scripts/content/render_locales.py")
 renderer=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(renderer)
 SOURCE="fr"   # synthetic test case; *not* a public French translation
@@ -118,3 +118,4 @@ with tempfile.TemporaryDirectory(prefix="xuyi-future-locale-test-") as folder:
         renderer.UI_TRANSLATIONS.pop(SOURCE,None)
         renderer.RUNTIME_UI_TRANSLATIONS.pop(SOURCE,None)
         renderer.CONTACT_FORM_TRANSLATIONS.pop(SOURCE,None)
+

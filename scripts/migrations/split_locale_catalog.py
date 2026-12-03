@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "mould_locale_catalog.py"
+SOURCE = ROOT / "i18n/catalog.py"
 TARGET = ROOT / "i18n" / "locale_catalog"
 GROUPS = {
     "es_common.py": {"ES_COMMON_COPY", "ES_SHARED_CTA"},
@@ -36,7 +36,7 @@ def main() -> None:
         raise SystemExit(f"Missing catalog fields: {sorted(missing)}")
     TARGET.mkdir(parents=True, exist_ok=True)
     (TARGET / "__init__.py").write_text(
-        '"""Locale data packages; transformation logic stays in mould_localization."""\n',
+        '"""Locale data packages; transformation logic stays in the i18n package."""\n',
         encoding="utf-8",
     )
     for filename, names in GROUPS.items():
@@ -53,7 +53,7 @@ def main() -> None:
 
 Data is grouped under ``i18n/locale_catalog`` by responsibility.  This module
 keeps existing imports stable; translation and HTML protection remain in
-``mould_localization.py``.
+the canonical ``i18n`` package.
 """
 from i18n.locale_catalog.es_common import ES_COMMON_COPY, ES_SHARED_CTA
 from i18n.locale_catalog.es_seo import ES_SEO
@@ -77,3 +77,5 @@ __all__ = [
 
 if __name__ == "__main__":
     main()
+
+

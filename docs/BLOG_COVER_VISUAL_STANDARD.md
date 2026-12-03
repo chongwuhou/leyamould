@@ -36,8 +36,9 @@
 
 ## 5. 必须执行的生产流程（不可跳过）
 
-**选题/正文 → 场景拍摄/选图 → 视觉实际检查 → 记录 `data/blog-cover-editorial-approvals.json` → 运行 `scripts/test_blog_cover_editorial_standard.py` → 文章和图片进入正式 D1/CMS / R2 → 两次干净构建、当前配置语种详情/列表/OG 与线上检查 → 发布。**
+**选题/正文 → 场景拍摄/选图 → 视觉实际检查 → 记录 `data/blog-cover-editorial-approvals.json` → 运行 `scripts/legacy/tests/test_blog_cover_editorial_standard.py` → 文章和图片进入正式 D1/CMS / R2 → 两次干净构建、当前配置语种详情/列表/OG 与线上检查 → 发布。**
 
 任何新稿缺审核记录、画面错配、文件校验不一致，**停止 AI 批量发布并换图**；禁止生成一张通用图兜底，禁止使用固定图片池随机分配。作者应修复正式源数据或 D1，而不是修改生成页。若站长在 CMS 自行选择其它图，自动化不能覆盖该选择；这种编辑走管理员视觉审核流程，不通过源数据自动纠错。
 
 审核记录只说明“有真实审核责任人和依据”，不是图像语义识别算法或版权授权的替代品。自动化不能宣称它检测了无法检测的视觉内容。
+

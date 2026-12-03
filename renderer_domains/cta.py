@@ -55,6 +55,14 @@ def shared_cta(locale: str, variant: str = "catalog", element_id: str = "", titl
 
 
 def set_context(context) -> None:
-    bind_context(globals(), context)
+    global COMMON_COPY, CONTENT_POLICY, EMAIL, SHARED_CTA_COPY, WA_URL, spanish_ui_text
+    bindings = bind_context(context)
+    COMMON_COPY = bindings.COMMON_COPY
+    CONTENT_POLICY = bindings.CONTENT_POLICY
+    EMAIL = bindings.EMAIL
+    SHARED_CTA_COPY = bindings.SHARED_CTA_COPY
+    WA_URL = bindings.WA_URL
+    spanish_ui_text = bindings.spanish_ui_text
+
 
 

@@ -37,10 +37,11 @@ jobs:
             base64 --decode "$file" > "$base"
           done
       - name: Publish reviewed covers to R2 and content to D1
-        run: python scripts/publish_mould_api_batch.py "$BATCH_PATH"
+        run: python scripts/content/publish_mould_api_batch.py "$BATCH_PATH"
       - name: Trigger the canonical read-only source build
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run publish-leyamould.yml --ref main
+
 
 

@@ -56,10 +56,10 @@ CHECKS = {
         ('locale:"en"', "product SEO source locale"),
         ("English only until each translation is reviewed", "fixed product locale copy"),
     ],
-    "scripts/admin_route.py": [
+    "scripts/content/admin_route.py": [
         ('"es","pt","ru","tr"', "admin route locale list"),
     ],
-    "scripts/render_locales.py": [
+    "scripts/content/render_locales.py": [
         ("BLOG_DATE_LABELS={", "Blog date labels in code"),
         ("https://leyamould.com", "renderer origin"),
         ('{"es":"Botella deportiva"', "gallery locale titles in code"),
@@ -98,5 +98,6 @@ if errors:
     raise SystemExit("XUYI_RUNTIME_SOURCE_OF_TRUTH_FAILED\n" + "\n".join(errors))
 
 print("XUYI_RUNTIME_SOURCE_OF_TRUTH_PASSED", len(CHECKS), "runtime sources audited")
+
 
 
