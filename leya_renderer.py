@@ -125,7 +125,7 @@ def _context_values() -> dict[str, Any]:
 def _ensure_runtime_context() -> RuntimeContext:
     global _RUNTIME_CONTEXT, _RENDERER_API
     if _RUNTIME_CONTEXT is None:
-        _RUNTIME_CONTEXT = RuntimeContext.from_state(_context_values())
+        _RUNTIME_CONTEXT = RuntimeContext.from_state(_context_values(), snapshot=RENDERER_SNAPSHOT)
         bind_domains(_RUNTIME_CONTEXT, *_CANONICAL_MODULES)
         _RENDERER_API = RendererAPI(_RUNTIME_CONTEXT, PUBLIC_RENDERER_MODULES)
     return _RUNTIME_CONTEXT
