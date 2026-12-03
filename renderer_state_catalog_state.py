@@ -69,12 +69,12 @@ def build_catalog(*, catalog: dict, state: dict, content_policy: Any,
             item["categoryCopyEs"] = structured_es
     if not strict:
         for item in rows:
-            draft = draft.get(str(item.get("slug") or ""))
-            if not isinstance(draft, dict):
+            draft_row = draft.get(str(item.get("slug") or ""))
+            if not isinstance(draft_row, dict):
                 continue
             for field in ("faqs", "faqsEs", "sections", "sectionsEs", "projectBrief", "projectBriefEs", "category", "categoryEs", "structured", "structuredEs"):
-                if field not in item and field in draft:
-                    item[field] = json.loads(json.dumps(draft[field]))
+                if field not in item and field in draft_row:
+                    item[field] = json.loads(json.dumps(draft_row[field]))
     for item in rows:
         slug = str(item.get("slug") or "").strip().lower()
         if slug in route_by_slug:
