@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 renderer = (ROOT / "leya_renderer.py").read_text(encoding="utf-8")
 bootstrap = (ROOT / "renderer_bootstrap.py").read_text(encoding="utf-8")
 tables = (ROOT / "d1_tables.py").read_text(encoding="utf-8")
-release = (ROOT / "scripts/release/build_release.py").read_text(encoding="utf-8")
+release = (ROOT / "renderer_domains/release_renderer.py").read_text(encoding="utf-8")
 
 assert "_STATE_CONTEXT_NAMES" not in renderer
 assert "_STATE_FUNCTION_NAMES" not in renderer
