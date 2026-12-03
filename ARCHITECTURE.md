@@ -45,13 +45,17 @@ to the runtime context. Do not add a second hand-maintained state-name list to
 `leya_renderer_*.py` files are compatibility boundaries; page logic belongs in
 the split semantic modules beside them.
 
+Product-family page logic is canonical in
+`renderer_domains/product_category.py`. The root `mould_category_pages.py`
+module is a thin compatibility facade retained only for content export tools.
+
 ## Responsibilities
 
 | Layer | Canonical location | Responsibility | Must not do |
 | --- | --- | --- | --- |
 | Content input | D1 snapshot / R2 metadata | Published copy, SEO, locales, media references | Mutate D1 during a build |
 | Route contract | `data/mould-route-manifest.json` → `route_manifest.py` / `functions/_shared/route-manifest.js` | One product/site/legacy route manifest; runtime adapter is compatibility-only | Define page copy |
-| D1 table contract | `data/d1-table-manifest.json` → `legacy_d1_tables.py` / `functions/_shared/table-names.js` | One generated `TABLES` view of the physical compatibility table names; `LEGACY_D1_TABLES` is a compatibility alias | Embed `xuyi_*` identifiers in business code |
+| D1 table contract | `data/d1-table-manifest.json` → `d1_tables.py` / `functions/_shared/table-names.js` | One generated `TABLES` view of the physical compatibility table names; `LEGACY_D1_TABLES` is a compatibility alias | Embed `xuyi_*` identifiers in business code |
 | Static renderer | `leya_renderer.py` facade + `leya_renderer_*.py` boundaries + `renderer_domains/` implementations | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
 | Shared structure | `templates/site/*.html` | Header, footer, shell, cards and form markup | Own business records |
 | Runtime APIs | `functions/api/` and `functions/_shared/` | Admin, snapshot and request-time features | Become a second static renderer |
@@ -108,9 +112,10 @@ fixtures and are not part of the LEYA build or Pages Functions runtime.
 
 There are two JSON files with the historical word "manifest" in their names.
 `data/mould-route-manifest.json` is the only LEYA public-route source and is
-the one used by the release adapters. `data/route-manifest.json` is consumed
-only by the archived XUYI admin-route sanitizer; it is not a LEYA page or
-product route source and must not be edited for a mould-site route change.
+the one used by the release adapters. `legacy/xuyi-admin-route-manifest.json`
+is consumed only by the archived XUYI admin-route sanitizer; it is not a LEYA
+page or product route source and must not be edited for a mould-site route
+change.
 
 Every production architecture change is accepted only after the canonical
 workflow rebuilds from the reviewed D1 snapshot and reports the resulting

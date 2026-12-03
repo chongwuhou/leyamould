@@ -8,14 +8,17 @@ sys.path.insert(0, str(ROOT))
 
 renderer = (ROOT / "leya_renderer.py").read_text(encoding="utf-8")
 bootstrap = (ROOT / "renderer_bootstrap.py").read_text(encoding="utf-8")
-tables = (ROOT / "legacy_d1_tables.py").read_text(encoding="utf-8")
+tables = (ROOT / "d1_tables.py").read_text(encoding="utf-8")
 release = (ROOT / "scripts/release/build_release.py").read_text(encoding="utf-8")
 
 assert "_STATE_CONTEXT_NAMES" not in renderer
 assert "_STATE_FUNCTION_NAMES" not in renderer
 assert "runtime_values(_state" in renderer
 assert "def runtime_values" in bootstrap
+assert "class RendererSnapshot" in bootstrap
+assert "def snapshot_from_state" in bootstrap
+assert "RENDERER_SNAPSHOT" in renderer
 assert "TABLES =" in tables and "LEGACY_D1_TABLES = TABLES" in tables
-assert "from legacy_d1_tables import TABLES" in release
+assert "from d1_tables import TABLES" in release
 assert "LEGACY_D1_TABLES[" not in release
 print("LEYA_RENDERER_BOOTSTRAP_CONTRACT_OK")

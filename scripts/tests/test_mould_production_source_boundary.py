@@ -20,7 +20,7 @@ renderer_content = read("renderer_state_content_snapshot.py")
 renderer_catalog_state = read("renderer_state_catalog_state.py")
 renderer_product = read("renderer_domains/site_pages.py")
 renderer_catalog = read("renderer_domains/catalog_page.py")
-category = read("mould_category_pages.py")
+category = read("renderer_domains/product_category.py")
 snapshot = read("functions/api/build-snapshot.js")
 completeness = read("scripts/tests/test_mould_d1_completeness.py")
 product_admin = read("functions/api/admin/product-content.js")
@@ -54,5 +54,4 @@ for path in (
     assert "== 24" not in source and "== 13" not in source and "== 21" not in source, path
 
 print("LEYA_MOULD_PRODUCTION_SOURCE_BOUNDARY_PASSED")
-
 

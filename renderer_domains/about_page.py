@@ -1,7 +1,7 @@
 """Canonical About page domain.
 
 This module owns only the about route; shared rendering helpers are
-injected through the explicit runtime context by ``set_context``.
+injected through the explicit runtime context by ``configure``.
 """
 from __future__ import annotations
 import html
@@ -136,7 +136,7 @@ def about_page(locale: str) -> str:
     contact_html = shared_cta(locale, "about", title_override=together, text_override=together_text)
     return '<div class="mould-about-page">' + intro_body + overview + journey_html + advantages_html + equipment_html + cert_html + facilities_html + contact_html + '</div>'
 
-def set_context(context) -> None:
+def configure(context) -> None:
     """Bind explicit render state for this site-page domain."""
     global ABOUT_MEDIA, ADDRESS, AUXILIARY_MACHINES, BRAND_DISPLAY, CAP_MOULD_SERIES, CONTENT_POLICY, EMAIL, HMOULD_MODELS, ORIGIN, SAMPLE_ITEMS, STATE, VIDEO_SEED, WA_URL, _product_faq_pairs, _review_rows, cap_series_card, data, effective_banners, esc, image, intro, legacy_media_url, local_link, localized_href, render_category_page, render_model_reference_section, render_template, section_heading, shared_cta, spanish_sample_items, spanish_ui_copy, spanish_ui_text, structured_page_copy, structured_page_value, structured_section, structured_section_items, text
     state = context.state
@@ -177,4 +177,3 @@ def set_context(context) -> None:
     structured_section = state.structured_section
     structured_section_items = state.structured_section_items
     text = state.text
-

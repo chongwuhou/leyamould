@@ -110,7 +110,7 @@ def cap_product_page(locale: str, item: dict) -> str:
                "d1_faqs": _product_faq_pairs(item, locale)}
     return render_category_page(locale, item, helpers)
 
-def set_context(context) -> None:
+def configure(context) -> None:
     """Bind explicit render state for this site-page domain."""
     global ABOUT_MEDIA, ADDRESS, AUXILIARY_MACHINES, BRAND_DISPLAY, CAP_MOULD_SERIES, CONTENT_POLICY, EMAIL, HMOULD_MODELS, ORIGIN, SAMPLE_ITEMS, STATE, VIDEO_SEED, WA_URL, _product_faq_pairs, _review_rows, cap_series_card, data, effective_banners, esc, image, intro, legacy_media_url, local_link, localized_href, render_category_page, render_model_reference_section, render_template, section_heading, shared_cta, spanish_sample_items, spanish_ui_copy, spanish_ui_text, structured_page_copy, structured_page_value, structured_section, structured_section_items, text
     state = context.state

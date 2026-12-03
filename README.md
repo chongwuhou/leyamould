@@ -26,8 +26,11 @@ This repository reuses the verified static-site framework and Pages Functions fr
 - **Route ownership:** `data/mould-route-manifest.json` is the editable source;
   `route_manifest.py` and `functions/_shared/route-manifest.js` are generated
   adapters and are checked byte-for-byte before release.
-- **Historical route file:** `data/route-manifest.json` belongs only to the
+- **Historical route file:** `legacy/xuyi-admin-route-manifest.json` belongs only to the
   archived XUYI admin-route sanitizer. It is not a LEYA route source.
+- **Product-category ownership:** `renderer_domains/product_category.py` is the
+  canonical product-family renderer; `mould_category_pages.py` is a compatibility
+  facade for content export tooling only.
 - **Renderer composition:** `renderer_bootstrap.py` is the only composition
   helper. It derives state values from `leya_renderer_state.__all__`; do not
   maintain a second state-name registry in `leya_renderer.py`.

@@ -15,13 +15,17 @@ from .company_pages import about_page, capabilities_page, service_page, contact_
 from .media_pages import samples_page, video_card, video_page, catalog_video_section
 
 
+def configure(context) -> None:
+    _home.configure(context)
+    _catalog.configure(context)
+    _company.configure(context)
+    _media.configure(context)
+
 def set_context(context) -> None:
-    _home.set_context(context)
-    _catalog.set_context(context)
-    _company.set_context(context)
-    _media.set_context(context)
+    """Historical alias; new runtime binding uses :func:`configure`."""
+    configure(context)
 
 
-__all__ = ["home", "catalog_support_sections", "products_page", "cap_product_page", "about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "samples_page", "video_card", "video_page", "catalog_video_section", "set_context"]
+__all__ = ["home", "catalog_support_sections", "products_page", "cap_product_page", "about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "samples_page", "video_card", "video_page", "catalog_video_section", "configure", "set_context"]
 
 

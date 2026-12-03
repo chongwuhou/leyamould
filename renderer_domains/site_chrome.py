@@ -36,13 +36,17 @@ from .seo import (
     _absolute_social_image, _product_faq_pairs, _json_ld, head,
 )
 
-def set_context(context) -> None:
+def configure(context) -> None:
     """Bind one explicit runtime context to every shared renderer domain."""
-    _navigation.set_context(context)
-    _media.set_context(context)
-    _chrome.set_context(context)
-    _cta.set_context(context)
-    _seo.set_context(context)
+    _navigation.configure(context)
+    _media.configure(context)
+    _chrome.configure(context)
+    _cta.configure(context)
+    _seo.configure(context)
+
+def set_context(context) -> None:
+    """Historical alias; new runtime binding uses :func:`configure`."""
+    configure(context)
 
 __all__ = [
     "navigation_label", "product_navigation_items", "localized_override",
@@ -54,6 +58,6 @@ __all__ = [
     "section_heading", "cap_series_card", "_review_rows", "shared_cta",
     "seo_page_title", "_product_item_for_route", "_product_image_url",
     "_absolute_social_image", "_product_faq_pairs", "_json_ld", "head",
-    "set_context",
+    "configure", "set_context",
 ]
 

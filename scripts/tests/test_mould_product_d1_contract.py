@@ -46,7 +46,7 @@ renderer_catalog_state = source("renderer_state_catalog_state.py")
 for field in ("titleEs", "navTitleEs", "descriptionEs", "shortEs", "detailEs", "metaEs", "body", "sections", "faqs"):
     assert f'"{field}"' in (renderer + renderer_catalog_state)
 assert "_catalog_from_state" in renderer and "STATE.get(" in renderer
-assert "_structured_sections" in source("mould_category_pages.py")
+assert "_structured_sections" in source("renderer_domains/product_category.py")
 page_data = json.loads((ROOT / "data/mould-page-structured.json").read_text(encoding="utf-8"))
 for locale in ("en", "es"):
     sections = page_data[locale]["/Plastic-cap-mold.html"]["sections"]
@@ -113,7 +113,6 @@ assert dynamic["title"] == "New Owner Mould Family"
 assert dynamic["description"].startswith("A reviewed owner-managed")
 
 print(f"LEYA_MOULD_PRODUCT_D1_CONTRACT_PASSED categories={len(categories)}")
-
 
 
 

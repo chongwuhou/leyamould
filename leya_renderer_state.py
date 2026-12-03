@@ -18,7 +18,7 @@ from mould_static_catalog import (
 from mould_ui_catalog import SHARED_CTA_COPY, TEXT
 
 from locale_registry import approved_locales
-from mould_category_pages import render_category_page, render_model_reference_section
+from renderer_domains.product_category import render_category_page, render_model_reference_section
 from i18n.catalog import ES_COMMON_COPY, ES_SHARED_CTA
 from i18n.editorial import spanish_editorial_copy
 from i18n.product import spanish_model_description, spanish_model_text

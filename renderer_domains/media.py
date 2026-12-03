@@ -1,6 +1,6 @@
 """Canonical renderer chrome domain.
 
-This module receives all runtime data through set_context; it never reads
+This module receives all runtime data through configure; it never reads
 D1/R2 directly.
 """
 from __future__ import annotations
@@ -43,12 +43,11 @@ def editorial_news_items(category: str) -> list[dict]:
     return result
 
 
-def set_context(context) -> None:
+def configure(context) -> None:
     global EDITORIAL_DATA, SAMPLE_ITEMS, SAMPLE_ITEMS_ES
     bindings = bind_context(context)
     EDITORIAL_DATA = bindings.EDITORIAL_DATA
     SAMPLE_ITEMS = bindings.SAMPLE_ITEMS
     SAMPLE_ITEMS_ES = bindings.SAMPLE_ITEMS_ES
-
 
 
