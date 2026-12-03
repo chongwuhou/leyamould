@@ -23,7 +23,7 @@ renderer_navigation = "\n".join(read(path) for path in (
 renderer_seo = read("renderer_domains/seo.py")
 renderer_content = read("renderer_state_content_snapshot.py")
 renderer_catalog_state = read("renderer_state_catalog_state.py")
-renderer_product = read("renderer_domains/site_pages.py")
+renderer_product = read("renderer_domains/catalog_page.py")
 renderer_catalog = read("renderer_domains/catalog_page.py")
 category = read("renderer_domains/product_category.py")
 snapshot = read("functions/api/build-snapshot.js")
@@ -36,7 +36,7 @@ assert "reviewed = [] if CONTENT_POLICY.strict_d1" in renderer_news_listing
 assert "strict = bool(getattr(CONTENT_POLICY, \"strict_d1\", False))" in renderer_content
 assert "CONTENT_POLICY" in renderer_navigation
 assert "Strict D1 product SEO missing" in renderer_navigation
-assert "from .catalog_page import" in renderer_product
+assert "def products_page" in renderer_product and "def cap_product_page" in renderer_product
 assert '"verified_reviews"' in renderer_catalog
 assert "categoryCopyEs" in (read("renderer_state_assembly.py") + renderer_catalog_state)
 assert "strict_d1 = bool(helpers.get(\"strict_d1\"))" in category
