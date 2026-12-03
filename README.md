@@ -31,9 +31,7 @@ This repository reuses the verified static-site framework and Pages Functions fr
 - **Product-category ownership:** `renderer_domains/product_category.py` is the
   canonical product-family renderer; `mould_category_pages.py` is a compatibility
   facade for content export tooling only.
-- **Renderer composition:** `renderer_bootstrap.py` is the only composition
-  helper. It derives state values from `leya_renderer_state.__all__`; do not
-  maintain a second state-name registry in `leya_renderer.py`.
+- **Renderer composition:** `renderer_state_assembly.py` is the canonical state assembler. `leya_renderer_state.py` is a thin explicit compatibility export only; it does not bind globals or assemble state. `renderer_bootstrap.py` composes one runtime context from the explicit state surface and canonical domain operations. The old `renderer_domains/site_chrome.py`, `site_pages.py` and `news.py` files are thin compatibility facades; implementation lives in `renderer_domains/compat/` only for historical imports. Do not add dynamic state registries or namespace injection to `leya_renderer.py`.
 - Production acceptance also requires the workflow's `build-meta.json` revision
   to match the reviewed `main` commit.
 
