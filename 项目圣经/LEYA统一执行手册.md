@@ -33,6 +33,7 @@
 - 站点设置按职责读取：`settings-repository.js` 负责 D1 持久化，`language-settings.js` 负责语种注册，`contact-settings.js` 负责联系人选择，`translation-settings.js` 负责翻译配置。`site-settings.js` 只是兼容 facade。
 - 表单按职责读取：`form-schema.js` 负责表结构和 fail-closed readiness，`form-crypto.js` 负责 SMTP 密文与校验，`form-mailer.js` 负责 Cloudflare SMTP 传输；`forms.js` 只是兼容 facade。
 - 兼容 facade 可以保留给现有 API/测试，但新生产代码不得把它当作业务实现文件；任何新导入必须指向语义模块。
+- D1 物理表名只维护在 `data/d1-table-manifest.json`；修改表映射必须运行 `scripts/generate_table_adapters.py --write`，同时生成 Python/JS 适配器并通过表名一致性门禁，业务代码不得新增 `xuyi_*` 字符串。
 
 News/Blog 的 Title、关键词、GEO 正文、真实图片、ALT、结构化数据和线上验收统一以本手册“附录 D：文章 SEO/GEO/图片固定标准”为硬门禁；不得临时另定一套标准。
 
@@ -738,3 +739,4 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 ## 禁止误操作
 
 不得修改水杯项目，不得连接水杯项目 D1/R2，不得复制水杯项目业务数据或凭据，不得把参考资料写成 LEYA 事实，也不得在 D1/R2、CI、revision 和线上回读未完成前宣称内容已上线。
+

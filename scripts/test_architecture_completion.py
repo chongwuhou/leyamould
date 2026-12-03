@@ -57,12 +57,16 @@ for module in (
 
 # The route adapters must be byte-for-byte projections of the editable JSON.
 from generate_route_adapters import render_js, render_python  # noqa: E402
+from generate_table_adapters import render_js as render_table_js, render_python as render_table_python, load_manifest as load_table_manifest  # noqa: E402
 
 manifest_path = ROOT / "data" / "mould-route-manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
 assert normalized(read("route_manifest.py")) == normalized(render_python(manifest, digest))
 assert normalized(read("functions/_shared/route-manifest.js")) == normalized(render_js(manifest, digest))
+table_manifest = load_table_manifest()
+assert normalized(read("legacy_d1_tables.py")) == normalized(render_table_python(table_manifest))
+assert normalized(read("functions/_shared/table-names.js")) == normalized(render_table_js(table_manifest))
 
 # The production renderer uses typed SEO models.  The regex-era module is a
 # compatibility surface only and must not be referenced by the production path.
@@ -92,3 +96,4 @@ assert not classes.get("uncategorized"), classes.get("uncategorized")
 assert {"release", "tests", "migrations", "audits", "content", "legacy"} <= set(classes)
 
 print("LEYA_ARCHITECTURE_COMPLETION_OK")
+

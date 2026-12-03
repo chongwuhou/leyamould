@@ -1,6 +1,5 @@
-// D1 compatibility names. These are legacy-compatible identifiers, not a
-// second data source. Keep the historical physical names in one explicit
-// namespace; business code imports the neutral TABLES view below.
+// Generated from data/d1-table-manifest.json.
+// Do not edit this adapter directly; regenerate both language views together.
 export const TABLES=Object.freeze({
  translationSources:"xuyi_translation_sources",
  translationOverrides:"xuyi_translation_overrides",
@@ -20,5 +19,7 @@ export const TABLES=Object.freeze({
  publishRuns:"xuyi_publish_runs"
 });
 export const LEGACY_D1_TABLES=TABLES;
-export const INDEXES=Object.freeze({blogStatus:"idx_xuyi_blog_status"});
+export const INDEXES=Object.freeze({
+ blogStatus:"idx_xuyi_blog_status"
+});
 
