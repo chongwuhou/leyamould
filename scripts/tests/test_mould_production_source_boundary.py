@@ -14,7 +14,12 @@ renderer = read("leya_renderer.py")
 renderer_blog = read("renderer_domains/news.py")
 renderer_news_listing = read("renderer_domains/news_listing.py")
 renderer_shared = read("renderer_domains/site_chrome.py")
-renderer_navigation = read("renderer_domains/navigation.py")
+renderer_navigation = "\n".join(read(path) for path in (
+    "renderer_domains/navigation.py",
+    "renderer_domains/navigation_locale.py",
+    "renderer_domains/navigation_routes.py",
+    "renderer_domains/navigation_banners.py",
+))
 renderer_seo = read("renderer_domains/seo.py")
 renderer_content = read("renderer_state_content_snapshot.py")
 renderer_catalog_state = read("renderer_state_catalog_state.py")
@@ -54,4 +59,5 @@ for path in (
     assert "== 24" not in source and "== 13" not in source and "== 21" not in source, path
 
 print("LEYA_MOULD_PRODUCTION_SOURCE_BOUNDARY_PASSED")
+
 

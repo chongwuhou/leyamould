@@ -20,7 +20,9 @@ for filename in (
     assert (ROOT / filename).is_file(), f"missing semantic renderer module: {filename}"
 
 CHROME_DOMAINS = {
-    "renderer_domains/navigation.py": {"navigation_label", "page_override_for", "text"},
+    "renderer_domains/navigation_locale.py": {"navigation_label", "text", "product_navigation_items"},
+    "renderer_domains/navigation_routes.py": {"page_override_for", "effective_robots", "canonical_route_from_localized"},
+    "renderer_domains/navigation_banners.py": {"effective_banners"},
     "renderer_domains/media.py": {"editorial_news_items", "spanish_sample_items"},
     "renderer_domains/chrome.py": {"header", "footer", "shell", "intro"},
     "renderer_domains/cta.py": {"shared_cta"},
