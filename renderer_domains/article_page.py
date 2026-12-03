@@ -122,7 +122,7 @@ def news_detail_page(locale: str, route: str, item: dict, category_route: str, c
     return intro(locale, title, summary, route, include_heading=False) + body
 
 
-def set_context(context) -> None:
+def configure(context) -> None:
     """Bind the explicit render state used by article functions."""
     global CONTENT_POLICY, ORIGIN, STATE, article_source_links, article_visual_status, esc, intro, localized_href, spanish_editorial_copy
     state = context.state

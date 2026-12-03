@@ -196,7 +196,7 @@ def _editorial_route(slug: str) -> str:
     return "/news/" if row.get("category") == "news" else "/Bottle-Cap-Machine/"
 
 
-def set_context(context) -> None:
+def configure(context) -> None:
     """Bind the explicit render state used by listing functions."""
     global CONTENT_POLICY, EDITORIAL_BY_SLUG, MACHINE_NEWS_ITEMS, NEWS_ITEMS, STATE, article_visual_status, editorial_news_items, esc, intro, localized_href, spanish_ui_text
     state = context.state
@@ -211,7 +211,6 @@ def set_context(context) -> None:
     intro = state.intro
     localized_href = state.localized_href
     spanish_ui_text = state.spanish_ui_text
-
 
 
 

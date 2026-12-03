@@ -386,7 +386,7 @@ def generate() -> dict:
 
 
 
-def set_context(context) -> None:
+def configure(context) -> None:
     """Bind explicit dependencies for this archived compatibility module."""
     global BODY_OVERRIDES, BRAND_DISPLAY, CAP_MOULD_SERIES, CATALOG, CONTENT_POLICY, INDEXING_APPROVED, LEGACY_ALIASES, LOCALES, ORIGIN, OUTPUT, STATE, _editorial_route, _product_item_for_route, about_page, article_source_links, article_visual_status, canonical_route_from_localized, cap_product_page, capabilities_page, catalog_text, contact_page, effective_news_items, esc, faq_page, home, intro, localized_href, localized_item_text, localized_override, migrate_legacy_route_urls, news_detail_page, news_listing_page, page_override_for, products_page, published_editorial_for_slug, route_for, samples_page, seo_page_title, service_page, shell, sitemap_enabled, simple_page, spanish_html_text, spanish_ui_text, text, video_page
     state = context.state
@@ -436,5 +436,4 @@ def set_context(context) -> None:
     spanish_ui_text = state.spanish_ui_text
     text = state.text
     video_page = state.video_page
-
 

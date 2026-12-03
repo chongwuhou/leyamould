@@ -1,7 +1,7 @@
 """Explicit runtime context for the LEYA renderer domains.
 
 The production facade creates one immutable context per build. Every renderer
-module receives that object through the explicit ``set_context`` boundary.
+domain receives that object through its explicit ``configure`` boundary.
 """
 from __future__ import annotations
 
@@ -50,9 +50,9 @@ class RenderContext:
     def bind(self, *modules: Any) -> None:
         """Bind the snapshot to each compatibility domain exactly once."""
         for module in modules:
-            binder = getattr(module, "set_context", None)
+            binder = getattr(module, "configure", None)
             if not callable(binder):
-                raise TypeError(f"renderer module {module.__name__} has no set_context boundary")
+                raise TypeError(f"renderer module {module.__name__} has no configure boundary")
             binder(self)
 
 

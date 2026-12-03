@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,re
 ROOT=Path(__file__).resolve().parents[2]
-ROUTES=json.loads((ROOT/"data/route-manifest.json").read_text(encoding="utf8"))
+ROUTES=json.loads((ROOT/"legacy/xuyi-admin-route-manifest.json").read_text(encoding="utf8"))
 RESERVED={str(r["path"]).strip("/").split("/")[0] for r in ROUTES if str(r.get("path","")).strip("/")}
 RESERVED.update({"api","assets","media","blog","admin"})
 def admin_path(value):
@@ -12,4 +12,3 @@ def admin_path(value):
     if path!="admin" and path in RESERVED:
         raise ValueError("Admin route collides with a public URL")
     return path
-

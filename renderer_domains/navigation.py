@@ -1,6 +1,6 @@
 """Canonical renderer chrome domain.
 
-This module receives all runtime data through set_context; it never reads
+This module receives all runtime data through configure; it never reads
 D1/R2 directly.
 """
 from __future__ import annotations
@@ -318,7 +318,7 @@ def image(path: str, alt: str, loading: str = "lazy") -> str:
     return '<img src="' + esc(path) + '" alt="' + esc(alt) + '" loading="' + loading + '" decoding="async">'
 
 
-def set_context(context) -> None:
+def configure(context) -> None:
     global BANNER_CONFIG, CANONICAL_ALIASES, CAP_MOULD_SERIES, CATALOG, COMMON_COPY
     global CONTENT_POLICY, ES_SEO, INDEXING_APPROVED, LOCALES, NAVIGATION
     global PAGE_OVERRIDES, PRODUCT_FALLBACK_SEO, PRODUCT_SEO_OVERRIDES
@@ -342,6 +342,5 @@ def set_context(context) -> None:
     TEXT = bindings.TEXT
     TRANSLATION_OVERRIDES = bindings.TRANSLATION_OVERRIDES
     spanish_ui_text = bindings.spanish_ui_text
-
 
 

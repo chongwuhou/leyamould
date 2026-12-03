@@ -1,6 +1,6 @@
 """Canonical renderer chrome domain.
 
-This module receives all runtime data through set_context; it never reads
+This module receives all runtime data through configure; it never reads
 D1/R2 directly.
 """
 from __future__ import annotations
@@ -196,7 +196,7 @@ def _review_rows(locale: str, model: str | None = None) -> list[dict]:
     return rows[:12]
 
 
-def set_context(context) -> None:
+def configure(context) -> None:
     global ADDRESS, BRAND_CONFIG, BRAND_DISPLAY, EMAIL, LOCALES, LOGO_ALT, LOGO_SRC
     global ORIGIN, ROOT, STATE, WA_URL, WHATSAPP, _brand_contact
     global legacy_media_url, spanish_ui_text, structured_page_value, topbar_icon
@@ -218,6 +218,5 @@ def set_context(context) -> None:
     spanish_ui_text = bindings.spanish_ui_text
     structured_page_value = bindings.structured_page_value
     topbar_icon = bindings.topbar_icon
-
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "data/d1-table-manifest.json"
-PYTHON_TARGET = ROOT / "legacy_d1_tables.py"
+PYTHON_TARGET = ROOT / "d1_tables.py"
 JS_TARGET = ROOT / "functions/_shared/table-names.js"
 
 

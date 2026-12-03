@@ -69,7 +69,7 @@ digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
 assert normalized(read("route_manifest.py")) == normalized(render_python(manifest, digest))
 assert normalized(read("functions/_shared/route-manifest.js")) == normalized(render_js(manifest, digest))
 table_manifest = load_table_manifest()
-assert normalized(read("legacy_d1_tables.py")) == normalized(render_table_python(table_manifest))
+assert normalized(read("d1_tables.py")) == normalized(render_table_python(table_manifest))
 assert normalized(read("functions/_shared/table-names.js")) == normalized(render_table_js(table_manifest))
 
 # The production renderer uses typed SEO models.  The regex-era module is a

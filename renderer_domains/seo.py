@@ -1,6 +1,6 @@
 """Canonical renderer chrome domain.
 
-This module receives all runtime data through set_context; it never reads
+This module receives all runtime data through configure; it never reads
 D1/R2 directly.
 """
 from __future__ import annotations
@@ -298,7 +298,7 @@ def head(locale: str, title: str, description: str, route: str) -> str:
     return base.replace('</head>', seo + '</head>', 1)
 
 
-def set_context(context) -> None:
+def configure(context) -> None:
     global ADDRESS, BRAND_DISPLAY, BRAND_LEGAL, CAP_MOULD_SERIES, CATALOG
     global CONFIG, EDITORIAL_BY_SLUG, EMAIL, LEGACY_MEDIA_MAP, LOCALES
     global LOGO_SRC, ORIGIN, WHATSAPP, article_visual_status, build_json_ld
@@ -322,7 +322,6 @@ def set_context(context) -> None:
     effective_news_items = bindings.effective_news_items
     published_editorial_for_slug = bindings.published_editorial_for_slug
     spanish_ui_text = bindings.spanish_ui_text
-
 
 
 

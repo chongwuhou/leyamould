@@ -16,13 +16,16 @@ from .service_page import service_page
 from .contact_page import contact_page
 from .faq_page import faq_page
 
-def set_context(context) -> None:
+def configure(context) -> None:
     """Pass one immutable runtime context to each page domain."""
-    _about.set_context(context)
-    _capabilities.set_context(context)
-    _service.set_context(context)
-    _contact.set_context(context)
-    _faq.set_context(context)
+    _about.configure(context)
+    _capabilities.configure(context)
+    _service.configure(context)
+    _contact.configure(context)
+    _faq.configure(context)
 
-__all__ = ["about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "set_context"]
+def set_context(context) -> None:
+    """Historical alias; new runtime binding uses :func:`configure`."""
+    configure(context)
 
+__all__ = ["about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "configure", "set_context"]

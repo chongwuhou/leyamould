@@ -13,7 +13,7 @@ import leya_renderer_state as _state
 from content_source_policy import ContentSourcePolicy
 from leya_runtime_context import RuntimeContext
 from leya_renderer_api import RendererAPI, RendererOperation
-from renderer_bootstrap import exported_names, runtime_values
+from renderer_bootstrap import RendererSnapshot, exported_names, runtime_values, snapshot_from_state
 from renderer_domains import (
     site_chrome as _renderer_chrome_domain,
     site_pages as _renderer_site_pages_domain,
@@ -33,23 +33,24 @@ _release = _renderer_release_domain
 
 CONTENT_POLICY = _state.CONTENT_POLICY
 _STATE_EXPORTS: tuple[str, ...] = exported_names(_state)
+RENDERER_SNAPSHOT: RendererSnapshot = snapshot_from_state(_state, _STATE_EXPORTS)
 
 
 class RendererState:
     """Explicit read-only view of the state domain's public exports."""
 
-    __slots__ = ("_module",)
+    __slots__ = ("_snapshot",)
 
     def __init__(self, module: Any):
-        self._module = module
+        self._snapshot = module if isinstance(module, RendererSnapshot) else snapshot_from_state(module, _STATE_EXPORTS)
 
     def __getattr__(self, name: str) -> Any:
         if name not in _STATE_EXPORTS:
             raise AttributeError(name)
-        return getattr(self._module, name)
+        return self._snapshot.value(name)
 
 
-RENDERER_STATE = RendererState(_state)
+RENDERER_STATE = RendererState(RENDERER_SNAPSHOT)
 PUBLIC_RENDERER_MODULES = {
     "shared": _renderer_chrome_domain,
     "site_pages": _site_pages,
@@ -124,6 +125,6 @@ def __getattr__(name: str):
         return _public(name)
     raise AttributeError(name)
 
-__all__ = ["RendererState", "RENDERER_STATE", *_STATE_EXPORTS, *_PUBLIC_OPERATIONS]
+__all__ = ["RendererSnapshot", "RendererState", "RENDERER_SNAPSHOT", "RENDERER_STATE", *_STATE_EXPORTS, *_PUBLIC_OPERATIONS]
 
 

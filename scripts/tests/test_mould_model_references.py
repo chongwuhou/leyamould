@@ -44,7 +44,7 @@ renderer_catalog_state = source("renderer_state_catalog_state.py")
 assert "snapshot_state.get(\"modelReferences\"" in renderer_catalog_state
 assert "STATIC_HMOULD_MODELS" in renderer
 assert "MODEL_REFERENCE_SOURCE" in renderer
-renderer_section = source("mould_category_pages.py")
+renderer_section = source("renderer_domains/product_category.py")
 assert "_model_text" in renderer_section and "translations" in renderer_section
 
 admin = source("admin/index.html")
@@ -61,5 +61,4 @@ assert "never calls a remote API" in regrade
 assert "ownerReviewed" in regrade
 
 print("LEYA_MOULD_MODEL_REFERENCE_CONTRACT_PASSED", f"rows={len(rows)}")
-
 

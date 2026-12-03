@@ -34,8 +34,7 @@ sys.path.insert(0, str(ROOT / "scripts/content"))
 from generate_table_adapters import render_js, render_python, load_manifest
 
 manifest = load_manifest()
-assert (ROOT / "legacy_d1_tables.py").read_text(encoding="utf-8") == render_python(manifest)
+assert (ROOT / "d1_tables.py").read_text(encoding="utf-8") == render_python(manifest)
 assert TABLES.read_text(encoding="utf-8") == render_js(manifest)
 print(f"LEYA_TABLE_NAMES_CENTRALIZED_OK tables={len(KNOWN)}")
-
 

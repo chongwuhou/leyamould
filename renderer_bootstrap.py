@@ -6,8 +6,23 @@ the already-resolved public operations to one runtime context.
 """
 from __future__ import annotations
 
-from types import ModuleType
-from typing import Any, Callable, Iterable
+from dataclasses import dataclass
+from types import MappingProxyType, ModuleType
+from typing import Any, Callable, Iterable, Mapping
+
+
+@dataclass(frozen=True, slots=True)
+class RendererSnapshot:
+    """Immutable grouped view of one reviewed renderer snapshot."""
+
+    values: Mapping[str, Any]
+    groups: Mapping[str, Mapping[str, Any]]
+
+    def value(self, name: str, default: Any = None) -> Any:
+        return self.values.get(name, default)
+
+    def group(self, name: str) -> Mapping[str, Any]:
+        return self.groups.get(name, {})
 
 
 def exported_names(module: ModuleType) -> tuple[str, ...]:
@@ -27,6 +42,29 @@ def state_values(module: ModuleType, names: Iterable[str] | None = None) -> dict
     return {name: getattr(module, name) for name in allowed if hasattr(module, name)}
 
 
+_GROUP_FIELDS = {
+    "content": {"STATE", "SNAPSHOT", "PAGE_COPY", "BODY_OVERRIDES", "EDITORIAL_DATA", "EDITORIAL_BY_SLUG", "TRANSLATION_OVERRIDES"},
+    "brand": {"BRAND_CONFIG", "BRAND_DISPLAY", "BRAND_LEGAL", "CONTACT_CONFIG", "ADDRESS", "EMAIL", "ORIGIN", "WA_URL", "WHATSAPP", "LOGO_SRC", "LOGO_ALT"},
+    "catalog": {"CATALOG", "CAP_MOULD_SERIES", "CAP_MOULD_ORDER", "PRODUCT_FAMILIES", "PRODUCT_ROUTE_BY_SLUG", "PRODUCT_SLUG_BY_ROUTE", "MODEL_DATA", "HMOULD_MODELS", "STATIC_HMOULD_MODELS"},
+    "locale": {"LOCALES", "TEXT", "COMMON_COPY", "ES_COMMON_COPY", "ES_SHARED_CTA", "SHARED_CTA_COPY", "ES_SEO"},
+    "seo": {"PRODUCT_FALLBACK_SEO", "PRODUCT_SEO_OVERRIDES", "PAGE_OVERRIDES", "CANONICAL_ALIASES", "LEGACY_ALIASES", "INDEXING_APPROVED"},
+    "chrome": {"NAVIGATION", "BANNER_CONFIG", "TOPBAR_ICONS", "SAMPLE_ITEMS", "SAMPLE_ITEMS_ES", "VIDEO_SEED", "MACHINE_NEWS_ITEMS"},
+}
+
+
+def snapshot_from_state(module: ModuleType, names: Iterable[str] | None = None) -> RendererSnapshot:
+    """Create the canonical grouped view without copying a module namespace."""
+    values = state_values(module, names)
+    groups = {
+        group: {name: values[name] for name in fields if name in values}
+        for group, fields in _GROUP_FIELDS.items()
+    }
+    return RendererSnapshot(
+        values=MappingProxyType(values),
+        groups=MappingProxyType({key: MappingProxyType(value) for key, value in groups.items()}),
+    )
+
+
 def runtime_values(
     state_module: ModuleType,
     operations: Iterable[str],
@@ -38,4 +76,4 @@ def runtime_values(
     return values
 
 
-__all__ = ["exported_names", "runtime_values", "state_values"]
+__all__ = ["RendererSnapshot", "exported_names", "runtime_values", "snapshot_from_state", "state_values"]

@@ -89,7 +89,7 @@ def home(locale: str) -> str:
     resources = '<section class="section section--soft resource-section"><div class="shell">' + section_heading(locale, res_copy["eyebrow"], res_copy["title"], res_copy["body"]) + '<div class="resource-grid">' + ''.join('<a class="resource-card" href="' + localized_href(locale, str(item.get("link") or "/news/")) + '"><span class="eyebrow">' + esc(str(item.get("label") or "")) + '</span><h3>' + esc(str(item.get("title") or "")) + '</h3><p>' + esc(str(item.get("body") or "")) + '</p><span class="text-link">' + esc(text(locale, "learn")) + '</span></a>' for item in res_items) + '</div></div></section>'
     return hero + advantages_section + cap_products + samples_section + technology + testimonials + process + resources
 
-def set_context(context) -> None:
+def configure(context) -> None:
     """Bind explicit render state for this site-page domain."""
     global ABOUT_MEDIA, ADDRESS, AUXILIARY_MACHINES, BRAND_DISPLAY, CAP_MOULD_SERIES, CONTENT_POLICY, EMAIL, HMOULD_MODELS, ORIGIN, SAMPLE_ITEMS, STATE, VIDEO_SEED, WA_URL, _product_faq_pairs, _review_rows, cap_series_card, data, effective_banners, esc, image, intro, legacy_media_url, local_link, localized_href, render_category_page, render_model_reference_section, render_template, section_heading, shared_cta, spanish_sample_items, spanish_ui_copy, spanish_ui_text, structured_page_copy, structured_page_value, structured_section, structured_section_items, text
     state = context.state

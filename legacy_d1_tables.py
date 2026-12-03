@@ -1,27 +1,10 @@
-"""Generated Python view of the LEYA D1 compatibility table manifest.
+"""Compatibility import for the generated semantic D1 table adapter.
 
-DO NOT EDIT: update data/d1-table-manifest.json and regenerate.
+New Python code must import :mod:`d1_tables`. The physical database names stay
+unchanged; this file only preserves historical imports.
 """
 from __future__ import annotations
 
-TABLES = {
-    'translationSources': 'xuyi_translation_sources',
-    'translationOverrides': 'xuyi_translation_overrides',
-    'translationJobs': 'translation_jobs',
-    'blogPosts': 'xuyi_blog_posts',
-    'blogDrafts': 'xuyi_blog_drafts',
-    'blogSchedule': 'xuyi_blog_schedule',
-    'blogLocaleSchedule': 'xuyi_blog_locale_schedule',
-    'pageContent': 'xuyi_page_content',
-    'productContent': 'xuyi_product_content',
-    'productSeo': 'xuyi_product_seo',
-    'productReviews': 'xuyi_product_reviews',
-    'mediaAlt': 'xuyi_media_alt',
-    'reviewLedger': 'xuyi_review_publication_ledger',
-    'reviewLedgerV2': 'xuyi_review_publication_ledger_v2',
-    'publishTasks': 'xuyi_publish_tasks',
-    'publishRuns': 'xuyi_publish_runs'
-}
-LEGACY_D1_TABLES = TABLES
+from d1_tables import LEGACY_D1_TABLES, TABLES
 
 __all__ = ["TABLES", "LEGACY_D1_TABLES"]

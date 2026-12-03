@@ -13,12 +13,16 @@ from .article_page import rich_news_body, news_detail_page
 from .generic_page import simple_page
 
 
+def configure(context) -> None:
+    _listing.configure(context)
+    _article.configure(context)
+    _generic.configure(context)
+
 def set_context(context) -> None:
-    _listing.set_context(context)
-    _article.set_context(context)
-    _generic.set_context(context)
+    """Historical alias; new runtime binding uses :func:`configure`."""
+    configure(context)
 
 
-__all__ = ["localized_item_text", "effective_news_items", "published_editorial_by_slug", "published_editorial_for_slug", "news_card", "news_listing_page", "_editorial_route", "rich_news_body", "news_detail_page", "simple_page", "set_context"]
+__all__ = ["localized_item_text", "effective_news_items", "published_editorial_by_slug", "published_editorial_for_slug", "news_card", "news_listing_page", "_editorial_route", "rich_news_body", "news_detail_page", "simple_page", "configure", "set_context"]
 
 

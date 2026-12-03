@@ -19,7 +19,8 @@ assert "def bind_context(context" in binding
 assert "namespace[" not in binding and "globals()" not in binding
 for module in ("navigation.py", "chrome.py", "media.py", "seo.py", "cta.py"):
     source = (ROOT / "renderer_domains" / module).read_text(encoding="utf-8")
-    assert "bind_context(globals()" not in source
+assert "bind_context(globals()" not in source
+assert 'getattr(module, "configure"' in context
 
 for path in (
     "functions/_shared/form-schema.js",
@@ -36,5 +37,4 @@ for path in (
 assert '"./form-schema.js"' in (ROOT / "functions/_shared/forms.js").read_text(encoding="utf-8")
 assert '"./settings-repository.js"' in (ROOT / "functions/_shared/site-settings.js").read_text(encoding="utf-8")
 print("LEYA_RUNTIME_CONTEXT_AND_SEMANTIC_MODULES_OK")
-
 

@@ -1,6 +1,6 @@
 """Canonical renderer chrome domain.
 
-This module receives all runtime data through set_context; it never reads
+This module receives all runtime data through configure; it never reads
 D1/R2 directly.
 """
 from __future__ import annotations
@@ -54,7 +54,7 @@ def shared_cta(locale: str, variant: str = "catalog", element_id: str = "", titl
     )
 
 
-def set_context(context) -> None:
+def configure(context) -> None:
     global COMMON_COPY, CONTENT_POLICY, EMAIL, SHARED_CTA_COPY, WA_URL, spanish_ui_text
     bindings = bind_context(context)
     COMMON_COPY = bindings.COMMON_COPY
@@ -63,6 +63,5 @@ def set_context(context) -> None:
     SHARED_CTA_COPY = bindings.SHARED_CTA_COPY
     WA_URL = bindings.WA_URL
     spanish_ui_text = bindings.spanish_ui_text
-
 
 

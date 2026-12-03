@@ -51,7 +51,7 @@ assert "renderer_domains" in facade
 assert "legacy.renderer_compat" not in facade
 assert len(facade.splitlines()) < 260
 state_source = (ROOT / "leya_renderer_state.py").read_text(encoding="utf-8")
-catalog_source = (ROOT / "mould_category_pages.py").read_text(encoding="utf-8")
+catalog_source = (ROOT / "renderer_domains/product_category.py").read_text(encoding="utf-8")
 assert "from i18n." in state_source and "from mould_localization" not in state_source
 assert "from i18n." in catalog_source and "from mould_localization" not in catalog_source
 assert (ROOT / "i18n/ui.py").is_file() and (ROOT / "i18n/product.py").is_file()
@@ -79,5 +79,4 @@ assert "def build_catalog" in catalog_domain.read_text(encoding="utf-8")
 for state_domain in ("renderer_state_snapshot_loader.py", "renderer_state_content_snapshot.py", "renderer_state_catalog_state.py", "renderer_state_brand_state.py"):
     assert (ROOT / state_domain).is_file(), state_domain
 print("LEYA_RENDERER_MODULE_BOUNDARIES_OK")
-
 

@@ -5,7 +5,7 @@ def simple_page(locale: str, route: str, title: str, description: str, body: str
     return intro(locale, title, description, route) + '<section class="section"><div class="shell"><div class="article">' + body + '</div></div></section>'
 
 
-def set_context(context) -> None:
+def configure(context) -> None:
     global intro
     intro = context.state.intro
 
