@@ -26,13 +26,13 @@ from ..seo import (
     _absolute_social_image, _product_faq_pairs, _json_ld, head,
 )
 
-def configure(context) -> None:
+def bind(context) -> None:
     """Bind one explicit runtime context to every shared renderer domain."""
-    _navigation.configure(context)
-    _media.configure(context)
-    _chrome.configure(context)
-    _cta.configure(context)
-    _seo.configure(context)
+    _navigation.bind(context)
+    _media.bind(context)
+    _chrome.bind(context)
+    _cta.bind(context)
+    _seo.bind(context)
 
 __all__ = [
     "navigation_label", "product_navigation_items", "localized_override",
@@ -44,7 +44,7 @@ __all__ = [
     "section_heading", "cap_series_card", "_review_rows", "shared_cta",
     "seo_page_title", "_product_item_for_route", "_product_image_url",
     "_absolute_social_image", "_product_faq_pairs", "_json_ld", "head",
-    "configure",
+    "bind",
 ]
 
 

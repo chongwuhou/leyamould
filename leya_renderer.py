@@ -24,19 +24,19 @@ CATALOG = _state.CATALOG
 ES_SEO = _state.ES_SEO
 HMOULD_MODELS = _state.HMOULD_MODELS
 _CANONICAL_BINDINGS = (
-    DomainBinding("navigation", _navigation.configure),
-    DomainBinding("media", _media.configure),
-    DomainBinding("chrome", _chrome.configure),
-    DomainBinding("cta", _cta.configure),
-    DomainBinding("seo", _seo.configure),
-    DomainBinding("home_page", _home.configure),
-    DomainBinding("catalog_page", _catalog.configure),
-    DomainBinding("company_pages", _company.configure),
-    DomainBinding("media_pages", _media_pages.configure),
-    DomainBinding("news_listing", _news_listing.configure),
-    DomainBinding("article_page", _article.configure),
-    DomainBinding("generic_page", _generic.configure),
-    DomainBinding("release_renderer", _release.configure),
+    DomainBinding("navigation", _navigation.bind),
+    DomainBinding("media", _media.bind),
+    DomainBinding("chrome", _chrome.bind),
+    DomainBinding("cta", _cta.bind),
+    DomainBinding("seo", _seo.bind),
+    DomainBinding("home_page", _home.bind),
+    DomainBinding("catalog_page", _catalog.bind),
+    DomainBinding("company_pages", _company.bind),
+    DomainBinding("media_pages", _media_pages.bind),
+    DomainBinding("news_listing", _news_listing.bind),
+    DomainBinding("article_page", _article.bind),
+    DomainBinding("generic_page", _generic.bind),
+    DomainBinding("release_renderer", _release.bind),
 )
 PUBLIC_RENDERER_MODULES = {
     "navigation": _navigation, "media": _media, "chrome": _chrome, "cta": _cta,

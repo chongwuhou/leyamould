@@ -24,9 +24,9 @@ def seo_page_title(value: str) -> str:
     structured data.
     """
     title = str(value or "").strip()
-    suffix = re.escape(BRAND_DISPLAY)
+    suffix = re.escape(_DOMAIN_STATE.BRAND_DISPLAY)
     title = re.sub(r"(?:\s*\|\s*" + suffix + r")+\s*$", "", title, flags=re.I)
-    return (title + " | " + BRAND_DISPLAY).strip(" |")
+    return (title + " | " + _DOMAIN_STATE.BRAND_DISPLAY).strip(" |")
 
 def _product_item_for_route(route: str) -> dict | None:
     """Return the D1-backed product-family row for a canonical route.
@@ -38,7 +38,7 @@ def _product_item_for_route(route: str) -> dict | None:
     slug = product_slug_for_route(str(route or ""))
     if not slug:
         return None
-    return next((item for item in CATALOG.get("categories", [])
+    return next((item for item in _DOMAIN_STATE.CATALOG.get("categories", [])
                  if isinstance(item, dict) and str(item.get("slug") or "").strip().lower() == slug), None)
 
 def _product_image_url(item: dict | None) -> str:
@@ -53,18 +53,18 @@ def _product_image_url(item: dict | None) -> str:
     if not path:
         return ""
     if path.startswith(("https://", "http://")):
-        return path if path.startswith(ORIGIN + "/") else ""
+        return path if path.startswith(_DOMAIN_STATE.ORIGIN + "/") else ""
     if path.startswith(("/media/", "/assets/")):
-        return ORIGIN + path
+        return _DOMAIN_STATE.ORIGIN + path
     # Legacy reference paths are resolved only through the reviewed media map;
     # an unmapped path is deliberately rejected so Product schema never labels
     # a source-site image as a LEYA-owned upload.
     # The checked-in media manifest is keyed by the reference origin, not the
     # LEYA public origin.  Resolve that reviewed source path before allowing
     # it into Product/OG schema; never fall back to the generic About image.
-    mapped = LEGACY_MEDIA_MAP.get(path) or LEGACY_MEDIA_MAP.get("https://www.cap-molds.com" + (path if path.startswith("/") else "/" + path))
+    mapped = _DOMAIN_STATE.LEGACY_MEDIA_MAP.get(path) or _DOMAIN_STATE.LEGACY_MEDIA_MAP.get("https://www.cap-molds.com" + (path if path.startswith("/") else "/" + path))
     if mapped and str(mapped).startswith(("/media/", "/assets/")):
-        return ORIGIN + str(mapped)
+        return _DOMAIN_STATE.ORIGIN + str(mapped)
     return ""
 
 def _absolute_social_image(route: str) -> str:
@@ -73,20 +73,20 @@ def _absolute_social_image(route: str) -> str:
     if product_image:
         return product_image
     detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", str(route or ""))
-    editorial = published_editorial_for_slug(detail.group(1)) if detail else {}
+    editorial = _DOMAIN_STATE.published_editorial_for_slug(detail.group(1)) if detail else {}
     if detail and editorial:
         cover = str(editorial.get("cover") or editorial.get("image") or "")
         if cover.startswith("/"):
-            return ORIGIN + cover
+            return _DOMAIN_STATE.ORIGIN + cover
     row = page_override_for("en", route)
     candidate = str(row.get("ogImage") or row.get("og_image") or "").strip()
     if candidate.startswith("https://"):
         return candidate
     if candidate.startswith("/"):
-        return ORIGIN + candidate
+        return _DOMAIN_STATE.ORIGIN + candidate
     # A stable, compressed LEYA-specific image is preferable to a remote
     # reference-site asset and is available on every generated locale route.
-    return ORIGIN + "/assets/about/about-hero-generated.webp"
+    return _DOMAIN_STATE.ORIGIN + "/assets/about/about-hero-generated.webp"
 
 def _product_faq_pairs(item: dict | None, locale: str) -> list[tuple[str, str]]:
     if not isinstance(item, dict):
@@ -102,44 +102,44 @@ def _product_faq_pairs(item: dict | None, locale: str) -> list[tuple[str, str]]:
         question = str(row.get("question") or "").strip()
         answer = str(row.get("answer") or "").strip()
         if locale == "es":
-            question, answer = spanish_ui_text(question), spanish_ui_text(answer)
+            question, answer = _DOMAIN_STATE.spanish_ui_text(question), _DOMAIN_STATE.spanish_ui_text(answer)
         if len(question) >= 8 and len(answer) >= 15:
             result.append((question, answer))
     return result[:8]
 
 def _json_ld(locale: str, title: str, description: str, route: str, canonical: str, image_url: str) -> str:
-    return build_json_ld({
+    return _DOMAIN_STATE.build_json_ld({
         "locale": locale, "title": title, "description": description, "route": route,
-        "canonical": canonical, "image_url": image_url, "origin": ORIGIN,
-        "brand_legal": BRAND_LEGAL, "brand_display": BRAND_DISPLAY, "email": EMAIL,
-        "whatsapp": WHATSAPP, "address": ADDRESS, "logo_src": LOGO_SRC,
+        "canonical": canonical, "image_url": image_url, "origin": _DOMAIN_STATE.ORIGIN,
+        "brand_legal": _DOMAIN_STATE.BRAND_LEGAL, "brand_display": _DOMAIN_STATE.BRAND_DISPLAY, "email": _DOMAIN_STATE.EMAIL,
+        "whatsapp": _DOMAIN_STATE.WHATSAPP, "address": _DOMAIN_STATE.ADDRESS, "logo_src": _DOMAIN_STATE.LOGO_SRC,
         # Strict builds derive article identity from the same published D1
         # projection used by the listing/detail renderer; the checked-in
         # editorial registry is only a local preview source.
-        "editorial_by_slug": {str(item.get("slug")): item for category in ("news", "machine") for item in effective_news_items(category) if item.get("slug")},
+        "editorial_by_slug": {str(item.get("slug")): item for category in ("news", "machine") for item in _DOMAIN_STATE.effective_news_items(category) if item.get("slug")},
         "product_item_for_route": _product_item_for_route,
         "product_image_url": _product_image_url,
         "product_faq_pairs": _product_faq_pairs,
-        "cap_mould_series": CAP_MOULD_SERIES,
+        "cap_mould_series": _DOMAIN_STATE.CAP_MOULD_SERIES,
         "catalog_text": catalog_text, "localized_href": localized_href,
         "text": text, "route_for": route_for,
     })
     # The former inline graph is retained below only as a migration reference;
     # all production calls return the typed graph above.
-    organization_id = ORIGIN + "/#organization"
+    organization_id = _DOMAIN_STATE.ORIGIN + "/#organization"
     graph = [
         {
             "@type": "Organization",
             "@id": organization_id,
-            "name": BRAND_LEGAL,
-            "alternateName": BRAND_DISPLAY,
-            "url": ORIGIN + "/",
-            "email": EMAIL,
-            "telephone": WHATSAPP,
-            "logo": {"@type": "ImageObject", "url": ORIGIN + LOGO_SRC.split("?", 1)[0]},
+            "name": _DOMAIN_STATE.BRAND_LEGAL,
+            "alternateName": _DOMAIN_STATE.BRAND_DISPLAY,
+            "url": _DOMAIN_STATE.ORIGIN + "/",
+            "email": _DOMAIN_STATE.EMAIL,
+            "telephone": _DOMAIN_STATE.WHATSAPP,
+            "logo": {"@type": "ImageObject", "url": _DOMAIN_STATE.ORIGIN + _DOMAIN_STATE.LOGO_SRC.split("?", 1)[0]},
             "address": {
                 "@type": "PostalAddress",
-                "streetAddress": ADDRESS,
+                "streetAddress": _DOMAIN_STATE.ADDRESS,
                 "addressLocality": "Taizhou",
                 "addressRegion": "Zhejiang",
                 "addressCountry": "CN",
@@ -147,15 +147,15 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
         },
         {
             "@type": "WebSite",
-            "@id": ORIGIN + "/#website",
-            "url": ORIGIN + "/",
-            "name": BRAND_DISPLAY,
+            "@id": _DOMAIN_STATE.ORIGIN + "/#website",
+            "url": _DOMAIN_STATE.ORIGIN + "/",
+            "name": _DOMAIN_STATE.BRAND_DISPLAY,
             "publisher": {"@id": organization_id},
             "inLanguage": locale,
         },
     ]
     detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", str(route or ""))
-    page_type = "Article" if detail and detail.group(1) in EDITORIAL_BY_SLUG else ("CollectionPage" if route in {"/products/", "/Plastic-cap-mold.html", "/news/", "/video/"} else "WebPage")
+    page_type = "Article" if detail and detail.group(1) in _DOMAIN_STATE.EDITORIAL_BY_SLUG else ("CollectionPage" if route in {"/products/", "/Plastic-cap-mold.html", "/news/", "/video/"} else "WebPage")
     page = {
         "@type": page_type,
         "@id": canonical + "#webpage",
@@ -163,7 +163,7 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
         "name": title,
         "description": description,
         "inLanguage": locale,
-        "isPartOf": {"@id": ORIGIN + "/#website"},
+        "isPartOf": {"@id": _DOMAIN_STATE.ORIGIN + "/#website"},
         "about": {"@id": organization_id},
     }
     if image_url:
@@ -182,7 +182,7 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
             "url": canonical,
             "image": [product_image],
             "inLanguage": locale,
-            "brand": {"@type": "Brand", "name": BRAND_DISPLAY},
+            "brand": {"@type": "Brand", "name": _DOMAIN_STATE.BRAND_DISPLAY},
             "manufacturer": {"@id": organization_id},
             "category": str((item or {}).get("titleEs" if locale == "es" else "title") or (item or {}).get("title") or "Plastic mould tooling"),
         }
@@ -214,10 +214,10 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
         # LEYA asset.
         product_entities = []
         item_list = []
-        for position, item in enumerate(CAP_MOULD_SERIES, 1):
+        for position, item in enumerate(_DOMAIN_STATE.CAP_MOULD_SERIES, 1):
             family_title = catalog_text(locale, item, "title")
             family_description = catalog_text(locale, item, "description")
-            family_url = ORIGIN + localized_href(locale, str(item.get("route") or "/products/"))
+            family_url = _DOMAIN_STATE.ORIGIN + localized_href(locale, str(item.get("route") or "/products/"))
             product_id = family_url + "#product"
             entity = {
                 "@type": "Product",
@@ -226,7 +226,7 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
                 "description": family_description,
                 "url": family_url,
                 "inLanguage": locale,
-                "brand": {"@type": "Brand", "name": BRAND_DISPLAY},
+                "brand": {"@type": "Brand", "name": _DOMAIN_STATE.BRAND_DISPLAY},
                 "manufacturer": {"@id": organization_id},
             }
             family_image = _product_image_url(item)
@@ -236,15 +236,15 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
             item_list.append({"@type": "ListItem", "position": position, "url": family_url, "item": {"@id": product_id}})
         graph.extend(product_entities)
         graph.append({"@type": "ItemList", "@id": canonical + "#product-list", "itemListElement": item_list})
-    elif detail and detail.group(1) in EDITORIAL_BY_SLUG:
-        editorial = EDITORIAL_BY_SLUG[detail.group(1)]
+    elif detail and detail.group(1) in _DOMAIN_STATE.EDITORIAL_BY_SLUG:
+        editorial = _DOMAIN_STATE.EDITORIAL_BY_SLUG[detail.group(1)]
         page["author"] = {
             "@type": "Person",
             "name": "Amy Hu",
             "worksFor": {
                 "@type": "Organization",
-                "name": BRAND_LEGAL,
-                "url": ORIGIN + "/about/",
+                "name": _DOMAIN_STATE.BRAND_LEGAL,
+                "url": _DOMAIN_STATE.ORIGIN + "/about/",
             },
         }
         page["datePublished"] = str(editorial.get("date") or "").replace("/", "-")
@@ -253,10 +253,10 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
         if image_url:
             page["image"] = [image_url]
     graph.append(page)
-    crumbs = [{"@type": "ListItem", "position": 1, "name": text(locale, "home"), "item": ORIGIN + route_for(locale, "/")}]
+    crumbs = [{"@type": "ListItem", "position": 1, "name": text(locale, "home"), "item": _DOMAIN_STATE.ORIGIN + route_for(locale, "/")}]
     if route != "/":
         if route.startswith("/product/"):
-            crumbs.append({"@type": "ListItem", "position": 2, "name": text(locale, "products"), "item": ORIGIN + route_for(locale, "/products/")})
+            crumbs.append({"@type": "ListItem", "position": 2, "name": text(locale, "products"), "item": _DOMAIN_STATE.ORIGIN + route_for(locale, "/products/")})
             crumbs.append({"@type": "ListItem", "position": 3, "name": title, "item": canonical})
         else:
             crumbs.append({"@type": "ListItem", "position": 2, "name": title, "item": canonical})
@@ -266,13 +266,13 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
 
 def head(locale: str, title: str, description: str, route: str) -> str:
     robots = effective_robots(route)
-    canonical = ORIGIN + route_for(locale, route)
-    alternates = ''.join('<link rel="alternate" hreflang="' + esc(lang["code"]) + '" href="' + esc(ORIGIN + route_for(lang["code"], route)) + '">' for lang in LOCALES)
-    default_locale = next((lang for lang in LOCALES if lang["code"] == CONFIG["site"].get("defaultLocale", "en")), LOCALES[0])
-    alternates += '<link rel="alternate" hreflang="x-default" href="' + esc(ORIGIN + route_for(default_locale["code"], route)) + '">'
+    canonical = _DOMAIN_STATE.ORIGIN + route_for(locale, route)
+    alternates = ''.join('<link rel="alternate" hreflang="' + esc(lang["code"]) + '" href="' + esc(_DOMAIN_STATE.ORIGIN + route_for(lang["code"], route)) + '">' for lang in _DOMAIN_STATE.LOCALES)
+    default_locale = next((lang for lang in _DOMAIN_STATE.LOCALES if lang["code"] == _DOMAIN_STATE.CONFIG["site"].get("defaultLocale", "en")), _DOMAIN_STATE.LOCALES[0])
+    alternates += '<link rel="alternate" hreflang="x-default" href="' + esc(_DOMAIN_STATE.ORIGIN + route_for(default_locale["code"], route)) + '">'
     image_url = _absolute_social_image(route)
     detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", str(route or ""))
-    if detail and published_editorial_for_slug(detail.group(1)) and not article_visual_status({"slug": detail.group(1)})["approved"]:
+    if detail and _DOMAIN_STATE.published_editorial_for_slug(detail.group(1)) and not _DOMAIN_STATE.article_visual_status({"slug": detail.group(1)})["approved"]:
         # Do not expose a graphic/illustration as a social preview while a
         # verified natural project photograph is still pending.
         image_url = ""
@@ -285,7 +285,7 @@ def head(locale: str, title: str, description: str, route: str) -> str:
     base = render_template("head", TITLE=esc(title), DESCRIPTION=esc(description)[:240], ASSET_VERSION="mould-v59")
     if route.startswith("/product/"):
         base = base.replace('</head>', '<link rel="stylesheet" href="/assets/mould-category.css?v=mould-detail-8"></head>', 1)
-    social_image = ('<meta property="og:image" content="' + esc(image_url) + '"><meta property="og:image:alt" content="' + esc(BRAND_DISPLAY) + '">' +
+    social_image = ('<meta property="og:image" content="' + esc(image_url) + '"><meta property="og:image:alt" content="' + esc(_DOMAIN_STATE.BRAND_DISPLAY) + '">' +
                     '<meta name="twitter:image" content="' + esc(image_url) + '">') if image_url else ''
     seo = ('<link rel="canonical" href="' + esc(canonical) + '">' + alternates +
            '<meta property="og:type" content="website"><meta property="og:url" content="' + esc(canonical) + '">' +
@@ -298,30 +298,10 @@ def head(locale: str, title: str, description: str, route: str) -> str:
     return base.replace('</head>', seo + '</head>', 1)
 
 
-def configure(context) -> None:
-    global ADDRESS, BRAND_DISPLAY, BRAND_LEGAL, CAP_MOULD_SERIES, CATALOG
-    global CONFIG, EDITORIAL_BY_SLUG, EMAIL, LEGACY_MEDIA_MAP, LOCALES
-    global LOGO_SRC, ORIGIN, WHATSAPP, article_visual_status, build_json_ld
-    global effective_news_items, published_editorial_for_slug, spanish_ui_text
-    bindings = bind_context(context)
-    ADDRESS = bindings.ADDRESS
-    BRAND_DISPLAY = bindings.BRAND_DISPLAY
-    BRAND_LEGAL = bindings.BRAND_LEGAL
-    CAP_MOULD_SERIES = bindings.CAP_MOULD_SERIES
-    CATALOG = bindings.CATALOG
-    CONFIG = bindings.CONFIG
-    EDITORIAL_BY_SLUG = bindings.EDITORIAL_BY_SLUG
-    EMAIL = bindings.EMAIL
-    LEGACY_MEDIA_MAP = bindings.LEGACY_MEDIA_MAP
-    LOCALES = bindings.LOCALES
-    LOGO_SRC = bindings.LOGO_SRC
-    ORIGIN = bindings.ORIGIN
-    WHATSAPP = bindings.WHATSAPP
-    article_visual_status = bindings.article_visual_status
-    build_json_ld = bindings.build_json_ld
-    effective_news_items = bindings.effective_news_items
-    published_editorial_for_slug = bindings.published_editorial_for_slug
-    spanish_ui_text = bindings.spanish_ui_text
 
+_DOMAIN_STATE = None
 
-
+def bind(context) -> None:
+    """Bind one immutable renderer state view for this build."""
+    global _DOMAIN_STATE
+    _DOMAIN_STATE = bind_context(context)

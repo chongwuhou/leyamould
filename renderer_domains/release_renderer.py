@@ -5,13 +5,13 @@ and sitemap/manifest output remain independently named modules.
 """
 from __future__ import annotations
 
-from .release_routes import configure, generate
+from .release_routes import bind, generate
 from .release_helpers import add_alias_page, normalize_article_links, write
 from .release_manifest import ReleaseManifestContext, write_release_artifacts
 
 __all__ = [
     "generate",
-    "configure",
+    "bind",
     "write",
     "add_alias_page",
     "normalize_article_links",

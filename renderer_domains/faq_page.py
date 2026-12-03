@@ -10,6 +10,8 @@ import os
 import re
 from pathlib import Path
 
+
+from .context_binding import bind_context
 def faq_page(locale: str) -> str:
     cap = "https://www.cap-molds.com"
     if locale == "es":
@@ -37,7 +39,7 @@ def faq_page(locale: str) -> str:
         ]
         contact_title, contact_text = "¿Todavía tiene preguntas?", "Nuestro equipo está listo para ayudarle. Escríbanos y responderemos en un plazo de 24 horas."
         labels = ("Teléfono", "Correo electrónico", "WhatsApp", "WeChat")
-        values = ("+86 136 0672 7715", EMAIL, "Chat con LEYA MOULD", "Consulte por WeChat")
+        values = ("+86 136 0672 7715", _DOMAIN_STATE.EMAIL, "Chat con LEYA MOULD", "Consulte por WeChat")
     else:
         page_eyebrow = "HELP CENTER"
         page_title = "Frequently Asked <span class=\"reference-title-accent\">Questions</span>"
@@ -63,9 +65,9 @@ def faq_page(locale: str) -> str:
         ]
         contact_title, contact_text = "Still Have Questions?", "Our team is ready to help. Reach out and we'll respond within 24 hours."
         labels = ("Phone", "Email", "WhatsApp", "WeChat")
-        values = ("+86 136 0672 7715", EMAIL, "Chat with LEYA MOULD", "Ask about WeChat")
+        values = ("+86 136 0672 7715", _DOMAIN_STATE.EMAIL, "Chat with LEYA MOULD", "Ask about WeChat")
 
-    structured = structured_page_copy(locale, "/faq/")
+    structured = _DOMAIN_STATE.structured_page_copy(locale, "/faq/")
     structured_groups = structured.get("groups")
     if isinstance(structured_groups, list) and structured_groups:
         reviewed_groups = []
@@ -74,7 +76,7 @@ def faq_page(locale: str) -> str:
                 continue
             group_title = str(group.get("title") or "").strip()
             if locale == "es":
-                group_title = spanish_ui_text(group_title)
+                group_title = _DOMAIN_STATE.spanish_ui_text(group_title)
             pairs = []
             for entry in (group.get("items") if isinstance(group.get("items"), list) else [])[:12]:
                 if not isinstance(entry, dict):
@@ -82,7 +84,7 @@ def faq_page(locale: str) -> str:
                 question = str(entry.get("question") or "").strip()
                 answer = str(entry.get("answer") or "").strip()
                 if locale == "es":
-                    question, answer = spanish_ui_text(question), spanish_ui_text(answer)
+                    question, answer = _DOMAIN_STATE.spanish_ui_text(question), _DOMAIN_STATE.spanish_ui_text(answer)
                 if question and answer:
                     pairs.append((question, answer))
             if group_title and pairs:
@@ -90,15 +92,15 @@ def faq_page(locale: str) -> str:
         if reviewed_groups:
             groups = reviewed_groups
     if structured.get("eyebrow"):
-        page_eyebrow = spanish_ui_text(str(structured["eyebrow"])) if locale == "es" else str(structured["eyebrow"])
+        page_eyebrow = _DOMAIN_STATE.spanish_ui_text(str(structured["eyebrow"])) if locale == "es" else str(structured["eyebrow"])
     if structured.get("title"):
-        page_title = esc(str(structured["title"]))
+        page_title = _DOMAIN_STATE.esc(str(structured["title"]))
     if structured.get("subtitle"):
-        page_subtitle = spanish_ui_text(str(structured["subtitle"])) if locale == "es" else str(structured["subtitle"])
+        page_subtitle = _DOMAIN_STATE.spanish_ui_text(str(structured["subtitle"])) if locale == "es" else str(structured["subtitle"])
 
-    prefix = '<section class="reference-banner reference-banner--compact"><img src="' + legacy_media_url('/upload/Banner/pheader-faq.jpg') + '" alt="LEYA MOULD FAQ" loading="eager" decoding="async"></section>'
-    prefix += '<nav class="reference-breadcrumb faq-breadcrumb" aria-label="Breadcrumb"><div class="shell"><a href="' + local_link(locale, "/") + '">' + esc(text(locale, "home")) + '</a><span>›</span><span>' + esc("FAQs" if locale == "en" else "Preguntas frecuentes") + '</span></div></nav>'
-    header_html = '<header class="page-header"><span class="badge">' + esc(page_eyebrow) + '</span><h1>' + page_title + '</h1><p class="subtitle">' + esc(page_subtitle) + '</p></header>'
+    prefix = '<section class="reference-banner reference-banner--compact"><img src="' + _DOMAIN_STATE.legacy_media_url('/upload/Banner/pheader-faq.jpg') + '" alt="LEYA MOULD FAQ" loading="eager" decoding="async"></section>'
+    prefix += '<nav class="reference-breadcrumb faq-breadcrumb" aria-label="Breadcrumb"><div class="shell"><a href="' + _DOMAIN_STATE.local_link(locale, "/") + '">' + _DOMAIN_STATE.esc(_DOMAIN_STATE.text(locale, "home")) + '</a><span>›</span><span>' + _DOMAIN_STATE.esc("FAQs" if locale == "en" else "Preguntas frecuentes") + '</span></div></nav>'
+    header_html = '<header class="page-header"><span class="badge">' + _DOMAIN_STATE.esc(page_eyebrow) + '</span><h1>' + page_title + '</h1><p class="subtitle">' + _DOMAIN_STATE.esc(page_subtitle) + '</p></header>'
     item_index = 0
     groups_html = []
     for group_title, pairs in groups:
@@ -107,18 +109,18 @@ def faq_page(locale: str) -> str:
             item_index += 1
             # Native details keep every answer visible to crawlers and
             # keyboard users without depending on a client-side click script.
-            rows.append('<details class="faq-item"><summary class="faq-question">' + esc(question) + '<span class="icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>' + esc(answer) + '</p></div></details>')
-        groups_html.append('<section class="faq-group"><h2 class="faq-group-title">' + esc(group_title) + '</h2><div class="faq-list">' + ''.join(rows) + '</div></section>')
+            rows.append('<details class="faq-item"><summary class="faq-question">' + _DOMAIN_STATE.esc(question) + '<span class="icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>' + _DOMAIN_STATE.esc(answer) + '</p></div></details>')
+        groups_html.append('<section class="faq-group"><h2 class="faq-group-title">' + _DOMAIN_STATE.esc(group_title) + '</h2><div class="faq-list">' + ''.join(rows) + '</div></section>')
     phone_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 0 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 0-.24 1.02z"></path></svg>'
     mail_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"></path></svg>'
     chat_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.2a8.4 8.4 0 0 1-12.4 7.4L4 20l1.4-4A8.4 8.4 0 1 1 20.5 11.2Z"></path></svg>'
-    contact_cards = ''.join('<a class="contact-card" href="' + href + '"><span class="icon-circle' + (' whatsapp' if index == 2 else (' wechat' if index == 3 else '')) + '">' + icon + '</span><div class="info"><span class="label">' + esc(label) + '</span><span class="value">' + esc(value) + '</span></div></a>' for index, (label, value, href, icon) in enumerate(((labels[0], values[0], "tel:+8613606727715", phone_svg), (labels[1], values[1], "mailto:" + EMAIL, mail_svg), (labels[2], values[2], WA_URL, chat_svg), (labels[3], values[3], localized_href(locale, "/contact/"), chat_svg))))
-    contact_html = shared_cta(locale, "faq", title_override=contact_title, text_override=contact_text)
+    contact_cards = ''.join('<a class="contact-card" href="' + href + '"><span class="icon-circle' + (' whatsapp' if index == 2 else (' wechat' if index == 3 else '')) + '">' + icon + '</span><div class="info"><span class="label">' + _DOMAIN_STATE.esc(label) + '</span><span class="value">' + _DOMAIN_STATE.esc(value) + '</span></div></a>' for index, (label, value, href, icon) in enumerate(((labels[0], values[0], "tel:+8613606727715", phone_svg), (labels[1], values[1], "mailto:" + _DOMAIN_STATE.EMAIL, mail_svg), (labels[2], values[2], _DOMAIN_STATE.WA_URL, chat_svg), (labels[3], values[3], _DOMAIN_STATE.localized_href(locale, "/contact/"), chat_svg))))
+    contact_html = _DOMAIN_STATE.shared_cta(locale, "faq", title_override=contact_title, text_override=contact_text)
     faq_schema = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "@id": ORIGIN + localized_href(locale, "/faq/") + "#faq",
-        "url": ORIGIN + localized_href(locale, "/faq/"),
+        "@id": _DOMAIN_STATE.ORIGIN + _DOMAIN_STATE.localized_href(locale, "/faq/") + "#faq",
+        "url": _DOMAIN_STATE.ORIGIN + _DOMAIN_STATE.localized_href(locale, "/faq/"),
         "inLanguage": locale,
         "mainEntity": [
             {"@type": "Question", "name": question,
@@ -129,44 +131,10 @@ def faq_page(locale: str) -> str:
     schema_html = '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + '</script>'
     return '<div class="faq-route">' + prefix + '<div class="faq-page" data-faq-page>' + header_html + ''.join(groups_html) + contact_html + '</div>' + schema_html + '</div>'
 
-def configure(context) -> None:
-    """Bind explicit render state for this site-page domain."""
-    global ABOUT_MEDIA, ADDRESS, AUXILIARY_MACHINES, BRAND_DISPLAY, CAP_MOULD_SERIES, CONTENT_POLICY, EMAIL, HMOULD_MODELS, ORIGIN, SAMPLE_ITEMS, STATE, VIDEO_SEED, WA_URL, _product_faq_pairs, _review_rows, cap_series_card, data, effective_banners, esc, image, intro, legacy_media_url, local_link, localized_href, render_category_page, render_model_reference_section, render_template, section_heading, shared_cta, spanish_sample_items, spanish_ui_copy, spanish_ui_text, structured_page_copy, structured_page_value, structured_section, structured_section_items, text
-    state = context.state
-    ABOUT_MEDIA = state.ABOUT_MEDIA
-    ADDRESS = state.ADDRESS
-    AUXILIARY_MACHINES = state.AUXILIARY_MACHINES
-    BRAND_DISPLAY = state.BRAND_DISPLAY
-    CAP_MOULD_SERIES = state.CAP_MOULD_SERIES
-    CONTENT_POLICY = state.CONTENT_POLICY
-    EMAIL = state.EMAIL
-    HMOULD_MODELS = state.HMOULD_MODELS
-    ORIGIN = state.ORIGIN
-    SAMPLE_ITEMS = state.SAMPLE_ITEMS
-    STATE = state.STATE
-    VIDEO_SEED = state.VIDEO_SEED
-    WA_URL = state.WA_URL
-    _product_faq_pairs = state._product_faq_pairs
-    _review_rows = state._review_rows
-    cap_series_card = state.cap_series_card
-    data = state.data
-    effective_banners = state.effective_banners
-    esc = state.esc
-    image = state.image
-    intro = state.intro
-    legacy_media_url = state.legacy_media_url
-    local_link = state.local_link
-    localized_href = state.localized_href
-    render_category_page = state.render_category_page
-    render_model_reference_section = state.render_model_reference_section
-    render_template = state.render_template
-    section_heading = state.section_heading
-    shared_cta = state.shared_cta
-    spanish_sample_items = state.spanish_sample_items
-    spanish_ui_copy = state.spanish_ui_copy
-    spanish_ui_text = state.spanish_ui_text
-    structured_page_copy = state.structured_page_copy
-    structured_page_value = state.structured_page_value
-    structured_section = state.structured_section
-    structured_section_items = state.structured_section_items
-    text = state.text
+
+_DOMAIN_STATE = None
+
+def bind(context) -> None:
+    """Bind one immutable renderer state view for this build."""
+    global _DOMAIN_STATE
+    _DOMAIN_STATE = bind_context(context)
