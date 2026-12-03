@@ -3,15 +3,20 @@ from __future__ import annotations
 
 from typing import Any
 
+_CONTEXT: Any = None
 
-def bind_runtime(namespace: dict[str, Any]) -> None:
-    globals().update({key: value for key, value in namespace.items() if key not in _LOCAL_NAMES})
+
+def set_context(context: Any) -> None:
+    global _CONTEXT
+    _CONTEXT = context
 
 
 def render_chrome(locale: str, body: str) -> str:
     """Compose a page through the canonical shared shell functions."""
-    return shell(locale, body)
+    resolver = _CONTEXT.get("shell") if _CONTEXT is not None else None
+    if not callable(resolver):
+        raise RuntimeError("renderer context is not bound")
+    return resolver(locale, body)
 
 
-__all__ = ["bind_runtime", "render_chrome"]
-_LOCAL_NAMES = frozenset(globals())
+__all__ = ["set_context", "render_chrome"]

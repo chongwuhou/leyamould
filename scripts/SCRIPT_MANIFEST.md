@@ -46,6 +46,12 @@ paths. It classifies every Python/Node/PowerShell helper as `release`,
 historical command paths used by CI. New files that do not fit a class fail
 `test_script_inventory.py` before release.
 
+The active release/test surface is intentionally small and remains at the
+paths referenced by `.github/workflows/publish-leyamould.yml`. Historical
+regression experiments that are not in that workflow live physically under
+`scripts/legacy/tests/`; they are not silently treated as production gates.
+The same rule applies to retired helpers under `scripts/legacy/`.
+
 Date-named or one-off scripts must not be added to the production workflow.
 When a script becomes reusable, migrate its logic into a canonical module and
 add a focused regression test before deleting or archiving the old helper.

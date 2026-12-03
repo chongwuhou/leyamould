@@ -4,12 +4,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-renderer = (ROOT / "leya_renderer.py").read_text(encoding="utf-8")
-release_renderer = (ROOT / "leya_renderer_release.py").read_text(encoding="utf-8")
+renderer = (ROOT / "leya_renderer_state.py").read_text(encoding="utf-8")
+release_renderer = (ROOT / "legacy/renderer_compat/leya_renderer_release.py").read_text(encoding="utf-8")
 gate = (ROOT / "scripts/test_mould_d1_completeness.py").read_text(encoding="utf-8")
 workflow = (ROOT / ".github/workflows/publish-leyamould.yml").read_text(encoding="utf-8")
 
-assert "STRICT_D1" in renderer
+assert "CONTENT_POLICY.strict_d1" in renderer
 assert "Strict D1 translation missing" in release_renderer
 assert 'required = ("title", "description", "mainHtml")' in gate or 'required = ("slug", "family", "title", "alt", "image")' in gate
 assert "has_reviewed_source_fallback" not in gate

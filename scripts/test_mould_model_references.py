@@ -39,7 +39,7 @@ assert "reviewed_at" in snapshot
 assert "modelReferenceAudit" in snapshot
 assert "publishedIssues" in snapshot
 
-renderer = source("leya_renderer.py")
+renderer = source("leya_renderer_state.py")
 assert "STATE.get(\"modelReferences\"" in renderer
 assert "STATIC_HMOULD_MODELS" in renderer
 assert "MODEL_REFERENCE_SOURCE" in renderer

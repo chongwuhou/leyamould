@@ -38,7 +38,7 @@ def assert_facade(path: str, max_lines: int, required: tuple[str, ...]) -> None:
             assert name in source, f"{path} missing export {name}"
 
 
-assert_facade("leya_renderer.py", 1000, ("_dispatch",))
+assert_facade("leya_renderer.py", 260, ("_public", "_ensure_runtime_context"))
 assert_facade("functions/_shared/translation.js", 40, ("translation-schema.js", "translation-jobs.js", "translation-providers.js"))
 assert_facade("functions/_shared/blog-renderer.js", 50, ("blog-content.js", "blog-cards.js", "blog-page.js", "blog-repository.js"))
 assert_facade("functions/_shared/forms.js", 20, ("form-schema.js", "form-crypto.js", "form-mailer.js"))
@@ -63,10 +63,10 @@ assert normalized(read("functions/_shared/route-manifest.js")) == normalized(ren
 
 # The production renderer uses typed SEO models.  The regex-era module is a
 # compatibility surface only and must not be referenced by the production path.
-for path in ("leya_renderer.py", "leya_renderer_shared.py", "leya_renderer_product.py", "leya_renderer_blog.py", "leya_renderer_release.py", "scripts/build_release.py"):
+for path in ("leya_renderer.py", "leya_renderer_state.py", "leya_renderer_site_pages.py", "leya_renderer_product_pages.py", "leya_renderer_news.py", "leya_renderer_release.py", "scripts/build_release.py"):
     source = read(path)
     assert "seo_structured_components" not in source, path
-assert "from seo_schema import build_json_ld" in read("leya_renderer.py")
+assert "from seo_schema import build_json_ld" in read("leya_renderer_state.py")
 assert not (ROOT / "seo_structured_components.py").exists()
 assert (ROOT / "legacy/seo_structured_components.py").is_file()
 assert (ROOT / "scripts/legacy/seo_structured_components.py").is_file()
@@ -77,6 +77,8 @@ assert not any((ROOT / path).exists() for path in REMOVED_LEGACY_SURFACES)
 for path in ("leya_build.py", "leya_renderer.py", "scripts/build_release.py"):
     source = read(path)
     for legacy in ARCHIVED_LEGACY_SURFACES:
+        if legacy.startswith("legacy/renderer_compat/"):
+            continue
         module = Path(legacy).stem
         assert f"from {module} import" not in source, f"{path} imports legacy surface {legacy}"
         assert f"import {module}\n" not in source, f"{path} imports legacy surface {legacy}"

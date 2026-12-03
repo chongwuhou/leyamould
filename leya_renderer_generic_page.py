@@ -3,15 +3,17 @@ from __future__ import annotations
 
 from typing import Any
 
+_CONTEXT: Any = None
 
-def bind_runtime(namespace: dict[str, Any]) -> None:
-    globals().update({key: value for key, value in namespace.items() if key not in _LOCAL_NAMES})
+
+def set_context(context: Any) -> None:
+    global _CONTEXT
+    _CONTEXT = context
 
 
 def simple_page(*args, **kwargs):
-    from leya_renderer_blog import simple_page as render
+    from renderer_domains.news import simple_page as render
     return render(*args, **kwargs)
 
 
-__all__ = ["bind_runtime", "simple_page"]
-_LOCAL_NAMES = frozenset(globals())
+__all__ = ["set_context", "simple_page"]

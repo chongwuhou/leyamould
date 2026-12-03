@@ -3,15 +3,20 @@ from __future__ import annotations
 
 from typing import Any
 
+_CONTEXT: Any = None
 
-def bind_runtime(namespace: dict[str, Any]) -> None:
-    globals().update({key: value for key, value in namespace.items() if key not in _LOCAL_NAMES})
+
+def set_context(context: Any) -> None:
+    global _CONTEXT
+    _CONTEXT = context
 
 
 def page_schema(*args, **kwargs):
     """Build JSON-LD through the canonical shared schema function."""
-    return _json_ld(*args, **kwargs)
+    resolver = _CONTEXT.get("_json_ld") if _CONTEXT is not None else None
+    if not callable(resolver):
+        raise RuntimeError("renderer context is not bound")
+    return resolver(*args, **kwargs)
 
 
-__all__ = ["bind_runtime", "page_schema"]
-_LOCAL_NAMES = frozenset(globals())
+__all__ = ["set_context", "page_schema"]

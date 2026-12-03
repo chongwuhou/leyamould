@@ -27,8 +27,8 @@ assert "quickAnswers" in page_data and "groups" in page_data
 blog_admin = read("functions/api/admin/blog.js")
 assert "ensureRouteRegistry" in blog_admin and '\"/blog/\"+post.slug+\"/\"' in blog_admin
 
-renderer = read("leya_renderer.py")
-renderer_shared = read("leya_renderer_shared.py")
+renderer = read("leya_renderer_state.py")
+renderer_shared = read("legacy/renderer_compat/leya_renderer_shared.py")
 for marker in ("PAGE_COPY = STATE.get(\"pageCopy\")", "def structured_page_copy", "structured_page_value"):
     assert marker in renderer, marker
 for marker in ("d1_ctas", "structured_eyebrow"):
@@ -36,13 +36,14 @@ for marker in ("d1_ctas", "structured_eyebrow"):
 
 sys.path.insert(0, str(ROOT))
 import leya_renderer as mould_build  # noqa: E402
+import leya_renderer_state as renderer_state  # noqa: E402
 
 # Simulate an owner edit from the same public snapshot shape used in CI.
-mould_build.PAGE_COPY = {
+renderer_state.PAGE_COPY = {
     "en": {"/about/": {"eyebrow": "OWNER STORY", "title": "Owner About", "subtitle": "Owner subtitle."}},
     "es": {"/about/": {"eyebrow": "HISTORIA EDITADA", "title": "Sobre editado", "subtitle": "Subtítulo editado."}},
 }
-mould_build.COMMON_COPY = {
+renderer_state.COMMON_COPY = {
     "en": {"shared_cta": {"catalog": {"title": "OWNER CTA", "description": "Owner CTA text.", "note": "Owner note."}}}
 }
 assert mould_build.structured_page_value("en", "/about/", "title") == "Owner About"
@@ -52,11 +53,11 @@ assert "OWNER CTA" in cta and "Owner CTA text." in cta and "Owner note." in cta
 
 # Production strict mode must not resurrect a checked-in page field when the
 # D1 row is absent. Restore the local fixture mode before this contract exits.
-mould_build.STRICT_D1 = True
+renderer_state.CONTENT_POLICY = type(renderer_state.CONTENT_POLICY)(True)
 mould_build.PAGE_COPY = {"en": {}, "es": {}}
 assert mould_build.structured_page_value("en", "/missing/", "title", "STATIC TITLE") == ""
 assert mould_build.structured_section_items("en", "/missing/", "items", [{"title": "STATIC"}]) == []
-mould_build.STRICT_D1 = False
+renderer_state.CONTENT_POLICY = type(renderer_state.CONTENT_POLICY)(False)
 
 print("LEYA_MOULD_PAGE_COPY_D1_CONTRACT_PASSED")
 

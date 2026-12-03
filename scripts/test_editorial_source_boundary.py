@@ -12,13 +12,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import leya_renderer as renderer  # noqa: E402
+import leya_renderer_state as renderer_state  # noqa: E402
 
 
-original_state = renderer.STATE
-original_strict = renderer.STRICT_D1
+original_state = renderer_state.STATE
+original_strict = renderer_state.CONTENT_POLICY.strict_d1
 try:
-    renderer.STRICT_D1 = True
-    renderer.STATE = {
+    renderer_state.CONTENT_POLICY = type(renderer_state.CONTENT_POLICY)(True)
+    renderer_state.STATE = {
         "blogPosts": [
             {
                 "slug": "d1-only-article",
@@ -36,6 +37,8 @@ try:
             }
         ]
     }
+    renderer._RUNTIME_CONTEXT = None
+    renderer._RENDERER_API = None
     rows = renderer.effective_news_items("news")
     assert [row["slug"] for row in rows] == ["d1-only-article"]
     index = renderer.published_editorial_by_slug()
@@ -45,8 +48,10 @@ try:
     # fixture during a strict build.
     assert renderer.published_editorial_for_slug("legacy-static-slug") == {}
 finally:
-    renderer.STATE = original_state
-    renderer.STRICT_D1 = original_strict
+    renderer_state.STATE = original_state
+    renderer._RUNTIME_CONTEXT = None
+    renderer._RENDERER_API = None
+    renderer_state.CONTENT_POLICY = type(renderer_state.CONTENT_POLICY)(original_strict)
 
 print("LEYA_EDITORIAL_SOURCE_BOUNDARY_OK")
 

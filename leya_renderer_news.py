@@ -3,13 +3,16 @@ from __future__ import annotations
 
 from typing import Any
 
+_CONTEXT: Any = None
 
-def bind_runtime(namespace: dict[str, Any]) -> None:
-    globals().update({key: value for key, value in namespace.items() if key not in _LOCAL_NAMES})
+
+def set_context(context: Any) -> None:
+    global _CONTEXT
+    _CONTEXT = context
 
 
 def _call(name: str, *args, **kwargs):
-    from leya_renderer_blog import __dict__ as implementation
+    from renderer_domains.news import __dict__ as implementation
     return implementation[name](*args, **kwargs)
 
 
@@ -24,8 +27,7 @@ def news_detail_page(*args, **kwargs): return _call("news_detail_page", *args, *
 
 
 __all__ = [
-    "bind_runtime", "localized_item_text", "effective_news_items",
+    "set_context", "localized_item_text", "effective_news_items",
     "published_editorial_by_slug", "published_editorial_for_slug", "news_card",
     "news_listing_page", "rich_news_body", "news_detail_page",
 ]
-_LOCAL_NAMES = frozenset(globals())

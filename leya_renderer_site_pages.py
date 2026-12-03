@@ -1,11 +1,14 @@
 """Canonical public static-page renderer boundary.
 
-This module is intentionally small: the legacy product facade remains a
-compatibility implementation while callers migrate to semantic page names.
+This module is intentionally small: implementation lives in the canonical
+``renderer_domains.site_pages`` domain. The ``legacy`` tree is compatibility
+only and is never part of the production renderer graph.
 """
 from __future__ import annotations
 
 from typing import Any
+
+_CONTEXT: Any = None
 
 _NAMES = (
     "home", "catalog_support_sections", "about_page", "capabilities_page",
@@ -14,12 +17,13 @@ _NAMES = (
 )
 
 
-def bind_runtime(namespace: dict[str, Any]) -> None:
-    globals().update({key: value for key, value in namespace.items() if key not in _LOCAL_NAMES})
+def set_context(context: Any) -> None:
+    global _CONTEXT
+    _CONTEXT = context
 
 
 def _call(name: str, *args, **kwargs):
-    from leya_renderer_product import __dict__ as implementation
+    from renderer_domains.site_pages import __dict__ as implementation
     return implementation[name](*args, **kwargs)
 
 
@@ -29,5 +33,4 @@ def __getattr__(name: str):
     raise AttributeError(name)
 
 
-__all__ = ["bind_runtime", *_NAMES]
-_LOCAL_NAMES = frozenset(set(globals()) | set(_NAMES))
+__all__ = ["set_context", *_NAMES]

@@ -19,10 +19,10 @@ assert "pageCopy:parseJson(config.page_copy,null)" in snapshot
 assert "TABLES.blogPosts" in snapshot and "status='published'" in snapshot
 
 renderer = read("leya_renderer.py")
-renderer_blog = read("leya_renderer_blog.py")
-renderer_shared = read("leya_renderer_shared.py")
-assert "COMMON_COPY = STATE.get(\"commonCopy\")" in renderer
-assert "PAGE_COPY = STATE.get(\"pageCopy\")" in renderer
+renderer_blog = read("legacy/renderer_compat/leya_renderer_blog.py")
+renderer_shared = read("legacy/renderer_compat/leya_renderer_shared.py")
+assert "COMMON_COPY = STATE.get(\"commonCopy\")" in read("leya_renderer_state.py")
+assert "PAGE_COPY = STATE.get(\"pageCopy\")" in read("leya_renderer_state.py")
 assert "COMMON_COPY.get(locale)" in renderer_shared
 assert "d1_editorial = row.get(\"editorial\")" in renderer_blog
 assert 'value["editorial"] = overrides[base["slug"]].get("editorial") or base.get("editorial")' in renderer_blog

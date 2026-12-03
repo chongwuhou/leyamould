@@ -11,21 +11,21 @@ def read(path: str) -> str:
 
 
 renderer = read("leya_renderer.py")
-renderer_blog = read("leya_renderer_blog.py")
-renderer_shared = read("leya_renderer_shared.py")
-renderer_product = read("leya_renderer_product.py")
+renderer_blog = read("legacy/renderer_compat/leya_renderer_blog.py")
+renderer_shared = read("legacy/renderer_compat/leya_renderer_shared.py")
+renderer_product = read("legacy/renderer_compat/leya_renderer_product.py")
 category = read("mould_category_pages.py")
 snapshot = read("functions/api/build-snapshot.js")
 completeness = read("scripts/test_mould_d1_completeness.py")
 product_admin = read("functions/api/admin/product-content.js")
 
-assert "rows = [] if STRICT_D1" in renderer
+assert "rows = [] if CONTENT_POLICY.strict_d1" in renderer or "CONTENT_POLICY.strict_d1" in read("leya_renderer_state.py")
 assert "reviewed = [] if CONTENT_POLICY.strict_d1" in renderer_blog
-assert "source = {} if STRICT_D1" in renderer
+assert "source = {} if CONTENT_POLICY.strict_d1" in read("leya_renderer_state.py")
 assert "CONTENT_POLICY" in renderer_shared
 assert "Strict D1 product SEO missing" in renderer_shared
 assert '"verified_reviews"' in renderer_product
-assert "categoryCopyEs" in renderer
+assert "categoryCopyEs" in read("leya_renderer_state.py")
 assert "strict_d1 = bool(helpers.get(\"strict_d1\"))" in category
 assert "testimonial_rows = list(helpers.get(\"verified_reviews\") or [])" in category
 assert "MOULD_CATALOG" not in snapshot

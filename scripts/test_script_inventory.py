@@ -20,6 +20,12 @@ classes = inventory(ROOT / "scripts")
 assert "uncategorized" not in classes, classes.get("uncategorized")
 assert "migrations" in classes, "migration helpers must have an explicit boundary"
 assert "tests" in classes, "regression gates must have an explicit boundary"
+workflow_tests = set(__import__("re").findall(r"scripts/(test_[A-Za-z0-9_.-]+)", workflow))
+root_tests = {path.name for path in (ROOT / "scripts").glob("test_*")}
+assert root_tests <= workflow_tests, (
+    "root test scripts must be active workflow gates or move to scripts/legacy/tests: "
+    + ", ".join(sorted(root_tests - workflow_tests))
+)
 for path in (ROOT / "scripts").glob("*.py"):
     name = path.name
     if name.startswith("20") and name not in {"2026"}:

@@ -42,9 +42,10 @@ def main() -> None:
     queue = read("functions/_shared/publish-queue.js")
     queue_runtime = read("functions/_shared/publish-queue-runtime.js")
     renderer = read("leya_renderer.py")
-    renderer_shared = read("leya_renderer_shared.py")
-    renderer_blog = read("leya_renderer_blog.py")
-    renderer_release = read("leya_renderer_release.py")
+    renderer_state = read("leya_renderer_state.py")
+    renderer_shared = read("renderer_domains/site_chrome.py")
+    renderer_blog = read("renderer_domains/news.py")
+    renderer_release = read("renderer_domains/release.py")
     locale_catalog = read("mould_locale_catalog.py")
     policy = read("content_source_policy.py")
     admin_manifest = read("admin/ADMIN_MODULES.md")
@@ -106,6 +107,7 @@ def main() -> None:
     assert "LEGACY_ALIASES" in renderer
     assert "def build_json_ld" in seo_schema
     assert "CONTENT_POLICY" in renderer and "ContentSourcePolicy" in policy
+    assert "legacy.renderer_compat" not in renderer
     assert '"editorial_by_slug": {str(item.get("slug"))' in renderer_shared
     assert "def published_editorial_by_slug" in renderer_blog
     assert "published_editorial_for_slug" in renderer_blog
@@ -123,9 +125,10 @@ def main() -> None:
     for path in (
         "leya_build.py",
         "leya_renderer.py",
-        "leya_renderer_shared.py",
-        "leya_renderer_product.py",
-        "leya_renderer_blog.py",
+        "leya_renderer_state.py",
+        "leya_renderer_site_pages.py",
+        "leya_renderer_product_pages.py",
+        "leya_renderer_news.py",
         "leya_renderer_release.py",
         "scripts/build_release.py",
         "functions/_shared/route-manifest.js",
@@ -139,6 +142,8 @@ def main() -> None:
     ):
         source = read(path)
         for legacy in ARCHIVED_LEGACY_SURFACES:
+            if legacy.startswith("legacy/renderer_compat/"):
+                continue
             module = Path(legacy).stem
             assert f"from {module} import" not in source, (path, legacy)
             assert f"import {module}\n" not in source, (path, legacy)

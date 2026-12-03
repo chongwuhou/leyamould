@@ -41,7 +41,7 @@ categories = catalog.get("categories") or []
 assert categories
 assert len({item["slug"] for item in categories}) == len(categories)
 
-renderer = source("leya_renderer.py")
+renderer = source("leya_renderer_state.py")
 for field in ("titleEs", "navTitleEs", "descriptionEs", "shortEs", "detailEs", "metaEs", "body", "sections", "faqs"):
     assert f'"{field}"' in renderer
 assert "_catalog_from_state" in renderer and "STATE.get(" in renderer
@@ -63,8 +63,9 @@ assert 'seoTitleEs:clean("seoTitleEs",90)' in new_product
 import sys
 sys.path.insert(0, str(ROOT))
 import leya_renderer as mould_build  # noqa: E402
+import leya_renderer_state as renderer_state  # noqa: E402
 
-mould_build.STATE = {
+renderer_state.STATE = {
     "products": [{
         "model": "five-gallon-water-cap-mould",
         "content": {
@@ -79,7 +80,9 @@ mould_build.STATE = {
         },
     }]
 }
-edited = next(row for row in mould_build._catalog_from_state() if row.get("slug") == "five-gallon-water-cap-mould")
+mould_build._RUNTIME_CONTEXT = None
+mould_build._RENDERER_API = None
+edited = next(row for row in renderer_state._catalog_from_state() if row.get("slug") == "five-gallon-water-cap-mould")
 assert edited["title"] == "OWNER EDITED 5 GALLON MOULD"
 assert edited["titleEs"] == "Molde editado por el propietario"
 assert edited["description"] == "Owner-controlled product description."
@@ -91,7 +94,7 @@ assert edited["categoryCopy"]["samples"][0]["image"] == "/upload/owner/structure
 
 # A new published D1 family must enter the same safe category renderer without
 # changing the checked-in catalogue or requiring a hardcoded route list.
-mould_build.STATE = {
+renderer_state.STATE = {
     "products": [{
         "model": "new-owner-mould-family",
         "content": {
@@ -101,7 +104,9 @@ mould_build.STATE = {
         },
     }]
 }
-dynamic = next(row for row in mould_build._catalog_from_state() if row.get("slug") == "new-owner-mould-family")
+mould_build._RUNTIME_CONTEXT = None
+mould_build._RENDERER_API = None
+dynamic = next(row for row in renderer_state._catalog_from_state() if row.get("slug") == "new-owner-mould-family")
 assert dynamic["route"] == "/product/new-owner-mould-family.html"
 assert dynamic["title"] == "New Owner Mould Family"
 assert dynamic["description"].startswith("A reviewed owner-managed")

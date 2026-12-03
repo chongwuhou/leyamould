@@ -11,6 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 REMOVED_LEGACY_SURFACES = {
+    "leya_renderer_shared.py",
+    "leya_renderer_product.py",
+    "leya_renderer_blog.py",
     "build.py",
     "mould_build.py",
     "site_renderer.py",
@@ -22,6 +25,11 @@ REMOVED_LEGACY_SURFACES = {
 }
 
 ARCHIVED_LEGACY_SURFACES = {
+    "legacy/renderer_compat/leya_renderer.py",
+    "legacy/renderer_compat/leya_renderer_shared.py",
+    "legacy/renderer_compat/leya_renderer_product.py",
+    "legacy/renderer_compat/leya_renderer_blog.py",
+    "legacy/renderer_compat/leya_renderer_release.py",
     "legacy/build.py",
     "legacy/mould_build.py",
     "legacy/site_renderer.py",

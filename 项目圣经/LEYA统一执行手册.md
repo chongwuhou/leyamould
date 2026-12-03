@@ -29,7 +29,7 @@
 ### 1.1 代码职责边界（接手时按此导航）
 
 - `leya_renderer.py` 只保留稳定导入面；`leya_renderer_api.py` 负责显式公开调用，`leya_runtime_context.py` 在一次构建中只绑定一次共享运行时。
-- 新页面逻辑按语义边界进入 `leya_renderer_state.py`、`leya_renderer_locale.py`、`leya_renderer_chrome.py`、`leya_renderer_seo.py`、`leya_renderer_site_pages.py`、`leya_renderer_product_pages.py`、`leya_renderer_news.py` 或 `leya_renderer_generic_page.py`；旧 `leya_renderer_shared.py`、`leya_renderer_product.py`、`leya_renderer_blog.py` 只作为兼容实现。
+- 新页面逻辑按语义边界进入 `leya_renderer_state.py`、`leya_renderer_locale.py`、`leya_renderer_chrome.py`、`leya_renderer_seo.py`、`leya_renderer_site_pages.py`、`leya_renderer_product_pages.py`、`leya_renderer_news.py` 或 `leya_renderer_generic_page.py`；运行实现位于 `renderer_domains/`，`legacy/renderer_compat/` 仅保留历史导入兼容，不进入生产渲染图。
 - 站点设置按职责读取：`settings-repository.js` 负责 D1 持久化，`language-settings.js` 负责语种注册，`contact-settings.js` 负责联系人选择，`translation-settings.js` 负责翻译配置。`site-settings.js` 只是兼容 facade。
 - 表单按职责读取：`form-schema.js` 负责表结构和 fail-closed readiness，`form-crypto.js` 负责 SMTP 密文与校验，`form-mailer.js` 负责 Cloudflare SMTP 传输；`forms.js` 只是兼容 facade。
 - 兼容 facade 可以保留给现有 API/测试，但新生产代码不得把它当作业务实现文件；任何新导入必须指向语义模块。

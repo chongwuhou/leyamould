@@ -17,6 +17,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from legacy_d1_tables import LEGACY_D1_TABLES
+
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 CONFIG = json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf-8"))
@@ -96,14 +99,14 @@ def main() -> None:
         "navigation": "cloudflare-d1:site_navigation filtered to mould routes" if state.get("navigation") else "source-fallback:data/mould-catalog.json",
         "pageSeo": "cloudflare-d1:site_pages" if state.get("pages") else "source-fallback:mould source renderer",
         "products": "cloudflare-d1:mould product content" if state.get("products") else "source-fallback:data/mould-catalog.json",
-        "productSeo": "cloudflare-d1:xuyi_product_seo plus reviewed D1 product fields" if state.get("productSeo") else "source-fallback:effective product metadata only",
+        "productSeo": f"cloudflare-d1:{LEGACY_D1_TABLES['productSeo']} plus reviewed D1 product fields" if state.get("productSeo") else "source-fallback:effective product metadata only",
         "pageBodies": "cloudflare-d1:page content" if state.get("pageBodies") else "source-fallback:mould source renderer",
         "pageCopy": "cloudflare-d1:site_state.page_copy" if state.get("pageCopy") else "source-fallback:mould structured page copy",
         "blogPosts": "cloudflare-d1:blog posts" if state.get("blogPosts") else "source-fallback:empty reviewed resources",
-        "translations": "cloudflare-d1:xuyi_translation_overrides and localized D1 records" if state.get("translations") else ("missing:production translation overrides" if strict_d1 else "source-fallback:locale renderer copy"),
+        "translations": f"cloudflare-d1:{LEGACY_D1_TABLES['translationOverrides']} and localized D1 records" if state.get("translations") else ("missing:production translation overrides" if strict_d1 else "source-fallback:locale renderer copy"),
         "commonCopy": "cloudflare-d1:site_state.common_copy" if state.get("commonCopy") else "source-fallback:mould renderer copy",
-        "mediaAlts": "cloudflare-d1:xuyi_media_alt" if state.get("mediaAlts") else "source-fallback:reviewed media manifest",
-        "productReviews": "cloudflare-d1:xuyi_product_reviews" if state.get("productReviews") else "source-fallback:no published reviews",
+        "mediaAlts": f"cloudflare-d1:{LEGACY_D1_TABLES['mediaAlt']}" if state.get("mediaAlts") else "source-fallback:reviewed media manifest",
+        "productReviews": f"cloudflare-d1:{LEGACY_D1_TABLES['productReviews']}" if state.get("productReviews") else "source-fallback:no published reviews",
         "youtubeVideos": "cloudflare-d1:leya_youtube_videos" if state.get("youtubeVideos") else "source-fallback:reviewed YouTube registry",
         "modelReferences": "cloudflare-d1:leya_model_references" if model_reference_rows else ("missing:reviewed D1 model references" if strict_d1 else "source-fallback:data/mould-models.json"),
         "locales": "deployment/site.config.json + D1 publish-ready filter",
