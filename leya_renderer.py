@@ -12,7 +12,7 @@ from typing import Any
 import leya_renderer_state as _state
 from content_source_policy import ContentSourcePolicy
 from leya_runtime_context import RuntimeContext
-from leya_renderer_api import RendererAPI
+from leya_renderer_api import RendererAPI, RendererOperation
 from renderer_domains import (
     site_chrome as _renderer_chrome_domain,
     site_pages as _renderer_site_pages_domain,
@@ -66,74 +66,31 @@ _RUNTIME_CONTEXT: RuntimeContext | None = None
 # Names are intentionally explicit. New public operations must be added here
 # and assigned to a semantic domain; no state namespace copying or dynamic
 # globals injection is allowed in the production facade.
-_PUBLIC_DISPATCH = {
-    "navigation_label": ("shared", "navigation_label"),
-    "product_navigation_items": ("shared", "product_navigation_items"),
-    "localized_override": ("shared", "localized_override"),
-    "product_slug_for_route": ("shared", "product_slug_for_route"),
-    "page_override_for": ("shared", "page_override_for"),
-    "effective_robots": ("shared", "effective_robots"),
-    "sitemap_enabled": ("shared", "sitemap_enabled"),
-    "canonical_route_from_localized": ("shared", "canonical_route_from_localized"),
-    "effective_banners": ("shared", "effective_banners"),
-    "esc": ("shared", "esc"),
-    "text": ("shared", "text"),
-    "data": ("shared", "data"),
-    "route_for": ("shared", "route_for"),
-    "local_link": ("shared", "local_link"),
-    "localized_href": ("shared", "localized_href"),
-    "catalog_text": ("shared", "catalog_text"),
-    "image": ("shared", "image"),
-    "seo_page_title": ("shared", "seo_page_title"),
-    "render_template": ("shared", "render_template"),
-    "spanish_sample_items": ("shared", "spanish_sample_items"),
-    "editorial_news_items": ("shared", "editorial_news_items"),
-    "header": ("shared", "header"),
-    "footer": ("shared", "footer"),
-    "_product_item_for_route": ("shared", "_product_item_for_route"),
-    "_product_image_url": ("shared", "_product_image_url"),
-    "_absolute_social_image": ("shared", "_absolute_social_image"),
-    "_product_faq_pairs": ("shared", "_product_faq_pairs"),
-    "_json_ld": ("shared", "_json_ld"),
-    "head": ("shared", "head"),
-    "rail": ("shared", "rail"),
-    "shell": ("shared", "shell"),
-    "intro": ("shared", "intro"),
-    "section_heading": ("shared", "section_heading"),
-    "cap_series_card": ("shared", "cap_series_card"),
-    "shared_cta": ("shared", "shared_cta"),
-    "_review_rows": ("shared", "_review_rows"),
-    "home": ("site_pages", "home"),
-    "catalog_support_sections": ("site_pages", "catalog_support_sections"),
-    "about_page": ("site_pages", "about_page"),
-    "capabilities_page": ("site_pages", "capabilities_page"),
-    "service_page": ("site_pages", "service_page"),
-    "contact_page": ("site_pages", "contact_page"),
-    "faq_page": ("site_pages", "faq_page"),
-    "samples_page": ("site_pages", "samples_page"),
-    "video_card": ("site_pages", "video_card"),
-    "video_page": ("site_pages", "video_page"),
-    "catalog_video_section": ("site_pages", "catalog_video_section"),
-    "products_page": ("product_pages", "products_page"),
-    "cap_product_page": ("product_pages", "cap_product_page"),
-    "localized_item_text": ("news", "localized_item_text"),
-    "effective_news_items": ("news", "effective_news_items"),
-    "published_editorial_by_slug": ("news", "published_editorial_by_slug"),
-    "published_editorial_for_slug": ("news", "published_editorial_for_slug"),
-    "news_card": ("news", "news_card"),
-    "news_listing_page": ("news", "news_listing_page"),
-    "_editorial_route": ("news", "_editorial_route"),
-    "rich_news_body": ("news", "rich_news_body"),
-    "news_detail_page": ("news", "news_detail_page"),
-    "simple_page": ("generic_page", "simple_page"),
-    "write": ("release", "write"),
-    "add_alias_page": ("release", "add_alias_page"),
-    "generate": ("release", "generate"),
-    "structured_page_copy": ("state", "structured_page_copy"),
-    "structured_page_value": ("state", "structured_page_value"),
-    "structured_section": ("state", "structured_section"),
-    "structured_section_items": ("state", "structured_section_items"),
-}
+def _operations() -> dict[str, RendererOperation]:
+    """Resolve the stable public surface once; no string dispatch at call time."""
+    shared = _renderer_chrome_domain
+    pages = _site_pages
+    products = _product_pages
+    news = _news
+    generic = _generic_page
+    release = _release
+    state = _state_domain
+    return {
+        name: RendererOperation(domain, getattr(module, name))
+        for domain, module, names in (
+            ("shared", shared, ("navigation_label", "product_navigation_items", "localized_override", "product_slug_for_route", "page_override_for", "effective_robots", "sitemap_enabled", "canonical_route_from_localized", "effective_banners", "esc", "text", "data", "route_for", "local_link", "localized_href", "catalog_text", "image", "seo_page_title", "render_template", "spanish_sample_items", "editorial_news_items", "header", "footer", "_product_item_for_route", "_product_image_url", "_absolute_social_image", "_product_faq_pairs", "_json_ld", "head", "rail", "shell", "intro", "section_heading", "cap_series_card", "shared_cta", "_review_rows")),
+            ("site_pages", pages, ("home", "catalog_support_sections", "about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "samples_page", "video_card", "video_page", "catalog_video_section")),
+            ("product_pages", products, ("products_page", "cap_product_page")),
+            ("news", news, ("localized_item_text", "effective_news_items", "published_editorial_by_slug", "published_editorial_for_slug", "news_card", "news_listing_page", "_editorial_route", "rich_news_body", "news_detail_page")),
+            ("generic_page", generic, ("simple_page",)),
+            ("release", release, ("write", "add_alias_page", "generate")),
+            ("state", state, ("structured_page_copy", "structured_page_value", "structured_section", "structured_section_items")),
+        )
+        for name in names
+    }
+
+
+_PUBLIC_OPERATIONS = _operations()
 
 _STATE_CONTEXT_NAMES = (
     "ROOT", "CONFIG", "ORIGIN", "INDEXING_APPROVED", "OUTPUT", "CATALOG",
@@ -171,7 +128,7 @@ def _context_values() -> dict[str, Any]:
     for name in _STATE_FUNCTION_NAMES:
         if hasattr(_state, name):
             values[name] = getattr(_state, name)
-    for name in _PUBLIC_DISPATCH:
+    for name in _PUBLIC_OPERATIONS:
         values[name] = _public(name)
     return values
 
@@ -196,11 +153,11 @@ def _ensure_runtime_context() -> RuntimeContext:
     return _RUNTIME_CONTEXT
 
 def _public(name: str):
-    domain, operation = _PUBLIC_DISPATCH[name]
+    operation = _PUBLIC_OPERATIONS[name]
     def call(*args, **kwargs):
         _ensure_runtime_context()
         assert _RENDERER_API is not None
-        return _RENDERER_API.call(domain, operation, *args, **kwargs)
+        return _RENDERER_API.call(operation, *args, **kwargs)
     call.__name__ = name
     call.__qualname__ = name
     return call
@@ -208,10 +165,10 @@ def _public(name: str):
 def __getattr__(name: str):
     if name in _STATE_EXPORTS:
         return getattr(_state, name)
-    if name in _PUBLIC_DISPATCH:
+    if name in _PUBLIC_OPERATIONS:
         return _public(name)
     raise AttributeError(name)
 
-__all__ = ["RendererState", "RENDERER_STATE", *_STATE_EXPORTS, *_PUBLIC_DISPATCH]
+__all__ = ["RendererState", "RENDERER_STATE", *_STATE_EXPORTS, *_PUBLIC_OPERATIONS]
 
 

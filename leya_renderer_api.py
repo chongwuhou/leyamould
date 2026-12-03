@@ -6,7 +6,21 @@ the renderer's implementation modules or their runtime binding details.
 """
 from __future__ import annotations
 
-from typing import Any
+from dataclasses import dataclass
+from typing import Any, Callable
+
+
+@dataclass(frozen=True, slots=True)
+class RendererOperation:
+    """A named renderer operation with its callable resolved at import time.
+
+    Keeping the callable here makes the public facade an explicit export table;
+    callers no longer need to understand a second string-to-string dispatch
+    protocol just to find the implementation function.
+    """
+
+    domain: str
+    function: Callable[..., Any]
 
 
 class RendererAPI:
@@ -16,9 +30,11 @@ class RendererAPI:
         self.context = context
         self.domains = domains
 
-    def call(self, domain: str, name: str, *args, **kwargs):
-        module = self.domains[domain]
-        return getattr(module, name)(*args, **kwargs)
+    def call(self, operation: RendererOperation, *args, **kwargs):
+        if not isinstance(operation, RendererOperation):
+            raise TypeError("renderer calls must use a RendererOperation")
+        return operation.function(*args, **kwargs)
 
 
-__all__ = ["RendererAPI"]
+__all__ = ["RendererAPI", "RendererOperation"]
+
