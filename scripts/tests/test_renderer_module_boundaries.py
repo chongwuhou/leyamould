@@ -97,7 +97,8 @@ assert "independent module" in company_facade
 assert len(company_facade.splitlines()) < 80
 content_domain = ROOT / "renderer_state_content_snapshot.py"
 assert content_domain.is_file(), "structured page content must have a semantic state domain"
-assert "def configure(" in content_domain.read_text(encoding="utf-8")
+assert "def configure(" not in content_domain.read_text(encoding="utf-8")
+assert "page_copy: dict" in content_domain.read_text(encoding="utf-8")
 assert "bind_state" not in content_domain.read_text(encoding="utf-8")
 assert len(content_domain.read_text(encoding="utf-8").splitlines()) < 260
 snapshot_domain = ROOT / "renderer_state_snapshot_loader.py"
