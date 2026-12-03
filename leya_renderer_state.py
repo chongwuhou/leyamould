@@ -86,4 +86,4 @@ from renderer_state_assembly import (
     structured_section_items,
     topbar_icon,
 )
-from renderer_state_assembly import __all__
+from renderer_state_assembly import __all__, _catalog_from_state

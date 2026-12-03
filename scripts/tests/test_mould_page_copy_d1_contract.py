@@ -27,8 +27,8 @@ assert "quickAnswers" in page_data and "groups" in page_data
 blog_admin = read("functions/api/admin/blog.js")
 assert "ensureRouteRegistry" in blog_admin and '\"/blog/\"+post.slug+\"/\"' in blog_admin
 
-renderer = read("leya_renderer_state.py")
-renderer_shared = read("renderer_domains/site_chrome.py")
+renderer = read("renderer_state_assembly.py")
+renderer_shared = read("renderer_domains/compat/site_chrome.py")
 renderer_cta = read("renderer_domains/cta.py")
 renderer_chrome = read("renderer_domains/chrome.py")
 for marker in ("PAGE_COPY = STATE.get(\"pageCopy\")", "def structured_page_copy", "structured_page_value"):
