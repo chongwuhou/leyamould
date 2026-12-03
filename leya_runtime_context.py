@@ -10,32 +10,37 @@ from typing import Any, Mapping
 from content_source_policy import ContentSourcePolicy
 
 
-@dataclass(frozen=True)
-class RuntimeContext:
-    """Immutable view of values shared by renderer domain modules."""
+@dataclass(frozen=True, slots=True)
+class RendererStateView:
+    """Read-only attribute view used at the renderer binding boundary."""
 
-    namespace: Mapping[str, Any]
+    _values: Mapping[str, Any]
+
+    def __getattr__(self, name: str) -> Any:
+        try:
+            return self._values[name]
+        except KeyError as exc:
+            raise AttributeError(name) from exc
+
+
+@dataclass(frozen=True, slots=True)
+class RenderContext:
+    """Explicit immutable context passed to every renderer domain."""
+
+    state: RendererStateView
     root: Any = None
     origin: str = ""
     output: Any = None
     policy: ContentSourcePolicy | None = None
 
-    @property
-    def strict_d1(self) -> bool:
-        """Compatibility view; policy is the single source of truth."""
-        return bool(self.policy and self.policy.strict_d1)
-
-    def get(self, name: str, default: Any = None) -> Any:
-        return self.namespace.get(name, default)
-
     @classmethod
-    def from_namespace(cls, namespace: Mapping[str, Any]) -> "RuntimeContext":
-        values = dict(namespace)
+    def from_state(cls, values: Mapping[str, Any]) -> "RenderContext":
+        values = dict(values)
         configured = values.get("CONTENT_POLICY")
         policy = configured if isinstance(configured, ContentSourcePolicy) else ContentSourcePolicy.from_environment()
         values["CONTENT_POLICY"] = policy
         return cls(
-            namespace=values,
+            state=RendererStateView(values),
             root=values.get("ROOT"),
             origin=str(values.get("ORIGIN") or ""),
             output=values.get("OUTPUT"),
@@ -51,8 +56,9 @@ class RuntimeContext:
             binder(self)
 
 
-# New code may use the semantic name; the historical name remains stable for
-# the release builder and compatibility tests.
-RenderContext = RuntimeContext
+# Historical name remains stable for the release builder and compatibility
+# tests; new code should use the semantic RenderContext name.
+RuntimeContext = RenderContext
 
-__all__ = ["RenderContext", "RuntimeContext"]
+__all__ = ["RenderContext", "RuntimeContext", "RendererStateView"]
+

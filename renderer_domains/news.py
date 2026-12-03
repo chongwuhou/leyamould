@@ -328,18 +328,19 @@ def simple_page(locale: str, route: str, title: str, description: str, body: str
 def set_context(context) -> None:
     """Bind explicit dependencies for this archived compatibility module."""
     global CONTENT_POLICY, EDITORIAL_BY_SLUG, MACHINE_NEWS_ITEMS, NEWS_ITEMS, ORIGIN, STATE, article_source_links, article_visual_status, editorial_news_items, esc, intro, localized_href, spanish_editorial_copy, spanish_ui_text
-    values = getattr(context, "namespace", context)
-    CONTENT_POLICY = values.get("CONTENT_POLICY")
-    EDITORIAL_BY_SLUG = values.get("EDITORIAL_BY_SLUG")
-    MACHINE_NEWS_ITEMS = values.get("MACHINE_NEWS_ITEMS")
-    NEWS_ITEMS = values.get("NEWS_ITEMS")
-    ORIGIN = values.get("ORIGIN")
-    STATE = values.get("STATE")
-    article_source_links = values.get("article_source_links")
-    article_visual_status = values.get("article_visual_status")
-    editorial_news_items = values.get("editorial_news_items")
-    esc = values.get("esc")
-    intro = values.get("intro")
-    localized_href = values.get("localized_href")
-    spanish_editorial_copy = values.get("spanish_editorial_copy")
-    spanish_ui_text = values.get("spanish_ui_text")
+    state = context.state
+    CONTENT_POLICY = state.CONTENT_POLICY
+    EDITORIAL_BY_SLUG = state.EDITORIAL_BY_SLUG
+    MACHINE_NEWS_ITEMS = state.MACHINE_NEWS_ITEMS
+    NEWS_ITEMS = state.NEWS_ITEMS
+    ORIGIN = state.ORIGIN
+    STATE = state.STATE
+    article_source_links = state.article_source_links
+    article_visual_status = state.article_visual_status
+    editorial_news_items = state.editorial_news_items
+    esc = state.esc
+    intro = state.intro
+    localized_href = state.localized_href
+    spanish_editorial_copy = state.spanish_editorial_copy
+    spanish_ui_text = state.spanish_ui_text
+

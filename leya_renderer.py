@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from leya_renderer_state import *  # noqa: F401,F403
 import leya_renderer_state as _state
 from content_source_policy import ContentSourcePolicy
 from leya_runtime_context import RuntimeContext
@@ -31,6 +30,24 @@ import leya_renderer_state as _state_domain
 import leya_renderer_release as _release
 
 CONTENT_POLICY = _state.CONTENT_POLICY
+_STATE_EXPORTS: tuple[str, ...] = tuple(_state.__all__)
+
+
+class RendererState:
+    """Explicit read-only view of the state domain's public exports."""
+
+    __slots__ = ("_module",)
+
+    def __init__(self, module: Any):
+        self._module = module
+
+    def __getattr__(self, name: str) -> Any:
+        if name not in _STATE_EXPORTS:
+            raise AttributeError(name)
+        return getattr(self._module, name)
+
+
+RENDERER_STATE = RendererState(_state)
 PUBLIC_RENDERER_MODULES = {
     "shared": _renderer_chrome_domain,
     "site_pages": _site_pages,
@@ -47,8 +64,8 @@ _RENDERER_API: RendererAPI | None = None
 _RUNTIME_CONTEXT: RuntimeContext | None = None
 
 # Names are intentionally explicit. New public operations must be added here
-# and assigned to a semantic domain; no namespace copying or dynamic globals
-# injection is allowed in the production facade.
+# and assigned to a semantic domain; no state namespace copying or dynamic
+# globals injection is allowed in the production facade.
 _PUBLIC_DISPATCH = {
     "navigation_label": ("shared", "navigation_label"),
     "product_navigation_items": ("shared", "product_navigation_items"),
@@ -161,7 +178,7 @@ def _context_values() -> dict[str, Any]:
 def _ensure_runtime_context() -> RuntimeContext:
     global _RUNTIME_CONTEXT, _RENDERER_API
     if _RUNTIME_CONTEXT is None:
-        _RUNTIME_CONTEXT = RuntimeContext.from_namespace(_context_values())
+        _RUNTIME_CONTEXT = RuntimeContext.from_state(_context_values())
         _RUNTIME_CONTEXT.bind(
             _renderer_chrome_domain,
             _renderer_site_pages_domain,
@@ -189,9 +206,12 @@ def _public(name: str):
     return call
 
 def __getattr__(name: str):
+    if name in _STATE_EXPORTS:
+        return getattr(_state, name)
     if name in _PUBLIC_DISPATCH:
         return _public(name)
     raise AttributeError(name)
 
-__all__ = [*getattr(_state, "__all__", []), *_PUBLIC_DISPATCH]
+__all__ = ["RendererState", "RENDERER_STATE", *_STATE_EXPORTS, *_PUBLIC_DISPATCH]
+
 

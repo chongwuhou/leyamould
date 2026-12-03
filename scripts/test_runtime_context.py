@@ -10,8 +10,10 @@ assert "from leya_runtime_context import RuntimeContext" in renderer
 assert "def _ensure_runtime_context()" in renderer
 assert "def _public" in renderer
 assert "bind_runtime" not in renderer, "production facade must not bind dynamic namespaces"
+assert "from leya_renderer_state import *" not in renderer
 assert "_RUNTIME_CONTEXT.bind(" in renderer
-assert "class RuntimeContext" in context and "def bind(" in context and "def get(" in context
+assert "class RenderContext" in context and "def bind(" in context and "def get(" not in context
+assert "namespace" not in context and "from_state" in context
 
 for path in (
     "functions/_shared/form-schema.js",
@@ -28,3 +30,4 @@ for path in (
 assert '"./form-schema.js"' in (ROOT / "functions/_shared/forms.js").read_text(encoding="utf-8")
 assert '"./settings-repository.js"' in (ROOT / "functions/_shared/site-settings.js").read_text(encoding="utf-8")
 print("LEYA_RUNTIME_CONTEXT_AND_SEMANTIC_MODULES_OK")
+
