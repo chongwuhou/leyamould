@@ -24,6 +24,7 @@ REMOVED_LEGACY_SURFACES = {
     "functions/_shared/publish-scheduler.js",
     "legacy/i18n_compat/mould_localization.py",
     "legacy/i18n_compat/mould_locale_catalog.py",
+    "legacy_d1_tables.py",
 }
 
 ARCHIVED_LEGACY_SURFACES = {
@@ -37,6 +38,7 @@ ARCHIVED_LEGACY_SURFACES = {
     "legacy/site_renderer.py",
     "legacy/seo_structured_components.py",
     "scripts/legacy/seo_structured_components.py",
+    "legacy/renderer_compat/d1_tables.py",
 }
 
 

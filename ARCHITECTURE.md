@@ -58,7 +58,7 @@ compatibility facade retained only for content export tools.
 | --- | --- | --- | --- |
 | Content input | D1 snapshot / R2 metadata | Published copy, SEO, locales, media references | Mutate D1 during a build |
 | Route contract | `data/mould-route-manifest.json` → `route_manifest.py` / `functions/_shared/route-manifest.js` | One product/site/legacy route manifest; runtime adapter is compatibility-only | Define page copy |
-| D1 table contract | `data/d1-table-manifest.json` → `d1_tables.py` / `functions/_shared/table-names.js` | One generated `TABLES` view of the physical compatibility table names; `LEGACY_D1_TABLES` is a compatibility alias | Embed `xuyi_*` identifiers in business code |
+| D1 table contract | `data/d1-table-manifest.json` → `d1_tables.py` / `functions/_shared/table-names.js` | One generated `TABLES` view of the physical compatibility table names; the historical `legacy/renderer_compat/d1_tables.py` alias is a compatibility alias | Embed `xuyi_*` identifiers in business code |
 | Static renderer | `leya_renderer.py` facade + `leya_renderer_*.py` boundaries + `renderer_domains/` implementations | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
 | Shared structure | `templates/site/*.html` | Header, footer, shell, cards and form markup | Own business records |
 | Runtime APIs | `functions/api/` and `functions/_shared/` | Admin, snapshot and request-time features | Become a second static renderer |

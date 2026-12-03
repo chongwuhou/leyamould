@@ -33,7 +33,8 @@ for filename, names in CHROME_DOMAINS.items():
     tree = ast.parse(source)
     defined = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
     assert names <= defined, f"{filename} missing chrome domain functions: {sorted(names - defined)}"
-assert len((ROOT / "renderer_domains/site_chrome.py").read_text(encoding="utf-8").splitlines()) < 120
+assert len((ROOT / "renderer_domains/site_chrome.py").read_text(encoding="utf-8").splitlines()) < 40
+assert (ROOT / "renderer_domains/compat/site_chrome.py").is_file()
 
 facade = (ROOT / "leya_renderer.py").read_text(encoding="utf-8")
 assert len(facade.splitlines()) < 1000, "facade is regrowing into a monolith"
@@ -52,7 +53,7 @@ assert "_PUBLIC_DISPATCH" not in facade
 assert "renderer_domains" in facade
 assert "legacy.renderer_compat" not in facade
 assert len(facade.splitlines()) < 260
-release_domain = ROOT / "renderer_domains/release.py"
+release_domain = ROOT / "renderer_domains/release_renderer.py"
 release_helpers = ROOT / "renderer_domains/release_helpers.py"
 release_manifest = ROOT / "renderer_domains/release_manifest.py"
 assert release_helpers.is_file(), "release I/O and link helpers must have a dedicated domain"
@@ -64,7 +65,7 @@ assert "def set_context" not in (ROOT / "renderer_domains/site_pages.py").read_t
 assert "def set_context" not in (ROOT / "renderer_domains/news.py").read_text(encoding="utf-8")
 assert "def set_context" not in (ROOT / "renderer_domains/company_pages.py").read_text(encoding="utf-8")
 assert len(release_domain.read_text(encoding="utf-8").splitlines()) <= 410, "release renderer is regrowing into a route-generation monolith"
-state_source = (ROOT / "leya_renderer_state.py").read_text(encoding="utf-8")
+state_source = (ROOT / "renderer_state_assembly.py").read_text(encoding="utf-8")
 catalog_source = (ROOT / "renderer_domains/product_category.py").read_text(encoding="utf-8")
 assert "from i18n." in state_source and "from mould_localization" not in state_source
 assert "from i18n." in catalog_source and "from mould_localization" not in catalog_source

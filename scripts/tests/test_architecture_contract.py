@@ -43,19 +43,19 @@ def main() -> None:
     queue_runtime = read("functions/_shared/publish-queue-runtime.js")
     renderer = read("leya_renderer.py")
     renderer_bootstrap = read("renderer_bootstrap.py")
-    renderer_state = read("leya_renderer_state.py")
+    renderer_state = read("renderer_state_assembly.py")
     renderer_content = read("renderer_state_content_snapshot.py")
     renderer_snapshot = read("renderer_state_snapshot_loader.py")
     renderer_brand = read("renderer_state_brand_state.py")
     renderer_catalog_state = read("renderer_state_catalog_state.py")
-    renderer_shared = read("renderer_domains/site_chrome.py")
+    renderer_shared = read("renderer_domains/compat/site_chrome.py")
     renderer_navigation = read("renderer_domains/navigation.py")
     renderer_seo = read("renderer_domains/seo.py")
-    renderer_blog = read("renderer_domains/news.py")
+    renderer_blog = read("renderer_domains/compat/news.py")
     renderer_news_listing = read("renderer_domains/news_listing.py")
     renderer_article_page = read("renderer_domains/article_page.py")
     renderer_generic_page = read("renderer_domains/generic_page.py")
-    renderer_release = read("renderer_domains/release.py")
+    renderer_release = read("renderer_domains/release_renderer.py")
     locale_catalog = read("i18n/catalog.py")
     policy = read("content_source_policy.py")
     admin_manifest = read("admin/ADMIN_MODULES.md")
@@ -138,11 +138,13 @@ def main() -> None:
     assert "def resolve_brand_state" in renderer_brand
     assert "def build_catalog" in renderer_catalog_state
     assert "legacy.renderer_compat" not in renderer
+    for wrapper in ("leya_renderer_chrome.py", "leya_renderer_locale.py", "leya_renderer_seo.py", "leya_renderer_news.py", "leya_renderer_site_pages.py", "leya_renderer_generic_page.py", "leya_renderer_product_pages.py"):
+        assert "def set_context" not in read(wrapper), wrapper
     assert '"editorial_by_slug": {str(item.get("slug"))' in renderer_seo
-    assert "from .navigation import" in renderer_shared
+    assert "from ..navigation import" in renderer_shared
     assert "def configure(context)" in renderer_navigation
     assert "def set_context(context)" not in renderer_navigation
-    assert "from .news_listing import" in renderer_blog
+    assert "from ..news_listing import" in renderer_blog
     assert "def published_editorial_by_slug" in renderer_news_listing
     assert "def rich_news_body" in renderer_article_page
     assert "def simple_page" in renderer_generic_page
@@ -165,7 +167,7 @@ def main() -> None:
     for path in (
         "leya_build.py",
         "leya_renderer.py",
-        "leya_renderer_state.py",
+        "renderer_state_assembly.py",
         "leya_renderer_site_pages.py",
         "leya_renderer_product_pages.py",
         "leya_renderer_news.py",
