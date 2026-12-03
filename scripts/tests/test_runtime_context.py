@@ -14,6 +14,7 @@ assert "bind_runtime" not in renderer, "production facade must not bind dynamic 
 assert "from leya_renderer_state import *" not in renderer
 assert "bind_domains(_RUNTIME_CONTEXT" in renderer
 assert "class RenderContext" in context and "def bind(" not in context and "def get(" not in context
+assert "snapshot: Any" in context and "def group(" in context
 assert "namespace" not in context and "from_state" in context
 binding = (ROOT / "renderer_domains/context_binding.py").read_text(encoding="utf-8")
 assert "def bind_context(context" in binding and "def bind_domains(context" in binding
