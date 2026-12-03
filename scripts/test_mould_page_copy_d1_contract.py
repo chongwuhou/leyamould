@@ -29,10 +29,12 @@ assert "ensureRouteRegistry" in blog_admin and '\"/blog/\"+post.slug+\"/\"' in b
 
 renderer = read("leya_renderer_state.py")
 renderer_shared = read("renderer_domains/site_chrome.py")
+renderer_cta = read("renderer_domains/cta.py")
+renderer_chrome = read("renderer_domains/chrome.py")
 for marker in ("PAGE_COPY = STATE.get(\"pageCopy\")", "def structured_page_copy", "structured_page_value"):
     assert marker in renderer, marker
 for marker in ("d1_ctas", "structured_eyebrow"):
-    assert marker in renderer_shared, marker
+    assert marker in (renderer_cta + renderer_chrome), marker
 
 sys.path.insert(0, str(ROOT))
 import leya_renderer as mould_build  # noqa: E402
@@ -60,3 +62,4 @@ assert mould_build.structured_section_items("en", "/missing/", "items", [{"title
 renderer_state.CONTENT_POLICY = type(renderer_state.CONTENT_POLICY)(False)
 
 print("LEYA_MOULD_PAGE_COPY_D1_CONTRACT_PASSED")
+
