@@ -70,6 +70,7 @@ def main() -> None:
         "posts": payload.get("posts") or [],
         "translations": payload.get("translations") or [],
         "indexCards": payload.get("indexCards") or [],
+        "promoteDrafts": payload.get("promoteDrafts") is True,
     }
     result = request_json("/api/admin/blog-batch", token, d1_payload)
     if result.get("success") is not True:
