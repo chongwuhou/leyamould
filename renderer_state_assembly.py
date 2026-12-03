@@ -48,6 +48,7 @@ from renderer_state_snapshot_loader import (
     article_source_links, article_visual_status, legacy_media_url,
 )
 from renderer_state_brand_state import TOPBAR_ICONS, resolve_brand_state, snapshot_brand_configs, topbar_icon
+from renderer_state_normalization import normalize_common_copy, normalize_text_catalog
 import renderer_state_catalog_state as _catalog_domain
 from renderer_state_catalog_state import build_catalog as _build_catalog, build_model_state, build_product_seo_overrides
 
@@ -65,7 +66,12 @@ STATIC_HMOULD_MODELS, _SNAPSHOT_MODEL_REFERENCES, HMOULD_MODELS, MODEL_REFERENCE
 # selected from D1, so a CMS edit cannot silently redesign the public site.
 BRAND_CONFIG, CONTACT_CONFIG = snapshot_brand_configs(STATE)
 NAVIGATION = [row for row in STATE.get("navigation", []) if isinstance(row, dict)]
-COMMON_COPY = STATE.get("commonCopy") if isinstance(STATE.get("commonCopy"), dict) else {}
+COMMON_COPY = normalize_common_copy(
+    STATE.get("commonCopy") if isinstance(STATE.get("commonCopy"), dict) else {},
+    es_common_copy=ES_COMMON_COPY,
+    es_shared_cta=ES_SHARED_CTA,
+    english_text=TEXT.get("en", {}) if isinstance(TEXT.get("en"), dict) else {},
+)
 PAGE_COPY = STATE.get("pageCopy") if isinstance(STATE.get("pageCopy"), dict) else {}
 _PAGE_SOURCE = load_page_source(ROOT)
 
@@ -158,7 +164,7 @@ def _catalog_from_state() -> list[dict]:
     )
     return _build_catalog()
 
-CATALOG["categories"] = _catalog_from_state()
+CATALOG = {**CATALOG, "categories": _catalog_from_state()}
 _header_logo = (BRAND_CONFIG.get("logos", {}).get("header", {}) if isinstance(BRAND_CONFIG, dict) else {})
 LOGO_SRC = str(_header_logo.get("src") or "/assets/leyamould-logo.svg?v=logo1")
 if not (LOGO_SRC.startswith("/") or LOGO_SRC.startswith("https://")):
@@ -180,53 +186,7 @@ if not LOCALES:
         LOCALES.append({"code": code, "pathPrefix": code, "nativeName": names.get(code, code), "sortOrder": index})
 
 
-TEXT["es"].update({"samples": "Muestras", "video": "Vídeo"})
-TEXT["pt"].update({"samples": "Amostras", "video": "Vídeo"})
-TEXT["ru"].update({"samples": "Образцы", "video": "Видео"})
-TEXT["tr"].update({"samples": "Numuneler", "video": "Video"})
-TEXT["es"].update({"cap_mould": "Moldes de tapones", "machine": "Máquina", "contact_us": "Contacto"})
-# The D1 common-copy row remains authoritative for owner-edited values, but a
-# missing value or the old English baseline must never leak into the Spanish
-# build.  This is also the clean-checkout fallback used before the first D1
-# snapshot is available.
-for _key, _value in ES_COMMON_COPY.items():
-    if not TEXT["es"].get(_key) or TEXT["es"].get(_key) == TEXT["en"].get(_key):
-        TEXT["es"][_key] = _value
-TEXT["es"].update({"samples": "Muestras", "video": "Vídeo", "news": "Noticias", "contact": "Contacto", "cap_mould": "Moldes de tapones", "machine": "Máquina", "contact_us": "Contacto"})
-
-def _repair_d1_spanish_copy() -> None:
-    """Repair only known English baseline values in the in-memory D1 copy."""
-    if not isinstance(COMMON_COPY, dict):
-        return
-    current = COMMON_COPY.setdefault("es", {})
-    if not isinstance(current, dict):
-        COMMON_COPY["es"] = current = {}
-    for key, value in ES_COMMON_COPY.items():
-        if not current.get(key) or current.get(key) == TEXT["en"].get(key):
-            current[key] = value
-    ctas = current.setdefault("shared_cta", {})
-    if not isinstance(ctas, dict):
-        COMMON_COPY["es"]["shared_cta"] = ctas = {}
-    for variant, value in ES_SHARED_CTA.items():
-        row = ctas.setdefault(variant, {})
-        if not isinstance(row, dict):
-            ctas[variant] = row = {}
-        for key, localized in value.items():
-            if not row.get(key) or row.get(key) == COMMON_COPY.get("en", {}).get("shared_cta", {}).get(variant, {}).get(key):
-                row[key] = localized
-
-_repair_d1_spanish_copy()
-
-
-
-
-
-
-
-
-
-
-
+TEXT = normalize_text_catalog(TEXT, es_common_copy=ES_COMMON_COPY)
 
 TEXT["en"].update({"contact_title": "Contact LEYA MOULD", "contact_intro": "Your trusted partner for high-quality plastic cap moulds. Send your project details and we will reply promptly."})
 

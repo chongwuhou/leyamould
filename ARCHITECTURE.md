@@ -40,7 +40,9 @@ never performs per-card namespace copying.
 
 State assembly is canonical in `renderer_state_assembly.py`: it loads the
 reviewed snapshot and returns the grouped renderer state used by the semantic
-domains. `leya_renderer_state.py` is now a thin, explicit compatibility export
+domains. Locale and common-copy normalization is pure and isolated in
+`renderer_state_normalization.py`; assembly does not patch imported catalogues
+in place. `leya_renderer_state.py` is now a thin, explicit compatibility export
 for content tools and tests; it contains no state assembly or dynamic binding.
 `renderer_bootstrap.py` composes one runtime context from that explicit state
 surface and the canonical domain operations. Do not add a second hand-maintained
