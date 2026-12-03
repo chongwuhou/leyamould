@@ -23,7 +23,11 @@ from mould_ui_catalog import SHARED_CTA_COPY, TEXT
 
 from locale_registry import approved_locales
 from mould_category_pages import render_category_page, render_model_reference_section
-from mould_localization import ES_COMMON_COPY, ES_SEO, ES_SHARED_CTA, spanish_editorial_copy, spanish_html_text, spanish_model_description, spanish_model_text, spanish_ui_copy, spanish_ui_text
+from i18n.catalog import ES_COMMON_COPY, ES_SHARED_CTA
+from i18n.editorial import spanish_editorial_copy
+from i18n.product import spanish_model_description, spanish_model_text
+from i18n.seo import ES_SEO
+from i18n.ui import spanish_html_text, spanish_ui_copy, spanish_ui_text
 from route_manifest import LEGACY_ALIASES, PRODUCT_FAMILIES, PRODUCT_ROUTE_BY_SLUG, PRODUCT_SLUG_BY_ROUTE
 from seo_schema import build_json_ld
 from content_source_policy import ContentSourcePolicy

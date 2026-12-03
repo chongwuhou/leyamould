@@ -13,7 +13,8 @@ import json
 import re
 from pathlib import Path
 
-from mould_localization import spanish_model_description, spanish_model_text, spanish_ui_copy, spanish_ui_text
+from i18n.product import spanish_model_description, spanish_model_text
+from i18n.ui import spanish_ui_copy, spanish_ui_text
 
 
 REFERENCE_ORIGIN = "https://www.cap-molds.com"
@@ -707,4 +708,5 @@ def render_category_page(locale: str, item: dict, helpers: dict) -> str:
 
     lightbox = '<div class="mould-lightbox" id="mould-lightbox" aria-hidden="true"><button type="button" aria-label="Close" data-mould-close>×</button><img alt=""></div><div class="mould-video-lightbox" id="mould-video-lightbox" aria-hidden="true"><button type="button" aria-label="Close" data-mould-video-close>×</button><iframe title="Mould trial video" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><script>(()=>{const l=document.getElementById("mould-lightbox"),li=l?.querySelector("img"),v=document.getElementById("mould-video-lightbox"),f=v?.querySelector("iframe");const close=()=>{l?.classList.remove("active");v?.classList.remove("active");if(f)f.src=""};document.addEventListener("click",e=>{const s=e.target.closest("[data-mould-lightbox]");if(s&&li){li.src=s.dataset.mouldLightbox;l.classList.add("active")};const b=e.target.closest("[data-mould-video]");if(b&&f){f.src="https://www.youtube.com/embed/"+b.dataset.mouldVideo+"?autoplay=1&rel=0";v.classList.add("active")};if(e.target.closest("[data-mould-close],[data-mould-video-close]")||e.target===l||e.target===v)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})})();</script>'
     return '<div class="mould-detail-page mould-detail-page--' + item["slug"] + '">' + hero + crumb + products + model_references + brief + advantages + tech + samples + videos + quality + faq + cta + lightbox + '</div>'
+
 
