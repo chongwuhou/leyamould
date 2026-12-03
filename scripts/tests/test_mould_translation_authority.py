@@ -4,8 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-renderer = (ROOT / "leya_renderer_state.py").read_text(encoding="utf-8")
-release_renderer = (ROOT / "renderer_domains/release.py").read_text(encoding="utf-8")
+renderer = (ROOT / "renderer_state_assembly.py").read_text(encoding="utf-8")
+release_renderer = (ROOT / "renderer_domains/release_renderer.py").read_text(encoding="utf-8")
 gate = (ROOT / "scripts/tests/test_mould_d1_completeness.py").read_text(encoding="utf-8")
 workflow = (ROOT / ".github/workflows/publish-leyamould.yml").read_text(encoding="utf-8")
 
