@@ -11,9 +11,9 @@ def read(path: str) -> str:
 
 
 renderer = read("leya_renderer.py")
-renderer_blog = read("renderer_domains/news.py")
+renderer_blog = read("renderer_domains/compat/news.py")
 renderer_news_listing = read("renderer_domains/news_listing.py")
-renderer_shared = read("renderer_domains/site_chrome.py")
+renderer_shared = read("renderer_domains/compat/site_chrome.py")
 renderer_navigation = "\n".join(read(path) for path in (
     "renderer_domains/navigation.py",
     "renderer_domains/navigation_locale.py",
@@ -30,15 +30,15 @@ snapshot = read("functions/api/build-snapshot.js")
 completeness = read("scripts/tests/test_mould_d1_completeness.py")
 product_admin = read("functions/api/admin/product-content.js")
 
-assert "rows = [] if CONTENT_POLICY.strict_d1" in renderer or "CONTENT_POLICY.strict_d1" in read("leya_renderer_state.py")
-assert "from .news_listing import" in renderer_blog
+assert "rows = [] if CONTENT_POLICY.strict_d1" in renderer or "CONTENT_POLICY.strict_d1" in read("renderer_state_assembly.py")
+assert "from ..news_listing import" in renderer_blog
 assert "reviewed = [] if CONTENT_POLICY.strict_d1" in renderer_news_listing
 assert "strict = bool(getattr(CONTENT_POLICY, \"strict_d1\", False))" in renderer_content
 assert "CONTENT_POLICY" in renderer_navigation
 assert "Strict D1 product SEO missing" in renderer_navigation
 assert "from .catalog_page import" in renderer_product
 assert '"verified_reviews"' in renderer_catalog
-assert "categoryCopyEs" in (read("leya_renderer_state.py") + renderer_catalog_state)
+assert "categoryCopyEs" in (read("renderer_state_assembly.py") + renderer_catalog_state)
 assert "strict_d1 = bool(helpers.get(\"strict_d1\"))" in category
 assert "testimonial_rows = list(helpers.get(\"verified_reviews\") or [])" in category
 assert "MOULD_CATALOG" not in snapshot
