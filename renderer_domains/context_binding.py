@@ -7,19 +7,15 @@ arbitrary globals.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Callable
 
 from leya_runtime_context import RenderContext, RendererStateView
 
 
-@dataclass(frozen=True, slots=True)
-class DomainBindings:
-    """Read-only state view shared by one renderer build."""
-
-    state: RendererStateView
-
-    def __getattr__(self, name: str) -> Any:
-        return getattr(self.state, name)
+# Historical callers may still import DomainBindings. It is now an alias to
+# the actual read-only state view rather than a second attribute-forwarding
+# proxy.
+DomainBindings = RendererStateView
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,12 +32,12 @@ class DomainBinding:
 
 
 def bind_context(context: RenderContext | DomainBindings) -> DomainBindings:
-    """Validate or reuse explicit bindings; never mutate a module namespace."""
-    if isinstance(context, DomainBindings):
+    """Validate or reuse the direct immutable state view; never mutate a namespace."""
+    if isinstance(context, RendererStateView):
         return context
     if not isinstance(context, RenderContext):
         raise TypeError("renderer domains require a RenderContext")
-    return DomainBindings(context.state)
+    return context.state
 
 
 def bind_domains(context: RenderContext, *bindings: DomainBinding) -> None:
