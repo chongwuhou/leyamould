@@ -151,6 +151,9 @@ LEYA D1/CMS + R2
 单一收口门禁；任何新拆分都必须保持入口兼容并通过双构建，禁止另造发布链。
 渲染器公开操作表使用已解析的 `RendererOperation` 可调用对象，不再在每次调用时做
 字符串到模块函数的二次分发；兼容导入仍保留，但只能转发到当前语义域。
+正式 `scripts/build_release.py` 默认要求已认证的 `_local_ops/build-snapshot.json`，
+缺少快照会立即失败，不会把空内容站部署到 Pages。只有本地视觉检查可显式设置
+`LEYA_ALLOW_LOCAL_FALLBACK=1`，该开关不得进入生产工作流。
 
 ## 4. LEYA 内容模块门禁
 

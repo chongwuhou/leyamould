@@ -55,10 +55,31 @@ def main() -> None:
         raise SystemExit("Refusing to target another Pages project")
     if CONFIG["cloudflare"]["d1Database"] != "leyamould-d1":
         raise SystemExit("Refusing to use another D1 database")
+    snapshot = ROOT / "_local_ops/build-snapshot.json"
+    requested = os.environ.get("LEYA_REQUIRE_D1_SNAPSHOT")
+    allow_local_fallback = str(os.environ.get("LEYA_ALLOW_LOCAL_FALLBACK", "")).lower() in {"1", "true", "yes"}
+    # A production-shaped release must never silently turn an authenticated
+    # D1 build into an empty source-only site.  The only opt-out is explicit
+    # and local; Cloudflare/GitHub builds have no implicit fallback path.
+    strict_d1 = (
+        str(requested).lower() in {"1", "true", "yes"}
+        if requested is not None
+        else not allow_local_fallback
+    )
+    if strict_d1 and not snapshot.is_file():
+        raise SystemExit(
+            "Refusing production-shaped build without an authenticated LEYA D1 snapshot; "
+            "use scripts/fetch_build_snapshot.py first or set LEYA_ALLOW_LOCAL_FALLBACK=1 only for local visual work"
+        )
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
-    env = {**os.environ, "LEYA_OUTPUT_DIR": "dist", "PYTHONDONTWRITEBYTECODE": "1"}
+    env = {
+        **os.environ,
+        "LEYA_OUTPUT_DIR": "dist",
+        "LEYA_REQUIRE_D1_SNAPSHOT": "1" if strict_d1 else "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+    }
     # ``leya_build.py`` is the sole named LEYA build entry point. ``build.py``
     # remains a compatibility module for legacy tests only.
     subprocess.run([sys.executable, "leya_build.py"], cwd=ROOT, env=env, check=True)
@@ -83,15 +104,13 @@ def main() -> None:
     templates = {}
     for path in sorted((ROOT / "templates/site").glob("*.html")):
         templates[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
-    snapshot = ROOT / "_local_ops/build-snapshot.json"
     state = json.loads(snapshot.read_text(encoding="utf-8")) if snapshot.is_file() else {}
     # CI/Pages builds must never silently publish a clean checkout with empty
     # business data. Local visual work can still opt out by omitting the flag.
-    if str(os.environ.get("LEYA_REQUIRE_D1_SNAPSHOT", "")).lower() in {"1", "true", "yes"}:
+    if strict_d1:
         if not snapshot.is_file() or state.get("site") != "leyamould":
             raise SystemExit("Refusing production build without an authenticated LEYA D1 snapshot")
     model_reference_rows = state.get("modelReferences") if isinstance(state.get("modelReferences"), list) else []
-    strict_d1 = str(os.environ.get("LEYA_REQUIRE_D1_SNAPSHOT", "")).lower() in {"1", "true", "yes"}
     model_reference_count = len(model_reference_rows)
     manifest = json.loads((DIST / "locale-manifest.json").read_text(encoding="utf-8"))
     sources = {
@@ -164,6 +183,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 

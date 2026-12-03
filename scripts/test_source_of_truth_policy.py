@@ -14,6 +14,7 @@ policy=(ROOT/"PROJECT_CHANGE_POLICY.md").read_text(encoding="utf8")
 readme=(ROOT/"README.md").read_text(encoding="utf8")
 workflow=(ROOT/".github/workflows/publish-leyamould.yml").read_text(encoding="utf8")
 standard=(ROOT/"项目圣经/LEYA统一执行手册.md").read_text(encoding="utf8")
+release_builder=(ROOT/"scripts/build_release.py").read_text(encoding="utf8")
 ignore=(ROOT/".gitignore").read_text(encoding="utf8").splitlines()
 
 assert agents.startswith("# XUYI website mandatory change policy")
@@ -33,6 +34,9 @@ assert "AI 只能做草稿" in standard
 assert "禁止脚本、插件、自动化或 AI 直接写" in standard
 assert "两次干净构建" in standard
 assert "翻译审计门禁" in standard
+assert "LEYA_ALLOW_LOCAL_FALLBACK" in release_builder
+assert "production-shaped build without an authenticated LEYA D1 snapshot" in release_builder
+assert '"LEYA_REQUIRE_D1_SNAPSHOT": "1" if strict_d1 else "0"' in release_builder
 assert "dist/" in ignore or "/dist/" in ignore
 for expected in (
     "python scripts/test_operating_runbook.py",
@@ -52,4 +56,5 @@ else:
     tracked=[item.decode("utf8","replace") for item in result.stdout.split(b"\0") if item]
     assert not tracked,("Generated dist content must not be tracked",tracked[:10])
 print("XUYI_P0_TEMPLATE_CMS_OWNER_POLICY_GATE_PASSED")
+
 
