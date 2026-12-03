@@ -15,7 +15,7 @@ from i18n.product import spanish_model_description, spanish_model_text
 from i18n.ui import spanish_ui_copy, spanish_ui_text
 
 
-from .product_category_data import DETAILS, REFERENCE_HERO_DESCRIPTIONS, REFERENCE_ORIGIN, _MEDIA_MAP
+from .product_category_data import DETAILS, REFERENCE_HERO_DESCRIPTIONS, REFERENCE_ORIGIN, _MEDIA_MAP, _spec
 
 def _asset(path: str) -> str:
     if path.startswith(("http://", "https://", "/assets/")):
