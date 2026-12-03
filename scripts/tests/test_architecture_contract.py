@@ -132,7 +132,8 @@ def main() -> None:
     assert "CONTENT_POLICY" in renderer and "ContentSourcePolicy" in policy
     assert "renderer_state_content" in renderer_state
     assert "def bind_state" not in renderer_content
-    assert "def configure(" in renderer_content
+    assert "def configure(" not in renderer_content
+    assert "page_copy: dict" in renderer_content
     assert "def load_snapshot" in renderer_snapshot
     assert "def legacy_media_url" in renderer_snapshot
     assert "def resolve_brand_state" in renderer_brand
