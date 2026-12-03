@@ -26,6 +26,11 @@ This repository reuses the verified static-site framework and Pages Functions fr
 - **Route ownership:** `data/mould-route-manifest.json` is the editable source;
   `route_manifest.py` and `functions/_shared/route-manifest.js` are generated
   adapters and are checked byte-for-byte before release.
+- **Historical route file:** `data/route-manifest.json` belongs only to the
+  archived XUYI admin-route sanitizer. It is not a LEYA route source.
+- **Renderer composition:** `renderer_bootstrap.py` is the only composition
+  helper. It derives state values from `leya_renderer_state.__all__`; do not
+  maintain a second state-name registry in `leya_renderer.py`.
 - Production acceptance also requires the workflow's `build-meta.json` revision
   to match the reviewed `main` commit.
 
@@ -65,5 +70,4 @@ python scripts/tests/test_mould_release.py
 ```
 
 Do not deploy until DNS, independent bindings, CI credentials and a successful clean build are verified.
-
 

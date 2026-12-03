@@ -42,6 +42,7 @@ def main() -> None:
     queue = read("functions/_shared/publish-queue.js")
     queue_runtime = read("functions/_shared/publish-queue-runtime.js")
     renderer = read("leya_renderer.py")
+    renderer_bootstrap = read("renderer_bootstrap.py")
     renderer_state = read("leya_renderer_state.py")
     renderer_content = read("renderer_state_content_snapshot.py")
     renderer_snapshot = read("renderer_state_snapshot_loader.py")
@@ -114,7 +115,18 @@ def main() -> None:
     assert "translation-providers.js" in translation_jobs
     assert "translation-approval.js" in translation_jobs
     assert "export const PRODUCT_FAMILIES" in route_manifest
-    assert "LEGACY_ALIASES" in renderer
+    assert "LEGACY_ALIASES" in renderer_state
+    assert "runtime_values(_state" in renderer
+    assert "def runtime_values" in renderer_bootstrap
+    assert "_STATE_CONTEXT_NAMES" not in renderer
+    assert "_STATE_FUNCTION_NAMES" not in renderer
+    for compatibility in (
+        "import leya_renderer_site_pages",
+        "import leya_renderer_product_pages",
+        "import leya_renderer_news",
+        "import leya_renderer_release",
+    ):
+        assert compatibility not in renderer, compatibility
     assert "def build_json_ld" in seo_schema
     assert "CONTENT_POLICY" in renderer and "ContentSourcePolicy" in policy
     assert "renderer_state_content" in renderer_state
@@ -191,7 +203,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
 
 
 
