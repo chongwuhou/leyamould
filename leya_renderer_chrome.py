@@ -1,23 +1,6 @@
-"""Shared site-chrome boundary: header, footer, rail and CTA composition."""
+"""Shared site-chrome boundary for direct canonical imports."""
 from __future__ import annotations
-
-from typing import Any
-
-_CONTEXT: Any = None
-
-
-def set_context(context: Any) -> None:
-    global _CONTEXT
-    _CONTEXT = context.state
-
-
-def render_chrome(locale: str, body: str) -> str:
-    """Compose a page through the canonical shared shell functions."""
-    resolver = _CONTEXT.shell if _CONTEXT is not None else None
-    if not callable(resolver):
-        raise RuntimeError("renderer context is not bound")
-    return resolver(locale, body)
-
-
-__all__ = ["set_context", "render_chrome"]
-
+from renderer_domains.chrome import render_template, header, footer, rail, shell, intro, section_heading, cap_series_card, _review_rows
+from renderer_domains.chrome import configure
+render_chrome = shell
+__all__ = ["render_chrome", "render_template", "header", "footer", "rail", "shell", "intro", "section_heading", "cap_series_card", "_review_rows", "configure"]
