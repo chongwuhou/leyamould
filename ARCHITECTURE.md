@@ -45,9 +45,12 @@ to the runtime context. Do not add a second hand-maintained state-name list to
 `leya_renderer_*.py` files are compatibility boundaries; page logic belongs in
 the split semantic modules beside them.
 
-Product-family page logic is canonical in
-`renderer_domains/product_category.py`. The root `mould_category_pages.py`
-module is a thin compatibility facade retained only for content export tools.
+Product-family page rendering is canonical in `renderer_domains/product_category.py`.
+Its responsibilities are deliberately split: `product_category_data.py` owns
+the reviewed family constants/media references, while
+`product_category_content.py` owns D1 field normalization, FAQ extraction and
+buyer-brief shaping. The root `mould_category_pages.py` module is a thin
+compatibility facade retained only for content export tools.
 
 ## Responsibilities
 
@@ -120,4 +123,5 @@ change.
 Every production architecture change is accepted only after the canonical
 workflow rebuilds from the reviewed D1 snapshot and reports the resulting
 revision in `build-meta.json`.
+
 

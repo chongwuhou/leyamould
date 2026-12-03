@@ -33,7 +33,7 @@
 - 站点设置按职责读取：`settings-repository.js` 负责 D1 持久化，`language-settings.js` 负责语种注册，`contact-settings.js` 负责联系人选择，`translation-settings.js` 负责翻译配置。`site-settings.js` 只是兼容 facade。
 - 表单按职责读取：`form-schema.js` 负责表结构和 fail-closed readiness，`form-crypto.js` 负责 SMTP 密文与校验，`form-mailer.js` 负责 Cloudflare SMTP 传输；`forms.js` 只是兼容 facade。
 - 兼容 facade 可以保留给现有 API/测试，但新生产代码不得把它当作业务实现文件；任何新导入必须指向语义模块。
-- D1 物理表名只维护在 `data/d1-table-manifest.json`；修改表映射必须运行 `scripts/generate_table_adapters.py --write`，同时生成 Python/JS 适配器并通过表名一致性门禁，业务代码不得新增 `xuyi_*` 字符串。
+- D1 物理表名只维护在 `data/d1-table-manifest.json`；修改表映射必须运行 `scripts/content/generate_table_adapters.py --write`，同时生成 Python/JS 适配器并通过表名一致性门禁，业务代码不得新增 `xuyi_*` 字符串。
 
 News/Blog 的 Title、关键词、GEO 正文、真实图片、ALT、结构化数据和线上验收统一以本手册“附录 D：文章 SEO/GEO/图片固定标准”为硬门禁；不得临时另定一套标准。
 
@@ -85,8 +85,8 @@ AI、脚本和自动化只能调用这条正式发布链，不能用浏览器操
 
 ```text
 LEYA D1/CMS + R2
-    -> scripts/fetch_build_snapshot.py（只读快照）
-    -> scripts/build_release.py（唯一发布入口）
+    -> scripts/release/fetch_build_snapshot.py（只读快照）
+    -> scripts/release/build_release.py（唯一发布入口）
     -> leya_build.py（唯一 LEYA 源码构建入口）
     -> leya_renderer.py
     -> templates/site + assets
@@ -105,7 +105,7 @@ LEYA D1/CMS + R2
 | 品牌、导航、页面、产品、Blog、翻译、SEO、发布状态 | LEYA D1/CMS 快照 | `leya_renderer.py` 与 Functions repository |
 | 图片、PDF、ALT、引用关系 | LEYA R2 + D1 媒体记录 | 媒体模块、`r2_usage_index.py` |
 | 布局、页眉、页脚、卡片和表单 | `templates/site/` 与共享渲染器 | 不由 D1 提供 HTML/CSS |
-| 产品和站点路由 | `data/mould-route-manifest.json` | 只能编辑 JSON；用 `python scripts/generate_route_adapters.py` 生成 `route_manifest.py` 与 `functions/_shared/route-manifest.js`，发布门禁按同一生成器逐字校验 |
+| 产品和站点路由 | `data/mould-route-manifest.json` | 只能编辑 JSON；用 `python scripts/release/generate_route_adapters.py` 生成 `route_manifest.py` 与 `functions/_shared/route-manifest.js`，发布门禁按同一生成器逐字校验 |
 | Product/Article/FAQ/Breadcrumb JSON-LD | 渲染器结构化模型 | `seo_schema.py`、`blog-seo.js` |
 
 ### 模块职责
@@ -126,11 +126,11 @@ LEYA D1/CMS + R2
 
 - `legacy/build.py`、`legacy/mould_build.py`、`legacy/site_renderer.py`；
 - `legacy/seo_structured_components.py`、`scripts/legacy/seo_structured_components.py`；
-- 已删除的旧根目录与旧 JS 入口由 `scripts/legacy_boundary_manifest.py` 负责编号和防回归。
+- 已删除的旧根目录与旧 JS 入口由 `scripts/legacy/legacy_boundary_manifest.py` 负责编号和防回归。
 
-机器清单和门禁在 `scripts/legacy_boundary_manifest.py`、
-`scripts/test_architecture_contract.py` 与
-`scripts/test_canonical_runtime_boundaries.py`。归档区不参与生产构建。
+机器清单和门禁在 `scripts/legacy/legacy_boundary_manifest.py`、
+`scripts/tests/test_architecture_contract.py` 与
+`scripts/tests/test_canonical_runtime_boundaries.py`。归档区不参与生产构建。
 
 `xuyi_*` D1 表名是数据库兼容名称，不代表存在第二套 LEYA 业务真源。重命名
 必须单独设计 D1 双读、回滚和线上验证，不能只改 JavaScript 字符串。
@@ -147,14 +147,14 @@ LEYA D1/CMS + R2
 `leya_renderer_api.py` 和一次性 `RuntimeContext`；翻译、Blog、表单、设置和发布队列均按职责拆分；路由适配器由
 `data/mould-route-manifest.json` 生成；`scripts/` 由机器索引分类。历史
 实现已移入 `legacy/` 归档区，旧 JS 入口已清除，不能被生产入口重新引入。
-`scripts/test_architecture_completion.py` 是这组边界的
+`scripts/tests/test_architecture_completion.py` 是这组边界的
 单一收口门禁；任何新拆分都必须保持入口兼容并通过双构建，禁止另造发布链。
 渲染器公开操作表使用已解析的 `RendererOperation` 可调用对象，不再在每次调用时做
 字符串到模块函数的二次分发；兼容导入仍保留，但只能转发到当前语义域。
-正式 `scripts/build_release.py` 默认要求已认证的 `_local_ops/build-snapshot.json`，
+正式 `scripts/release/build_release.py` 默认要求已认证的 `_local_ops/build-snapshot.json`，
 缺少快照会立即失败，不会把空内容站部署到 Pages。只有本地视觉检查可显式设置
 `LEYA_ALLOW_LOCAL_FALLBACK=1`，该开关不得进入生产工作流。
-部署后的 `scripts/verify_production_release.py` 还会将线上 `build-meta.json` 与本次
+部署后的 `scripts/release/verify_production_release.py` 还会将线上 `build-meta.json` 与本次
 `dist/build-meta.json` 逐字段对账（包含动态内容计数、文件数、语言和发布版本）；
 不匹配即失败，不接受“同一提交但空内容”的部署。
 
@@ -236,8 +236,8 @@ LEYA D1/CMS + R2
 - D1：LEYA MOULD Blog、询盘、后台安全、网站联系人及语言设置、发布修订记录的生产数据真源。
 - R2：现有真实产品、图库、集团已授权图片和 Blog 上传封面；静态图片走本域 `/media/`。
 - 版本化 `templates/site/`：四个共享结构模板；导航链接仍由LEYA MOULD的业务数据生成。
-- `scripts/build_release.py`：调用 `leya_build.py` 生成网页和允许公开的资源并组装到 `dist/`。
-- `scripts/preflight.py` 与 `scripts/test_release.py`：品牌/绑定/SEO/链接/文件数/模板一致性门禁。
+- `scripts/release/build_release.py`：调用 `leya_build.py` 生成网页和允许公开的资源并组装到 `dist/`。
+- `scripts/release/preflight.py` 与 `scripts/legacy/tests/test_release.py`：品牌/绑定/SEO/链接/文件数/模板一致性门禁。
 - `.github/workflows/publish-leyamould.yml`：对标德玛隆的定时 D1 revision 检查和 CI 构建/部署控制器，依赖本仓库专用 GitHub Actions 凭据。
 
 ## 当前真实情况（不能把目标当完成状态）
@@ -299,10 +299,10 @@ LEYA MOULD 不迁移水杯项目的 D1/R2 业务数据。LEYA 已审核的型号
 在仓库根目录执行：
 
 ```powershell
-python scripts/preflight.py
-python scripts/fetch_build_snapshot.py
-python scripts/build_release.py
-python scripts/test_release.py
+python scripts/release/preflight.py
+python scripts/release/fetch_build_snapshot.py
+python scripts/release/build_release.py
+python scripts/legacy/tests/test_release.py
 ```
 
 `build_release.py` 会重新生成干净 `dist/`。只发布 `dist/`，不发布仓库根目录，不手工改生成 HTML。
@@ -312,7 +312,7 @@ python scripts/test_release.py
 - 后台修改业务数据后，确认 D1/CMS 写入成功并 bump publish revision。
 - GitHub Actions 读取 D1/CMS 快照，完成双重构建、回归、Pages 部署和线上核验。
 - 生产工作流设置 `LEYA_REQUIRE_D1_SNAPSHOT=1`；未取得经过鉴权的 LEYA D1 快照时直接失败，禁止用空快照或本地旧数据发布。
-- 部署后必须由 `scripts/verify_production_release.py` 只读回读 `/build-meta.json` 与 `/r2-usage-index.json`；它会绕过缓存并允许短暂的自定义域名边缘传播，但最终必须确认源提交 SHA、publish revision、站点标识、noindex 和媒体引用索引全部一致。
+- 部署后必须由 `scripts/release/verify_production_release.py` 只读回读 `/build-meta.json` 与 `/r2-usage-index.json`；它会绕过缓存并允许短暂的自定义域名边缘传播，但最终必须确认源提交 SHA、publish revision、站点标识、noindex 和媒体引用索引全部一致。
 - 生产结果以工作流成功、`build-meta.json`、D1 publish revision 和线上关键路由回读为准。
 - 仅有本地构建成功，不等于线上发布成功；仅有 D1 写入成功，也不等于静态页面已经上线。
 - 若线上校验在传播窗口内暂时返回 404/旧版本，工作流只允许等待并重试，不能放宽版本或索引一致性检查；重试耗尽必须失败并停止后续发布。
@@ -647,8 +647,8 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 
 ## 5. 自动化落点
 
-- `scripts/test_news_aggregate_parity.py`：在 CI 中逐语言比较 D1 published Blog、News/Machine 汇总卡片、详情文件和 sitemap。
-- `scripts/test_news_production_parity.py`：部署后从自定义域名回读 `build-meta.json` 和各语言汇总卡片，验证线上实际集合与同一 D1 snapshot 完全一致。
+- `scripts/tests/test_news_aggregate_parity.py`：在 CI 中逐语言比较 D1 published Blog、News/Machine 汇总卡片、详情文件和 sitemap。
+- `scripts/tests/test_news_production_parity.py`：部署后从自定义域名回读 `build-meta.json` 和各语言汇总卡片，验证线上实际集合与同一 D1 snapshot 完全一致。
 - `leya_build.py`：汇总路由跳过旧的 D1 aggregate `mainHtml`，从当前 snapshot 重新生成卡片；普通页面仍遵循 D1 编辑优先。
 - `.github/workflows/publish-leyamould.yml`：在详情 SEO 门禁后、部署前运行本地产物集合门禁；部署后再运行自定义域名集合门禁，任一失败都不得被视为发布完成。
 - 每次事故或回滚都追加到本文件，而不是在 renderer 中增加一次性 slug 特判。
@@ -685,7 +685,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 
 ### 型号参考库的编辑与发布
 
-1. 后台「型号参考库」只保存 D1 草稿或正式记录；批量导入使用离线 `scripts/prepare_model_reference_import.py` 生成的审核 JSON，不在服务端调用第三方目录或翻译 API。
+1. 后台「型号参考库」只保存 D1 草稿或正式记录；批量导入使用离线 `scripts/content/prepare_model_reference_import.py` 生成的审核 JSON，不在服务端调用第三方目录或翻译 API。
 2. 每个正式记录必须绑定 `/media/` R2 图片；R2 对象存在、英文 ALT、来源和语种字段通过校验后才能从 draft 变为 published。
 3. 发布会递增 publish revision；构建快照按产品族、排序、slug 确定顺序，静态生成后才进入分类页。删除只允许草稿，已发布记录先撤回并重新构建。
 4. 参考卡片仅复用现有询盘入口；如果资料缺少穴数、钢材、机台或交付证据，页面不补写推断值。
@@ -722,13 +722,18 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 
 ## 代码分层与接手规则（2026-12-02）
 
-- `i18n/catalog.py` 是语言目录的唯一聚合入口；`mould_localization.py` 只负责西班牙语转换、HTML 保护，`mould_locale_catalog.py` 仅保留兼容导出。审核过的语言数据统一放在 `i18n/locale_catalog/`。`mould_static_catalog.py` 只保存样品、辅助设备和旧新闻卡片数据；`mould_ui_catalog.py` 只保存审核过的公共 UI 文案与共享 CTA 数据；新增文案先改对应目录，再补对应门禁。
+- `i18n/catalog.py` 是语言目录的唯一聚合入口；旧的 `mould_localization.py`、`mould_locale_catalog.py` 已彻底移除，不得重新引入。审核过的语言数据统一放在 `i18n/locale_catalog/`。`mould_static_catalog.py` 只保存样品、辅助设备和旧新闻卡片数据；`mould_ui_catalog.py` 只保存审核过的公共 UI 文案与共享 CTA 数据；新增文案先改对应目录，再补对应门禁。
 - 任何模块只能有一个职责：数据目录不执行渲染，`leya_renderer.py` 只做兼容外观，具体语义边界归 state/locale/chrome/seo/site-pages/product-pages/news/generic-page 模块；渲染器不负责发布，发布脚本不写 D1/R2；公共导入名称可以保留兼容，但新代码不得把兼容外壳当业务入口。
 - D1 的历史表名只在 `functions/_shared/table-names.js` 的 `TABLES`/`INDEXES` 中定义；Functions SQL 必须插值这些常量，不得在业务 API 中重复写存储标识符。
-- `scripts/script_inventory.py` 是脚本分类的唯一机器索引；已确认的历史实现归档到 `scripts/legacy/`，其余维护/审计/测试脚本按机器索引归类，新增脚本必须归入 release/tests/migrations/audits/content/legacy 类别。
+- `scripts/release/script_inventory.py` 是脚本分类的唯一机器索引；已确认的历史实现归档到 `scripts/legacy/`，其余维护/审计/测试脚本按机器索引归类，新增脚本必须归入 release/tests/migrations/audits/content/legacy 类别。
 - 拆分模块时必须保持公开导入兼容，并逐行核对迁移前后的数据；至少执行编译、翻译权威、产品内容、双语完整性、发布、路由和仓库卫生门禁。
-- 本地视觉构建使用 `leya_build.py` 时必须设置 `LEYA_OUTPUT_DIR` 或改用 `scripts/build_release.py`；正式产物只能来自隔离的 `dist/`，禁止把生成 HTML 写回源码根目录后提交。
+- 本地视觉构建使用 `leya_build.py` 时必须设置 `LEYA_OUTPUT_DIR` 或改用 `scripts/release/build_release.py`；正式产物只能来自隔离的 `dist/`，禁止把生成 HTML 写回源码根目录后提交。
 - 结构重构不改变 D1/CMS 字段所有者、路由、模板视觉或生产发布边界；若测试失败来自既有水杯兼容脚本，应标记为非 LEYA 门禁，不得借机改动水杯项目。
+- 运行时上下文必须通过 `RenderContext` 和 `DomainBindings` 以命名字段传入；禁止 `bind_state(globals())`、`bind_context(globals(), ...)`、`namespace[...]` 或其他隐式模块注入。
+- 页面域按单一路由职责维护：`renderer_domains/about_page.py`、`capabilities_page.py`、`service_page.py`、`contact_page.py`、`faq_page.py` 各自负责一个页面；`company_pages.py` 只做兼容转发，不再承载页面正文。
+- 产品族页面按数据、内容规范化和 HTML 组合三层维护：`renderer_domains/product_category_data.py` 只保存审核过的产品族常量与媒体引用，`product_category_content.py` 只负责 D1 字段、FAQ 和采购简报的规范化，`product_category.py` 只负责页面组合；不得把新的产品事实直接塞回渲染函数。
+- 状态域按数据来源维护：`renderer_state_snapshot_loader.py` 负责快照/媒体来源，`renderer_state_content_snapshot.py` 负责结构化正文，`renderer_state_catalog_state.py` 负责产品目录，`renderer_state_brand_state.py` 负责品牌与联系方式；`leya_renderer_state.py` 只做组合和公开兼容导出。
+- 脚本必须物理归档到 `scripts/release/`、`tests/`、`content/`、`audits/`、`migrations/` 或 `legacy/`；`scripts/` 根目录不得新增可执行脚本。路径变更必须同步 workflow、package scripts、门禁和维护文档。
 
 ## 当前缺口
 
@@ -747,4 +752,5 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 ## 禁止误操作
 
 不得修改水杯项目，不得连接水杯项目 D1/R2，不得复制水杯项目业务数据或凭据，不得把参考资料写成 LEYA 事实，也不得在 D1/R2、CI、revision 和线上回读未完成前宣称内容已上线。
+
 

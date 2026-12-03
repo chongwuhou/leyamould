@@ -54,6 +54,13 @@ state_source = (ROOT / "leya_renderer_state.py").read_text(encoding="utf-8")
 catalog_source = (ROOT / "renderer_domains/product_category.py").read_text(encoding="utf-8")
 assert "from i18n." in state_source and "from mould_localization" not in state_source
 assert "from i18n." in catalog_source and "from mould_localization" not in catalog_source
+category_data = ROOT / "renderer_domains/product_category_data.py"
+category_content = ROOT / "renderer_domains/product_category_content.py"
+assert category_data.is_file(), "product-family constants must have a data domain"
+assert category_content.is_file(), "product-family D1 normalization must have a content domain"
+assert "DETAILS" in category_data.read_text(encoding="utf-8")
+assert "def _structured_faqs" in category_content.read_text(encoding="utf-8")
+assert len(catalog_source.splitlines()) < 420, "product renderer is regrowing into a data monolith"
 assert (ROOT / "i18n/ui.py").is_file() and (ROOT / "i18n/product.py").is_file()
 assert (ROOT / "i18n/editorial.py").is_file() and (ROOT / "i18n/seo.py").is_file()
 for page_domain in ("about_page.py", "capabilities_page.py", "service_page.py", "contact_page.py", "faq_page.py"):
@@ -79,4 +86,5 @@ assert "def build_catalog" in catalog_domain.read_text(encoding="utf-8")
 for state_domain in ("renderer_state_snapshot_loader.py", "renderer_state_content_snapshot.py", "renderer_state_catalog_state.py", "renderer_state_brand_state.py"):
     assert (ROOT / state_domain).is_file(), state_domain
 print("LEYA_RENDERER_MODULE_BOUNDARIES_OK")
+
 
