@@ -19,19 +19,19 @@ from .navigation_routes import (
 )
 from .navigation_banners import effective_banners
 
-def configure(context) -> None:
+def bind(context) -> None:
     """Bind one explicit context across the navigation subdomains."""
     bindings = bind_context(context)
-    _locale.configure(bindings)
-    _routes.configure(bindings)
-    _banners.configure(bindings)
+    _locale.bind(bindings)
+    _routes.bind(bindings)
+    _banners.bind(bindings)
 
 __all__ = [
     "navigation_label", "product_navigation_items", "localized_override",
     "product_slug_for_route", "page_override_for", "effective_robots",
     "sitemap_enabled", "canonical_route_from_localized", "effective_banners",
     "esc", "text", "data", "route_for", "local_link", "localized_href",
-    "catalog_text", "image", "configure",
+    "catalog_text", "image", "bind",
 ]
 
 

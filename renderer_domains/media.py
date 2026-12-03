@@ -15,9 +15,9 @@ from .context_binding import bind_context
 
 def spanish_sample_items() -> list[dict]:
     rows = []
-    for item in SAMPLE_ITEMS:
+    for item in _DOMAIN_STATE.SAMPLE_ITEMS:
         row = dict(item)
-        translated = SAMPLE_ITEMS_ES.get(str(item.get("image") or ""))
+        translated = _DOMAIN_STATE.SAMPLE_ITEMS_ES.get(str(item.get("image") or ""))
         if translated:
             row.update(translated)
         rows.append(row)
@@ -26,7 +26,7 @@ def spanish_sample_items() -> list[dict]:
 def editorial_news_items(category: str) -> list[dict]:
     """Flatten the reviewed bilingual registry for the existing card component."""
     result = []
-    for row in EDITORIAL_DATA.get("items", []):
+    for row in _DOMAIN_STATE.EDITORIAL_DATA.get("items", []):
         if not isinstance(row, dict) or row.get("category") != category:
             continue
         title = row.get("title") if isinstance(row.get("title"), dict) else {}
@@ -43,11 +43,10 @@ def editorial_news_items(category: str) -> list[dict]:
     return result
 
 
-def configure(context) -> None:
-    global EDITORIAL_DATA, SAMPLE_ITEMS, SAMPLE_ITEMS_ES
-    bindings = bind_context(context)
-    EDITORIAL_DATA = bindings.EDITORIAL_DATA
-    SAMPLE_ITEMS = bindings.SAMPLE_ITEMS
-    SAMPLE_ITEMS_ES = bindings.SAMPLE_ITEMS_ES
 
+_DOMAIN_STATE = None
 
+def bind(context) -> None:
+    """Bind one immutable renderer state view for this build."""
+    global _DOMAIN_STATE
+    _DOMAIN_STATE = bind_context(context)

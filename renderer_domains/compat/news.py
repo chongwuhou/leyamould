@@ -9,12 +9,12 @@ from ..article_page import rich_news_body, news_detail_page
 from ..generic_page import simple_page
 
 
-def configure(context) -> None:
-    _listing.configure(context)
-    _article.configure(context)
-    _generic.configure(context)
+def bind(context) -> None:
+    _listing.bind(context)
+    _article.bind(context)
+    _generic.bind(context)
 
-__all__ = ["localized_item_text", "effective_news_items", "published_editorial_by_slug", "published_editorial_for_slug", "news_card", "news_listing_page", "_editorial_route", "rich_news_body", "news_detail_page", "simple_page", "configure"]
+__all__ = ["localized_item_text", "effective_news_items", "published_editorial_by_slug", "published_editorial_for_slug", "news_card", "news_listing_page", "_editorial_route", "rich_news_body", "news_detail_page", "simple_page", "bind"]
 
 
 

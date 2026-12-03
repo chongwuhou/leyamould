@@ -143,7 +143,8 @@ def main() -> None:
         assert "def set_context" not in read(wrapper), wrapper
     assert '"editorial_by_slug": {str(item.get("slug"))' in renderer_seo
     assert "from ..navigation import" in renderer_shared
-    assert "def configure(context)" in renderer_navigation
+    assert "def bind(context)" in renderer_navigation
+    assert "def configure(" not in renderer_navigation
     assert "def set_context(context)" not in renderer_navigation
     assert "from ..news_listing import" in renderer_blog
     assert "def published_editorial_by_slug" in renderer_news_listing

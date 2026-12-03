@@ -16,13 +16,13 @@ from .service_page import service_page
 from .contact_page import contact_page
 from .faq_page import faq_page
 
-def configure(context) -> None:
+def bind(context) -> None:
     """Pass one immutable runtime context to each page domain."""
-    _about.configure(context)
-    _capabilities.configure(context)
-    _service.configure(context)
-    _contact.configure(context)
-    _faq.configure(context)
+    _about.bind(context)
+    _capabilities.bind(context)
+    _service.bind(context)
+    _contact.bind(context)
+    _faq.bind(context)
 
-__all__ = ["about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "configure"]
+__all__ = ["about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "bind"]
 

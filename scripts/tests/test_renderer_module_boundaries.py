@@ -69,6 +69,8 @@ assert "def set_context" not in (ROOT / "renderer_domains/site_chrome.py").read_
 assert "def set_context" not in (ROOT / "renderer_domains/site_pages.py").read_text(encoding="utf-8")
 assert "def set_context" not in (ROOT / "renderer_domains/news.py").read_text(encoding="utf-8")
 assert "def set_context" not in (ROOT / "renderer_domains/company_pages.py").read_text(encoding="utf-8")
+for _domain in ("about_page.py", "article_page.py", "capabilities_page.py", "catalog_page.py", "chrome.py", "company_pages.py", "contact_page.py", "cta.py", "faq_page.py", "generic_page.py", "home_page.py", "media.py", "media_pages.py", "navigation.py", "navigation_banners.py", "navigation_locale.py", "navigation_routes.py", "news_listing.py", "release_helpers.py", "release_routes.py", "seo.py", "service_page.py"):
+    assert "def configure(" not in (ROOT / "renderer_domains" / _domain).read_text(encoding="utf-8"), _domain
 assert len(release_domain.read_text(encoding="utf-8").splitlines()) <= 410, "release renderer is regrowing into a route-generation monolith"
 normalization_domain = ROOT / "renderer_state_normalization.py"
 assert normalization_domain.is_file(), "locale/common-copy normalization must have a dedicated state domain"

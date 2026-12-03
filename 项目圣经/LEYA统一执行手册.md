@@ -28,7 +28,7 @@
 
 ### 1.1 代码职责边界（接手时按此导航）
 
-- `leya_renderer.py` 只保留稳定导入面；`leya_renderer_api.py` 负责显式公开调用，`leya_runtime_context.py`（语义名 `RenderContext`，兼容名 `RuntimeContext`）在一次构建中只绑定一次共享运行时，内容来源策略只从 `ContentSourcePolicy` 读取。 绑定由 `leya_renderer.py` 组合根中的命名 `DomainBinding` 清单显式登记；`renderer_domains/context_binding.py` 只接受这些绑定值，不扫描模块命名空间或用 `getattr(module, "configure")` 猜测入口。
+- `leya_renderer.py` 只保留稳定导入面；`leya_renderer_api.py` 负责显式公开调用，`leya_runtime_context.py`（语义名 `RenderContext`，兼容名 `RuntimeContext`）在一次构建中只绑定一次共享运行时，内容来源策略只从 `ContentSourcePolicy` 读取。 绑定由 `leya_renderer.py` 组合根中的命名 `DomainBinding` 清单显式登记；`renderer_domains/context_binding.py` 只接受这些绑定值，不扫描模块命名空间，也不猜测运行时入口。
 - 新页面逻辑按语义边界进入 `renderer_domains/` 的 canonical 模块：`navigation.py`、`chrome.py`、`media.py`、`seo.py`、`cta.py`、`home_page.py`、`product_category.py`、`about_page.py`、`capabilities_page.py`、`service_page.py`、`contact_page.py`、`faq_page.py`、`samples_page.py`、`video_page.py`、`news_listing.py`、`article_page.py` 和 `generic_page.py`。`leya_renderer.py` 只做显式入口映射；`leya_renderer_state.py` 只做兼容导出，真正的状态组装位于 `renderer_state_assembly.py`。`renderer_domains/site_chrome.py`、`site_pages.py` 和 `news.py` 只保留薄兼容 facade，历史实现隔离在 `renderer_domains/compat/`，不得作为生产业务实现。`legacy/renderer_compat/` 仅保留历史导入兼容，不进入生产渲染图。
 - 发布域按职责读取：`renderer_domains/release_renderer.py` 负责页面生成，`release_helpers.py` 负责资源与构建辅助，`release_manifest.py` 负责 sitemap/manifest；`renderer_domains/release.py` 只做兼容转发。
 - 站点设置按职责读取：`settings-repository.js` 负责 D1 持久化，`language-settings.js` 负责语种注册，`contact-settings.js` 负责联系人选择，`translation-settings.js` 负责翻译配置。`site-settings.js` 只是兼容 facade。
@@ -733,7 +733,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 - 运行时上下文必须通过 `RenderContext` 和 `DomainBindings` 以命名字段传入；禁止 `bind_state(globals())`、`bind_context(globals(), ...)`、`namespace[...]` 或其他隐式模块注入。
 - 页面域按单一路由职责维护：`renderer_domains/about_page.py`、`capabilities_page.py`、`service_page.py`、`contact_page.py`、`faq_page.py` 各自负责一个页面；`company_pages.py` 只做兼容转发，不再承载页面正文。
 - 产品族页面按数据、内容规范化和 HTML 组合三层维护：`renderer_domains/product_category_data.py` 只保存审核过的产品族常量与媒体引用，`product_category_content.py` 只负责 D1 字段、FAQ 和采购简报的规范化，`product_category.py` 只负责页面组合；不得把新的产品事实直接塞回渲染函数。
-- 状态域按数据来源维护：`renderer_state_snapshot_loader.py` 负责快照/媒体来源，`renderer_state_content_snapshot.py` 负责结构化正文，`renderer_state_catalog_state.py` 负责产品目录，`renderer_state_brand_state.py` 负责品牌与联系方式；`renderer_state_assembly.py` 是唯一状态总装配器，`leya_renderer_state.py` 只做显式兼容导出，不再绑定全局或动态注入。 状态域的规范化函数必须只接收命名参数并返回新值；不得通过 `configure()`、`global` 或运行时重绑隐藏依赖。
+- 状态域按数据来源维护：`renderer_state_snapshot_loader.py` 负责快照/媒体来源，`renderer_state_content_snapshot.py` 负责结构化正文，`renderer_state_catalog_state.py` 负责产品目录，`renderer_state_brand_state.py` 负责品牌与联系方式；`renderer_state_assembly.py` 是唯一状态总装配器，`leya_renderer_state.py` 只做显式兼容导出，不再绑定全局或动态注入。 状态域和页面域的规范化函数必须只接收命名参数并返回新值；页面域只接受组合根登记的 `bind(context)`，不得再通过 `configure()`、散落 `global` 或运行时重绑隐藏依赖。
 - 脚本必须物理归档到 `scripts/release/`、`tests/`、`content/`、`audits/`、`migrations/` 或 `legacy/`；`scripts/` 根目录不得新增可执行脚本。路径变更必须同步 workflow、package scripts、门禁和维护文档。
 
 ## 当前缺口

@@ -5,6 +5,8 @@ import re
 from .navigation_routes import product_slug_for_route
 from i18n.ui import spanish_ui_text
 
+
+from .context_binding import bind_context
 def navigation_label(url: str, fallback: str, locale: str = "en") -> str:
     """Use D1's reviewed source-language label without changing menu structure.
 
@@ -23,10 +25,10 @@ def navigation_label(url: str, fallback: str, locale: str = "en") -> str:
         }
         if url in route_labels:
             return route_labels[url]
-        for item in CATALOG.get("categories", []):
+        for item in _DOMAIN_STATE.CATALOG.get("categories", []):
             if isinstance(item, dict) and str(item.get("route") or "") == url:
-                return spanish_ui_text(str(item.get("navTitleEs") or item.get("titleEs") or fallback))
-    rows = [row for row in NAVIGATION if str(row.get("url") or "") == url]
+                return _DOMAIN_STATE.spanish_ui_text(str(item.get("navTitleEs") or item.get("titleEs") or fallback))
+    rows = [row for row in _DOMAIN_STATE.NAVIGATION if str(row.get("url") or "") == url]
     rows.sort(key=lambda row: (int(row.get("sort_order", row.get("sortOrder", 999)) or 999), str(row.get("id", ""))))
     if not rows:
         return fallback
@@ -47,12 +49,12 @@ def navigation_label(url: str, fallback: str, locale: str = "en") -> str:
         }
         localized = route_labels.get(url)
         if not localized:
-            for item in CATALOG.get("categories", []):
+            for item in _DOMAIN_STATE.CATALOG.get("categories", []):
                 if isinstance(item, dict) and str(item.get("route") or "") == url:
                     localized = item.get("navTitleEs") or item.get("titleEs")
                     break
     value = str(localized or row.get("label") or fallback)
-    return spanish_ui_text(value) if locale == "es" else value
+    return _DOMAIN_STATE.spanish_ui_text(value) if locale == "es" else value
 
 def product_navigation_items() -> list[dict]:
     """Merge D1 product children with the checked-in visual catalogue.
@@ -61,8 +63,8 @@ def product_navigation_items() -> list[dict]:
     families visible when an older database has not yet been seeded with every
     child row.
     """
-    by_route = {str(item.get("route") or ""): item for item in CAP_MOULD_SERIES if isinstance(item, dict)}
-    children = [row for row in NAVIGATION if str(row.get("parent_id") or row.get("parentId") or "") == "products" and str(row.get("url") or "").startswith("/")]
+    by_route = {str(item.get("route") or ""): item for item in _DOMAIN_STATE.CAP_MOULD_SERIES if isinstance(item, dict)}
+    children = [row for row in _DOMAIN_STATE.NAVIGATION if str(row.get("parent_id") or row.get("parentId") or "") == "products" and str(row.get("url") or "").startswith("/")]
     children.sort(key=lambda row: (int(row.get("sort_order", row.get("sortOrder", 999)) or 999), str(row.get("id", ""))))
     result = []
     seen = set()
@@ -78,7 +80,7 @@ def product_navigation_items() -> list[dict]:
             item["_navLabel"] = row.get("label") or ""
             result.append(item)
             seen.add(route)
-    for item in CAP_MOULD_SERIES:
+    for item in _DOMAIN_STATE.CAP_MOULD_SERIES:
         route = str(item.get("route") or "")
         if route not in seen:
             result.append(item)
@@ -88,17 +90,17 @@ def esc(value: object) -> str:
     return html.escape(str(value or ""), quote=True)
 
 def text(locale: str, key: str) -> str:
-    localized = COMMON_COPY.get(locale) if isinstance(COMMON_COPY.get(locale), dict) else {}
-    source = COMMON_COPY.get("en") if isinstance(COMMON_COPY.get("en"), dict) else {}
+    localized = _DOMAIN_STATE.COMMON_COPY.get(locale) if isinstance(_DOMAIN_STATE.COMMON_COPY.get(locale), dict) else {}
+    source = _DOMAIN_STATE.COMMON_COPY.get("en") if isinstance(_DOMAIN_STATE.COMMON_COPY.get("en"), dict) else {}
     value = localized.get(key) if key in localized else None
     if isinstance(value, str) and value.strip():
         if locale == "en" and key == "hero_title" and "China" not in value and "Your Trusted" in value:
             value = value.replace("Your Trusted", "Your Trusted China", 1)
-        return spanish_ui_text(value) if locale == "es" else value
-    if locale != "en" and CONTENT_POLICY.strict_d1:
+        return _DOMAIN_STATE.spanish_ui_text(value) if locale == "es" else value
+    if locale != "en" and _DOMAIN_STATE.CONTENT_POLICY.strict_d1:
         raise RuntimeError("Strict D1 common copy missing for " + locale + ":" + key)
     if locale != "en":
-        fallback_value = TEXT.get(locale, {}).get(key)
+        fallback_value = _DOMAIN_STATE.TEXT.get(locale, {}).get(key)
         if isinstance(fallback_value, str) and fallback_value.strip():
             return fallback_value
     value = source.get(key)
@@ -106,15 +108,15 @@ def text(locale: str, key: str) -> str:
         if locale == "en" and key == "hero_title" and "China" not in value and "Your Trusted" in value:
             value = value.replace("Your Trusted", "Your Trusted China", 1)
         return value
-    if CONTENT_POLICY.strict_d1:
+    if _DOMAIN_STATE.CONTENT_POLICY.strict_d1:
         raise RuntimeError("Strict D1 common copy missing for " + locale + ":" + key)
-    return str(TEXT.get(locale, TEXT["en"]).get(key, TEXT["en"].get(key, key)))
+    return str(_DOMAIN_STATE.TEXT.get(locale, _DOMAIN_STATE.TEXT["en"]).get(key, _DOMAIN_STATE.TEXT["en"].get(key, key)))
 
 def data(locale: str, key: str):
-    return TEXT.get(locale, TEXT["en"]).get(key, TEXT["en"].get(key, []))
+    return _DOMAIN_STATE.TEXT.get(locale, _DOMAIN_STATE.TEXT["en"]).get(key, _DOMAIN_STATE.TEXT["en"].get(key, []))
 
 def route_for(locale: str, route: str) -> str:
-    prefix = next((row["pathPrefix"] for row in LOCALES if row["code"] == locale), "")
+    prefix = next((row["pathPrefix"] for row in _DOMAIN_STATE.LOCALES if row["code"] == locale), "")
     return route if not prefix else "/" + prefix + route
 
 def local_link(locale: str, route: str) -> str:
@@ -128,24 +130,20 @@ def catalog_text(locale: str, item: dict, key: str) -> str:
     if locale == "es":
         translated = item.get(key + "Es")
         if isinstance(translated, str) and translated.strip():
-            return spanish_ui_text(translated.strip())
+            return _DOMAIN_STATE.spanish_ui_text(translated.strip())
     value = str(item.get(key) or "")
-    return spanish_ui_text(value) if locale == "es" else value
+    return _DOMAIN_STATE.spanish_ui_text(value) if locale == "es" else value
 
 def image(path: str, alt: str, loading: str = "lazy") -> str:
     return '<img src="' + esc(path) + '" alt="' + esc(alt) + '" loading="' + loading + '" decoding="async">'
 
-def configure(bindings) -> None:
-    global CATALOG, CAP_MOULD_SERIES, COMMON_COPY, CONTENT_POLICY, LOCALES
-    global NAVIGATION, TEXT, spanish_ui_text
-    CATALOG = bindings.CATALOG
-    CAP_MOULD_SERIES = bindings.CAP_MOULD_SERIES
-    COMMON_COPY = bindings.COMMON_COPY
-    CONTENT_POLICY = bindings.CONTENT_POLICY
-    LOCALES = bindings.LOCALES
-    NAVIGATION = bindings.NAVIGATION
-    TEXT = bindings.TEXT
-    spanish_ui_text = bindings.spanish_ui_text
 
-__all__ = ["navigation_label","product_navigation_items","esc","text","data","route_for","local_link","localized_href","catalog_text","image","configure"]
+_DOMAIN_STATE = None
+
+def bind(context) -> None:
+    """Bind one immutable renderer state view for this build."""
+    global _DOMAIN_STATE
+    _DOMAIN_STATE = bind_context(context)
+
+__all__ = ["navigation_label","product_navigation_items","esc","text","data","route_for","local_link","localized_href","catalog_text","image","bind"]
 
