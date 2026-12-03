@@ -24,8 +24,11 @@ renderer_news_listing = read("renderer_domains/news_listing.py")
 renderer_shared = read("renderer_domains/compat/site_chrome.py")
 renderer_navigation = read("renderer_domains/navigation_locale.py")
 renderer_chrome = read("renderer_domains/chrome.py")
-assert "COMMON_COPY = STATE.get(\"commonCopy\")" in read("renderer_state_assembly.py")
-assert "PAGE_COPY = STATE.get(\"pageCopy\")" in read("renderer_state_assembly.py")
+assembly = read("renderer_state_assembly.py")
+assert "from renderer_state_normalization import" in assembly
+assert "COMMON_COPY = normalize_common_copy(" in assembly
+assert "PAGE_COPY = STATE.get(\"pageCopy\")" in assembly
+
 assert "COMMON_COPY.get(locale)" in renderer_navigation
 assert "from ..news_listing import" in renderer_blog
 assert "d1_editorial = row.get(\"editorial\")" in renderer_news_listing
