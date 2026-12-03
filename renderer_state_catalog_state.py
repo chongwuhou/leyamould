@@ -1,7 +1,8 @@
 """Canonical product-catalogue state domain for the LEYA renderer.
 
-This module owns catalogue assembly and reviewed model/SEO normalization.  It
-accepts explicit named inputs and never copies a caller namespace.
+This module owns pure catalogue assembly and reviewed model/SEO normalization.
+Every dependency is a named input and every result is a new value; no caller
+namespace or module-level runtime binding is copied.
 """
 from __future__ import annotations
 
