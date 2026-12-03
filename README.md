@@ -16,7 +16,8 @@ This repository reuses the verified static-site framework and Pages Functions fr
 - **Build entry:** `scripts/build_release.py` calls `leya_build.py` exactly once.
 - **Renderer:** `leya_renderer.py` is the build facade; semantic page, News,
   chrome, locale, state and SEO boundaries live in the `leya_renderer_*.py`
-  modules and share one `RuntimeContext`.
+  modules, with canonical implementations in `renderer_domains/`, and share
+  one `RuntimeContext`. `legacy/renderer_compat/` is not a production import.
 - **Archived compatibility:** historical water-cup helpers live under `legacy/`;
   old root and JS compatibility entry points have been removed. New code must
   use the LEYA modules directly.

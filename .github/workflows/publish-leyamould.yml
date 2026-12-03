@@ -116,6 +116,8 @@ on:
       - "scripts/test_admin_module_manifest.py"
       - "AGENTS.md"
       - "PROJECT_CHANGE_POLICY.md"
+      - "README.md"
+      - "ARCHITECTURE.md"
       - "项目圣经/**"
 concurrency:
   group: leyamould-source-build

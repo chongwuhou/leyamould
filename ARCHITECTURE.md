@@ -30,12 +30,13 @@ source of truth. A release must use the same snapshot for both clean builds.
 The single human handoff and maintenance reference is
 [`项目圣经/LEYA统一执行手册.md`](项目圣经/LEYA统一执行手册.md). This map remains a
 compact contract index for code and CI; it is not a second operating guide.
-`leya_renderer.py` is the stable build entry and compatibility facade. Public
-calls pass through `leya_renderer_api.py` and one `leya_runtime_context.py`
-per build. Semantic boundaries are state, locale, chrome, SEO, site pages,
-product pages, News and generic pages; the historical renderer modules remain
-compatibility backends while call sites migrate. The facade never performs
-per-card namespace copying.
+`leya_renderer.py` is the stable build entry and narrow facade. Public calls
+pass through `leya_renderer_api.py` and one `leya_runtime_context.py` per
+build. Semantic boundaries are state, locale, chrome, SEO, site pages, product
+pages, News and generic pages; their canonical implementations live under
+`renderer_domains/`. The `legacy/renderer_compat/` modules are import-only
+historical shims and are not in the production renderer graph. The facade
+never performs per-card namespace copying.
 
 ## Responsibilities
 
@@ -43,7 +44,7 @@ per-card namespace copying.
 | --- | --- | --- | --- |
 | Content input | D1 snapshot / R2 metadata | Published copy, SEO, locales, media references | Mutate D1 during a build |
 | Route contract | `data/mould-route-manifest.json` → `route_manifest.py` / `functions/_shared/route-manifest.js` | One product/site/legacy route manifest; runtime adapter is compatibility-only | Define page copy |
-| Static renderer | `leya_renderer.py` facade + `leya_renderer_*.py` domains | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
+| Static renderer | `leya_renderer.py` facade + `leya_renderer_*.py` boundaries + `renderer_domains/` implementations | Build LEYA HTML, sitemap and locale manifest | Read deployed HTML |
 | Shared structure | `templates/site/*.html` | Header, footer, shell, cards and form markup | Own business records |
 | Runtime APIs | `functions/api/` and `functions/_shared/` | Admin, snapshot and request-time features | Become a second static renderer |
 | Blog persistence | `functions/_shared/blog-repository.js` | D1 blog schema, queries and input normalization | Render HTML, cards or editorial evidence |
@@ -92,7 +93,8 @@ and its contract are
 
 The historical imports are now explicitly namespaced under `legacy/`, old root
 and JS entry points are absent, and the generated route adapters plus typed SEO
-renderer are release-gated. The remaining archived helpers are read-only audit
+renderer are release-gated. The remaining archived helpers (including the
+non-workflow historical tests under `scripts/legacy/tests/`) are read-only
 fixtures and are not part of the LEYA build or Pages Functions runtime.
 
 Every production architecture change is accepted only after the canonical
