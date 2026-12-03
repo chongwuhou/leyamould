@@ -14,6 +14,7 @@ def normalize_text_catalog(
     text: Mapping[str, Any],
     *,
     es_common_copy: Mapping[str, Any],
+    english_overrides: Mapping[str, Any] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Return the reviewed UI catalogue with stable public labels."""
     result = deepcopy(dict(text)) if isinstance(text, Mapping) else {}
@@ -26,8 +27,15 @@ def normalize_text_catalog(
         row = result.setdefault(locale, {})
         if isinstance(row, dict):
             row.update(labels)
+    en = result.setdefault("en", {})
+    if not isinstance(en, dict):
+        en = {}
+        result["en"] = en
+    if isinstance(english_overrides, Mapping):
+        for key, value in english_overrides.items():
+            if isinstance(value, str) and value.strip():
+                en[str(key)] = value.strip()
     es = result.setdefault("es", {})
-    en = result.get("en", {}) if isinstance(result.get("en"), dict) else {}
     if isinstance(es, dict):
         for key, value in es_common_copy.items():
             if not es.get(key) or es.get(key) == en.get(key):
