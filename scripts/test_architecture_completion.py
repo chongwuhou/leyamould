@@ -44,6 +44,9 @@ assert_facade("functions/_shared/blog-renderer.js", 50, ("blog-content.js", "blo
 assert_facade("functions/_shared/forms.js", 20, ("form-schema.js", "form-crypto.js", "form-mailer.js"))
 assert_facade("functions/_shared/site-settings.js", 25, ("settings-repository.js", "language-settings.js", "contact-settings.js", "translation-settings.js"))
 assert_facade("functions/_shared/publish-queue-runtime.js", 40, ("publish-queue-repository.js", "publish-queue-runner.js", "blog-publisher.js"))
+assert_facade("functions/_shared/publish-queue-engine.js", 30, ("publish-queue-schema.js", "publish-queue-repository.js", "publish-queue-runner.js", "blog-publisher.js"))
+for module in ("publish-queue-schema.js", "publish-queue-repository.js", "publish-queue-runner.js", "blog-publisher.js"):
+    assert (ROOT / "functions" / "_shared" / module).is_file(), f"missing queue domain module: {module}"
 for module in (
     "leya_renderer_api.py", "leya_renderer_state.py", "leya_renderer_locale.py",
     "leya_renderer_chrome.py", "leya_renderer_seo.py", "leya_renderer_site_pages.py",

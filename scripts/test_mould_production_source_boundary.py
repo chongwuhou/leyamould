@@ -11,9 +11,9 @@ def read(path: str) -> str:
 
 
 renderer = read("leya_renderer.py")
-renderer_blog = read("legacy/renderer_compat/leya_renderer_blog.py")
-renderer_shared = read("legacy/renderer_compat/leya_renderer_shared.py")
-renderer_product = read("legacy/renderer_compat/leya_renderer_product.py")
+renderer_blog = read("renderer_domains/news.py")
+renderer_shared = read("renderer_domains/site_chrome.py")
+renderer_product = read("renderer_domains/site_pages.py")
 category = read("mould_category_pages.py")
 snapshot = read("functions/api/build-snapshot.js")
 completeness = read("scripts/test_mould_d1_completeness.py")

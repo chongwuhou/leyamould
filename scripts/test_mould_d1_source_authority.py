@@ -19,8 +19,8 @@ assert "pageCopy:parseJson(config.page_copy,null)" in snapshot
 assert "TABLES.blogPosts" in snapshot and "status='published'" in snapshot
 
 renderer = read("leya_renderer.py")
-renderer_blog = read("legacy/renderer_compat/leya_renderer_blog.py")
-renderer_shared = read("legacy/renderer_compat/leya_renderer_shared.py")
+renderer_blog = read("renderer_domains/news.py")
+renderer_shared = read("renderer_domains/site_chrome.py")
 assert "COMMON_COPY = STATE.get(\"commonCopy\")" in read("leya_renderer_state.py")
 assert "PAGE_COPY = STATE.get(\"pageCopy\")" in read("leya_renderer_state.py")
 assert "COMMON_COPY.get(locale)" in renderer_shared
@@ -53,6 +53,3 @@ assert "LEYA_BOOTSTRAP_ADMIN" not in workflow
 assert "scripts/test_mould_release_authority.py" in workflow
 
 print("LEYA_MOULD_D1_SOURCE_AUTHORITY_PASSED")
-
-
-

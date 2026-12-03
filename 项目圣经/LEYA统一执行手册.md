@@ -28,7 +28,7 @@
 
 ### 1.1 代码职责边界（接手时按此导航）
 
-- `leya_renderer.py` 只保留稳定导入面；`leya_renderer_api.py` 负责显式公开调用，`leya_runtime_context.py` 在一次构建中只绑定一次共享运行时。
+- `leya_renderer.py` 只保留稳定导入面；`leya_renderer_api.py` 负责显式公开调用，`leya_runtime_context.py`（语义名 `RenderContext`，兼容名 `RuntimeContext`）在一次构建中只绑定一次共享运行时，内容来源策略只从 `ContentSourcePolicy` 读取。
 - 新页面逻辑按语义边界进入 `leya_renderer_state.py`、`leya_renderer_locale.py`、`leya_renderer_chrome.py`、`leya_renderer_seo.py`、`leya_renderer_site_pages.py`、`leya_renderer_product_pages.py`、`leya_renderer_news.py` 或 `leya_renderer_generic_page.py`；运行实现位于 `renderer_domains/`，`legacy/renderer_compat/` 仅保留历史导入兼容，不进入生产渲染图。
 - 站点设置按职责读取：`settings-repository.js` 负责 D1 持久化，`language-settings.js` 负责语种注册，`contact-settings.js` 负责联系人选择，`translation-settings.js` 负责翻译配置。`site-settings.js` 只是兼容 facade。
 - 表单按职责读取：`form-schema.js` 负责表结构和 fail-closed readiness，`form-crypto.js` 负责 SMTP 密文与校验，`form-mailer.js` 负责 Cloudflare SMTP 传输；`forms.js` 只是兼容 facade。
@@ -110,7 +110,7 @@ LEYA D1/CMS + R2
 ### 模块职责
 
 - Blog 持久化：`functions/_shared/blog-repository.js`；只负责 D1 查询、校验和归一化；
-- 发布队列持久化：`functions/_shared/publish-queue-repository.js`；队列领取/配额：`publish-queue-runner.js`；Blog 发布校验：`blog-publisher.js`；`publish-queue-runtime.js` 与 `publish-queue.js` 只做兼容导出，自动发布恒为关闭。
+- 发布队列策略/表结构：`functions/_shared/publish-queue-schema.js`；持久化：`publish-queue-repository.js`；队列领取/配额：`publish-queue-runner.js`；Blog 发布校验：`blog-publisher.js`；`publish-queue-runtime.js`、`publish-queue.js` 与 `publish-queue-engine.js` 只做兼容导出，自动发布恒为关闭。
 - Blog 内容职责分开：`functions/_shared/blog-content.js` 负责文章正文/证据/可编辑字段，`blog-cards.js` 负责列表卡片与 D1 顺序，`blog-page.js` 负责文档元数据，`blog-seo.js` 负责 JSON-LD；`blog-renderer.js` 只做窄公共导出，不负责 D1 schema；
 - Blog Schema：`functions/_shared/blog-seo.js`；只接收已归一化文章；
 - 翻译公共入口：`functions/_shared/translation.js`；基础工具与设置：`functions/_shared/translation-core.js`；队列编排：`functions/_shared/translation-jobs.js`；批准校验与条件写入：`functions/_shared/translation-approval.js`；D1 表结构和幂等建表：`functions/_shared/translation-schema.js`；供应商请求边界：`functions/_shared/translation-providers.js`；
@@ -738,5 +738,3 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 ## 禁止误操作
 
 不得修改水杯项目，不得连接水杯项目 D1/R2，不得复制水杯项目业务数据或凭据，不得把参考资料写成 LEYA 事实，也不得在 D1/R2、CI、revision 和线上回读未完成前宣称内容已上线。
-
-

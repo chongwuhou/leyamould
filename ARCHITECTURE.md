@@ -53,7 +53,7 @@ never performs per-card namespace copying.
 | Site settings | `functions/_shared/settings-repository.js`, `language-settings.js`, `contact-settings.js`, `translation-settings.js` + `settings-primitives.js` | D1 persistence and typed language/contact/translation configuration | Mix domain validation with SMTP or publishing |
 | Inquiry delivery | `functions/_shared/form-schema.js`, `form-crypto.js`, `form-mailer.js` + `forms.js` facade | Form schema/readiness, encrypted SMTP settings, and transport | Own page rendering or silently accept unverified enquiries |
 | Schema models | `seo_schema.py` | Typed Product/Article/FAQ/Breadcrumb graph from renderer models | Parse or regex-rewrite generated HTML |
-| Manual publishing | `functions/_shared/publish-queue.js` + `publish-queue-{repository,runner}.js` | Authenticated queue records and explicit actions | Run an automatic timer |
+| Manual publishing | `functions/_shared/publish-queue-schema.js`, `publish-queue-repository.js`, `publish-queue-runner.js`, `blog-publisher.js` via `publish-queue-runtime.js` | Authenticated queue records, quota checks and explicit actions | Run an automatic timer |
 | Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
 | Verification | `scripts/test_*.py` | Contracts and regression checks | Silently rewrite production data |
 
@@ -100,5 +100,3 @@ fixtures and are not part of the LEYA build or Pages Functions runtime.
 Every production architecture change is accepted only after the canonical
 workflow rebuilds from the reviewed D1 snapshot and reports the resulting
 revision in `build-meta.json`.
-
-

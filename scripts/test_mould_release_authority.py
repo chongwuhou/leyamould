@@ -21,8 +21,8 @@ assert "read_d1_translations" not in snapshot_fetch
 assert "wrangler" not in snapshot_fetch
 
 renderer = read("leya_renderer.py")
-renderer_product = read("legacy/renderer_compat/leya_renderer_product.py")
-renderer_shared = read("legacy/renderer_compat/leya_renderer_shared.py")
+renderer_product = read("renderer_domains/site_pages.py")
+renderer_shared = read("renderer_domains/site_chrome.py")
 for marker in ("structured_section(locale, \"/\", \"advantages\"", "structured_section(locale, \"/\", \"products\"", "structured_section(locale, \"/\", \"technology\"", "STATE.get(\"productReviews\", [])"):
     assert marker in (renderer_product + renderer_shared), marker
 assert "3 million shots with zero defects" not in renderer
@@ -46,4 +46,3 @@ assert "bodyEs" in admin and "sectionsEs" in admin and "faqsEs" in admin
 assert "if(tab===\"structured-copy\")" in admin
 
 print("LEYA_MOULD_RELEASE_AUTHORITY_GATE_PASSED")
-

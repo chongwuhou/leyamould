@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 renderer = (ROOT / "leya_renderer_state.py").read_text(encoding="utf-8")
-release_renderer = (ROOT / "legacy/renderer_compat/leya_renderer_release.py").read_text(encoding="utf-8")
+release_renderer = (ROOT / "renderer_domains/release.py").read_text(encoding="utf-8")
 gate = (ROOT / "scripts/test_mould_d1_completeness.py").read_text(encoding="utf-8")
 workflow = (ROOT / ".github/workflows/publish-leyamould.yml").read_text(encoding="utf-8")
 
@@ -18,4 +18,3 @@ assert "mainHtml" in gate and "title-description" in gate
 assert "python scripts/test_mould_translation_authority.py" in workflow
 
 print("LEYA_MOULD_TRANSLATION_AUTHORITY_GATE_PASSED")
-

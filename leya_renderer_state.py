@@ -627,6 +627,21 @@ SHARED_CTA_COPY = {
 
 VIDEO_SEED = json.loads((ROOT / "data/leya-youtube-seed.json").read_text(encoding="utf-8"))
 
+# Keep the historical facade import-compatible without exporting every helper
+# module imported above. New code should import the state domain explicitly.
+__all__ = sorted({
+    name for name in globals()
+    if name.isupper() and not name.startswith("_")
+} | {
+    "legacy_media_url", "article_visual_status", "article_source_links",
+    "structured_page_copy", "structured_page_value", "structured_section",
+    "structured_section_items", "migrate_legacy_media_urls",
+    "migrate_legacy_route_urls", "topbar_icon", "build_json_ld",
+    "render_category_page", "render_model_reference_section",
+    "spanish_ui_text", "spanish_ui_copy", "spanish_editorial_copy",
+    "spanish_html_text", "spanish_model_text", "spanish_model_description",
+})
+
 
 
 

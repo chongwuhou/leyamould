@@ -1,7 +1,7 @@
 // Canonical publish-queue facade. Domain ownership is explicit:
 // repository = durable queue state, runner = claims/quotas, publisher = Blog
 // publication. The engine remains private so existing imports stay stable.
-export const AUTOMATIC_PUBLICATION_ENABLED=false;
+export { AUTOMATIC_PUBLICATION_ENABLED } from "./publish-queue-schema.js";
 export {
   ensurePublishScheduler,
   getPublishTasks,

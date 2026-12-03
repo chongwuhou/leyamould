@@ -17,9 +17,13 @@ class RuntimeContext:
     namespace: Mapping[str, Any]
     root: Any = None
     origin: str = ""
-    strict_d1: bool = False
     output: Any = None
     policy: ContentSourcePolicy | None = None
+
+    @property
+    def strict_d1(self) -> bool:
+        """Compatibility view; policy is the single source of truth."""
+        return bool(self.policy and self.policy.strict_d1)
 
     def get(self, name: str, default: Any = None) -> Any:
         return self.namespace.get(name, default)
@@ -34,7 +38,6 @@ class RuntimeContext:
             namespace=values,
             root=values.get("ROOT"),
             origin=str(values.get("ORIGIN") or ""),
-            strict_d1=policy.strict_d1,
             output=values.get("OUTPUT"),
             policy=policy,
         )
@@ -48,4 +51,8 @@ class RuntimeContext:
             binder(self)
 
 
-__all__ = ["RuntimeContext"]
+# New code may use the semantic name; the historical name remains stable for
+# the release builder and compatibility tests.
+RenderContext = RuntimeContext
+
+__all__ = ["RenderContext", "RuntimeContext"]
