@@ -41,7 +41,7 @@ categories = catalog.get("categories") or []
 assert categories
 assert len({item["slug"] for item in categories}) == len(categories)
 
-renderer = source("leya_renderer_state.py")
+renderer = source("renderer_state_assembly.py")
 renderer_catalog_state = source("renderer_state_catalog_state.py")
 for field in ("titleEs", "navTitleEs", "descriptionEs", "shortEs", "detailEs", "metaEs", "body", "sections", "faqs"):
     assert f'"{field}"' in (renderer + renderer_catalog_state)
