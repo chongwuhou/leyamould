@@ -8,7 +8,8 @@ context = (ROOT / "leya_runtime_context.py").read_text(encoding="utf-8")
 
 assert "from leya_runtime_context import RuntimeContext" in renderer
 assert "def _ensure_runtime_context()" in renderer
-assert "def _public" in renderer
+assert "def _operation_callable" in renderer
+assert "def _public" not in renderer
 assert "bind_runtime" not in renderer, "production facade must not bind dynamic namespaces"
 assert "from leya_renderer_state import *" not in renderer
 assert "_RUNTIME_CONTEXT.bind(" in renderer
