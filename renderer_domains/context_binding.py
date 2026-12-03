@@ -1,16 +1,17 @@
 """Typed dependency hand-off for renderer domains.
 
 The old implementation accepted a module namespace mapping and copied
-state values into it.  That made the true dependency surface invisible and
-allowed unrelated names to leak between domains.  Domains now ask for a
-read-only state view and assign only their declared dependencies explicitly.
+state values into it. That made the true dependency surface invisible and
+allowed unrelated names to leak between domains. Domains now receive one
+explicit, named binding from the renderer composition root.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Callable
 
 from leya_runtime_context import RenderContext, RendererStateView
+
 
 @dataclass(frozen=True, slots=True)
 class DomainBindings:
@@ -22,6 +23,24 @@ class DomainBindings:
         return getattr(self.state, name)
 
 
+@dataclass(frozen=True, slots=True)
+class DomainBinding:
+    """One named canonical-domain configure boundary.
+
+    Keeping the callable in this value makes the production dependency graph
+    explicit at the composition root. The binding layer never scans a module
+    namespace or guesses which attribute is a runtime entry point.
+    """
+
+    name: str
+    configure: Callable[[RenderContext], None]
+
+    def apply(self, context: RenderContext) -> None:
+        if not callable(self.configure):
+            raise TypeError(f"renderer domain {self.name!r} has no configure callable")
+        self.configure(context)
+
+
 def bind_context(context: RenderContext) -> DomainBindings:
     """Validate and return explicit bindings; never mutate a module namespace."""
     if not isinstance(context, RenderContext):
@@ -29,26 +48,20 @@ def bind_context(context: RenderContext) -> DomainBindings:
     return DomainBindings(context.state)
 
 
-def bind_domains(context: RenderContext, *modules: Any) -> None:
-    """Configure the canonical domains at one explicit compatibility boundary.
-
-    Domain modules still expose ``configure`` for legacy call sites, but the
-    production renderer calls this function once per build. Keeping the
-    dispatch here makes the compatibility boundary discoverable and prevents
-    the context object from reaching into arbitrary module namespaces.
-    """
+def bind_domains(context: RenderContext, *bindings: DomainBinding) -> None:
+    """Apply the explicit canonical-domain binding list once per build."""
     if not isinstance(context, RenderContext):
         raise TypeError("renderer domains require a RenderContext")
-    if not modules:
-        raise ValueError("at least one renderer domain is required")
-    for module in modules:
-        binder = getattr(module, "configure", None)
-        if not callable(binder):
-            raise TypeError(f"renderer module {module.__name__} has no configure boundary")
-        binder(context)
+    if not bindings:
+        raise ValueError("at least one renderer domain binding is required")
+    names: set[str] = set()
+    for binding in bindings:
+        if not isinstance(binding, DomainBinding):
+            raise TypeError("renderer domains must be passed as DomainBinding values")
+        if not binding.name or binding.name in names:
+            raise ValueError(f"duplicate or empty renderer domain binding: {binding.name!r}")
+        names.add(binding.name)
+        binding.apply(context)
 
 
-__all__ = ["DomainBindings", "bind_context", "bind_domains"]
-
-
-
+__all__ = ["DomainBinding", "DomainBindings", "bind_context", "bind_domains"]
