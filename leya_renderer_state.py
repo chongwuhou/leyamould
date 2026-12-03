@@ -1,355 +1,89 @@
-"""Source renderer for the LEYA MOULD product site.
+"""Compatibility exports for the canonical renderer state assembly.
 
-The water-cup project supplied the backend contracts, admin routes and Pages
-Functions.  This module deliberately owns only the new mould site's public
-source pages.  It never reads or writes the water-cup repository or its data.
+New production code imports renderer_state_assembly directly. This module
+remains only for historical imports and contains no state assembly.
 """
 from __future__ import annotations
-
-import json
-
-from mould_static_catalog import (
+from renderer_state_assembly import (
+    ABOUT_MEDIA,
+    ADDRESS,
     AUXILIARY_MACHINES,
+    BANNER_CONFIG,
+    BODY_OVERRIDES,
+    BRAND_CONFIG,
+    BRAND_DISPLAY,
+    BRAND_LEGAL,
+    CANONICAL_ALIASES,
+    CAP_MOULD_ORDER,
+    CAP_MOULD_SERIES,
+    CATALOG,
+    COMMON_COPY,
+    CONFIG,
+    CONTACT_CONFIG,
+    CONTENT_POLICY,
+    EDITORIAL_BY_SLUG,
+    EDITORIAL_DATA,
+    EMAIL,
+    ES_COMMON_COPY,
+    ES_SEO,
+    ES_SHARED_CTA,
+    HMOULD_MODELS,
+    INDEXING_APPROVED,
+    LEGACY_ALIASES,
+    LEGACY_MEDIA_MANIFEST,
+    LEGACY_MEDIA_MAP,
+    LOCALES,
+    LOGO_ALT,
+    LOGO_SRC,
     MACHINE_NEWS_ITEMS,
+    MODEL_DATA,
+    MODEL_REFERENCE_SOURCE,
+    NAVIGATION,
     NEWS_ITEMS,
+    NEWS_SOURCE_REGISTRY,
+    NEWS_VISUAL_GATE,
+    ORIGIN,
+    OUTPUT,
+    PAGE_COPY,
+    PAGE_OVERRIDES,
+    PRODUCT_CONTENT_DRAFT,
+    PRODUCT_FALLBACK_SEO,
+    PRODUCT_FAMILIES,
+    PRODUCT_ROUTE_BY_SLUG,
+    PRODUCT_SEO_OVERRIDES,
+    PRODUCT_SLUG_BY_ROUTE,
+    ROOT,
     SAMPLE_ITEMS,
     SAMPLE_ITEMS_ES,
-)
-from mould_ui_catalog import SHARED_CTA_COPY, TEXT
-
-from locale_registry import approved_locales
-from renderer_domains.product_category import render_category_page, render_model_reference_section
-from i18n.catalog import ES_COMMON_COPY, ES_SHARED_CTA
-from i18n.editorial import spanish_editorial_copy
-from i18n.product import spanish_model_description, spanish_model_text
-from i18n.seo import ES_SEO
-from i18n.ui import spanish_html_text, spanish_ui_copy, spanish_ui_text
-from route_manifest import LEGACY_ALIASES, PRODUCT_FAMILIES, PRODUCT_ROUTE_BY_SLUG, PRODUCT_SLUG_BY_ROUTE
-from seo_schema import build_json_ld
-import renderer_state_content_snapshot as _content
-from renderer_state_content_snapshot import (
-    build_body_overrides as _build_body_overrides,
-    build_page_overrides as _build_page_overrides,
-    load_page_source,
-    migrate_legacy_media_urls,
-    migrate_legacy_route_urls,
-    _merge_copy as _content_merge_copy,
-    structured_page_copy as _structured_page_copy,
-    structured_page_value as _structured_page_value,
-    structured_section as _structured_section,
-    structured_section_items as _structured_section_items,
-)
-
-from renderer_state_snapshot_loader import (
-    ABOUT_MEDIA, CATALOG, CONFIG, CONTENT_POLICY, EDITORIAL_BY_SLUG,
-    EDITORIAL_DATA, INDEXING_APPROVED, LEGACY_MEDIA_MANIFEST, LEGACY_MEDIA_MAP,
-    MODEL_DATA, NEWS_SOURCE_REGISTRY, NEWS_VISUAL_GATE, ORIGIN, OUTPUT,
-    PRODUCT_CONTENT_DRAFT, ROOT, SNAPSHOT, STATE, STATIC_HMOULD_MODELS,
-    article_source_links, article_visual_status, legacy_media_url,
-)
-from renderer_state_brand_state import TOPBAR_ICONS, resolve_brand_state, snapshot_brand_configs, topbar_icon
-import renderer_state_catalog_state as _catalog_domain
-from renderer_state_catalog_state import build_catalog as _build_catalog, build_model_state, build_product_seo_overrides
-
-STATIC_HMOULD_MODELS, _SNAPSHOT_MODEL_REFERENCES, HMOULD_MODELS, MODEL_REFERENCE_SOURCE = build_model_state(
+    SHARED_CTA_COPY,
+    SNAPSHOT,
     STATE,
     STATIC_HMOULD_MODELS,
-    strict_d1=CONTENT_POLICY.strict_d1,
-    spanish_model_text=spanish_model_text,
-    spanish_model_description=spanish_model_description,
+    TEXT,
+    TOPBAR_ICONS,
+    TRANSLATION_OVERRIDES,
+    VIDEO_SEED,
+    WA_URL,
+    WHATSAPP,
+    _brand_contact,
+    article_source_links,
+    article_visual_status,
+    build_json_ld,
+    legacy_media_url,
+    migrate_legacy_media_urls,
+    migrate_legacy_route_urls,
+    render_category_page,
+    render_model_reference_section,
+    spanish_editorial_copy,
+    spanish_html_text,
+    spanish_model_description,
+    spanish_model_text,
+    spanish_ui_copy,
+    spanish_ui_text,
+    structured_page_copy,
+    structured_page_value,
+    structured_section,
+    structured_section_items,
+    topbar_icon,
 )
-# The static renderer remains the visual source of truth.  These small
-# adapters make its business inputs data-driven in the same way as the
-# water-cup project: a reviewed D1 snapshot can override content, while a
-# clean checkout still has an auditable source fallback.  No CSS or layout is
-# selected from D1, so a CMS edit cannot silently redesign the public site.
-BRAND_CONFIG, CONTACT_CONFIG = snapshot_brand_configs(STATE)
-NAVIGATION = [row for row in STATE.get("navigation", []) if isinstance(row, dict)]
-COMMON_COPY = STATE.get("commonCopy") if isinstance(STATE.get("commonCopy"), dict) else {}
-PAGE_COPY = STATE.get("pageCopy") if isinstance(STATE.get("pageCopy"), dict) else {}
-_PAGE_SOURCE = load_page_source(ROOT)
-
-def _bind_content_domain() -> None:
-    """Refresh the content domain from current state values.
-
-    Tests and local owner-preview tools may replace snapshot dictionaries at
-    runtime; rebinding at the compatibility boundary keeps those edits visible
-    without reintroducing implicit globals in renderer domains.
-    """
-    _content.configure(
-        page_copy=PAGE_COPY,
-        page_source=_PAGE_SOURCE,
-        content_policy=CONTENT_POLICY,
-        spanish_copy=spanish_ui_copy,
-        spanish_text=spanish_ui_text,
-    )
-
-
-def _merge_copy(base: dict, override: dict) -> dict:
-    return _content_merge_copy(base, override)
-
-
-def structured_page_copy(locale: str, route: str) -> dict:
-    _bind_content_domain()
-    return _structured_page_copy(locale, route)
-
-
-def structured_page_value(locale: str, route: str, key: str, fallback: str = "") -> str:
-    _bind_content_domain()
-    return _structured_page_value(locale, route, key, fallback)
-
-
-def structured_section(locale: str, route: str, section_id: str, fallback_title: str = "", fallback_body: str = "", fallback_eyebrow: str = "") -> dict:
-    _bind_content_domain()
-    return _structured_section(locale, route, section_id, fallback_title, fallback_body, fallback_eyebrow)
-
-
-def structured_section_items(locale: str, route: str, section_id: str, fallback: list[dict] | None = None) -> list[dict]:
-    _bind_content_domain()
-    return _structured_section_items(locale, route, section_id, fallback)
-
-PAGE_OVERRIDES = _build_page_overrides(STATE)
-PRODUCT_SEO_OVERRIDES = build_product_seo_overrides(STATE)
-
-# Reviewed source fallback for the two currently published locales. This is
-# derived from the canonical catalogue only when D1 has no row; an editor's
-# D1 value always replaces it.
-PRODUCT_FALLBACK_SEO = {
-    str(item.get("slug")): {"seoTitle": str(item.get("titleEs") or "").strip(), "metaDescription": str(item.get("descriptionEs") or "").strip()}
-    for item in CATALOG.get("categories", [])
-    if isinstance(item, dict) and item.get("slug") and item.get("titleEs") and item.get("descriptionEs")
-}
-
-CANONICAL_ALIASES = {
-    "/about/about_us.html", "/about/ABOUT_US.html", "/machine/Cap-Auxiliary-Machines.html",
-    "/contact/contact_us.html", "/cap-samples/Sample.html", "/news/news.html",
-    "/videolist/Cap-Mold-Video.html", "/about/FAQs.html",
-}
-BODY_OVERRIDES = _build_body_overrides(
-    STATE,
-    media_map=LEGACY_MEDIA_MAP,
-    editorial_by_slug=EDITORIAL_BY_SLUG,
-)
-TRANSLATION_OVERRIDES = {(str(row.get("resourceId")), str(row.get("locale"))): row.get("content") for row in STATE.get("translations", []) if isinstance(row, dict)}
-BANNER_CONFIG = STATE.get("banners") if isinstance(STATE.get("banners"), dict) else {}
-
-_brand_values = resolve_brand_state(BRAND_CONFIG, CONTACT_CONFIG)
-_brand_identity = _brand_values["_brand_identity"]
-_brand_contact = _brand_values["_brand_contact"]
-_default_contact = _brand_values["_default_contact"]
-ADDRESS = _brand_values["ADDRESS"]
-EMAIL = _brand_values["EMAIL"]
-WHATSAPP = _brand_values["WHATSAPP"]
-WA_URL = _brand_values["WA_URL"]
-BRAND_DISPLAY = _brand_values["BRAND_DISPLAY"]
-BRAND_LEGAL = _brand_values["BRAND_LEGAL"]
-
-def _published_content(row: object) -> dict:
-    return _catalog_domain.published_content(row)
-
-
-def _catalog_from_state() -> list[dict]:
-    _catalog_domain.configure(
-        catalog=CATALOG,
-        state=STATE,
-        content_policy=CONTENT_POLICY,
-        draft=PRODUCT_CONTENT_DRAFT,
-        route_by_slug=PRODUCT_ROUTE_BY_SLUG,
-    )
-    return _build_catalog()
-
-CATALOG["categories"] = _catalog_from_state()
-_header_logo = (BRAND_CONFIG.get("logos", {}).get("header", {}) if isinstance(BRAND_CONFIG, dict) else {})
-LOGO_SRC = str(_header_logo.get("src") or "/assets/leyamould-logo.svg?v=logo1")
-if not (LOGO_SRC.startswith("/") or LOGO_SRC.startswith("https://")):
-    LOGO_SRC = "/assets/leyamould-logo.svg?v=logo1"
-LOGO_ALT = str(_header_logo.get("alt") or BRAND_DISPLAY)
-
-
-LOCALES = approved_locales(STATE, require_resources=False)
-if not LOCALES:
-    # A clean GitHub checkout may not contain the read-only D1 snapshot. Keep
-    # the deployment-configured public locales in the static source build so
-    # a missing snapshot cannot silently drop the Spanish route tree.
-    names = {"en": "English", "es": "Español", "pt": "Português", "ru": "Русский", "tr": "Türkçe"}
-    configured = CONFIG["site"].get("publishedLocales") or ["en"]
-    LOCALES = [{"code": "en", "pathPrefix": "", "nativeName": "English", "sortOrder": 10}]
-    for index, code in enumerate(configured, start=20):
-        if code == "en":
-            continue
-        LOCALES.append({"code": code, "pathPrefix": code, "nativeName": names.get(code, code), "sortOrder": index})
-
-
-TEXT["es"].update({"samples": "Muestras", "video": "Vídeo"})
-TEXT["pt"].update({"samples": "Amostras", "video": "Vídeo"})
-TEXT["ru"].update({"samples": "Образцы", "video": "Видео"})
-TEXT["tr"].update({"samples": "Numuneler", "video": "Video"})
-TEXT["es"].update({"cap_mould": "Moldes de tapones", "machine": "Máquina", "contact_us": "Contacto"})
-# The D1 common-copy row remains authoritative for owner-edited values, but a
-# missing value or the old English baseline must never leak into the Spanish
-# build.  This is also the clean-checkout fallback used before the first D1
-# snapshot is available.
-for _key, _value in ES_COMMON_COPY.items():
-    if not TEXT["es"].get(_key) or TEXT["es"].get(_key) == TEXT["en"].get(_key):
-        TEXT["es"][_key] = _value
-TEXT["es"].update({"samples": "Muestras", "video": "Vídeo", "news": "Noticias", "contact": "Contacto", "cap_mould": "Moldes de tapones", "machine": "Máquina", "contact_us": "Contacto"})
-
-def _repair_d1_spanish_copy() -> None:
-    """Repair only known English baseline values in the in-memory D1 copy."""
-    if not isinstance(COMMON_COPY, dict):
-        return
-    current = COMMON_COPY.setdefault("es", {})
-    if not isinstance(current, dict):
-        COMMON_COPY["es"] = current = {}
-    for key, value in ES_COMMON_COPY.items():
-        if not current.get(key) or current.get(key) == TEXT["en"].get(key):
-            current[key] = value
-    ctas = current.setdefault("shared_cta", {})
-    if not isinstance(ctas, dict):
-        COMMON_COPY["es"]["shared_cta"] = ctas = {}
-    for variant, value in ES_SHARED_CTA.items():
-        row = ctas.setdefault(variant, {})
-        if not isinstance(row, dict):
-            ctas[variant] = row = {}
-        for key, localized in value.items():
-            if not row.get(key) or row.get(key) == COMMON_COPY.get("en", {}).get("shared_cta", {}).get(variant, {}).get(key):
-                row[key] = localized
-
-_repair_d1_spanish_copy()
-
-
-
-
-
-
-
-
-
-
-
-
-TEXT["en"].update({"contact_title": "Contact LEYA MOULD", "contact_intro": "Your trusted partner for high-quality plastic cap moulds. Send your project details and we will reply promptly."})
-
-
-
-
-# One canonical list in data/mould-catalog.json drives the aggregate page,
-# home cards, navigation, footer and every dedicated product route.  The
-# explicit order keeps the reference cap menu first, then the adjacent bottle
-# and preform product families added from the HMould catalogue review.
-CAP_MOULD_ORDER = [str(row.get("slug")) for row in PRODUCT_FAMILIES]
-CAP_MOULD_SERIES = sorted(CATALOG["categories"], key=lambda item: (CAP_MOULD_ORDER.index(item["slug"]) if item.get("slug") in CAP_MOULD_ORDER else 1000, str(item.get("slug") or "")))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# One shared CTA component is used by the catalogue, sample, machine, About,
-# FAQ and every dedicated product page.  The copy varies by page purpose, but
-# the DOM, contact actions and accessibility labels stay identical so a CMS
-# edit cannot make one route drift away from the others.
-SHARED_CTA_COPY = {
-    "catalog": {
-        "en": ("Start Your Cap Mould Project", "Send your drawing, sample or production requirements. We will reply with the next technical questions and a clear path forward.", "Contact us for a quote and technical consultation — we will reply within 24 hours."),
-        "es": ("Empiece su proyecto de moldes", "Envíenos su dibujo, muestra o requisitos de producción. Responderemos con las siguientes preguntas técnicas y un camino claro.", "Contáctenos para una cotización y consulta técnica; responderemos en 24 horas."),
-    },
-    "samples": {
-        "en": ("Want to See More Samples or Request a Quote?", "Contact LEYA MOULD today. We will send you the right samples and a practical proposal for your project.", "Tell us about your mould"),
-        "es": ("¿Quiere ver más muestras o solicitar una cotización?", "Contacte hoy con LEYA MOULD. Le enviaremos las muestras adecuadas y una propuesta práctica para su proyecto.", "Cuéntenos sobre su molde"),
-    },
-    "auxiliary": {
-        "en": ("Need Auxiliary Equipment for Your Cap Line?", "Contact LEYA MOULD to discuss your cap size, production volume and the auxiliary operations you require. We will recommend a practical machine setup for your factory.", "Tell us about your line"),
-        "es": ("¿Necesita equipos auxiliares para su línea de tapas?", "Contacte con LEYA MOULD para hablar del tamaño de la tapa, el volumen de producción y las operaciones auxiliares que necesita. Le recomendaremos una configuración práctica.", "Cuéntenos sobre su línea"),
-    },
-    "about": {
-        "en": ("Let's Work Together", "Share your drawing, sample or production brief and we will help shape the next technical step.", "Chat with LEYA MOULD"),
-        "es": ("Trabajemos juntos", "Comparta su plano, muestra o requisitos de producción y le ayudaremos a definir el siguiente paso técnico.", "Hable con LEYA MOULD"),
-    },
-    "faq": {
-        "en": ("Still Have Questions?", "Our team is ready to help. Reach out and we'll respond within 24 hours.", "Ask about your project"),
-        "es": ("¿Todavía tiene preguntas?", "Nuestro equipo está listo para ayudarle. Escríbanos y responderemos en un plazo de 24 horas.", "Consulte su proyecto"),
-    },
-    "category": {
-        "en": ("Start Your Cap Mould Project", "Send us your drawing, sample, target material, cavity plan and delivery market. We will reply with the next technical questions.", "Tell us about your mould"),
-        "es": ("Inicie su proyecto de moldes", "Envíenos el plano, la muestra, el material, las cavidades y el mercado de destino. Responderemos con las siguientes preguntas técnicas.", "Cuéntenos sobre su molde"),
-    },
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-VIDEO_SEED = json.loads((ROOT / "data/leya-youtube-seed.json").read_text(encoding="utf-8"))
-
-# Keep the historical facade import-compatible without exporting every helper
-# module imported above. The list is explicit so adding an imported helper or
-# a local implementation detail cannot silently expand the public surface.
-__all__ = [
-    "ABOUT_MEDIA", "ADDRESS", "AUXILIARY_MACHINES", "BANNER_CONFIG",
-    "BODY_OVERRIDES", "BRAND_CONFIG", "BRAND_DISPLAY", "BRAND_LEGAL",
-    "CANONICAL_ALIASES", "CAP_MOULD_ORDER", "CAP_MOULD_SERIES", "CATALOG",
-    "COMMON_COPY", "CONFIG", "CONTACT_CONFIG", "CONTENT_POLICY",
-    "EDITORIAL_BY_SLUG", "EDITORIAL_DATA", "EMAIL", "ES_COMMON_COPY",
-    "ES_SEO", "ES_SHARED_CTA", "HMOULD_MODELS", "INDEXING_APPROVED",
-    "LEGACY_ALIASES", "LEGACY_MEDIA_MANIFEST", "LEGACY_MEDIA_MAP", "LOCALES",
-    "LOGO_ALT", "LOGO_SRC", "MACHINE_NEWS_ITEMS", "MODEL_DATA",
-    "MODEL_REFERENCE_SOURCE", "NAVIGATION", "NEWS_ITEMS", "NEWS_SOURCE_REGISTRY",
-    "NEWS_VISUAL_GATE", "ORIGIN", "OUTPUT", "PAGE_COPY", "PAGE_OVERRIDES",
-    "PRODUCT_CONTENT_DRAFT", "PRODUCT_FALLBACK_SEO", "PRODUCT_FAMILIES",
-    "PRODUCT_ROUTE_BY_SLUG", "PRODUCT_SEO_OVERRIDES", "PRODUCT_SLUG_BY_ROUTE",
-    "ROOT", "SAMPLE_ITEMS", "SAMPLE_ITEMS_ES", "SHARED_CTA_COPY", "SNAPSHOT",
-    "STATE", "STATIC_HMOULD_MODELS", "TEXT", "TOPBAR_ICONS",
-    "TRANSLATION_OVERRIDES", "VIDEO_SEED", "WA_URL", "WHATSAPP",
-    "_brand_contact", "article_source_links", "article_visual_status", "build_json_ld",
-    "legacy_media_url", "migrate_legacy_media_urls", "migrate_legacy_route_urls",
-    "render_category_page", "render_model_reference_section",
-    "spanish_editorial_copy", "spanish_html_text", "spanish_model_description",
-    "spanish_model_text", "spanish_ui_copy", "spanish_ui_text",
-    "structured_page_copy", "structured_page_value", "structured_section",
-    "structured_section_items", "topbar_icon",
-]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+from renderer_state_assembly import __all__
