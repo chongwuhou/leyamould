@@ -9,24 +9,6 @@ import json
 import re
 from typing import Any, Callable
 
-CATALOG: dict = {}
-STATE: dict = {}
-CONTENT_POLICY: Any = None
-PRODUCT_CONTENT_DRAFT: dict = {}
-PRODUCT_ROUTE_BY_SLUG: dict = {}
-
-
-def configure(*, catalog: dict, state: dict, content_policy: Any,
-              draft: dict, route_by_slug: dict) -> None:
-    """Configure catalogue normalization from explicit named values."""
-    global CATALOG, STATE, CONTENT_POLICY, PRODUCT_CONTENT_DRAFT, PRODUCT_ROUTE_BY_SLUG
-    CATALOG = catalog if isinstance(catalog, dict) else {}
-    STATE = state if isinstance(state, dict) else {}
-    CONTENT_POLICY = content_policy
-    PRODUCT_CONTENT_DRAFT = draft if isinstance(draft, dict) else {}
-    PRODUCT_ROUTE_BY_SLUG = route_by_slug if isinstance(route_by_slug, dict) else {}
-
-
 def published_content(row: object) -> dict:
     if not isinstance(row, dict):
         return {}
@@ -34,12 +16,17 @@ def published_content(row: object) -> dict:
     return content if isinstance(content, dict) else {}
 
 
-def build_catalog() -> list[dict]:
-    """Build the public category registry from the configured source."""
-    strict = bool(getattr(CONTENT_POLICY, "strict_d1", False))
-    rows = [] if strict else json.loads(json.dumps(CATALOG.get("categories", [])))
+def build_catalog(*, catalog: dict, state: dict, content_policy: Any,
+                  draft: dict, route_by_slug: dict) -> list[dict]:
+    """Build the public category registry from explicit source values."""
+    catalog = catalog if isinstance(catalog, dict) else {}
+    state = state if isinstance(state, dict) else {}
+    draft = draft if isinstance(draft, dict) else {}
+    route_by_slug = route_by_slug if isinstance(route_by_slug, dict) else {}
+    strict = bool(getattr(content_policy, "strict_d1", False))
+    rows = [] if strict else json.loads(json.dumps(catalog.get("categories", [])))
     by_slug = {str(item.get("slug")): item for item in rows}
-    for row in STATE.get("products", []):
+    for row in state.get("products", []):
         if not isinstance(row, dict):
             continue
         model = str(row.get("model") or "")
@@ -82,7 +69,7 @@ def build_catalog() -> list[dict]:
             item["categoryCopyEs"] = structured_es
     if not strict:
         for item in rows:
-            draft = PRODUCT_CONTENT_DRAFT.get(str(item.get("slug") or ""))
+            draft = draft.get(str(item.get("slug") or ""))
             if not isinstance(draft, dict):
                 continue
             for field in ("faqs", "faqsEs", "sections", "sectionsEs", "projectBrief", "projectBriefEs", "category", "categoryEs", "structured", "structuredEs"):
@@ -90,9 +77,9 @@ def build_catalog() -> list[dict]:
                     item[field] = json.loads(json.dumps(draft[field]))
     for item in rows:
         slug = str(item.get("slug") or "").strip().lower()
-        if slug in PRODUCT_ROUTE_BY_SLUG:
+        if slug in route_by_slug:
             item["slug"] = slug
-            item["route"] = PRODUCT_ROUTE_BY_SLUG[slug]
+            item["route"] = route_by_slug[slug]
     return rows
 
 
@@ -174,6 +161,6 @@ def build_product_seo_overrides(state: dict) -> dict[tuple[str, str], dict]:
 
 __all__ = [
     "build_catalog", "build_model_state", "build_product_seo_overrides",
-    "configure", "normalize_model_reference", "published_content",
+    "normalize_model_reference", "published_content",
 ]
 
