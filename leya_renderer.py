@@ -9,6 +9,7 @@ import leya_renderer_state as _state
 from leya_runtime_context import RuntimeContext
 from leya_renderer_api import RendererAPI, RendererOperation
 from renderer_bootstrap import RendererSnapshot, exported_names, runtime_values, snapshot_from_state
+from renderer_domains.context_binding import bind_domains
 from renderer_domains import (
     navigation as _navigation, media as _media, chrome as _chrome, cta as _cta, seo as _seo,
     home_page as _home, catalog_page as _catalog, company_pages as _company, media_pages as _media_pages,
@@ -125,7 +126,7 @@ def _ensure_runtime_context() -> RuntimeContext:
     global _RUNTIME_CONTEXT, _RENDERER_API
     if _RUNTIME_CONTEXT is None:
         _RUNTIME_CONTEXT = RuntimeContext.from_state(_context_values())
-        _RUNTIME_CONTEXT.bind(*_CANONICAL_MODULES)
+        bind_domains(_RUNTIME_CONTEXT, *_CANONICAL_MODULES)
         _RENDERER_API = RendererAPI(_RUNTIME_CONTEXT, PUBLIC_RENDERER_MODULES)
     return _RUNTIME_CONTEXT
 

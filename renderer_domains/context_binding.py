@@ -29,7 +29,26 @@ def bind_context(context: RenderContext) -> DomainBindings:
     return DomainBindings(context.state)
 
 
-__all__ = ["DomainBindings", "bind_context"]
+def bind_domains(context: RenderContext, *modules: Any) -> None:
+    """Configure the canonical domains at one explicit compatibility boundary.
+
+    Domain modules still expose ``configure`` for legacy call sites, but the
+    production renderer calls this function once per build. Keeping the
+    dispatch here makes the compatibility boundary discoverable and prevents
+    the context object from reaching into arbitrary module namespaces.
+    """
+    if not isinstance(context, RenderContext):
+        raise TypeError("renderer domains require a RenderContext")
+    if not modules:
+        raise ValueError("at least one renderer domain is required")
+    for module in modules:
+        binder = getattr(module, "configure", None)
+        if not callable(binder):
+            raise TypeError(f"renderer module {module.__name__} has no configure boundary")
+        binder(context)
+
+
+__all__ = ["DomainBindings", "bind_context", "bind_domains"]
 
 
 
