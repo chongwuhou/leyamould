@@ -5,7 +5,7 @@ modules are not part of this production import graph.
 """
 from __future__ import annotations
 from typing import Any
-import renderer_state_assembly as _state
+import leya_renderer_state as _state
 from leya_runtime_context import RuntimeContext
 from leya_renderer_api import RendererAPI, RendererOperation
 from renderer_bootstrap import RendererSnapshot, exported_names, runtime_values, snapshot_from_state
