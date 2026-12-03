@@ -16,6 +16,7 @@ renderer_news_listing = read("renderer_domains/news_listing.py")
 renderer_shared = read("renderer_domains/site_chrome.py")
 renderer_navigation = read("renderer_domains/navigation.py")
 renderer_seo = read("renderer_domains/seo.py")
+renderer_content = read("renderer_state_content.py")
 renderer_product = read("renderer_domains/site_pages.py")
 renderer_catalog = read("renderer_domains/catalog_page.py")
 category = read("mould_category_pages.py")
@@ -26,7 +27,7 @@ product_admin = read("functions/api/admin/product-content.js")
 assert "rows = [] if CONTENT_POLICY.strict_d1" in renderer or "CONTENT_POLICY.strict_d1" in read("leya_renderer_state.py")
 assert "from .news_listing import" in renderer_blog
 assert "reviewed = [] if CONTENT_POLICY.strict_d1" in renderer_news_listing
-assert "source = {} if CONTENT_POLICY.strict_d1" in read("leya_renderer_state.py")
+assert "source = {} if CONTENT_POLICY.strict_d1" in renderer_content
 assert "CONTENT_POLICY" in renderer_navigation
 assert "Strict D1 product SEO missing" in renderer_navigation
 assert "from .catalog_page import" in renderer_product
