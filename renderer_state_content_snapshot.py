@@ -11,24 +11,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-PAGE_COPY: dict = {}
-PAGE_SOURCE: dict = {}
-CONTENT_POLICY: Any = None
-spanish_ui_copy = lambda value: value
-spanish_ui_text = lambda value: value
-
-
-def configure(*, page_copy: dict, page_source: dict, content_policy: Any,
-              spanish_copy, spanish_text) -> None:
-    """Configure this domain from explicit named inputs."""
-    global PAGE_COPY, PAGE_SOURCE, CONTENT_POLICY, spanish_ui_copy, spanish_ui_text
-    PAGE_COPY = page_copy if isinstance(page_copy, dict) else {}
-    PAGE_SOURCE = page_source if isinstance(page_source, dict) else {}
-    CONTENT_POLICY = content_policy
-    spanish_ui_copy = spanish_copy or (lambda value: value)
-    spanish_ui_text = spanish_text or (lambda value: value)
-
-
 def _merge_copy(base: dict, override: dict) -> dict:
     result = json.loads(json.dumps(base)) if isinstance(base, dict) else {}
     for key, value in (override or {}).items():
@@ -134,13 +116,20 @@ def build_body_overrides(state: dict, *, media_map: dict[str, str], editorial_by
     }
 
 
-def structured_page_copy(locale: str, route: str) -> dict:
-    """Return reviewed structured copy for one route and locale."""
-    strict = bool(getattr(CONTENT_POLICY, "strict_d1", False))
-    source = {} if strict else (PAGE_SOURCE.get("en", {}) if isinstance(PAGE_SOURCE.get("en", {}), dict) else {})
-    source_locale = {} if strict else (PAGE_SOURCE.get(locale, {}) if isinstance(PAGE_SOURCE.get(locale, {}), dict) else {})
-    d1_source = PAGE_COPY.get("en", {}) if isinstance(PAGE_COPY.get("en", {}), dict) else {}
-    d1_localized = PAGE_COPY.get(locale, {}) if isinstance(PAGE_COPY.get(locale, {}), dict) else {}
+def structured_page_copy(
+    locale: str,
+    route: str,
+    *,
+    page_copy: dict,
+    page_source: dict,
+    content_policy: Any,
+) -> dict:
+    """Return reviewed structured copy from explicit state values."""
+    strict = bool(getattr(content_policy, "strict_d1", False))
+    source = {} if strict else (page_source.get("en", {}) if isinstance(page_source.get("en", {}), dict) else {})
+    source_locale = {} if strict else (page_source.get(locale, {}) if isinstance(page_source.get(locale, {}), dict) else {})
+    d1_source = page_copy.get("en", {}) if isinstance(page_copy.get("en", {}), dict) else {}
+    d1_localized = page_copy.get(locale, {}) if isinstance(page_copy.get(locale, {}), dict) else {}
     row = source.get(route) if isinstance(source.get(route), dict) else {}
     row = _merge_copy(row, source_locale.get(route) if isinstance(source_locale.get(route), dict) else {})
     if locale == "en":
@@ -149,16 +138,38 @@ def structured_page_copy(locale: str, route: str) -> dict:
     return row
 
 
-def structured_page_value(locale: str, route: str, key: str, fallback: str = "") -> str:
-    value = structured_page_copy(locale, route).get(key)
+def structured_page_value(
+    locale: str,
+    route: str,
+    key: str,
+    fallback: str = "",
+    *,
+    page_copy: dict,
+    page_source: dict,
+    content_policy: Any,
+    spanish_text,
+) -> str:
+    value = structured_page_copy(locale, route, page_copy=page_copy, page_source=page_source, content_policy=content_policy).get(key)
     if isinstance(value, str) and value.strip():
         value = value.strip()
-        return spanish_ui_text(value) if locale == "es" else value
-    return "" if getattr(CONTENT_POLICY, "strict_d1", False) else fallback
+        return spanish_text(value) if locale == "es" else value
+    return "" if getattr(content_policy, "strict_d1", False) else fallback
 
 
-def structured_section(locale: str, route: str, section_id: str, fallback_title: str = "", fallback_body: str = "", fallback_eyebrow: str = "") -> dict:
-    raw = structured_page_copy(locale, route).get("sections")
+def structured_section(
+    locale: str,
+    route: str,
+    section_id: str,
+    fallback_title: str = "",
+    fallback_body: str = "",
+    fallback_eyebrow: str = "",
+    *,
+    page_copy: dict,
+    page_source: dict,
+    content_policy: Any,
+    spanish_copy,
+) -> dict:
+    raw = structured_page_copy(locale, route, page_copy=page_copy, page_source=page_source, content_policy=content_policy).get("sections")
     row = {}
     if isinstance(raw, dict):
         candidate = raw.get(section_id)
@@ -168,7 +179,7 @@ def structured_section(locale: str, route: str, section_id: str, fallback_title:
             if isinstance(candidate, dict) and str(candidate.get("id") or "").strip() == section_id:
                 row = candidate
                 break
-    strict = bool(getattr(CONTENT_POLICY, "strict_d1", False))
+    strict = bool(getattr(content_policy, "strict_d1", False))
     result = {
         "eyebrow": str(row.get("eyebrow") or ("" if strict else fallback_eyebrow)).strip(),
         "title": str(row.get("title") or ("" if strict else fallback_title)).strip(),
@@ -176,21 +187,37 @@ def structured_section(locale: str, route: str, section_id: str, fallback_title:
         "bullets": [str(item).strip() for item in row.get("bullets", []) if str(item).strip()][:8] if isinstance(row.get("bullets"), list) else [],
         "items": [item for item in row.get("items", []) if isinstance(item, dict)][:48] if isinstance(row.get("items"), list) else [],
     }
-    return spanish_ui_copy(result) if locale == "es" else result
+    return spanish_copy(result) if locale == "es" else result
 
 
-def structured_section_items(locale: str, route: str, section_id: str, fallback: list[dict] | None = None) -> list[dict]:
-    section = structured_section(locale, route, section_id)
+def structured_section_items(
+    locale: str,
+    route: str,
+    section_id: str,
+    fallback: list[dict] | None = None,
+    *,
+    page_copy: dict,
+    page_source: dict,
+    content_policy: Any,
+    spanish_copy,
+) -> list[dict]:
+    section = structured_section(
+        locale, route, section_id,
+        page_copy=page_copy,
+        page_source=page_source,
+        content_policy=content_policy,
+        spanish_copy=spanish_copy,
+    )
     items = section.get("items") if isinstance(section, dict) else []
     if isinstance(items, list) and items:
         rows = [item for item in items if isinstance(item, dict)][:48]
-        return spanish_ui_copy(rows) if locale == "es" else rows
-    rows = [] if getattr(CONTENT_POLICY, "strict_d1", False) else list(fallback or [])
-    return spanish_ui_copy(rows) if locale == "es" else rows
+        return spanish_copy(rows) if locale == "es" else rows
+    rows = [] if getattr(content_policy, "strict_d1", False) else list(fallback or [])
+    return spanish_copy(rows) if locale == "es" else rows
 
 
 __all__ = [
-    "configure", "structured_page_copy", "structured_page_value",
+    "structured_page_copy", "structured_page_value",
     "structured_section", "structured_section_items", "build_body_overrides",
     "build_page_overrides", "load_page_source", "migrate_legacy_media_urls",
     "migrate_legacy_route_urls", "normalize_page_row",

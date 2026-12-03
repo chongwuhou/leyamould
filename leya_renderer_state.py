@@ -86,41 +86,27 @@ from renderer_state_assembly import (
     structured_section_items,
     topbar_icon,
 )
-from renderer_state_assembly import __all__, _catalog_domain, _build_catalog, _content, _PAGE_SOURCE, spanish_ui_copy, spanish_ui_text, _structured_page_copy, _structured_page_value, _structured_section, _structured_section_items
+from renderer_state_assembly import __all__, _build_catalog, _PAGE_SOURCE, spanish_ui_copy, spanish_ui_text, _structured_page_copy, _structured_page_value, _structured_section, _structured_section_items
 
 
 def _catalog_from_state() -> list[dict]:
-    """Rebuild the catalog from this compatibility module's replaceable state."""
-    _catalog_domain.configure(
+    """Rebuild the catalog from explicit compatibility values."""
+    return _build_catalog(
         catalog=CATALOG,
         state=STATE,
         content_policy=CONTENT_POLICY,
         draft=PRODUCT_CONTENT_DRAFT,
         route_by_slug=PRODUCT_ROUTE_BY_SLUG,
     )
-    return _build_catalog()
-
-def _bind_content_domain() -> None:
-    _content.configure(
-        page_copy=PAGE_COPY,
-        page_source=_PAGE_SOURCE,
-        content_policy=CONTENT_POLICY,
-        spanish_copy=spanish_ui_copy,
-        spanish_text=spanish_ui_text,
-    )
 
 def structured_page_copy(locale: str, route: str) -> dict:
-    _bind_content_domain()
-    return _structured_page_copy(locale, route)
+    return _structured_page_copy(locale, route, page_copy=PAGE_COPY, page_source=_PAGE_SOURCE, content_policy=CONTENT_POLICY)
 
 def structured_page_value(locale: str, route: str, key: str, fallback: str = "") -> str:
-    _bind_content_domain()
-    return _structured_page_value(locale, route, key, fallback)
+    return _structured_page_value(locale, route, key, fallback, page_copy=PAGE_COPY, page_source=_PAGE_SOURCE, content_policy=CONTENT_POLICY, spanish_text=spanish_ui_text)
 
 def structured_section(locale: str, route: str, section_id: str, fallback_title: str = "", fallback_body: str = "", fallback_eyebrow: str = "") -> dict:
-    _bind_content_domain()
-    return _structured_section(locale, route, section_id, fallback_title, fallback_body, fallback_eyebrow)
+    return _structured_section(locale, route, section_id, fallback_title, fallback_body, fallback_eyebrow, page_copy=PAGE_COPY, page_source=_PAGE_SOURCE, content_policy=CONTENT_POLICY, spanish_copy=spanish_ui_copy)
 
 def structured_section_items(locale: str, route: str, section_id: str, fallback: list[dict] | None = None) -> list[dict]:
-    _bind_content_domain()
-    return _structured_section_items(locale, route, section_id, fallback)
+    return _structured_section_items(locale, route, section_id, fallback, page_copy=PAGE_COPY, page_source=_PAGE_SOURCE, content_policy=CONTENT_POLICY, spanish_copy=spanish_ui_copy)

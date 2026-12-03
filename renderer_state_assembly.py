@@ -26,7 +26,6 @@ from i18n.seo import ES_SEO
 from i18n.ui import spanish_html_text, spanish_ui_copy, spanish_ui_text
 from route_manifest import LEGACY_ALIASES, PRODUCT_FAMILIES, PRODUCT_ROUTE_BY_SLUG, PRODUCT_SLUG_BY_ROUTE
 from seo_schema import build_json_ld
-import renderer_state_content_snapshot as _content
 from renderer_state_content_snapshot import (
     build_body_overrides as _build_body_overrides,
     build_page_overrides as _build_page_overrides,
@@ -49,7 +48,6 @@ from renderer_state_snapshot_loader import (
 )
 from renderer_state_brand_state import TOPBAR_ICONS, resolve_brand_state, snapshot_brand_configs, topbar_icon
 from renderer_state_normalization import normalize_common_copy, normalize_text_catalog
-import renderer_state_catalog_state as _catalog_domain
 from renderer_state_catalog_state import build_catalog as _build_catalog, build_model_state, build_product_seo_overrides
 
 STATIC_HMOULD_MODELS, _SNAPSHOT_MODEL_REFERENCES, HMOULD_MODELS, MODEL_REFERENCE_SOURCE = build_model_state(
@@ -75,44 +73,24 @@ COMMON_COPY = normalize_common_copy(
 PAGE_COPY = STATE.get("pageCopy") if isinstance(STATE.get("pageCopy"), dict) else {}
 _PAGE_SOURCE = load_page_source(ROOT)
 
-def _bind_content_domain() -> None:
-    """Refresh the content domain from current state values.
-
-    Tests and local owner-preview tools may replace snapshot dictionaries at
-    runtime; rebinding at the compatibility boundary keeps those edits visible
-    without reintroducing implicit globals in renderer domains.
-    """
-    _content.configure(
-        page_copy=PAGE_COPY,
-        page_source=_PAGE_SOURCE,
-        content_policy=CONTENT_POLICY,
-        spanish_copy=spanish_ui_copy,
-        spanish_text=spanish_ui_text,
-    )
-
-
 def _merge_copy(base: dict, override: dict) -> dict:
     return _content_merge_copy(base, override)
 
 
 def structured_page_copy(locale: str, route: str) -> dict:
-    _bind_content_domain()
-    return _structured_page_copy(locale, route)
+    return _structured_page_copy(locale, route, page_copy=PAGE_COPY, page_source=_PAGE_SOURCE, content_policy=CONTENT_POLICY)
 
 
 def structured_page_value(locale: str, route: str, key: str, fallback: str = "") -> str:
-    _bind_content_domain()
-    return _structured_page_value(locale, route, key, fallback)
+    return _structured_page_value(locale, route, key, fallback, page_copy=PAGE_COPY, page_source=_PAGE_SOURCE, content_policy=CONTENT_POLICY, spanish_text=spanish_ui_text)
 
 
 def structured_section(locale: str, route: str, section_id: str, fallback_title: str = "", fallback_body: str = "", fallback_eyebrow: str = "") -> dict:
-    _bind_content_domain()
-    return _structured_section(locale, route, section_id, fallback_title, fallback_body, fallback_eyebrow)
+    return _structured_section(locale, route, section_id, fallback_title, fallback_body, fallback_eyebrow, page_copy=PAGE_COPY, page_source=_PAGE_SOURCE, content_policy=CONTENT_POLICY, spanish_copy=spanish_ui_copy)
 
 
 def structured_section_items(locale: str, route: str, section_id: str, fallback: list[dict] | None = None) -> list[dict]:
-    _bind_content_domain()
-    return _structured_section_items(locale, route, section_id, fallback)
+    return _structured_section_items(locale, route, section_id, fallback, page_copy=PAGE_COPY, page_source=_PAGE_SOURCE, content_policy=CONTENT_POLICY, spanish_copy=spanish_ui_copy)
 
 PAGE_OVERRIDES = _build_page_overrides(STATE)
 PRODUCT_SEO_OVERRIDES = build_product_seo_overrides(STATE)
@@ -155,14 +133,13 @@ def _published_content(row: object) -> dict:
 
 
 def _catalog_from_state() -> list[dict]:
-    _catalog_domain.configure(
+    return _build_catalog(
         catalog=CATALOG,
         state=STATE,
         content_policy=CONTENT_POLICY,
         draft=PRODUCT_CONTENT_DRAFT,
         route_by_slug=PRODUCT_ROUTE_BY_SLUG,
     )
-    return _build_catalog()
 
 CATALOG = {**CATALOG, "categories": _catalog_from_state()}
 _header_logo = (BRAND_CONFIG.get("logos", {}).get("header", {}) if isinstance(BRAND_CONFIG, dict) else {})
@@ -186,9 +163,14 @@ if not LOCALES:
         LOCALES.append({"code": code, "pathPrefix": code, "nativeName": names.get(code, code), "sortOrder": index})
 
 
-TEXT = normalize_text_catalog(TEXT, es_common_copy=ES_COMMON_COPY)
-
-TEXT["en"].update({"contact_title": "Contact LEYA MOULD", "contact_intro": "Your trusted partner for high-quality plastic cap moulds. Send your project details and we will reply promptly."})
+TEXT = normalize_text_catalog(
+    TEXT,
+    es_common_copy=ES_COMMON_COPY,
+    english_overrides={
+        "contact_title": "Contact LEYA MOULD",
+        "contact_intro": "Your trusted partner for high-quality plastic cap moulds. Send your project details and we will reply promptly.",
+    },
+)
 
 
 
