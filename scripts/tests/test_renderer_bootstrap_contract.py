@@ -13,6 +13,9 @@ release = (ROOT / "scripts/release/build_release.py").read_text(encoding="utf-8"
 
 assert "_STATE_CONTEXT_NAMES" not in renderer
 assert "_STATE_FUNCTION_NAMES" not in renderer
+assert "def __getattr__" not in renderer
+assert "_RENDERER_OPERATIONS" in renderer
+assert "def generate(" in renderer and "def render_template(" in renderer
 assert "runtime_values(_state" in renderer
 assert "def runtime_values" in bootstrap
 assert "class RendererSnapshot" in bootstrap

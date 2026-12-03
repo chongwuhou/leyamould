@@ -32,25 +32,14 @@ _state_domain = _state
 _release = _renderer_release_domain
 
 CONTENT_POLICY = _state.CONTENT_POLICY
-_STATE_EXPORTS: tuple[str, ...] = exported_names(_state)
-RENDERER_SNAPSHOT: RendererSnapshot = snapshot_from_state(_state, _STATE_EXPORTS)
-
-
-class RendererState:
-    """Explicit read-only view of the state domain's public exports."""
-
-    __slots__ = ("_snapshot",)
-
-    def __init__(self, module: Any):
-        self._snapshot = module if isinstance(module, RendererSnapshot) else snapshot_from_state(module, _STATE_EXPORTS)
-
-    def __getattr__(self, name: str) -> Any:
-        if name not in _STATE_EXPORTS:
-            raise AttributeError(name)
-        return self._snapshot.value(name)
-
-
-RENDERER_STATE = RendererState(RENDERER_SNAPSHOT)
+_STATE_FIELDS: tuple[str, ...] = exported_names(_state)
+RENDERER_SNAPSHOT: RendererSnapshot = snapshot_from_state(_state, _STATE_FIELDS)
+RENDERER_STATE = RENDERER_SNAPSHOT
+# Only the stable build inputs are exported from this module. The complete
+# snapshot remains available through the explicit grouped object above.
+CATALOG = _state.CATALOG
+ES_SEO = _state.ES_SEO
+HMOULD_MODELS = _state.HMOULD_MODELS
 PUBLIC_RENDERER_MODULES = {
     "shared": _renderer_chrome_domain,
     "site_pages": _site_pages,
@@ -90,10 +79,10 @@ def _operations() -> dict[str, RendererOperation]:
     }
 
 
-_PUBLIC_OPERATIONS = _operations()
+_RENDERER_OPERATIONS = _operations()
 
 def _context_values() -> dict[str, Any]:
-    return runtime_values(_state, _PUBLIC_OPERATIONS, _public)
+    return runtime_values(_state, _RENDERER_OPERATIONS, _public)
 
 def _ensure_runtime_context() -> RuntimeContext:
     global _RUNTIME_CONTEXT, _RENDERER_API
@@ -109,7 +98,7 @@ def _ensure_runtime_context() -> RuntimeContext:
     return _RUNTIME_CONTEXT
 
 def _public(name: str):
-    operation = _PUBLIC_OPERATIONS[name]
+    operation = _RENDERER_OPERATIONS[name]
     def call(*args, **kwargs):
         _ensure_runtime_context()
         assert _RENDERER_API is not None
@@ -118,13 +107,84 @@ def _public(name: str):
     call.__qualname__ = name
     return call
 
-def __getattr__(name: str):
-    if name in _STATE_EXPORTS:
-        return getattr(_state, name)
-    if name in _PUBLIC_OPERATIONS:
-        return _public(name)
-    raise AttributeError(name)
+def generate(*args, **kwargs):
+    """Generate the reviewed static site through the canonical release domain."""
+    return _public("generate")(*args, **kwargs)
 
-__all__ = ["RendererSnapshot", "RendererState", "RENDERER_SNAPSHOT", "RENDERER_STATE", *_STATE_EXPORTS, *_PUBLIC_OPERATIONS]
+
+def render_template(*args, **kwargs):
+    """Render one shared template through the canonical chrome domain."""
+    return _public("render_template")(*args, **kwargs)
+
+
+# Explicit compatibility aliases for tests and historical helpers. These are
+# ordinary module attributes, not a dynamic module-level dispatcher.
+navigation_label = _public("navigation_label")
+product_navigation_items = _public("product_navigation_items")
+localized_override = _public("localized_override")
+product_slug_for_route = _public("product_slug_for_route")
+page_override_for = _public("page_override_for")
+effective_robots = _public("effective_robots")
+sitemap_enabled = _public("sitemap_enabled")
+canonical_route_from_localized = _public("canonical_route_from_localized")
+effective_banners = _public("effective_banners")
+esc = _public("esc")
+text = _public("text")
+data = _public("data")
+route_for = _public("route_for")
+local_link = _public("local_link")
+localized_href = _public("localized_href")
+catalog_text = _public("catalog_text")
+image = _public("image")
+seo_page_title = _public("seo_page_title")
+spanish_sample_items = _public("spanish_sample_items")
+editorial_news_items = _public("editorial_news_items")
+header = _public("header")
+footer = _public("footer")
+rail = _public("rail")
+shell = _public("shell")
+intro = _public("intro")
+section_heading = _public("section_heading")
+cap_series_card = _public("cap_series_card")
+shared_cta = _public("shared_cta")
+_review_rows = _public("_review_rows")
+_product_item_for_route = _public("_product_item_for_route")
+_product_image_url = _public("_product_image_url")
+_absolute_social_image = _public("_absolute_social_image")
+_product_faq_pairs = _public("_product_faq_pairs")
+_json_ld = _public("_json_ld")
+head = _public("head")
+home = _public("home")
+catalog_support_sections = _public("catalog_support_sections")
+about_page = _public("about_page")
+capabilities_page = _public("capabilities_page")
+service_page = _public("service_page")
+contact_page = _public("contact_page")
+faq_page = _public("faq_page")
+samples_page = _public("samples_page")
+video_card = _public("video_card")
+video_page = _public("video_page")
+catalog_video_section = _public("catalog_video_section")
+products_page = _public("products_page")
+cap_product_page = _public("cap_product_page")
+localized_item_text = _public("localized_item_text")
+effective_news_items = _public("effective_news_items")
+published_editorial_by_slug = _public("published_editorial_by_slug")
+published_editorial_for_slug = _public("published_editorial_for_slug")
+news_card = _public("news_card")
+news_listing_page = _public("news_listing_page")
+_editorial_route = _public("_editorial_route")
+rich_news_body = _public("rich_news_body")
+news_detail_page = _public("news_detail_page")
+simple_page = _public("simple_page")
+write = _public("write")
+add_alias_page = _public("add_alias_page")
+structured_page_copy = _public("structured_page_copy")
+structured_page_value = _public("structured_page_value")
+structured_section = _public("structured_section")
+structured_section_items = _public("structured_section_items")
+
+
+__all__ = ["CATALOG", "CONTENT_POLICY", "ES_SEO", "HMOULD_MODELS", "RendererSnapshot", "RENDERER_SNAPSHOT", "RENDERER_STATE", "generate", "render_template"]
 
 

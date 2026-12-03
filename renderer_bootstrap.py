@@ -21,6 +21,13 @@ class RendererSnapshot:
     def value(self, name: str, default: Any = None) -> Any:
         return self.values.get(name, default)
 
+    def __getattr__(self, name: str) -> Any:
+        """Provide read-only attribute access for compatibility callers."""
+        try:
+            return self.values[name]
+        except KeyError as exc:
+            raise AttributeError(name) from exc
+
     def group(self, name: str) -> Mapping[str, Any]:
         return self.groups.get(name, {})
 

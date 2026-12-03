@@ -45,7 +45,7 @@ for filename, names in EXPECTED.items():
 assert "def _public" in facade
 assert "PUBLIC_RENDERER_MODULES" in facade
 assert "RendererOperation" in facade
-assert "_PUBLIC_OPERATIONS" in facade
+assert "_RENDERER_OPERATIONS" in facade
 assert "_PUBLIC_DISPATCH" not in facade
 assert "renderer_domains" in facade
 assert "legacy.renderer_compat" not in facade
