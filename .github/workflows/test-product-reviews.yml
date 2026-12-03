@@ -32,7 +32,10 @@ jobs:
         run: python scripts/test_pages_functions_syntax.py
       - name: Check mould release and shared templates
         run: |
-          python scripts/build_release.py
+          # This isolated regression workflow has no D1 snapshot credentials;
+          # make the local visual fallback explicit. The production workflow
+          # fetches a reviewed snapshot and keeps the default fail-closed gate.
+          LEYA_ALLOW_LOCAL_FALLBACK=1 python scripts/build_release.py
           python scripts/test_mould_release.py
           python scripts/test_shared_templates.py
       - name: Check D1-driven publish guards and operating runbook
@@ -40,3 +43,4 @@ jobs:
           python scripts/test_dynamic_language_and_publish_guards.py
           python scripts/test_operating_runbook.py
           python scripts/test_repository_hygiene.py
+
