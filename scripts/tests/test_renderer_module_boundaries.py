@@ -55,12 +55,16 @@ assert "renderer_domains" in facade
 assert "legacy.renderer_compat" not in facade
 assert len(facade.splitlines()) < 260
 release_domain = ROOT / "renderer_domains/release_renderer.py"
+release_routes = ROOT / "renderer_domains/release_routes.py"
 release_helpers = ROOT / "renderer_domains/release_helpers.py"
 release_manifest = ROOT / "renderer_domains/release_manifest.py"
+assert release_routes.is_file(), "release route generation must have a dedicated domain"
 assert release_helpers.is_file(), "release I/O and link helpers must have a dedicated domain"
 assert release_manifest.is_file(), "release sitemap and manifest output must have a dedicated domain"
-assert "from .release_helpers import" in release_domain.read_text(encoding="utf-8")
-assert "from .release_manifest import" in release_domain.read_text(encoding="utf-8")
+assert "from .release_routes import" in release_domain.read_text(encoding="utf-8")
+assert "def generate" in release_routes.read_text(encoding="utf-8")
+assert "from .release_helpers import" in release_routes.read_text(encoding="utf-8")
+assert "from .release_manifest import" in release_routes.read_text(encoding="utf-8")
 assert "def set_context" not in (ROOT / "renderer_domains/site_chrome.py").read_text(encoding="utf-8")
 assert "def set_context" not in (ROOT / "renderer_domains/site_pages.py").read_text(encoding="utf-8")
 assert "def set_context" not in (ROOT / "renderer_domains/news.py").read_text(encoding="utf-8")
