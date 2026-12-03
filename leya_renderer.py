@@ -121,9 +121,6 @@ def _operation_callable(name: str):
 def _context_values() -> dict[str, Any]:
     return runtime_values(_state, _RENDERER_OPERATIONS, _operation_callable)
 
-def _context_values() -> dict[str, Any]:
-    return runtime_values(_state, _RENDERER_OPERATIONS, _public)
-
 def _ensure_runtime_context() -> RuntimeContext:
     global _RUNTIME_CONTEXT, _RENDERER_API
     if _RUNTIME_CONTEXT is None:
@@ -131,16 +128,6 @@ def _ensure_runtime_context() -> RuntimeContext:
         _RUNTIME_CONTEXT.bind(*_CANONICAL_MODULES)
         _RENDERER_API = RendererAPI(_RUNTIME_CONTEXT, PUBLIC_RENDERER_MODULES)
     return _RUNTIME_CONTEXT
-
-def _public(name: str):
-    operation = _RENDERER_OPERATIONS[name]
-    def call(*args, **kwargs):
-        _ensure_runtime_context()
-        assert _RENDERER_API is not None
-        return _RENDERER_API.call(operation, *args, **kwargs)
-    call.__name__ = name
-    call.__qualname__ = name
-    return call
 
 def generate(*args, **kwargs):
     return _operation_callable("generate")(*args, **kwargs)
