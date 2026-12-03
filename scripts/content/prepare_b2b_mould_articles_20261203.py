@@ -223,8 +223,8 @@ ARTICLES = [
         ],
         "related": [
             related("cap-mould-quotation-brief-checklist", "Cap Mould Quotation Brief: 10 Inputs Buyers Should Send", "Prepare controlled inputs before asking for a quotation.", "Brief de cotización de moldes: 10 datos que debe enviar el comprador", "Preparar entradas controladas antes de pedir una cotización."),
-            related("multi-start-thread-cap-design", "What must be aligned when designing a multi-start thread cap mould?", "Connect thread geometry to fit and trial questions.", "¿Qué debe alinearse al diseñar un molde para tapas de rosca múltiple?", "Relacionar la geometría de la rosca con el ajuste y la prueba."),
-            related("linerless-vs-liner-based-sealing", "Should a closure use a linerless or liner-based sealing architecture?", "Separate seal architecture from unsupported assumptions.", "¿Conviene un cierre sin liner o con liner?", "Separar la arquitectura de sellado de las hipótesis no verificadas."),
+            related("choosing-cap-mould-cavity-count", "How to Choose Cap Mould Cavity Count Without Overbuying", "Use demand, press limits and trial evidence to frame the cavity question.", "Cómo elegir el número de cavidades de un molde sin sobredimensionar", "Relacionar demanda, límites de prensa y evidencia de prueba con la decisión de cavidades."),
+            related("cap-mould-trial-acceptance-records", "Cap Mould Trial Acceptance: Records Buyers Should Keep", "Connect thread and sealing questions to measurable trial evidence.", "Aceptación de la prueba de un molde: registros que debe guardar compras", "Relacionar las preguntas de rosca y sellado con evidencia medible de la prueba."),
         ],
         "cta_en": "Send the controlled neck drawing, thread definition, resin, machine notes and trial questions so the engineering team can review the RFQ scope.",
         "cta_es": "Envíe el plano controlado del cuello, la definición de rosca, la resina, los datos de máquina y las preguntas de prueba para revisar el alcance de la RFQ.",
@@ -276,7 +276,7 @@ ARTICLES = [
             product("/product/Medical-Cap-Mould.html", "Medical cap moulds", "Moldes para tapas médicas", "A reference family for controlled surfaces, traceability and buyer-owned compliance questions.", "Familia de referencia para superficies controladas, trazabilidad y preguntas de cumplimiento del comprador."),
         ],
         "related": [
-            related("cap-mould-service-life-maintenance", "What maintenance evidence protects a high-cavity cap mould’s service life?", "Connect maintenance evidence to the component and drawing.", "¿Qué evidencia de mantenimiento protege la vida de un molde de muchas cavidades?", "Relacionar el mantenimiento con el componente y el plano."),
+            related("cap-mould-trial-acceptance-records", "Cap Mould Trial Acceptance: Records Buyers Should Keep", "Use trial records to connect steel and maintenance decisions to evidence.", "Aceptación de la prueba de un molde: registros que debe guardar compras", "Usar los registros de prueba para relacionar acero y mantenimiento con evidencia."),
             related("plastic-cap-mould-spares-service-plan", "How to Plan Spares and Service for a Plastic Cap Mould", "Define spare identity and service boundaries before handover.", "Cómo planificar repuestos y servicio para un molde de tapas de plástico", "Definir identidad de repuestos y límites de servicio antes de entregar."),
             related("plastic-cap-mould-supplier-audit-checklist", "How to Audit a Plastic Cap Mould Supplier Before You Place an Order", "Ask for traceable evidence instead of brochure claims.", "Cómo auditar a un proveedor de moldes antes de hacer un pedido", "Pedir evidencias trazables en vez de promesas del folleto."),
         ],
@@ -332,7 +332,7 @@ ARTICLES = [
         "related": [
             related("cap-mould-quotation-brief-checklist", "Cap Mould Quotation Brief: 10 Inputs Buyers Should Send", "Lock the inputs before comparing runner scope.", "Brief de cotización de moldes: 10 datos que debe enviar el comprador", "Cerrar las entradas antes de comparar el alcance del runner."),
             related("cap-mould-trial-acceptance-records", "Cap Mould Trial Acceptance: Records Buyers Should Keep", "Define the evidence that can close a runner decision.", "Aceptación de la prueba de un molde: registros que debe guardar compras", "Definir la evidencia que cierra una decisión de runner."),
-            related("injection-speed-cap-quality-cycle-time", "How should injection speed be balanced against cap quality and cycle time?", "Keep process evidence separate from runner marketing claims.", "¿Cómo equilibrar velocidad de inyección, calidad y ciclo?", "Separar la evidencia de proceso de las promesas de marketing del runner."),
+            related("choosing-cap-mould-cavity-count", "How to Choose Cap Mould Cavity Count Without Overbuying", "Keep demand, press limits and process evidence separate from runner marketing claims.", "Cómo elegir el número de cavidades de un molde sin sobredimensionar", "Separar demanda, límites de prensa y evidencia de proceso de las promesas de marketing del runner."),
         ],
         "cta_en": "Send the closure drawing, machine data, resin window and trial questions so the team can compare runner options on confirmed scope.",
         "cta_es": "Envíe el plano del cierre, los datos de máquina, la ventana de resina y las preguntas de prueba para comparar runners con un alcance confirmado.",
