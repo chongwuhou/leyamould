@@ -40,9 +40,17 @@ def normalize_article_links(locale: str, html: str) -> str:
     external URLs untouched.
     """
     pattern = re.compile(r'(?P<quote>["\'])/(?:es/)?(?:news|Bottle-Cap-Machine)/(?P<slug>[a-z0-9-]+)\.html(?P=quote)')
+    known_slugs = {
+        str(item.get("slug") or "").strip()
+        for category in ("news", "machine")
+        for item in effective_news_items(category)
+        if isinstance(item, dict) and str(item.get("slug") or "").strip()
+    }
 
     def replace(match: re.Match[str]) -> str:
         slug = match.group("slug")
+        if slug not in known_slugs:
+            return match.group(0)
         prefix = _editorial_route(slug)
         return match.group("quote") + localized_href(locale, prefix + slug + ".html") + match.group("quote")
 
