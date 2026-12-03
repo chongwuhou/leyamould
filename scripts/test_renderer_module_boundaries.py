@@ -19,6 +19,20 @@ for filename in (
 ):
     assert (ROOT / filename).is_file(), f"missing semantic renderer module: {filename}"
 
+CHROME_DOMAINS = {
+    "renderer_domains/navigation.py": {"navigation_label", "page_override_for", "text"},
+    "renderer_domains/media.py": {"editorial_news_items", "spanish_sample_items"},
+    "renderer_domains/chrome.py": {"header", "footer", "shell", "intro"},
+    "renderer_domains/cta.py": {"shared_cta"},
+    "renderer_domains/seo.py": {"head", "_json_ld", "_product_faq_pairs"},
+}
+for filename, names in CHROME_DOMAINS.items():
+    source = (ROOT / filename).read_text(encoding="utf-8")
+    tree = ast.parse(source)
+    defined = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
+    assert names <= defined, f"{filename} missing chrome domain functions: {sorted(names - defined)}"
+assert len((ROOT / "renderer_domains/site_chrome.py").read_text(encoding="utf-8").splitlines()) < 120
+
 facade = (ROOT / "leya_renderer.py").read_text(encoding="utf-8")
 assert len(facade.splitlines()) < 1000, "facade is regrowing into a monolith"
 for filename, names in EXPECTED.items():

@@ -14,6 +14,8 @@ renderer = read("leya_renderer.py")
 renderer_blog = read("renderer_domains/news.py")
 renderer_news_listing = read("renderer_domains/news_listing.py")
 renderer_shared = read("renderer_domains/site_chrome.py")
+renderer_navigation = read("renderer_domains/navigation.py")
+renderer_seo = read("renderer_domains/seo.py")
 renderer_product = read("renderer_domains/site_pages.py")
 renderer_catalog = read("renderer_domains/catalog_page.py")
 category = read("mould_category_pages.py")
@@ -25,8 +27,8 @@ assert "rows = [] if CONTENT_POLICY.strict_d1" in renderer or "CONTENT_POLICY.st
 assert "from .news_listing import" in renderer_blog
 assert "reviewed = [] if CONTENT_POLICY.strict_d1" in renderer_news_listing
 assert "source = {} if CONTENT_POLICY.strict_d1" in read("leya_renderer_state.py")
-assert "CONTENT_POLICY" in renderer_shared
-assert "Strict D1 product SEO missing" in renderer_shared
+assert "CONTENT_POLICY" in renderer_navigation
+assert "Strict D1 product SEO missing" in renderer_navigation
 assert "from .catalog_page import" in renderer_product
 assert '"verified_reviews"' in renderer_catalog
 assert "categoryCopyEs" in read("leya_renderer_state.py")

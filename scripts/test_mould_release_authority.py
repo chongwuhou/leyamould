@@ -25,8 +25,9 @@ renderer_product = read("renderer_domains/site_pages.py")
 renderer_catalog = read("renderer_domains/catalog_page.py")
 renderer_home = read("renderer_domains/home_page.py")
 renderer_shared = read("renderer_domains/site_chrome.py")
+renderer_chrome = read("renderer_domains/chrome.py")
 for marker in ("structured_section(locale, \"/\", \"advantages\"", "structured_section(locale, \"/\", \"products\"", "structured_section(locale, \"/\", \"technology\"", "STATE.get(\"productReviews\", [])"):
-    assert marker in (renderer_product + renderer_catalog + renderer_home + renderer_shared), marker
+    assert marker in (renderer_product + renderer_catalog + renderer_home + renderer_shared + renderer_chrome), marker
 assert "3 million shots with zero defects" not in renderer
 assert "FDA validation effortlessly" not in renderer
 assert "ISO 9001:2015 Quality System" not in renderer

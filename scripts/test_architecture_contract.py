@@ -44,6 +44,8 @@ def main() -> None:
     renderer = read("leya_renderer.py")
     renderer_state = read("leya_renderer_state.py")
     renderer_shared = read("renderer_domains/site_chrome.py")
+    renderer_navigation = read("renderer_domains/navigation.py")
+    renderer_seo = read("renderer_domains/seo.py")
     renderer_blog = read("renderer_domains/news.py")
     renderer_news_listing = read("renderer_domains/news_listing.py")
     renderer_article_page = read("renderer_domains/article_page.py")
@@ -111,7 +113,9 @@ def main() -> None:
     assert "def build_json_ld" in seo_schema
     assert "CONTENT_POLICY" in renderer and "ContentSourcePolicy" in policy
     assert "legacy.renderer_compat" not in renderer
-    assert '"editorial_by_slug": {str(item.get("slug"))' in renderer_shared
+    assert '"editorial_by_slug": {str(item.get("slug"))' in renderer_seo
+    assert "from .navigation import" in renderer_shared
+    assert "def set_context(context)" in renderer_navigation
     assert "from .news_listing import" in renderer_blog
     assert "def published_editorial_by_slug" in renderer_news_listing
     assert "def rich_news_body" in renderer_article_page
