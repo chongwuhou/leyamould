@@ -86,4 +86,16 @@ from renderer_state_assembly import (
     structured_section_items,
     topbar_icon,
 )
-from renderer_state_assembly import __all__, _catalog_from_state
+from renderer_state_assembly import __all__, _catalog_domain, _build_catalog
+
+
+def _catalog_from_state() -> list[dict]:
+    """Rebuild the catalog from this compatibility module's replaceable state."""
+    _catalog_domain.configure(
+        catalog=CATALOG,
+        state=STATE,
+        content_policy=CONTENT_POLICY,
+        draft=PRODUCT_CONTENT_DRAFT,
+        route_by_slug=PRODUCT_ROUTE_BY_SLUG,
+    )
+    return _build_catalog()
