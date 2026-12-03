@@ -74,10 +74,10 @@ assert normalized(read("functions/_shared/table-names.js")) == normalized(render
 
 # The production renderer uses typed SEO models.  The regex-era module is a
 # compatibility surface only and must not be referenced by the production path.
-for path in ("leya_renderer.py", "leya_renderer_state.py", "leya_renderer_site_pages.py", "leya_renderer_product_pages.py", "leya_renderer_news.py", "leya_renderer_release.py", "scripts/release/build_release.py"):
+for path in ("leya_renderer.py", "renderer_state_assembly.py", "leya_renderer_site_pages.py", "leya_renderer_product_pages.py", "leya_renderer_news.py", "leya_renderer_release.py", "scripts/release/build_release.py"):
     source = read(path)
     assert "seo_structured_components" not in source, path
-assert "from seo_schema import build_json_ld" in read("leya_renderer_state.py")
+assert "from seo_schema import build_json_ld" in read("renderer_state_assembly.py")
 assert not (ROOT / "seo_structured_components.py").exists()
 assert (ROOT / "legacy/seo_structured_components.py").is_file()
 assert (ROOT / "scripts/legacy/seo_structured_components.py").is_file()
