@@ -5,6 +5,7 @@ sitemap/manifest output remain in their dedicated modules; the thin
 ``release_renderer`` facade keeps historical imports stable.
 """
 from __future__ import annotations
+from contextvars import ContextVar
 
 import html
 import json
@@ -22,13 +23,13 @@ def generate() -> dict:
     routes: dict[str, str] = {}
     route_lastmod: dict[str, str] = {}
     redirects: list[str] = []
-    legacy_aliases = tuple((str(row.get("from")), str(row.get("to"))) for row in _DOMAIN_STATE.LEGACY_ALIASES if row.get("from") and row.get("to"))
-    for locale in _DOMAIN_STATE.LOCALES:
+    legacy_aliases = tuple((str(row.get("from")), str(row.get("to"))) for row in _domain_state().LEGACY_ALIASES if row.get("from") and row.get("to"))
+    for locale in _domain_state().LOCALES:
         code = locale["code"]
         for source_route, target_route in legacy_aliases:
-            redirects.append(_DOMAIN_STATE.route_for(code, source_route) + " " + _DOMAIN_STATE.route_for(code, target_route) + " 301")
-    news_items = _DOMAIN_STATE.effective_news_items("news")
-    machine_news_items = _DOMAIN_STATE.effective_news_items("machine")
+            redirects.append(_domain_state().route_for(code, source_route) + " " + _domain_state().route_for(code, target_route) + " 301")
+    news_items = _domain_state().effective_news_items("news")
+    machine_news_items = _domain_state().effective_news_items("machine")
     def normalized_lastmod(value: object) -> str:
         match = re.search(r"(20\d{2})[-/](\d{2})[-/](\d{2})", str(value or ""))
         return "-".join(match.groups()) if match else "2026-11-30"
@@ -36,25 +37,25 @@ def generate() -> dict:
     def lastmod_for(route: str, page_override: dict) -> str:
         detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
         if detail:
-            editorial = _DOMAIN_STATE.published_editorial_for_slug(detail.group(1))
+            editorial = _domain_state().published_editorial_for_slug(detail.group(1))
             if editorial:
                 return normalized_lastmod(editorial.get("lastReviewed") or editorial.get("date"))
-        item = _DOMAIN_STATE._product_item_for_route(route)
+        item = _domain_state()._product_item_for_route(route)
         if item:
             return normalized_lastmod(item.get("updatedAt") or item.get("lastReviewed") or item.get("date"))
-        return normalized_lastmod(page_override.get("updatedAt") or page_override.get("updated_at") or _DOMAIN_STATE.STATE.get("publishRevision", {}).get("updatedAt") if isinstance(_DOMAIN_STATE.STATE.get("publishRevision"), dict) else "2026-11-30")
+        return normalized_lastmod(page_override.get("updatedAt") or page_override.get("updated_at") or _domain_state().STATE.get("publishRevision", {}).get("updatedAt") if isinstance(_domain_state().STATE.get("publishRevision"), dict) else "2026-11-30")
 
     def add(locale: str, route: str, title: str, description: str, body: str) -> None:
-        localized = _DOMAIN_STATE.route_for(locale, route)
+        localized = _domain_state().route_for(locale, route)
         if localized == "/":
             file_path = "index.html"
         elif localized.endswith(".html"):
             file_path = localized.strip("/")
         else:
             file_path = localized.strip("/") + "/index.html"
-        page_override = _DOMAIN_STATE.page_override_for(locale, route)
-        translated = _DOMAIN_STATE.localized_override(locale, route)
-        if _DOMAIN_STATE.CONTENT_POLICY.strict_d1 and locale != "en":
+        page_override = _domain_state().page_override_for(locale, route)
+        translated = _domain_state().localized_override(locale, route)
+        if _domain_state().CONTENT_POLICY.strict_d1 and locale != "en":
             required = ("title", "description", "mainHtml")
             missing = [key for key in required if not str(translated.get(key) or "").strip()]
             if missing:
@@ -68,14 +69,14 @@ def generate() -> dict:
         # into <title>, Open Graph and JSON-LD even when the page body is
         # localized.
         if locale == "es":
-            final_title = _DOMAIN_STATE.spanish_ui_text(final_title)
-            final_description = _DOMAIN_STATE.spanish_ui_text(final_description)
+            final_title = _domain_state().spanish_ui_text(final_title)
+            final_description = _domain_state().spanish_ui_text(final_description)
         # xuyi_page_content stores the reviewed source-language body. A
         # localized D1 override wins for that locale; otherwise Spanish keeps
         # the renderer's translated baseline instead of silently showing an
         # English body from the source-language CMS row.
-        source_body = _DOMAIN_STATE.BODY_OVERRIDES.get(route) if locale == "en" else ""
-        localized_body = _DOMAIN_STATE.migrate_legacy_route_urls(str(translated.get("mainHtml") or ""))
+        source_body = _domain_state().BODY_OVERRIDES.get(route) if locale == "en" else ""
+        localized_body = _domain_state().migrate_legacy_route_urls(str(translated.get("mainHtml") or ""))
         if localized_body:
             localized_body = normalize_article_links(locale, localized_body)
         if locale == "es" and localized_body:
@@ -83,7 +84,7 @@ def generate() -> dict:
             # only their visible text nodes so stale English fragments cannot
             # bypass the structured renderer, while URLs, media attributes and
             # embedded scripts remain byte-for-byte intact.
-            localized_body = _DOMAIN_STATE.spanish_html_text(localized_body)
+            localized_body = _domain_state().spanish_html_text(localized_body)
         if locale == "es" and localized_body:
             # The first D1 translation seed stored the English reference HTML
             # in several Spanish overrides. Keep a genuinely Spanish owner
@@ -172,7 +173,7 @@ def generate() -> dict:
         detail_match = re.fullmatch(r"/(news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
         if detail_match:
             category = "news" if detail_match.group(1) == "news" else "machine"
-            detail_item = next((row for row in _DOMAIN_STATE.effective_news_items(category) if str(row.get("slug") or "") == detail_match.group(2)), None)
+            detail_item = next((row for row in _domain_state().effective_news_items(category) if str(row.get("slug") or "") == detail_match.group(2)), None)
             if detail_item:
                 # D1 article-body overrides intentionally contain the body
                 # fragment only; the old snapshot omitted the shared detail
@@ -181,9 +182,9 @@ def generate() -> dict:
                 # natural cover when an owner edits the body.
                 if 'class="news-detail-image"' not in final_body and 'news-detail-image--pending' not in final_body:
                     cover_src = str(detail_item.get("image") or "").strip()
-                    cover_alt = str(detail_item.get("altEs" if locale == "es" else "alt") or _DOMAIN_STATE.localized_item_text(detail_item, locale, "title")).strip()
+                    cover_alt = str(detail_item.get("altEs" if locale == "es" else "alt") or _domain_state().localized_item_text(detail_item, locale, "title")).strip()
                     if cover_src:
-                        final_body = '<img class="news-detail-image" src="' + _DOMAIN_STATE.esc(cover_src) + '" alt="' + _DOMAIN_STATE.esc(cover_alt) + '" loading="eager" decoding="async">' + final_body
+                        final_body = '<img class="news-detail-image" src="' + _domain_state().esc(cover_src) + '" alt="' + _domain_state().esc(cover_alt) + '" loading="eager" decoding="async">' + final_body
                 # Capture visible FAQ pairs before replacing any stale D1
                 # JSON-LD block. The published body remains the source for
                 # the questions and answers; only the machine-readable wrapper
@@ -205,8 +206,8 @@ def generate() -> dict:
                         return ""
                     return match.group(0)
                 final_body = script_re.sub(keep_non_editorial_schema, final_body)
-                article_title = _DOMAIN_STATE.localized_item_text(detail_item, locale, "title")
-                article_summary = _DOMAIN_STATE.localized_item_text(detail_item, locale, "summary")
+                article_title = _domain_state().localized_item_text(detail_item, locale, "title")
+                article_summary = _domain_state().localized_item_text(detail_item, locale, "summary")
                 detail_editorial = detail_item.get("editorial") if isinstance(detail_item.get("editorial"), dict) else {}
                 article_schema = {
                     "@context": "https://schema.org",
@@ -216,12 +217,12 @@ def generate() -> dict:
                     "datePublished": str(detail_item.get("date") or "").replace("/", "-"),
                     "dateModified": detail_editorial.get("lastReviewed"),
                     "inLanguage": "es" if locale == "es" else "en",
-                    "mainEntityOfPage": _DOMAIN_STATE.ORIGIN + _DOMAIN_STATE.localized_href(locale, route),
-                    "author": {"@type": "Person", "name": "Amy Hu", "worksFor": {"@type": "Organization", "name": "LEYA MOULD Co.,Ltd", "url": _DOMAIN_STATE.ORIGIN + "/about/"}},
-                    "citation": [value["url"] for value in _DOMAIN_STATE.article_source_links(detail_item)],
+                    "mainEntityOfPage": _domain_state().ORIGIN + _domain_state().localized_href(locale, route),
+                    "author": {"@type": "Person", "name": "Amy Hu", "worksFor": {"@type": "Organization", "name": "LEYA MOULD Co.,Ltd", "url": _domain_state().ORIGIN + "/about/"}},
+                    "citation": [value["url"] for value in _domain_state().article_source_links(detail_item)],
                 }
-                if _DOMAIN_STATE.article_visual_status(detail_item)["approved"]:
-                    article_schema["image"] = [_DOMAIN_STATE.ORIGIN + str(detail_item.get("image") or "")]
+                if _domain_state().article_visual_status(detail_item)["approved"]:
+                    article_schema["image"] = [_domain_state().ORIGIN + str(detail_item.get("image") or "")]
                 final_body += '<script type="application/ld+json">' + json.dumps(article_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
                 if visible_faq_pairs:
                     faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": visible_faq_pairs}
@@ -230,17 +231,17 @@ def generate() -> dict:
                                  if locale == "es" else
                                  "The final outcome is subject to the approved drawing, mould trial and project confirmation records.")
                 if "blog-editorial__boundary" not in final_body:
-                    final_body += '<p class="blog-editorial__boundary">' + _DOMAIN_STATE.esc(boundary_text) + "</p>"
+                    final_body += '<p class="blog-editorial__boundary">' + _domain_state().esc(boundary_text) + "</p>"
                 if "Amy Hu" not in final_body:
                     byline_label = "Autora" if locale == "es" else "Author"
                     byline_value = "Amy Hu · revisión de ingeniería de LEYA MOULD" if locale == "es" else "Amy Hu · LEYA MOULD engineering review"
-                    final_body = '<p class="blog-editorial__byline"><strong>' + _DOMAIN_STATE.esc(byline_label) + ":</strong> " + _DOMAIN_STATE.esc(byline_value) + "</p>" + final_body
+                    final_body = '<p class="blog-editorial__byline"><strong>' + _domain_state().esc(byline_label) + ":</strong> " + _domain_state().esc(byline_value) + "</p>" + final_body
         if locale == "es":
             # Apply one last visible-text pass to the selected body as well.
             # This covers legacy D1 fragments and source-rendered sections that
             # were assembled after the earlier override check, without
             # translating URLs, attributes or embedded script payloads.
-            final_body = _DOMAIN_STATE.spanish_html_text(final_body)
+            final_body = _domain_state().spanish_html_text(final_body)
         if route == "/faq/" and '"@type": "FAQPage"' not in final_body and '"@type":"FAQPage"' not in final_body:
             # D1 editors may supply the FAQ markup without the historical
             # renderer's JSON-LD block. Derive the schema from the visible
@@ -271,12 +272,12 @@ def generate() -> dict:
             if faq_pairs:
                 faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_pairs}
                 final_body += '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
-        rendered = _DOMAIN_STATE.shell(locale, _DOMAIN_STATE.seo_page_title(final_title), final_description, route, final_body)
+        rendered = _domain_state().shell(locale, _domain_state().seo_page_title(final_title), final_description, route, final_body)
         if locale == "es":
             # Final shell boundary: shared header/footer, title text and any
             # owner-authored fragment must use the same Spanish visible-text
             # rules. Attributes and embedded scripts remain untouched.
-            rendered = _DOMAIN_STATE.spanish_html_text(rendered)
+            rendered = _domain_state().spanish_html_text(rendered)
             # A legacy D1 row may place one isolated technical label in an
             # attribute or malformed fragment where the text-node splitter
             # cannot see it. Keep this single known label localized without
@@ -285,74 +286,79 @@ def generate() -> dict:
         write(file_path, rendered)
         routes[localized] = title
         route_lastmod[localized] = lastmod_for(route, page_override)
-    for locale in _DOMAIN_STATE.LOCALES:
+    for locale in _domain_state().LOCALES:
         code = locale["code"]
-        add(code, "/", _DOMAIN_STATE.text(code, "hero_title"), _DOMAIN_STATE.text(code, "hero_text"), _DOMAIN_STATE.home(code))
-        add(code, "/products/", _DOMAIN_STATE.text(code, "products"), _DOMAIN_STATE.text(code, "categories_text"), _DOMAIN_STATE.products_page(code))
+        add(code, "/", _domain_state().text(code, "hero_title"), _domain_state().text(code, "hero_text"), _domain_state().home(code))
+        add(code, "/products/", _domain_state().text(code, "products"), _domain_state().text(code, "categories_text"), _domain_state().products_page(code))
         # Reference-compatible aggregate route; keep /products/ as a stable alias.
-        add(code, "/Plastic-cap-mold.html", _DOMAIN_STATE.text(code, "products"), _DOMAIN_STATE.text(code, "categories_text"), _DOMAIN_STATE.products_page(code))
-        for cap_item in _DOMAIN_STATE.CAP_MOULD_SERIES:
-            add(code, cap_item["route"], _DOMAIN_STATE.catalog_text(code, cap_item, "title"), _DOMAIN_STATE.catalog_text(code, cap_item, "description"), _DOMAIN_STATE.cap_product_page(code, cap_item))
-        about_body = _DOMAIN_STATE.about_page(code)
-        add(code, "/about/", _DOMAIN_STATE.text(code, "about_title"), _DOMAIN_STATE.text(code, "about_text"), about_body)
-        add(code, "/capabilities/", _DOMAIN_STATE.text(code, "capabilities"), _DOMAIN_STATE.text(code, "technical_text"), _DOMAIN_STATE.capabilities_page(code))
-        capabilities_body = _DOMAIN_STATE.capabilities_page(code)
-        for service in _DOMAIN_STATE.CATALOG["services"]:
-            add(code, "/capabilities/" + service["slug"] + "/", service["title"], service["text"], _DOMAIN_STATE.service_page(code, service))
-        add(code, "/manufacturing/", _DOMAIN_STATE.text(code, "process"), _DOMAIN_STATE.text(code, "process_title"), _DOMAIN_STATE.simple_page(code, "/manufacturing/", _DOMAIN_STATE.text(code, "process"), _DOMAIN_STATE.text(code, "process_title"), '<p>' + _DOMAIN_STATE.esc(_DOMAIN_STATE.text(code, "process_title")) + '</p><p>' + _DOMAIN_STATE.esc(_DOMAIN_STATE.text(code, "technical_text")) + '</p>'))
-        add(code, "/quality-control/", _DOMAIN_STATE.text(code, "footer_quality"), _DOMAIN_STATE.text(code, "technical_text"), _DOMAIN_STATE.simple_page(code, "/quality-control/", _DOMAIN_STATE.text(code, "footer_quality"), _DOMAIN_STATE.text(code, "technical_text"), '<p>' + _DOMAIN_STATE.esc(_DOMAIN_STATE.text(code, "technical_text")) + '</p>'))
-        add(code, "/request-sample/", _DOMAIN_STATE.text(code, "quote"), _DOMAIN_STATE.text(code, "resources_text"), _DOMAIN_STATE.contact_page(code))
-        contact_body = _DOMAIN_STATE.contact_page(code)
-        add(code, "/contact/", _DOMAIN_STATE.text(code, "contact"), _DOMAIN_STATE.text(code, "contact_intro"), contact_body)
-        samples_title = "Plastic Cap Samples" if code == "en" else ("Muestras de tapas de plástico" if code == "es" else _DOMAIN_STATE.text(code, "samples"))
-        samples_body = _DOMAIN_STATE.samples_page(code)
+        add(code, "/Plastic-cap-mold.html", _domain_state().text(code, "products"), _domain_state().text(code, "categories_text"), _domain_state().products_page(code))
+        for cap_item in _domain_state().CAP_MOULD_SERIES:
+            add(code, cap_item["route"], _domain_state().catalog_text(code, cap_item, "title"), _domain_state().catalog_text(code, cap_item, "description"), _domain_state().cap_product_page(code, cap_item))
+        about_body = _domain_state().about_page(code)
+        add(code, "/about/", _domain_state().text(code, "about_title"), _domain_state().text(code, "about_text"), about_body)
+        add(code, "/capabilities/", _domain_state().text(code, "capabilities"), _domain_state().text(code, "technical_text"), _domain_state().capabilities_page(code))
+        capabilities_body = _domain_state().capabilities_page(code)
+        for service in _domain_state().CATALOG["services"]:
+            add(code, "/capabilities/" + service["slug"] + "/", service["title"], service["text"], _domain_state().service_page(code, service))
+        add(code, "/manufacturing/", _domain_state().text(code, "process"), _domain_state().text(code, "process_title"), _domain_state().simple_page(code, "/manufacturing/", _domain_state().text(code, "process"), _domain_state().text(code, "process_title"), '<p>' + _domain_state().esc(_domain_state().text(code, "process_title")) + '</p><p>' + _domain_state().esc(_domain_state().text(code, "technical_text")) + '</p>'))
+        add(code, "/quality-control/", _domain_state().text(code, "footer_quality"), _domain_state().text(code, "technical_text"), _domain_state().simple_page(code, "/quality-control/", _domain_state().text(code, "footer_quality"), _domain_state().text(code, "technical_text"), '<p>' + _domain_state().esc(_domain_state().text(code, "technical_text")) + '</p>'))
+        add(code, "/request-sample/", _domain_state().text(code, "quote"), _domain_state().text(code, "resources_text"), _domain_state().contact_page(code))
+        contact_body = _domain_state().contact_page(code)
+        add(code, "/contact/", _domain_state().text(code, "contact"), _domain_state().text(code, "contact_intro"), contact_body)
+        samples_title = "Plastic Cap Samples" if code == "en" else ("Muestras de tapas de plástico" if code == "es" else _domain_state().text(code, "samples"))
+        samples_body = _domain_state().samples_page(code)
         add(code, "/samples/", samples_title, "Explore plastic bottle cap samples manufactured with precision moulds.", samples_body)
         news_title = "News & Updates" if code == "en" else "Noticias y novedades"
         news_description = "Stay informed with LEYA MOULD mould technology, project notes and engineering insights." if code == "en" else "Conozca las novedades técnicas y los proyectos de LEYA MOULD."
         news_category_label = "NOTICIAS Y NOVEDADES" if code == "es" else "NEWS & INSIGHTS"
         machine_category_label = "MÁQUINAS PARA TAPAS" if code == "es" else "BOTTLE CAP MACHINE"
         bottle_news_category_label = "NOTICIAS SOBRE MOLDES DE TAPAS" if code == "es" else "BOTTLE CAP MOULDS"
-        news_body = _DOMAIN_STATE.news_listing_page(code, "/news/", news_title, news_description, news_items, "/news/", news_category_label)
+        news_body = _domain_state().news_listing_page(code, "/news/", news_title, news_description, news_items, "/news/", news_category_label)
         add(code, "/news/", news_title, news_description, news_body)
-        add(code, "/news/Bottle-cap-molds.html", "Bottle Cap Mould News" if code == "en" else "Noticias sobre moldes de tapas", "Bottle cap mould project notes, market observations and practical production guidance." if code == "en" else "Notas de proyectos y orientación práctica sobre moldes de tapas.", _DOMAIN_STATE.news_listing_page(code, "/news/Bottle-cap-molds.html", "Bottle Cap Mould News" if code == "en" else "Noticias sobre moldes de tapas", "Bottle cap mould project notes, market observations and practical production guidance." if code == "en" else "Notas de proyectos y orientación práctica sobre moldes de tapas.", news_items, "/news/", bottle_news_category_label))
-        add(code, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html", "Bottle Cap Machine" if code == "en" else "Máquinas para tapas de botella", "Machine, process and quality notes for complete bottle-cap production lines." if code == "en" else "Notas de máquinas, procesos y calidad para líneas de tapas.", _DOMAIN_STATE.news_listing_page(code, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html", "Bottle Cap Machine" if code == "en" else "Máquinas para tapas de botella", "Machine, process and quality notes for complete bottle-cap production lines." if code == "en" else "Notas de máquinas, procesos y calidad para líneas de tapas.", machine_news_items, "/Bottle-Cap-Machine/", machine_category_label))
+        add(code, "/news/Bottle-cap-molds.html", "Bottle Cap Mould News" if code == "en" else "Noticias sobre moldes de tapas", "Bottle cap mould project notes, market observations and practical production guidance." if code == "en" else "Notas de proyectos y orientación práctica sobre moldes de tapas.", _domain_state().news_listing_page(code, "/news/Bottle-cap-molds.html", "Bottle Cap Mould News" if code == "en" else "Noticias sobre moldes de tapas", "Bottle cap mould project notes, market observations and practical production guidance." if code == "en" else "Notas de proyectos y orientación práctica sobre moldes de tapas.", news_items, "/news/", bottle_news_category_label))
+        add(code, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html", "Bottle Cap Machine" if code == "en" else "Máquinas para tapas de botella", "Machine, process and quality notes for complete bottle-cap production lines." if code == "en" else "Notas de máquinas, procesos y calidad para líneas de tapas.", _domain_state().news_listing_page(code, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html", "Bottle Cap Machine" if code == "en" else "Máquinas para tapas de botella", "Machine, process and quality notes for complete bottle-cap production lines." if code == "en" else "Notas de máquinas, procesos y calidad para líneas de tapas.", machine_news_items, "/Bottle-Cap-Machine/", machine_category_label))
         for item in news_items:
             detail_route = "/news/" + item["slug"] + ".html"
-            add(code, detail_route, _DOMAIN_STATE.localized_item_text(item, code, "title"), _DOMAIN_STATE.localized_item_text(item, code, "summary"), _DOMAIN_STATE.news_detail_page(code, detail_route, item, "/news/Bottle-cap-molds.html", bottle_news_category_label))
+            add(code, detail_route, _domain_state().localized_item_text(item, code, "title"), _domain_state().localized_item_text(item, code, "summary"), _domain_state().news_detail_page(code, detail_route, item, "/news/Bottle-cap-molds.html", bottle_news_category_label))
         for item in machine_news_items:
             detail_route = "/Bottle-Cap-Machine/" + item["slug"] + ".html"
-            add(code, detail_route, _DOMAIN_STATE.localized_item_text(item, code, "title"), _DOMAIN_STATE.localized_item_text(item, code, "summary"), _DOMAIN_STATE.news_detail_page(code, detail_route, item, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html", machine_category_label))
+            add(code, detail_route, _domain_state().localized_item_text(item, code, "title"), _domain_state().localized_item_text(item, code, "summary"), _domain_state().news_detail_page(code, detail_route, item, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html", machine_category_label))
         video_title = "Video Gallery" if code == "en" else "Galería de vídeos"
         video_description = "Watch our latest mould demonstrations, factory tours, and technical insights." if code == "en" else "Vea nuestras demostraciones de moldes y conocimientos técnicos."
-        video_body = _DOMAIN_STATE.video_page(code)
+        video_body = _domain_state().video_page(code)
         add(code, "/video/", video_title, video_description, video_body)
-        add(code, "/faq/", _DOMAIN_STATE.text(code, "faq_title"), _DOMAIN_STATE.text(code, "faq_intro"), _DOMAIN_STATE.faq_page(code))
-        add(code, "/privacy-policy/", _DOMAIN_STATE.text(code, "privacy_title"), _DOMAIN_STATE.text(code, "privacy_text"), _DOMAIN_STATE.simple_page(code, "/privacy-policy/", _DOMAIN_STATE.text(code, "privacy_title"), _DOMAIN_STATE.text(code, "privacy_text"), '<p>' + _DOMAIN_STATE.esc(_DOMAIN_STATE.text(code, "privacy_text")) + '</p>'))
-    not_found = _DOMAIN_STATE.shell("en", "Page Not Found | LEYA MOULD", "The requested page could not be found.", "/404.html", _DOMAIN_STATE.intro("en", "Page Not Found", "The requested page could not be found.", "/404.html") + '<section class="section"><div class="shell"><a class="button" href="/">Back to Home →</a></div></section>')
+        add(code, "/faq/", _domain_state().text(code, "faq_title"), _domain_state().text(code, "faq_intro"), _domain_state().faq_page(code))
+        add(code, "/privacy-policy/", _domain_state().text(code, "privacy_title"), _domain_state().text(code, "privacy_text"), _domain_state().simple_page(code, "/privacy-policy/", _domain_state().text(code, "privacy_title"), _domain_state().text(code, "privacy_text"), '<p>' + _domain_state().esc(_domain_state().text(code, "privacy_text")) + '</p>'))
+    not_found = _domain_state().shell("en", "Page Not Found | LEYA MOULD", "The requested page could not be found.", "/404.html", _domain_state().intro("en", "Page Not Found", "The requested page could not be found.", "/404.html") + '<section class="section"><div class="shell"><a class="button" href="/">Back to Home →</a></div></section>')
     write("404.html", not_found)
     write_release_artifacts(
         ReleaseManifestContext(
-            output=_DOMAIN_STATE.OUTPUT,
-            origin=_DOMAIN_STATE.ORIGIN,
-            indexing_approved=bool(_DOMAIN_STATE.INDEXING_APPROVED),
-            locales=tuple(_DOMAIN_STATE.LOCALES),
-            canonical_route_from_localized=_DOMAIN_STATE.canonical_route_from_localized,
-            sitemap_enabled=_DOMAIN_STATE.sitemap_enabled,
-            esc=_DOMAIN_STATE.esc,
+            output=_domain_state().OUTPUT,
+            origin=_domain_state().ORIGIN,
+            indexing_approved=bool(_domain_state().INDEXING_APPROVED),
+            locales=tuple(_domain_state().LOCALES),
+            canonical_route_from_localized=_domain_state().canonical_route_from_localized,
+            sitemap_enabled=_domain_state().sitemap_enabled,
+            esc=_domain_state().esc,
         ),
         routes,
         route_lastmod,
         redirects,
     )
-    return {"routes": routes, "locales": _DOMAIN_STATE.LOCALES}
+    return {"routes": routes, "locales": _domain_state().LOCALES}
 
 
 
 
-_DOMAIN_STATE = None
+_DOMAIN_STATE: ContextVar = ContextVar("renderer_domain_state")
+
+def _domain_state():
+    try:
+        return _domain_state().get()
+    except LookupError as exc:
+        raise RuntimeError("renderer domain is not bound") from exc
 
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
-    global _DOMAIN_STATE
-    _DOMAIN_STATE = bind_context(context)
+    _domain_state().set(bind_context(context))
     _release_helpers.bind(context)

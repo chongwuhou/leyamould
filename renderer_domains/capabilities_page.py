@@ -4,6 +4,7 @@ This module owns only the capabilities route; shared rendering helpers are
 injected through the explicit runtime context by ``configure``.
 """
 from __future__ import annotations
+from contextvars import ContextVar
 import html
 import json
 import os
@@ -13,7 +14,7 @@ from pathlib import Path
 
 from .context_binding import bind_context
 def capabilities_page(locale: str) -> str:
-    title = "Cap Auxiliary Machines" if locale == "en" else ("Máquinas auxiliares para tapas" if locale == "es" else _DOMAIN_STATE.text(locale, "capabilities"))
+    title = "Cap Auxiliary Machines" if locale == "en" else ("Máquinas auxiliares para tapas" if locale == "es" else _domain_state().text(locale, "capabilities"))
     subtitle = "Complete su línea de producción de tapas con nuestras máquinas auxiliares especializadas. Diseñadas para trabajar con nuestros moldes de tapas de plástico, realizan operaciones posteriores críticas como revestimiento, plegado, corte, impresión y colocación de juntas." if locale == "es" else "Complete your cap production line with our specialized auxiliary machines. Designed to work seamlessly with our plastic cap molds, these machines handle critical post-molding operations such as lining, folding, slitting, printing, and wadding."
     intro_image = "/media/page/e60d307101686212f51ca482b73b56cf.webp"
     intro_copy = (
@@ -27,23 +28,28 @@ def capabilities_page(locale: str) -> str:
         "to complete your production. By providing both mold and post-molding equipment, we help you build a fully integrated manufacturing cell "
         "with consistent quality, faster changeovers, and simplified after-sales support. Below are six popular cap auxiliary machines.</p>"
     )
-    machine_rows = _DOMAIN_STATE.spanish_ui_copy(_DOMAIN_STATE.AUXILIARY_MACHINES) if locale == "es" else _DOMAIN_STATE.AUXILIARY_MACHINES
+    machine_rows = _domain_state().spanish_ui_copy(_domain_state().AUXILIARY_MACHINES) if locale == "es" else _domain_state().AUXILIARY_MACHINES
     machine_cards = ''.join(
-        '<article class="machine-card"><img class="machine-card-image" src="' + _DOMAIN_STATE.legacy_media_url('/upload/product/month_2105/' + str(item["image"])) + '" alt="' + _DOMAIN_STATE.esc(_DOMAIN_STATE.spanish_ui_text(item["alt"]) if locale == "es" else item["alt"]) + '" loading="lazy" decoding="async">'
-        '<div class="machine-card-body"><h2 class="machine-card-name">' + _DOMAIN_STATE.esc(item["name"]) + '</h2><p class="machine-card-desc">' + _DOMAIN_STATE.esc(item["description"]) + '</p>'
-        '<a href="' + _DOMAIN_STATE.localized_href(locale, "/contact/?model=" + item["model"] + "#inquiry") + '" class="machine-link">Learn More <span aria-hidden="true">→</span></a></div></article>'
+        '<article class="machine-card"><img class="machine-card-image" src="' + _domain_state().legacy_media_url('/upload/product/month_2105/' + str(item["image"])) + '" alt="' + _domain_state().esc(_domain_state().spanish_ui_text(item["alt"]) if locale == "es" else item["alt"]) + '" loading="lazy" decoding="async">'
+        '<div class="machine-card-body"><h2 class="machine-card-name">' + _domain_state().esc(item["name"]) + '</h2><p class="machine-card-desc">' + _domain_state().esc(item["description"]) + '</p>'
+        '<a href="' + _domain_state().localized_href(locale, "/contact/?model=" + item["model"] + "#inquiry") + '" class="machine-link">Learn More <span aria-hidden="true">→</span></a></div></article>'
         for item in machine_rows
     )
-    contact = _DOMAIN_STATE.shared_cta(locale, "auxiliary")
-    body = _DOMAIN_STATE.intro(locale, title, subtitle, "/capabilities/")
+    contact = _domain_state().shared_cta(locale, "auxiliary")
+    body = _domain_state().intro(locale, title, subtitle, "/capabilities/")
     machine_heading = "Por qué son esenciales las máquinas auxiliares para tapas" if locale == "es" else "Why Cap Auxiliary Machines Are Essential"
     body += '<section class="aux-page"><section class="intro-section"><div class="intro-image"><img src="' + intro_image + '" alt="' + ("Tapas de plástico producidas por LEYA MOULD" if locale == "es" else "Various plastic bottle caps produced by LEYA MOULD") + '" loading="lazy" decoding="async"></div><div class="intro-content"><h2>' + machine_heading + '</h2>' + intro_copy + '</div></section><div class="machine-grid">' + machine_cards.replace('>Learn More <span', '>Ver más <span' if locale == "es" else '>Learn More <span') + '</div>' + contact + '</section>'
     return body
 
 
-_DOMAIN_STATE = None
+_DOMAIN_STATE: ContextVar = ContextVar("renderer_domain_state")
+
+def _domain_state():
+    try:
+        return _domain_state().get()
+    except LookupError as exc:
+        raise RuntimeError("renderer domain is not bound") from exc
 
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
-    global _DOMAIN_STATE
-    _DOMAIN_STATE = bind_context(context)
+    _domain_state().set(bind_context(context))

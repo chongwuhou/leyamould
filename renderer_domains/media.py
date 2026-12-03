@@ -4,6 +4,7 @@ This module receives all runtime data through configure; it never reads
 D1/R2 directly.
 """
 from __future__ import annotations
+from contextvars import ContextVar
 
 import html
 import json
@@ -15,9 +16,9 @@ from .context_binding import bind_context
 
 def spanish_sample_items() -> list[dict]:
     rows = []
-    for item in _DOMAIN_STATE.SAMPLE_ITEMS:
+    for item in _domain_state().SAMPLE_ITEMS:
         row = dict(item)
-        translated = _DOMAIN_STATE.SAMPLE_ITEMS_ES.get(str(item.get("image") or ""))
+        translated = _domain_state().SAMPLE_ITEMS_ES.get(str(item.get("image") or ""))
         if translated:
             row.update(translated)
         rows.append(row)
@@ -26,7 +27,7 @@ def spanish_sample_items() -> list[dict]:
 def editorial_news_items(category: str) -> list[dict]:
     """Flatten the reviewed bilingual registry for the existing card component."""
     result = []
-    for row in _DOMAIN_STATE.EDITORIAL_DATA.get("items", []):
+    for row in _domain_state().EDITORIAL_DATA.get("items", []):
         if not isinstance(row, dict) or row.get("category") != category:
             continue
         title = row.get("title") if isinstance(row.get("title"), dict) else {}
@@ -44,9 +45,14 @@ def editorial_news_items(category: str) -> list[dict]:
 
 
 
-_DOMAIN_STATE = None
+_DOMAIN_STATE: ContextVar = ContextVar("renderer_domain_state")
+
+def _domain_state():
+    try:
+        return _domain_state().get()
+    except LookupError as exc:
+        raise RuntimeError("renderer domain is not bound") from exc
 
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
-    global _DOMAIN_STATE
-    _DOMAIN_STATE = bind_context(context)
+    _domain_state().set(bind_context(context))

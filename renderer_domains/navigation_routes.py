@@ -1,20 +1,21 @@
 """Route, SEO and indexing policy for the navigation domain."""
 from __future__ import annotations
+from contextvars import ContextVar
 import re
 from i18n.ui import spanish_ui_text
 
 
 from .context_binding import bind_context
 def localized_override(locale: str, route: str) -> dict:
-    value = _DOMAIN_STATE.TRANSLATION_OVERRIDES.get(("page:" + route, locale))
+    value = _domain_state().TRANSLATION_OVERRIDES.get(("page:" + route, locale))
     return value if isinstance(value, dict) else {}
 
 def product_slug_for_route(route: str) -> str:
     """Resolve a public product route to the catalogue's canonical slug."""
-    manifest_slug = _DOMAIN_STATE.PRODUCT_SLUG_BY_ROUTE.get(str(route or ""))
+    manifest_slug = _domain_state().PRODUCT_SLUG_BY_ROUTE.get(str(route or ""))
     if manifest_slug:
         return manifest_slug
-    for item in _DOMAIN_STATE.CATALOG.get("categories", []):
+    for item in _domain_state().CATALOG.get("categories", []):
         if not isinstance(item, dict):
             continue
         if str(item.get("route") or "") == route:
@@ -24,23 +25,23 @@ def product_slug_for_route(route: str) -> str:
 
 def page_override_for(locale: str, route: str) -> dict:
     """Return route metadata, preferring the product SEO row for this locale."""
-    value = dict(_DOMAIN_STATE.PAGE_OVERRIDES.get(route, {}))
-    if locale == "es" and route in _DOMAIN_STATE.ES_SEO and not _DOMAIN_STATE.CONTENT_POLICY.strict_d1:
+    value = dict(_domain_state().PAGE_OVERRIDES.get(route, {}))
+    if locale == "es" and route in _domain_state().ES_SEO and not _domain_state().CONTENT_POLICY.strict_d1:
         # site_pages stores the source-language SEO row.  Until a localized
         # page override exists, the reviewed Spanish SEO registry is the
         # correct locale-specific value; it must not inherit English metadata.
-        title, description = _DOMAIN_STATE.ES_SEO[route]
+        title, description = _domain_state().ES_SEO[route]
         value["seoTitle"] = title
         value["metaDescription"] = description
     slug = product_slug_for_route(route)
     if slug:
-        product = _DOMAIN_STATE.PRODUCT_SEO_OVERRIDES.get((slug, locale)) or _DOMAIN_STATE.PRODUCT_SEO_OVERRIDES.get((slug, "en"))
+        product = _domain_state().PRODUCT_SEO_OVERRIDES.get((slug, locale)) or _domain_state().PRODUCT_SEO_OVERRIDES.get((slug, "en"))
         if not product:
             # Older published product rows were seeded with reviewed localized
             # title/description fields before xuyi_product_seo was introduced.
             # They are still D1-owned values, so use them as the effective SEO
             # record rather than falling back to a source-only string.
-            for row in _DOMAIN_STATE.STATE.get("products", []):
+            for row in _domain_state().STATE.get("products", []):
                 if not isinstance(row, dict) or str(row.get("model") or "").strip().lower() != slug:
                     continue
                 content = row.get("content") if isinstance(row.get("content"), dict) else {}
@@ -51,12 +52,12 @@ def page_override_for(locale: str, route: str) -> dict:
                     product = {"seoTitle": title, "metaDescription": description}
                 break
         if not product:
-            if not _DOMAIN_STATE.CONTENT_POLICY.strict_d1:
-                fallback = _DOMAIN_STATE.PRODUCT_FALLBACK_SEO.get(slug) if locale == "es" else None
+            if not _domain_state().CONTENT_POLICY.strict_d1:
+                fallback = _domain_state().PRODUCT_FALLBACK_SEO.get(slug) if locale == "es" else None
                 if fallback:
                     product = fallback
                 else:
-                    for item in _DOMAIN_STATE.CATALOG.get("categories", []):
+                    for item in _domain_state().CATALOG.get("categories", []):
                         if not isinstance(item, dict) or str(item.get("slug") or "").strip().lower() != slug:
                             continue
                         title = str(item.get("title") or "").strip()
@@ -120,11 +121,11 @@ def effective_robots(route: str) -> str:
     still carries the pre-launch ``noindex,nofollow`` default. Compatibility
     aliases and the 404 document remain out of the index.
     """
-    if not _DOMAIN_STATE.INDEXING_APPROVED:
+    if not _domain_state().INDEXING_APPROVED:
         return "noindex,nofollow"
-    if route in _DOMAIN_STATE.CANONICAL_ALIASES or route == "/404.html":
+    if route in _domain_state().CANONICAL_ALIASES or route == "/404.html":
         return "noindex,follow"
-    value = str(_DOMAIN_STATE.PAGE_OVERRIDES.get(route, {}).get("robots") or "index,follow")
+    value = str(_domain_state().PAGE_OVERRIDES.get(route, {}).get("robots") or "index,follow")
     if value == "noindex,nofollow":
         return "index,follow"
     return value if value in {"index,follow", "noindex,follow", "noindex,nofollow"} else "index,follow"
@@ -137,28 +138,33 @@ def sitemap_enabled(route: str) -> bool:
     flag is the explicit owner decision to expose the full reviewed catalogue;
     legacy aliases and the 404 document remain excluded.
     """
-    if not _DOMAIN_STATE.INDEXING_APPROVED:
+    if not _domain_state().INDEXING_APPROVED:
         return False
-    if route in _DOMAIN_STATE.CANONICAL_ALIASES or route == "/404.html":
+    if route in _domain_state().CANONICAL_ALIASES or route == "/404.html":
         return False
     return True
 
 def canonical_route_from_localized(route: str) -> str:
     """Strip a configured locale prefix from a generated public URL."""
     value = str(route or "")
-    for lang in _DOMAIN_STATE.LOCALES:
+    for lang in _domain_state().LOCALES:
         prefix = str(lang.get("pathPrefix") or "").strip("/")
         if prefix and value.startswith("/" + prefix + "/"):
             return value[len(prefix) + 1 :]
     return value
 
 
-_DOMAIN_STATE = None
+_DOMAIN_STATE: ContextVar = ContextVar("renderer_domain_state")
+
+def _domain_state():
+    try:
+        return _domain_state().get()
+    except LookupError as exc:
+        raise RuntimeError("renderer domain is not bound") from exc
 
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
-    global _DOMAIN_STATE
-    _DOMAIN_STATE = bind_context(context)
+    _domain_state().set(bind_context(context))
 
 __all__ = ["localized_override","product_slug_for_route","page_override_for","effective_robots","sitemap_enabled","canonical_route_from_localized","bind"]
 
