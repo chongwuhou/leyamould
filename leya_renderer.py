@@ -9,7 +9,7 @@ import leya_renderer_state as _state
 from leya_runtime_context import RuntimeContext
 from leya_renderer_api import RendererAPI, RendererOperation
 from renderer_bootstrap import RendererSnapshot, exported_names, runtime_values, snapshot_from_state
-from renderer_domains.context_binding import bind_domains
+from renderer_domains.context_binding import DomainBinding, bind_domains
 from renderer_domains import (
     navigation as _navigation, media as _media, chrome as _chrome, cta as _cta, seo as _seo,
     home_page as _home, catalog_page as _catalog, company_pages as _company, media_pages as _media_pages,
@@ -23,9 +23,20 @@ RENDERER_STATE = RENDERER_SNAPSHOT
 CATALOG = _state.CATALOG
 ES_SEO = _state.ES_SEO
 HMOULD_MODELS = _state.HMOULD_MODELS
-_CANONICAL_MODULES = (
-    _navigation, _media, _chrome, _cta, _seo, _home, _catalog,
-    _company, _media_pages, _news_listing, _article, _generic, _release,
+_CANONICAL_BINDINGS = (
+    DomainBinding("navigation", _navigation.configure),
+    DomainBinding("media", _media.configure),
+    DomainBinding("chrome", _chrome.configure),
+    DomainBinding("cta", _cta.configure),
+    DomainBinding("seo", _seo.configure),
+    DomainBinding("home_page", _home.configure),
+    DomainBinding("catalog_page", _catalog.configure),
+    DomainBinding("company_pages", _company.configure),
+    DomainBinding("media_pages", _media_pages.configure),
+    DomainBinding("news_listing", _news_listing.configure),
+    DomainBinding("article_page", _article.configure),
+    DomainBinding("generic_page", _generic.configure),
+    DomainBinding("release_renderer", _release.configure),
 )
 PUBLIC_RENDERER_MODULES = {
     "navigation": _navigation, "media": _media, "chrome": _chrome, "cta": _cta,
@@ -126,7 +137,7 @@ def _ensure_runtime_context() -> RuntimeContext:
     global _RUNTIME_CONTEXT, _RENDERER_API
     if _RUNTIME_CONTEXT is None:
         _RUNTIME_CONTEXT = RuntimeContext.from_state(_context_values(), snapshot=RENDERER_SNAPSHOT)
-        bind_domains(_RUNTIME_CONTEXT, *_CANONICAL_MODULES)
+        bind_domains(_RUNTIME_CONTEXT, *_CANONICAL_BINDINGS)
         _RENDERER_API = RendererAPI(_RUNTIME_CONTEXT, PUBLIC_RENDERER_MODULES)
     return _RUNTIME_CONTEXT
 
