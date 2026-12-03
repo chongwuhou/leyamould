@@ -16,8 +16,13 @@ assert "flex-wrap:nowrap!important" in final_css
 assert "white-space:nowrap" in final_css
 assert ".mould-site .header__actions #search-toggle" in final_css
 assert ".mould-site .header__actions .header__quote" in final_css
-assert "@media(min-width:1051px) and (max-width:1750px)" in final_css
-assert ".mould-site .phone-text{display:none!important" in final_css
+responsive_css = CSS[CSS.rfind("/* Compact desktop header:") :]
+assert ".mould-site .main-nav{height:82px" in responsive_css
+assert ".mould-site .nav-phone-desktop{display:flex!important;align-items:center;width:auto" in responsive_css
+assert ".mould-site .nav-phone-desktop .phone-text{display:inline!important" in responsive_css
+assert "@media(min-width:1180px) and (max-width:1350px)" in responsive_css
+assert "@media(min-width:1051px) and (max-width:1179px)" in responsive_css
+assert ".mould-site .nav-phone-desktop .phone-icon-wrap{display:inline-flex!important" in responsive_css
 
 # Legacy water-cup language rules must not leak into the mould header.
 assert not re.search(r'html\[lang="(?:en|es|pt)"\] \.nav__(?:link|toggle)', CSS)
@@ -39,4 +44,5 @@ for path in pages:
 
 assert checked, "No mould pages found in dist"
 print("MOULD_NAVIGATION_PASSED", checked, "pages")
+
 
