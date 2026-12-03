@@ -53,13 +53,13 @@ _DOMAIN_STATE: ContextVar = ContextVar("renderer_domain_state")
 
 def _domain_state():
     try:
-        return _domain_state().get()
+        return _DOMAIN_STATE.get()
     except LookupError as exc:
         raise RuntimeError("renderer domain is not bound") from exc
 
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
-    _domain_state().set(bind_context(context))
+    _DOMAIN_STATE.set(bind_context(context))
 
 __all__ = ["write", "add_alias_page", "normalize_article_links", "bind"]
 

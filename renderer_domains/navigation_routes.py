@@ -158,13 +158,13 @@ _DOMAIN_STATE: ContextVar = ContextVar("renderer_domain_state")
 
 def _domain_state():
     try:
-        return _domain_state().get()
+        return _DOMAIN_STATE.get()
     except LookupError as exc:
         raise RuntimeError("renderer domain is not bound") from exc
 
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
-    _domain_state().set(bind_context(context))
+    _DOMAIN_STATE.set(bind_context(context))
 
 __all__ = ["localized_override","product_slug_for_route","page_override_for","effective_robots","sitemap_enabled","canonical_route_from_localized","bind"]
 
