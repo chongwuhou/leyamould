@@ -32,7 +32,9 @@ The single human handoff and maintenance reference is
 compact contract index for code and CI; it is not a second operating guide.
 `leya_renderer.py` is the stable build entry and narrow facade. Public calls
 pass through `leya_renderer_api.py` and one data-only `RenderContext` from
-`leya_runtime_context.py` per build. Canonical domain binding is centralized in
+`leya_runtime_context.py` per build. The context exposes immutable `content`,
+`catalog`, `locale`, `brand`, `seo` and `chrome` groups from the reviewed
+snapshot. Canonical domain binding is centralized in
 `renderer_domains/context_binding.py::bind_domains`; domains no longer own the
 binding loop. Semantic boundaries are state, locale, chrome, SEO, site pages, product
 pages, News and generic pages; their canonical implementations live under
