@@ -45,6 +45,7 @@ def main() -> None:
     renderer_state = read("leya_renderer_state.py")
     renderer_content = read("renderer_state_content.py")
     renderer_snapshot = read("renderer_state_snapshot.py")
+    renderer_brand = read("renderer_state_brand.py")
     renderer_shared = read("renderer_domains/site_chrome.py")
     renderer_navigation = read("renderer_domains/navigation.py")
     renderer_seo = read("renderer_domains/seo.py")
@@ -118,6 +119,7 @@ def main() -> None:
     assert "def bind_state" in renderer_content
     assert "STATE = {}" in renderer_snapshot
     assert "def legacy_media_url" in renderer_snapshot
+    assert "def resolve_brand_state" in renderer_brand
     assert "legacy.renderer_compat" not in renderer
     assert '"editorial_by_slug": {str(item.get("slug"))' in renderer_seo
     assert "from .navigation import" in renderer_shared

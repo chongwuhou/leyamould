@@ -61,5 +61,8 @@ snapshot_domain = ROOT / "renderer_state_snapshot.py"
 assert snapshot_domain.is_file(), "snapshot loading must have a dedicated state domain"
 assert "STATE = {}" in snapshot_domain.read_text(encoding="utf-8")
 assert "def legacy_media_url" in snapshot_domain.read_text(encoding="utf-8")
+brand_domain = ROOT / "renderer_state_brand.py"
+assert brand_domain.is_file(), "brand/contact normalization must have a dedicated state domain"
+assert "def resolve_brand_state" in brand_domain.read_text(encoding="utf-8")
 print("LEYA_RENDERER_MODULE_BOUNDARIES_OK")
 
