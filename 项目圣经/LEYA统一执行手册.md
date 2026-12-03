@@ -29,7 +29,8 @@
 ### 1.1 代码职责边界（接手时按此导航）
 
 - `leya_renderer.py` 只保留稳定导入面；`leya_renderer_api.py` 负责显式公开调用，`leya_runtime_context.py`（语义名 `RenderContext`，兼容名 `RuntimeContext`）在一次构建中只绑定一次共享运行时，内容来源策略只从 `ContentSourcePolicy` 读取。
-- 新页面逻辑按语义边界进入 `leya_renderer_state.py`、`leya_renderer_locale.py`、`leya_renderer_chrome.py`、`leya_renderer_seo.py`、`leya_renderer_site_pages.py`、`leya_renderer_product_pages.py`、`leya_renderer_news.py` 或 `leya_renderer_generic_page.py`；运行实现位于 `renderer_domains/`，`legacy/renderer_compat/` 仅保留历史导入兼容，不进入生产渲染图。
+- 新页面逻辑按语义边界进入 `renderer_domains/` 的 canonical 模块：`navigation.py`、`chrome.py`、`media.py`、`seo.py`、`cta.py`、`home_page.py`、`product_category.py`、`about_page.py`、`capabilities_page.py`、`service_page.py`、`contact_page.py`、`faq_page.py`、`samples_page.py`、`video_page.py`、`news_listing.py`、`article_page.py` 和 `generic_page.py`。`leya_renderer.py` 只做显式入口映射；`leya_renderer_state.py` 只做兼容导出，真正的状态组装位于 `renderer_state_assembly.py`。`renderer_domains/site_chrome.py`、`site_pages.py` 和 `news.py` 只保留薄兼容 facade，历史实现隔离在 `renderer_domains/compat/`，不得作为生产业务实现。`legacy/renderer_compat/` 仅保留历史导入兼容，不进入生产渲染图。
+- 发布域按职责读取：`renderer_domains/release_renderer.py` 负责页面生成，`release_helpers.py` 负责资源与构建辅助，`release_manifest.py` 负责 sitemap/manifest；`renderer_domains/release.py` 只做兼容转发。
 - 站点设置按职责读取：`settings-repository.js` 负责 D1 持久化，`language-settings.js` 负责语种注册，`contact-settings.js` 负责联系人选择，`translation-settings.js` 负责翻译配置。`site-settings.js` 只是兼容 facade。
 - 表单按职责读取：`form-schema.js` 负责表结构和 fail-closed readiness，`form-crypto.js` 负责 SMTP 密文与校验，`form-mailer.js` 负责 Cloudflare SMTP 传输；`forms.js` 只是兼容 facade。
 - 兼容 facade 可以保留给现有 API/测试，但新生产代码不得把它当作业务实现文件；任何新导入必须指向语义模块。
@@ -115,7 +116,7 @@ LEYA D1/CMS + R2
 - Blog 内容职责分开：`functions/_shared/blog-content.js` 负责文章正文/证据/可编辑字段，`blog-cards.js` 负责列表卡片与 D1 顺序，`blog-page.js` 负责文档元数据，`blog-seo.js` 负责 JSON-LD；`blog-renderer.js` 只做窄公共导出，不负责 D1 schema；
 - Blog Schema：`functions/_shared/blog-seo.js`；只接收已归一化文章；
 - 翻译公共入口：`functions/_shared/translation.js`；基础工具与设置：`functions/_shared/translation-core.js`；队列编排：`functions/_shared/translation-jobs.js`；批准校验与条件写入：`functions/_shared/translation-approval.js`；D1 表结构和幂等建表：`functions/_shared/translation-schema.js`；供应商请求边界：`functions/_shared/translation-providers.js`；
-- D1 兼容表名：`functions/_shared/table-names.js` 的 `LEGACY_D1_TABLES`（通过 `TABLES` 暴露）是共享核心模块的唯一表名常量；保留现有 `xuyi_*` 数据库标识，不改表、不迁移数据；
+- D1 表名：`data/d1-table-manifest.json` 是唯一编辑源，生成的 Python/JS 适配器只暴露语义 `TABLES`；生产业务代码不得暴露 `LEGACY_D1_TABLES`。历史别名仅保留在 `legacy/renderer_compat/d1_tables.py`，供归档迁移脚本读取；现有 `xuyi_*` 物理表名不改、不迁移数据。
 - 翻译供应商 payload：`functions/_shared/translation-providers.js`；不写 D1、不参与发布构建；
 - 后台领域模块：`admin/ADMIN_MODULES.md`；每个模块只调用对应 `/api/admin/*`；
 - 脚本正式入口：`scripts/SCRIPT_MANIFEST.md`；一次性脚本不得进入发布链。
@@ -732,7 +733,7 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 - 运行时上下文必须通过 `RenderContext` 和 `DomainBindings` 以命名字段传入；禁止 `bind_state(globals())`、`bind_context(globals(), ...)`、`namespace[...]` 或其他隐式模块注入。
 - 页面域按单一路由职责维护：`renderer_domains/about_page.py`、`capabilities_page.py`、`service_page.py`、`contact_page.py`、`faq_page.py` 各自负责一个页面；`company_pages.py` 只做兼容转发，不再承载页面正文。
 - 产品族页面按数据、内容规范化和 HTML 组合三层维护：`renderer_domains/product_category_data.py` 只保存审核过的产品族常量与媒体引用，`product_category_content.py` 只负责 D1 字段、FAQ 和采购简报的规范化，`product_category.py` 只负责页面组合；不得把新的产品事实直接塞回渲染函数。
-- 状态域按数据来源维护：`renderer_state_snapshot_loader.py` 负责快照/媒体来源，`renderer_state_content_snapshot.py` 负责结构化正文，`renderer_state_catalog_state.py` 负责产品目录，`renderer_state_brand_state.py` 负责品牌与联系方式；`leya_renderer_state.py` 只做组合和公开兼容导出。
+- 状态域按数据来源维护：`renderer_state_snapshot_loader.py` 负责快照/媒体来源，`renderer_state_content_snapshot.py` 负责结构化正文，`renderer_state_catalog_state.py` 负责产品目录，`renderer_state_brand_state.py` 负责品牌与联系方式；`renderer_state_assembly.py` 是唯一状态总装配器，`leya_renderer_state.py` 只做显式兼容导出，不再绑定全局或动态注入。
 - 脚本必须物理归档到 `scripts/release/`、`tests/`、`content/`、`audits/`、`migrations/` 或 `legacy/`；`scripts/` 根目录不得新增可执行脚本。路径变更必须同步 workflow、package scripts、门禁和维护文档。
 
 ## 当前缺口
