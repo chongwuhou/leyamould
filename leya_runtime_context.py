@@ -1,7 +1,7 @@
 """Explicit runtime context for the LEYA renderer domains.
 
-The production facade creates one immutable context per build. Every renderer
-domain receives that object through its explicit ``configure`` boundary.
+The production facade creates one immutable context per build. Every renderer domain receives that object through the central
+``renderer_domains.context_binding.bind_domains`` boundary.
 """
 from __future__ import annotations
 
@@ -47,17 +47,10 @@ class RenderContext:
             policy=policy,
         )
 
-    def bind(self, *modules: Any) -> None:
-        """Bind the snapshot to each compatibility domain exactly once."""
-        for module in modules:
-            binder = getattr(module, "configure", None)
-            if not callable(binder):
-                raise TypeError(f"renderer module {module.__name__} has no configure boundary")
-            binder(self)
-
 
 # Historical name remains stable for the release builder and compatibility
-# tests; new code should use the semantic RenderContext name.
+# tests; new code should use the semantic RenderContext name. Domain binding is
+# intentionally kept outside this value object.
 RuntimeContext = RenderContext
 
 __all__ = ["RenderContext", "RuntimeContext", "RendererStateView"]
