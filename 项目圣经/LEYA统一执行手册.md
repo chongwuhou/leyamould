@@ -28,7 +28,7 @@
 
 ### 1.1 代码职责边界（接手时按此导航）
 
-- `leya_renderer.py` 只保留稳定导入面；`leya_renderer_api.py` 负责显式公开调用，`leya_runtime_context.py`（语义名 `RenderContext`，兼容名 `RuntimeContext`）在一次构建中只绑定一次共享运行时，内容来源策略只从 `ContentSourcePolicy` 读取。
+- `leya_renderer.py` 只保留稳定导入面；`leya_renderer_api.py` 负责显式公开调用，`leya_runtime_context.py`（语义名 `RenderContext`，兼容名 `RuntimeContext`）在一次构建中只绑定一次共享运行时，内容来源策略只从 `ContentSourcePolicy` 读取。 绑定由 `leya_renderer.py` 组合根中的命名 `DomainBinding` 清单显式登记；`renderer_domains/context_binding.py` 只接受这些绑定值，不扫描模块命名空间或用 `getattr(module, "configure")` 猜测入口。
 - 新页面逻辑按语义边界进入 `renderer_domains/` 的 canonical 模块：`navigation.py`、`chrome.py`、`media.py`、`seo.py`、`cta.py`、`home_page.py`、`product_category.py`、`about_page.py`、`capabilities_page.py`、`service_page.py`、`contact_page.py`、`faq_page.py`、`samples_page.py`、`video_page.py`、`news_listing.py`、`article_page.py` 和 `generic_page.py`。`leya_renderer.py` 只做显式入口映射；`leya_renderer_state.py` 只做兼容导出，真正的状态组装位于 `renderer_state_assembly.py`。`renderer_domains/site_chrome.py`、`site_pages.py` 和 `news.py` 只保留薄兼容 facade，历史实现隔离在 `renderer_domains/compat/`，不得作为生产业务实现。`legacy/renderer_compat/` 仅保留历史导入兼容，不进入生产渲染图。
 - 发布域按职责读取：`renderer_domains/release_renderer.py` 负责页面生成，`release_helpers.py` 负责资源与构建辅助，`release_manifest.py` 负责 sitemap/manifest；`renderer_domains/release.py` 只做兼容转发。
 - 站点设置按职责读取：`settings-repository.js` 负责 D1 持久化，`language-settings.js` 负责语种注册，`contact-settings.js` 负责联系人选择，`translation-settings.js` 负责翻译配置。`site-settings.js` 只是兼容 facade。
