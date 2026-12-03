@@ -1,1 +1,0 @@
-"""Canonical renderer domain implementations."""

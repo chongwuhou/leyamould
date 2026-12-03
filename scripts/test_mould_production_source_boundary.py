@@ -12,6 +12,7 @@ def read(path: str) -> str:
 
 renderer = read("leya_renderer.py")
 renderer_blog = read("renderer_domains/news.py")
+renderer_news_listing = read("renderer_domains/news_listing.py")
 renderer_shared = read("renderer_domains/site_chrome.py")
 renderer_product = read("renderer_domains/site_pages.py")
 category = read("mould_category_pages.py")
@@ -20,7 +21,8 @@ completeness = read("scripts/test_mould_d1_completeness.py")
 product_admin = read("functions/api/admin/product-content.js")
 
 assert "rows = [] if CONTENT_POLICY.strict_d1" in renderer or "CONTENT_POLICY.strict_d1" in read("leya_renderer_state.py")
-assert "reviewed = [] if CONTENT_POLICY.strict_d1" in renderer_blog
+assert "from .news_listing import" in renderer_blog
+assert "reviewed = [] if CONTENT_POLICY.strict_d1" in renderer_news_listing
 assert "source = {} if CONTENT_POLICY.strict_d1" in read("leya_renderer_state.py")
 assert "CONTENT_POLICY" in renderer_shared
 assert "Strict D1 product SEO missing" in renderer_shared
@@ -46,3 +48,4 @@ for path in (
     assert "== 24" not in source and "== 13" not in source and "== 21" not in source, path
 
 print("LEYA_MOULD_PRODUCTION_SOURCE_BOUNDARY_PASSED")
+
