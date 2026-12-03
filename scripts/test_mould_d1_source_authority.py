@@ -20,12 +20,14 @@ assert "TABLES.blogPosts" in snapshot and "status='published'" in snapshot
 
 renderer = read("leya_renderer.py")
 renderer_blog = read("renderer_domains/news.py")
+renderer_news_listing = read("renderer_domains/news_listing.py")
 renderer_shared = read("renderer_domains/site_chrome.py")
 assert "COMMON_COPY = STATE.get(\"commonCopy\")" in read("leya_renderer_state.py")
 assert "PAGE_COPY = STATE.get(\"pageCopy\")" in read("leya_renderer_state.py")
 assert "COMMON_COPY.get(locale)" in renderer_shared
-assert "d1_editorial = row.get(\"editorial\")" in renderer_blog
-assert 'value["editorial"] = overrides[base["slug"]].get("editorial") or base.get("editorial")' in renderer_blog
+assert "from .news_listing import" in renderer_blog
+assert "d1_editorial = row.get(\"editorial\")" in renderer_news_listing
+assert 'value["editorial"] = overrides[base["slug"]].get("editorial") or base.get("editorial")' in renderer_news_listing
 assert "FOOTER_LOGO" in renderer_shared and "FOOTER_COPYRIGHT" in renderer_shared
 
 footer = read("templates/site/footer.html")
@@ -53,3 +55,4 @@ assert "LEYA_BOOTSTRAP_ADMIN" not in workflow
 assert "scripts/test_mould_release_authority.py" in workflow
 
 print("LEYA_MOULD_D1_SOURCE_AUTHORITY_PASSED")
+
