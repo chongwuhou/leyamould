@@ -23,6 +23,6 @@ assert "def snapshot_from_state" in bootstrap
 assert "RENDERER_SNAPSHOT" in renderer
 assert "TABLES =" in tables and "LEGACY_D1_TABLES" not in tables
 assert "LEGACY_D1_TABLES = TABLES" in (ROOT / "legacy/renderer_compat/d1_tables.py").read_text(encoding="utf-8")
-assert "from d1_tables import TABLES" in release
+assert "from .release_manifest import" in release
 assert "LEGACY_D1_TABLES[" not in release
 print("LEYA_RENDERER_BOOTSTRAP_CONTRACT_OK")
