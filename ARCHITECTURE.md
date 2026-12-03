@@ -31,8 +31,9 @@ The single human handoff and maintenance reference is
 [`项目圣经/LEYA统一执行手册.md`](项目圣经/LEYA统一执行手册.md). This map remains a
 compact contract index for code and CI; it is not a second operating guide.
 `leya_renderer.py` is the stable build entry and narrow facade. Public calls
-pass through `leya_renderer_api.py` and one data-only `RenderContext` from
-`leya_runtime_context.py` per build. The context exposes immutable `content`,
+use its explicit `RendererOperation` table and one data-only `RenderContext`
+from `leya_runtime_context.py` per build. `leya_renderer_api.py` remains only
+for historical import compatibility. The context exposes immutable `content`,
 `catalog`, `locale`, `brand`, `seo` and `chrome` groups from the reviewed
 snapshot. Canonical domain binding is centralized in
 `renderer_domains/context_binding.py::bind_domains`; domains no longer own the
