@@ -33,7 +33,7 @@ product_admin = read("functions/api/admin/product-content.js")
 assert "rows = [] if CONTENT_POLICY.strict_d1" in renderer or "CONTENT_POLICY.strict_d1" in read("renderer_state_assembly.py")
 assert "from ..news_listing import" in renderer_blog
 assert "reviewed = [] if CONTENT_POLICY.strict_d1" in renderer_news_listing
-assert "strict = bool(getattr(CONTENT_POLICY, \"strict_d1\", False))" in renderer_content
+assert "strict = bool(getattr(content_policy, \"strict_d1\", False))" in renderer_content
 assert "CONTENT_POLICY" in renderer_navigation
 assert "Strict D1 product SEO missing" in renderer_navigation
 assert "def products_page" in renderer_product and "def cap_product_page" in renderer_product
