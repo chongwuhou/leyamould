@@ -66,6 +66,13 @@ assert "def set_context" not in (ROOT / "renderer_domains/site_pages.py").read_t
 assert "def set_context" not in (ROOT / "renderer_domains/news.py").read_text(encoding="utf-8")
 assert "def set_context" not in (ROOT / "renderer_domains/company_pages.py").read_text(encoding="utf-8")
 assert len(release_domain.read_text(encoding="utf-8").splitlines()) <= 410, "release renderer is regrowing into a route-generation monolith"
+normalization_domain = ROOT / "renderer_state_normalization.py"
+assert normalization_domain.is_file(), "locale/common-copy normalization must have a dedicated state domain"
+normalization_source = normalization_domain.read_text(encoding="utf-8")
+assert "def normalize_text_catalog" in normalization_source
+assert "def normalize_common_copy" in normalization_source
+assert "TEXT[\"es\"].update" not in normalization_source
+assert "COMMON_COPY.setdefault" not in normalization_source
 state_source = (ROOT / "renderer_state_assembly.py").read_text(encoding="utf-8")
 catalog_source = (ROOT / "renderer_domains/product_category.py").read_text(encoding="utf-8")
 assert "from i18n." in state_source and "from mould_localization" not in state_source
