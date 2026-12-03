@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf-8"))
 INDEXING_APPROVED = CONFIG["site"].get("indexingApproved") is True
+EXPECTED_META_PATH = ROOT / "dist" / "build-meta.json"
 
 ORIGIN = os.environ.get("LEYA_SITE_ORIGIN", "https://leyamould.com").rstrip("/")
 EXPECTED_SHA = os.environ.get("LEYA_RELEASE_SHA") or os.environ.get("GITHUB_SHA", "")
@@ -100,6 +101,20 @@ else:
         raise RuntimeError("production robots.txt is open before indexing approval")
 if index.get("site") != "leyamould" or index.get("schemaVersion") != 1:
     raise RuntimeError("R2 reference index identity/schema mismatch")
+# The source workflow already builds from one reviewed D1 snapshot. Compare
+# the deployed metadata with that exact artifact so an unrelated Pages build
+# (for example a source-only fallback with zero business rows) cannot pass by
+# sharing only the commit SHA. This is dynamic and contains no fixed inventory
+# count; it follows the snapshot produced in this release.
+if not EXPECTED_META_PATH.is_file():
+    raise RuntimeError("local release metadata is missing")
+expected = json.loads(EXPECTED_META_PATH.read_text(encoding="utf-8"))
+for field in ("sourceRevision", "publishRevision", "fileCount", "modelReferenceCount", "publishedLocales", "contentCounts"):
+    if meta.get(field) != expected.get(field):
+        raise RuntimeError(
+            "production build metadata mismatch for " + field + ": expected "
+            + repr(expected.get(field)) + ", got " + repr(meta.get(field))
+        )
 references = index.get("references")
 if not isinstance(references, dict):
     raise RuntimeError("R2 reference index is missing references")
@@ -109,3 +124,4 @@ print(
     "publishRevision=" + str(meta.get("publishRevision")),
     "mediaReferences=" + str(len(references)),
 )
+

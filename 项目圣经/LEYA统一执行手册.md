@@ -154,6 +154,9 @@ LEYA D1/CMS + R2
 正式 `scripts/build_release.py` 默认要求已认证的 `_local_ops/build-snapshot.json`，
 缺少快照会立即失败，不会把空内容站部署到 Pages。只有本地视觉检查可显式设置
 `LEYA_ALLOW_LOCAL_FALLBACK=1`，该开关不得进入生产工作流。
+部署后的 `scripts/verify_production_release.py` 还会将线上 `build-meta.json` 与本次
+`dist/build-meta.json` 逐字段对账（包含动态内容计数、文件数、语言和发布版本）；
+不匹配即失败，不接受“同一提交但空内容”的部署。
 
 ## 4. LEYA 内容模块门禁
 

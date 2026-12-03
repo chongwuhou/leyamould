@@ -37,6 +37,9 @@ assert "翻译审计门禁" in standard
 assert "LEYA_ALLOW_LOCAL_FALLBACK" in release_builder
 assert "production-shaped build without an authenticated LEYA D1 snapshot" in release_builder
 assert '"LEYA_REQUIRE_D1_SNAPSHOT": "1" if strict_d1 else "0"' in release_builder
+production_verify=(ROOT/"scripts/verify_production_release.py").read_text(encoding="utf8")
+assert "EXPECTED_META_PATH" in production_verify
+assert "contentCounts" in production_verify and "production build metadata mismatch" in production_verify
 assert "dist/" in ignore or "/dist/" in ignore
 for expected in (
     "python scripts/test_operating_runbook.py",
