@@ -1457,3 +1457,29 @@ main > .page-intro + .blog-listing .section__head {margin-bottom:30px}
 
 
 
+/* Compact desktop header: one-row navigation with a visible phone number on standard laptop widths. */
+@media(min-width:1051px){
+  .mould-site .main-nav{height:82px;gap:16px}
+  .mould-site .main-nav.shell{padding-inline:16px}
+  .mould-site .nav-menu-list{height:100%;gap:0;flex-wrap:nowrap;overflow:visible}
+  .mould-site .nav__link,.mould-site .nav__toggle{height:auto;padding:8px 6px;font-size:clamp(11px,.82vw,14px);line-height:1.25}
+  .mould-site .header__actions{gap:8px}
+  .mould-site .nav-phone-desktop{display:flex!important;align-items:center;width:auto;height:36px;font-size:clamp(14px,1.2vw,21px);line-height:1.1;white-space:nowrap}
+  .mould-site .nav-phone-desktop .phone-text{display:inline!important;width:auto!important;margin:0!important;transform:none!important}
+  .mould-site .nav-phone-desktop .phone-icon-wrap{display:none!important}
+}
+@media(min-width:1180px) and (max-width:1350px){
+  .mould-site .main-nav{gap:8px}
+  .mould-site .main-nav.shell{padding-inline:10px}
+  .mould-site .logo__image,.mould-site .logo-area{width:160px}
+  .mould-site .nav__link,.mould-site .nav__toggle{padding-inline:3px;font-size:11px!important}
+  .mould-site .header__actions{gap:5px;margin-left:4px}
+  .mould-site .header__actions .language-switch{min-width:70px!important;width:70px;padding-inline:5px 14px}
+  .mould-site .nav-phone-desktop{font-size:14px}
+}
+@media(min-width:1051px) and (max-width:1179px){
+  .mould-site .nav-phone-desktop{display:flex!important;width:36px;height:36px;overflow:hidden;justify-content:center;font-size:0}
+  .mould-site .nav-phone-desktop .phone-text{display:none!important;width:0!important}
+  .mould-site .nav-phone-desktop .phone-icon-wrap{display:inline-flex!important;width:36px;height:36px;align-items:center;justify-content:center}
+  .mould-site .phone-icon-svg{width:20px;height:20px}
+}
