@@ -16,6 +16,8 @@ assert "flex-wrap:nowrap!important" in final_css
 assert "white-space:nowrap" in final_css
 assert ".mould-site .header__actions #search-toggle" in final_css
 assert ".mould-site .header__actions .header__quote" in final_css
+assert "@media(min-width:1051px) and (max-width:1750px)" in final_css
+assert ".mould-site .phone-text{display:none!important" in final_css
 
 # Legacy water-cup language rules must not leak into the mould header.
 assert not re.search(r'html\[lang="(?:en|es|pt)"\] \.nav__(?:link|toggle)', CSS)
