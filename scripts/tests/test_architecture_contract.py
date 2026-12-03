@@ -120,6 +120,7 @@ def main() -> None:
     assert "def runtime_values" in renderer_bootstrap
     assert "_STATE_CONTEXT_NAMES" not in renderer
     assert "_STATE_FUNCTION_NAMES" not in renderer
+    assert "def __getattr__" not in renderer
     for compatibility in (
         "import leya_renderer_site_pages",
         "import leya_renderer_product_pages",
