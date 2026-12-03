@@ -174,6 +174,18 @@ def news_listing_page(locale: str, route: str, title: str, subtitle: str, items:
     return intro(locale, title, subtitle, route) + '<section class="section news-listing-page"><div class="shell"><div class="blog-listing__grid">' + cards + '</div></div></section>'
 
 def _editorial_route(slug: str) -> str:
+    # Resolve the link from the same effective collections that the release
+    # renderer uses to emit detail pages.  A legacy D1 row can carry an
+    # outdated category label while its canonical route is already present in
+    # the machine collection; consulting the rendered collections first keeps
+    # related links aligned with the routes that actually exist in this build.
+    wanted = str(slug or "").strip()
+    for item in MACHINE_NEWS_ITEMS if isinstance(MACHINE_NEWS_ITEMS, list) else []:
+        if str(item.get("slug") or "").strip() == wanted:
+            return "/Bottle-Cap-Machine/"
+    for item in NEWS_ITEMS if isinstance(NEWS_ITEMS, list) else []:
+        if str(item.get("slug") or "").strip() == wanted:
+            return "/news/"
     row = published_editorial_for_slug(slug)
     if not row:
         for candidate in STATE.get("blogPosts", []) if isinstance(STATE.get("blogPosts"), list) else []:
@@ -199,6 +211,7 @@ def set_context(context) -> None:
     intro = state.intro
     localized_href = state.localized_href
     spanish_ui_text = state.spanish_ui_text
+
 
 
 
