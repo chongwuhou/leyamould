@@ -18,7 +18,6 @@ export const TABLES=Object.freeze({
  publishTasks:"xuyi_publish_tasks",
  publishRuns:"xuyi_publish_runs"
 });
-export const LEGACY_D1_TABLES=TABLES;
 export const INDEXES=Object.freeze({
  blogStatus:"idx_xuyi_blog_status"
 });
