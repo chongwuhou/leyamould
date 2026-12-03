@@ -17,6 +17,7 @@ renderer_shared = read("renderer_domains/site_chrome.py")
 renderer_navigation = read("renderer_domains/navigation.py")
 renderer_seo = read("renderer_domains/seo.py")
 renderer_content = read("renderer_state_content.py")
+renderer_catalog_state = read("renderer_state_catalog.py")
 renderer_product = read("renderer_domains/site_pages.py")
 renderer_catalog = read("renderer_domains/catalog_page.py")
 category = read("mould_category_pages.py")
@@ -32,7 +33,7 @@ assert "CONTENT_POLICY" in renderer_navigation
 assert "Strict D1 product SEO missing" in renderer_navigation
 assert "from .catalog_page import" in renderer_product
 assert '"verified_reviews"' in renderer_catalog
-assert "categoryCopyEs" in read("leya_renderer_state.py")
+assert "categoryCopyEs" in (read("leya_renderer_state.py") + renderer_catalog_state)
 assert "strict_d1 = bool(helpers.get(\"strict_d1\"))" in category
 assert "testimonial_rows = list(helpers.get(\"verified_reviews\") or [])" in category
 assert "MOULD_CATALOG" not in snapshot

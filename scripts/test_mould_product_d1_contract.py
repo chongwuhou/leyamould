@@ -42,8 +42,9 @@ assert categories
 assert len({item["slug"] for item in categories}) == len(categories)
 
 renderer = source("leya_renderer_state.py")
+renderer_catalog_state = source("renderer_state_catalog.py")
 for field in ("titleEs", "navTitleEs", "descriptionEs", "shortEs", "detailEs", "metaEs", "body", "sections", "faqs"):
-    assert f'"{field}"' in renderer
+    assert f'"{field}"' in (renderer + renderer_catalog_state)
 assert "_catalog_from_state" in renderer and "STATE.get(" in renderer
 assert "_structured_sections" in source("mould_category_pages.py")
 page_data = json.loads((ROOT / "data/mould-page-structured.json").read_text(encoding="utf-8"))
@@ -112,6 +113,7 @@ assert dynamic["title"] == "New Owner Mould Family"
 assert dynamic["description"].startswith("A reviewed owner-managed")
 
 print(f"LEYA_MOULD_PRODUCT_D1_CONTRACT_PASSED categories={len(categories)}")
+
 
 
 

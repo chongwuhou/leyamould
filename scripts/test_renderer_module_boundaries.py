@@ -64,5 +64,8 @@ assert "def legacy_media_url" in snapshot_domain.read_text(encoding="utf-8")
 brand_domain = ROOT / "renderer_state_brand.py"
 assert brand_domain.is_file(), "brand/contact normalization must have a dedicated state domain"
 assert "def resolve_brand_state" in brand_domain.read_text(encoding="utf-8")
+catalog_domain = ROOT / "renderer_state_catalog.py"
+assert catalog_domain.is_file(), "product catalogue normalization must have a dedicated state domain"
+assert "def build_catalog" in catalog_domain.read_text(encoding="utf-8")
 print("LEYA_RENDERER_MODULE_BOUNDARIES_OK")
 
