@@ -44,10 +44,6 @@ def configure(context) -> None:
     _cta.configure(context)
     _seo.configure(context)
 
-def set_context(context) -> None:
-    """Historical alias; new runtime binding uses :func:`configure`."""
-    configure(context)
-
 __all__ = [
     "navigation_label", "product_navigation_items", "localized_override",
     "product_slug_for_route", "page_override_for", "effective_robots",
@@ -58,6 +54,7 @@ __all__ = [
     "section_heading", "cap_series_card", "_review_rows", "shared_cta",
     "seo_page_title", "_product_item_for_route", "_product_image_url",
     "_absolute_social_image", "_product_faq_pairs", "_json_ld", "head",
-    "configure", "set_context",
+    "configure",
 ]
+
 

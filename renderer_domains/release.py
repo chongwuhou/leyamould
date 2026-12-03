@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 from .release_helpers import add_alias_page, normalize_article_links, write
+from .release_manifest import ReleaseManifestContext, write_release_artifacts
 from . import release_helpers as _release_helpers
 
 def generate() -> dict:
@@ -328,19 +329,20 @@ def generate() -> dict:
         add(code, "/privacy-policy/", text(code, "privacy_title"), text(code, "privacy_text"), simple_page(code, "/privacy-policy/", text(code, "privacy_title"), text(code, "privacy_text"), '<p>' + esc(text(code, "privacy_text")) + '</p>'))
     not_found = shell("en", "Page Not Found | LEYA MOULD", "The requested page could not be found.", "/404.html", intro("en", "Page Not Found", "The requested page could not be found.", "/404.html") + '<section class="section"><div class="shell"><a class="button" href="/">Back to Home →</a></div></section>')
     write("404.html", not_found)
-    write("robots.txt", "User-agent: *\n" + ("Allow: /\nSitemap: " + ORIGIN + "/sitemap.xml\n" if INDEXING_APPROVED else "Disallow: /\n"))
-    sitemap = ['<?xml version="1.0" encoding="utf-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for route in sorted(routes):
-        # A pre-launch build intentionally emits an empty sitemap. Once
-        # indexing is approved, only routes enabled in the page registry (or
-        # generated routes without an explicit registry row) are listed.
-        if INDEXING_APPROVED and sitemap_enabled(canonical_route_from_localized(route)):
-            sitemap.append("  <url><loc>" + esc(ORIGIN + route) + "</loc><lastmod>" + route_lastmod.get(route, "2026-11-30") + "</lastmod></url>")
-    sitemap.append("</urlset>")
-    write("sitemap.xml", "\n".join(sitemap) + "\n")
-    manifest = {"schemaVersion": 1, "locales": [{**row, "enabled": True, "publishReady": True} for row in LOCALES], "routes": sorted(routes)}
-    write("locale-manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    write("_redirects", "\n".join(redirects) + "\n")
+    write_release_artifacts(
+        ReleaseManifestContext(
+            output=OUTPUT,
+            origin=ORIGIN,
+            indexing_approved=bool(INDEXING_APPROVED),
+            locales=tuple(LOCALES),
+            canonical_route_from_localized=canonical_route_from_localized,
+            sitemap_enabled=sitemap_enabled,
+            esc=esc,
+        ),
+        routes,
+        route_lastmod,
+        redirects,
+    )
     return {"routes": routes, "locales": LOCALES}
 
 
