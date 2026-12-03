@@ -31,6 +31,14 @@ from i18n.ui import spanish_html_text, spanish_ui_copy, spanish_ui_text
 from route_manifest import LEGACY_ALIASES, PRODUCT_FAMILIES, PRODUCT_ROUTE_BY_SLUG, PRODUCT_SLUG_BY_ROUTE
 from seo_schema import build_json_ld
 from content_source_policy import ContentSourcePolicy
+import renderer_state_content as _content
+from renderer_state_content import (
+    _merge_copy as _content_merge_copy,
+    structured_page_copy as _structured_page_copy,
+    structured_page_value as _structured_page_value,
+    structured_section as _structured_section,
+    structured_section_items as _structured_section_items,
+)
 
 ROOT = Path(__file__).resolve().parent
 # The supplied logo is kept as a source asset so the published header can scale it without stretching.
@@ -170,85 +178,39 @@ try:
 except (OSError, ValueError):
     _PAGE_SOURCE = {}
 
+def _bind_content_domain() -> None:
+    """Refresh the content domain from current state values.
+
+    Tests and local owner-preview tools may replace snapshot dictionaries at
+    runtime; rebinding at the compatibility boundary keeps those edits visible
+    without reintroducing implicit globals in renderer domains.
+    """
+    _content.bind_state(globals())
+
+
 def _merge_copy(base: dict, override: dict) -> dict:
-    result = json.loads(json.dumps(base)) if isinstance(base, dict) else {}
-    for key, value in (override or {}).items():
-        if isinstance(value, dict) and isinstance(result.get(key), dict):
-            result[key] = _merge_copy(result[key], value)
-        else:
-            result[key] = value
-    return result
+    return _content_merge_copy(base, override)
+
 
 def structured_page_copy(locale: str, route: str) -> dict:
-    """Return the reviewed structured copy for one route and locale.
+    _bind_content_domain()
+    return _structured_page_copy(locale, route)
 
-    D1 owns the editable words, while this renderer continues to own the DOM,
-    spacing and responsive layout. Local development may use the checked-in
-    fixture; production never falls back to it.
-    """
-    # In a production snapshot the translated page override is the only
-    # accepted locale source.  Checked-in Spanish copy remains available for a
-    # local clean checkout, but it must never silently fill a production page.
-    # A production snapshot is the only business-copy source.  The checked-in
-    # page JSON is intentionally available only to a local, non-production
-    # checkout; otherwise a missing D1 field would silently reappear online.
-    source = {} if CONTENT_POLICY.strict_d1 else (_PAGE_SOURCE.get("en", {}) if isinstance(_PAGE_SOURCE.get("en", {}), dict) else {})
-    source_locale = {} if CONTENT_POLICY.strict_d1 else (_PAGE_SOURCE.get(locale, {}) if isinstance(_PAGE_SOURCE.get(locale, {}), dict) else {})
-    d1_source = PAGE_COPY.get("en", {}) if isinstance(PAGE_COPY.get("en", {}), dict) else {}
-    d1_localized = PAGE_COPY.get(locale, {}) if isinstance(PAGE_COPY.get(locale, {}), dict) else {}
-    row = source.get(route) if isinstance(source.get(route), dict) else {}
-    row = _merge_copy(row, source_locale.get(route) if isinstance(source_locale.get(route), dict) else {})
-    # A source-language D1 row must not overwrite the reviewed Spanish branch.
-    # In production both branches are D1-owned; a missing field is handled by
-    # the completeness gate instead of a checked-in locale baseline.
-    if locale == "en":
-        row = _merge_copy(row, d1_source.get(route) if isinstance(d1_source.get(route), dict) else {})
-    row = _merge_copy(row, d1_localized.get(route) if isinstance(d1_localized.get(route), dict) else {})
-    return row
 
 def structured_page_value(locale: str, route: str, key: str, fallback: str = "") -> str:
-    value = structured_page_copy(locale, route).get(key)
-    if isinstance(value, str) and value.strip():
-        value = value.strip()
-        return spanish_ui_text(value) if locale == "es" else value
-    return "" if CONTENT_POLICY.strict_d1 else fallback
+    _bind_content_domain()
+    return _structured_page_value(locale, route, key, fallback)
+
 
 def structured_section(locale: str, route: str, section_id: str, fallback_title: str = "", fallback_body: str = "", fallback_eyebrow: str = "") -> dict:
-    """Read one small, text-only section override from D1.
+    _bind_content_domain()
+    return _structured_section(locale, route, section_id, fallback_title, fallback_body, fallback_eyebrow)
 
-    Older About rows use an object keyed by section id while newer editors use
-    an array of ``{id,title,body,eyebrow}`` rows.  Accept both shapes so the
-    public templates remain backwards compatible without storing HTML/CSS in
-    the CMS.
-    """
-    raw = structured_page_copy(locale, route).get("sections")
-    row = {}
-    if isinstance(raw, dict):
-        candidate = raw.get(section_id)
-        row = candidate if isinstance(candidate, dict) else {}
-    elif isinstance(raw, list):
-        for candidate in raw:
-            if isinstance(candidate, dict) and str(candidate.get("id") or "").strip() == section_id:
-                row = candidate
-                break
-    result = {
-        "eyebrow": str(row.get("eyebrow") or ("" if CONTENT_POLICY.strict_d1 else fallback_eyebrow)).strip(),
-        "title": str(row.get("title") or ("" if CONTENT_POLICY.strict_d1 else fallback_title)).strip(),
-        "body": str(row.get("body") or ("" if CONTENT_POLICY.strict_d1 else fallback_body)).strip(),
-        "bullets": [str(item).strip() for item in row.get("bullets", []) if str(item).strip()][:8] if isinstance(row.get("bullets"), list) else [],
-        "items": [item for item in row.get("items", []) if isinstance(item, dict)][:48] if isinstance(row.get("items"), list) else [],
-    }
-    return spanish_ui_copy(result) if locale == "es" else result
 
 def structured_section_items(locale: str, route: str, section_id: str, fallback: list[dict] | None = None) -> list[dict]:
-    """Return editable text-only cards/steps for a D1 structured section."""
-    section = structured_section(locale, route, section_id)
-    items = section.get("items") if isinstance(section, dict) else []
-    if isinstance(items, list) and items:
-        rows = [item for item in items if isinstance(item, dict)][:48]
-        return spanish_ui_copy(rows) if locale == "es" else rows
-    rows = [] if CONTENT_POLICY.strict_d1 else list(fallback or [])
-    return spanish_ui_copy(rows) if locale == "es" else rows
+    _bind_content_domain()
+    return _structured_section_items(locale, route, section_id, fallback)
+
 def _normalise_page_row(row: dict) -> dict:
     """Accept the D1 snapshot's snake_case fields and the admin API's camelCase.
 

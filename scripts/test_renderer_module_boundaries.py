@@ -53,5 +53,9 @@ assert "from i18n." in state_source and "from mould_localization" not in state_s
 assert "from i18n." in catalog_source and "from mould_localization" not in catalog_source
 assert (ROOT / "i18n/ui.py").is_file() and (ROOT / "i18n/product.py").is_file()
 assert (ROOT / "i18n/editorial.py").is_file() and (ROOT / "i18n/seo.py").is_file()
+content_domain = ROOT / "renderer_state_content.py"
+assert content_domain.is_file(), "structured page content must have a semantic state domain"
+assert "def bind_state" in content_domain.read_text(encoding="utf-8")
+assert len(content_domain.read_text(encoding="utf-8").splitlines()) < 180
 print("LEYA_RENDERER_MODULE_BOUNDARIES_OK")
 
