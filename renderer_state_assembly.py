@@ -128,8 +128,6 @@ WA_URL = _brand_values["WA_URL"]
 BRAND_DISPLAY = _brand_values["BRAND_DISPLAY"]
 BRAND_LEGAL = _brand_values["BRAND_LEGAL"]
 
-def _published_content(row: object) -> dict:
-    return _catalog_domain.published_content(row)
 
 
 def _catalog_from_state() -> list[dict]:
