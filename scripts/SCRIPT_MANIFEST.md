@@ -3,8 +3,8 @@
 > 发布和维护规则以 `项目圣经/LEYA统一执行手册.md` 为唯一人工真源；本文件
 > 只列出脚本分类与发布门禁所需的机器索引。
 
-代码职责索引：渲染调用从 `leya_renderer.py` 进入，经
-`leya_renderer_api.py`/`leya_runtime_context.py` 分发到语义页面边界；发布
+代码职责索引：渲染调用从 `leya_renderer.py` 进入，经显式
+`RendererOperation` 表和 `leya_runtime_context.py` 的 `RenderContext` 到语义页面边界；发布
 队列经 `functions/_shared/publish-queue-{repository,runner}.js` 与
 `blog-publisher.js`，不得从脚本或定时器直接写入 D1。
 
