@@ -52,6 +52,11 @@ assert "_PUBLIC_DISPATCH" not in facade
 assert "renderer_domains" in facade
 assert "legacy.renderer_compat" not in facade
 assert len(facade.splitlines()) < 260
+release_domain = ROOT / "renderer_domains/release.py"
+release_helpers = ROOT / "renderer_domains/release_helpers.py"
+assert release_helpers.is_file(), "release I/O and link helpers must have a dedicated domain"
+assert "from .release_helpers import" in release_domain.read_text(encoding="utf-8")
+assert len(release_domain.read_text(encoding="utf-8").splitlines()) < 420, "release renderer is regrowing into an I/O monolith"
 state_source = (ROOT / "leya_renderer_state.py").read_text(encoding="utf-8")
 catalog_source = (ROOT / "renderer_domains/product_category.py").read_text(encoding="utf-8")
 assert "from i18n." in state_source and "from mould_localization" not in state_source

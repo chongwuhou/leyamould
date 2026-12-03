@@ -13,49 +13,8 @@ import os
 import re
 from pathlib import Path
 
-def write(path: str, content: str) -> None:
-    target = OUTPUT / path
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(content, encoding="utf-8")
-
-
-def add_alias_page(locale: str, alias_route: str, canonical_route: str, title: str, description: str, body: str, routes: dict[str, str]) -> None:
-    """Emit a reference-site URL alias while keeping the clean route canonical."""
-    localized_alias = route_for(locale, alias_route)
-    if localized_alias.endswith(".html"):
-        file_path = localized_alias.strip("/")
-    else:
-        file_path = localized_alias.strip("/") + "/index.html"
-    write(file_path, shell(locale, title + " | " + BRAND_DISPLAY, description, canonical_route, body))
-    routes[localized_alias] = title
-
-
-def normalize_article_links(locale: str, html: str) -> str:
-    """Align D1-authored related-article links with emitted detail routes.
-
-    Older published ``mainHtml`` fragments may contain a category prefix from
-    before an article was moved between the News and Bottle Cap Machine
-    archives.  The final release already knows the effective article
-    collections, so normalize only local article links and leave all text and
-    external URLs untouched.
-    """
-    pattern = re.compile(r'(?P<quote>["\'])/(?:es/)?(?:news|Bottle-Cap-Machine)/(?P<slug>[a-z0-9-]+)\.html(?P=quote)')
-    known_slugs = {
-        str(item.get("slug") or "").strip()
-        for category in ("news", "machine")
-        for item in effective_news_items(category)
-        if isinstance(item, dict) and str(item.get("slug") or "").strip()
-    }
-
-    def replace(match: re.Match[str]) -> str:
-        slug = match.group("slug")
-        if slug not in known_slugs:
-            return match.group(0)
-        prefix = _editorial_route(slug)
-        return match.group("quote") + localized_href(locale, prefix + slug + ".html") + match.group("quote")
-
-    return pattern.sub(replace, html)
-
+from .release_helpers import add_alias_page, normalize_article_links, write
+from . import release_helpers as _release_helpers
 
 def generate() -> dict:
     routes: dict[str, str] = {}
@@ -390,6 +349,7 @@ def configure(context) -> None:
     """Bind explicit dependencies for this archived compatibility module."""
     global BODY_OVERRIDES, BRAND_DISPLAY, CAP_MOULD_SERIES, CATALOG, CONTENT_POLICY, INDEXING_APPROVED, LEGACY_ALIASES, LOCALES, ORIGIN, OUTPUT, STATE, _editorial_route, _product_item_for_route, about_page, article_source_links, article_visual_status, canonical_route_from_localized, cap_product_page, capabilities_page, catalog_text, contact_page, effective_news_items, esc, faq_page, home, intro, localized_href, localized_item_text, localized_override, migrate_legacy_route_urls, news_detail_page, news_listing_page, page_override_for, products_page, published_editorial_for_slug, route_for, samples_page, seo_page_title, service_page, shell, sitemap_enabled, simple_page, spanish_html_text, spanish_ui_text, text, video_page
     state = context.state
+    _release_helpers.configure(context)
     BODY_OVERRIDES = state.BODY_OVERRIDES
     BRAND_DISPLAY = state.BRAND_DISPLAY
     CAP_MOULD_SERIES = state.CAP_MOULD_SERIES
