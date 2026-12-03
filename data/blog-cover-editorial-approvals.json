@@ -914,19 +914,9 @@
       "buyerContext": "importers comparing landed cost before a wholesale order",
       "articleUse": "landed cost, packing and destination charge comparison",
       "sceneMatch": "The importer, cost worksheet, cartons and calculator visibly match the article's landed-cost comparison process before ordering.",
-      "topicAnchors": [
-        "landed",
-        "importers",
-        "cost"
-      ],
+      "topicAnchors": ["landed", "importers", "cost"],
       "productVisibility": "clearly-visible",
-      "scores": {
-        "sector": 5,
-        "productUse": 5,
-        "commercialRealism": 5,
-        "truthfulness": 5,
-        "composition": 5
-      },
+      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated editorial photograph; generated for XUYI's B2B landed-cost buying guide and reviewed as a contextual sourcing image, not a real customer, factory, order or certification record.",
@@ -942,19 +932,9 @@
       "buyerContext": "wholesale buyers approving artwork before sampling",
       "articleUse": "artwork proof, color reference and sample approval",
       "sceneMatch": "The proof sheet, color swatches, bottle sample and two-person review directly match the article's artwork approval workflow.",
-      "topicAnchors": [
-        "artwork",
-        "proof",
-        "sampling"
-      ],
+      "topicAnchors": ["artwork", "proof", "sampling"],
       "productVisibility": "clearly-visible",
-      "scores": {
-        "sector": 5,
-        "productUse": 5,
-        "commercialRealism": 5,
-        "truthfulness": 5,
-        "composition": 5
-      },
+      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated editorial photograph; generated for XUYI's B2B artwork-proof guide and reviewed as a contextual sourcing image, not a real customer approval, factory proof, order or certification record.",
@@ -970,19 +950,9 @@
       "buyerContext": "wholesale buyers checking cap compatibility across sizes",
       "articleUse": "cap, seal and cross-size compatibility review",
       "sceneMatch": "The caps, seals, bottle bodies and measuring tool visibly support the article's compatibility check before a wholesale reorder.",
-      "topicAnchors": [
-        "cap",
-        "compatibility",
-        "sizes"
-      ],
+      "topicAnchors": ["cap", "compatibility", "sizes"],
       "productVisibility": "clearly-visible",
-      "scores": {
-        "sector": 5,
-        "productUse": 5,
-        "commercialRealism": 5,
-        "truthfulness": 5,
-        "composition": 5
-      },
+      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated editorial photograph; generated for XUYI's B2B cap-compatibility guide and reviewed as a contextual sourcing image, not a real customer measurement, factory specification, order or certification record.",
@@ -1074,3 +1044,4 @@
     }
   ]
 }
+
