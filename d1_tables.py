@@ -22,6 +22,5 @@ TABLES = {
     'publishTasks': 'xuyi_publish_tasks',
     'publishRuns': 'xuyi_publish_runs'
 }
-LEGACY_D1_TABLES = TABLES
 
-__all__ = ["TABLES", "LEGACY_D1_TABLES"]
+__all__ = ["TABLES"]
