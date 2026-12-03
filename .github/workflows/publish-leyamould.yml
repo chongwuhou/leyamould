@@ -22,6 +22,7 @@ on:
       - "leya_renderer_locale.py"
       - "leya_renderer_release.py"
       - "leya_renderer_api.py"
+      - "renderer_bootstrap.py"
       - "leya_runtime_context.py"
       - "renderer_state_*.py"
       - "content_source_policy.py"
@@ -71,6 +72,7 @@ on:
       - "scripts/tests/test_table_name_centralization.py"
       - "scripts/tests/test_renderer_module_boundaries.py"
       - "scripts/tests/test_runtime_context.py"
+      - "scripts/tests/test_renderer_bootstrap_contract.py"
       - "scripts/tests/test_editorial_source_boundary.py"
       - "scripts/tests/test_route_manifest.py"
       - "scripts/tests/test_script_inventory.py"
@@ -160,6 +162,8 @@ jobs:
         run: python scripts/tests/test_renderer_module_boundaries.py
       - name: Verify explicit renderer context and semantic modules
         run: python scripts/tests/test_runtime_context.py
+      - name: Verify renderer composition boundary
+        run: python scripts/tests/test_renderer_bootstrap_contract.py
       - name: Verify strict D1 editorial source boundary
         run: python scripts/tests/test_editorial_source_boundary.py
       - name: Route manifest contract
@@ -277,7 +281,6 @@ jobs:
           echo "::error::CLOUDFLARE_API_TOKEN is not configured; source build passed but production was not deployed."
           exit 1
 # Reviewed D1 batch publish handoff 2026-12-01
-
 
 
 

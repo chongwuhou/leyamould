@@ -52,7 +52,7 @@ assert_facade("functions/_shared/publish-queue-engine.js", 30, ("publish-queue-s
 for module in ("publish-queue-schema.js", "publish-queue-repository.js", "publish-queue-runner.js", "blog-publisher.js"):
     assert (ROOT / "functions" / "_shared" / module).is_file(), f"missing queue domain module: {module}"
 for module in (
-    "leya_renderer_api.py", "leya_renderer_state.py", "leya_renderer_locale.py",
+    "leya_renderer_api.py", "renderer_bootstrap.py", "leya_renderer_state.py", "leya_renderer_locale.py",
     "leya_renderer_chrome.py", "leya_renderer_seo.py", "leya_renderer_site_pages.py",
     "leya_renderer_product_pages.py", "leya_renderer_news.py", "leya_renderer_generic_page.py",
     "content_source_policy.py", "i18n/catalog.py",
@@ -100,5 +100,4 @@ assert not classes.get("uncategorized"), classes.get("uncategorized")
 assert {"release", "tests", "migrations", "audits", "content", "legacy"} <= set(classes)
 
 print("LEYA_ARCHITECTURE_COMPLETION_OK")
-
 

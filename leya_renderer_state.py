@@ -323,7 +323,7 @@ __all__ = [
     "ROOT", "SAMPLE_ITEMS", "SAMPLE_ITEMS_ES", "SHARED_CTA_COPY", "SNAPSHOT",
     "STATE", "STATIC_HMOULD_MODELS", "TEXT", "TOPBAR_ICONS",
     "TRANSLATION_OVERRIDES", "VIDEO_SEED", "WA_URL", "WHATSAPP",
-    "article_source_links", "article_visual_status", "build_json_ld",
+    "_brand_contact", "article_source_links", "article_visual_status", "build_json_ld",
     "legacy_media_url", "migrate_legacy_media_urls", "migrate_legacy_route_urls",
     "render_category_page", "render_model_reference_section",
     "spanish_editorial_copy", "spanish_html_text", "spanish_model_description",
@@ -331,7 +331,6 @@ __all__ = [
     "structured_page_copy", "structured_page_value", "structured_section",
     "structured_section_items", "topbar_icon",
 ]
-
 
 
 

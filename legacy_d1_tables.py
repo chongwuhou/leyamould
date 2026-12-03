@@ -4,7 +4,7 @@ DO NOT EDIT: update data/d1-table-manifest.json and regenerate.
 """
 from __future__ import annotations
 
-LEGACY_D1_TABLES = {
+TABLES = {
     'translationSources': 'xuyi_translation_sources',
     'translationOverrides': 'xuyi_translation_overrides',
     'translationJobs': 'translation_jobs',
@@ -22,6 +22,6 @@ LEGACY_D1_TABLES = {
     'publishTasks': 'xuyi_publish_tasks',
     'publishRuns': 'xuyi_publish_runs'
 }
+LEGACY_D1_TABLES = TABLES
 
-__all__ = ["LEGACY_D1_TABLES"]
-
+__all__ = ["TABLES", "LEGACY_D1_TABLES"]

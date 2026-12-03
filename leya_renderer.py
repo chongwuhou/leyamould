@@ -13,24 +13,26 @@ import leya_renderer_state as _state
 from content_source_policy import ContentSourcePolicy
 from leya_runtime_context import RuntimeContext
 from leya_renderer_api import RendererAPI, RendererOperation
+from renderer_bootstrap import exported_names, runtime_values
 from renderer_domains import (
     site_chrome as _renderer_chrome_domain,
     site_pages as _renderer_site_pages_domain,
     news as _renderer_news_domain,
     release as _renderer_release_domain,
 )
-import leya_renderer_site_pages as _site_pages
-import leya_renderer_product_pages as _product_pages
-import leya_renderer_news as _news
-import leya_renderer_generic_page as _generic_page
-import leya_renderer_chrome as _chrome
-import leya_renderer_seo as _seo
-import leya_renderer_locale as _locale
-import leya_renderer_state as _state_domain
-import leya_renderer_release as _release
+
+# The root ``leya_renderer_*`` modules remain import-compatible for historical
+# callers, but the production graph binds directly to the canonical domains.
+# This keeps compatibility shims out of the normal build path.
+_site_pages = _renderer_site_pages_domain
+_product_pages = _renderer_site_pages_domain
+_news = _renderer_news_domain
+_generic_page = _renderer_news_domain
+_state_domain = _state
+_release = _renderer_release_domain
 
 CONTENT_POLICY = _state.CONTENT_POLICY
-_STATE_EXPORTS: tuple[str, ...] = tuple(_state.__all__)
+_STATE_EXPORTS: tuple[str, ...] = exported_names(_state)
 
 
 class RendererState:
@@ -54,9 +56,6 @@ PUBLIC_RENDERER_MODULES = {
     "product_pages": _product_pages,
     "news": _news,
     "generic_page": _generic_page,
-    "chrome": _chrome,
-    "seo": _seo,
-    "locale": _locale,
     "state": _state_domain,
     "release": _release,
 }
@@ -92,45 +91,8 @@ def _operations() -> dict[str, RendererOperation]:
 
 _PUBLIC_OPERATIONS = _operations()
 
-_STATE_CONTEXT_NAMES = (
-    "ROOT", "CONFIG", "ORIGIN", "INDEXING_APPROVED", "OUTPUT", "CATALOG",
-    "MODEL_DATA", "STATIC_HMOULD_MODELS", "EDITORIAL_DATA", "EDITORIAL_BY_SLUG",
-    "PRODUCT_CONTENT_DRAFT", "NEWS_VISUAL_GATE", "NEWS_SOURCE_REGISTRY",
-    "LEGACY_MEDIA_MANIFEST", "LEGACY_MEDIA_MAP", "SNAPSHOT", "ABOUT_MEDIA",
-    "STATE", "HMOULD_MODELS", "MODEL_REFERENCE_SOURCE", "BRAND_CONFIG",
-    "CONTACT_CONFIG", "NAVIGATION", "COMMON_COPY", "PAGE_COPY", "PAGE_OVERRIDES",
-    "PRODUCT_SEO_OVERRIDES", "PRODUCT_FALLBACK_SEO", "CANONICAL_ALIASES",
-    "BRAND_DISPLAY", "BRAND_LEGAL", "ADDRESS", "EMAIL", "WHATSAPP", "WA_URL",
-    "TEXT", "ES_SEO", "ES_COMMON_COPY", "ES_SHARED_CTA", "TRANSLATION_OVERRIDES",
-    "CAP_MOULD_ORDER", "CAP_MOULD_SERIES", "SHARED_CTA_COPY", "VIDEO_SEED",
-    "LOCALES", "LOGO_SRC", "LOGO_ALT", "CONTENT_POLICY",
-    "AUXILIARY_MACHINES", "MACHINE_NEWS_ITEMS", "NEWS_ITEMS", "SAMPLE_ITEMS",
-    "SAMPLE_ITEMS_ES", "LEGACY_ALIASES", "PRODUCT_FAMILIES",
-    "PRODUCT_ROUTE_BY_SLUG", "PRODUCT_SLUG_BY_ROUTE", "BANNER_CONFIG", "BODY_OVERRIDES",
-)
-
-_STATE_FUNCTION_NAMES = (
-    "legacy_media_url", "migrate_legacy_media_urls", "migrate_legacy_route_urls",
-    "article_visual_status", "article_source_links",
-    "structured_page_copy", "structured_page_value", "structured_section",
-    "structured_section_items", "topbar_icon", "_brand_contact",
-    "build_json_ld",
-    "render_category_page", "render_model_reference_section",
-    "spanish_ui_text", "spanish_ui_copy", "spanish_editorial_copy",
-    "spanish_html_text", "spanish_model_text", "spanish_model_description",
-)
-
 def _context_values() -> dict[str, Any]:
-    values: dict[str, Any] = {}
-    for name in _STATE_CONTEXT_NAMES:
-        if hasattr(_state, name):
-            values[name] = getattr(_state, name)
-    for name in _STATE_FUNCTION_NAMES:
-        if hasattr(_state, name):
-            values[name] = getattr(_state, name)
-    for name in _PUBLIC_OPERATIONS:
-        values[name] = _public(name)
-    return values
+    return runtime_values(_state, _PUBLIC_OPERATIONS, _public)
 
 def _ensure_runtime_context() -> RuntimeContext:
     global _RUNTIME_CONTEXT, _RENDERER_API
@@ -141,13 +103,6 @@ def _ensure_runtime_context() -> RuntimeContext:
             _renderer_site_pages_domain,
             _renderer_news_domain,
             _renderer_release_domain,
-            _site_pages,
-            _product_pages,
-            _news,
-            _generic_page,
-            _chrome,
-            _seo,
-            _locale,
         )
         _RENDERER_API = RendererAPI(_RUNTIME_CONTEXT, PUBLIC_RENDERER_MODULES)
     return _RUNTIME_CONTEXT
