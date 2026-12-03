@@ -42,7 +42,7 @@ def assert_facade(path: str, max_lines: int, required: tuple[str, ...]) -> None:
             assert name in source, f"{path} missing export {name}"
 
 
-assert_facade("leya_renderer.py", 260, ("_public", "_ensure_runtime_context"))
+assert_facade("leya_renderer.py", 260, ("_operation_callable", "_ensure_runtime_context"))
 assert_facade("functions/_shared/translation.js", 40, ("translation-schema.js", "translation-jobs.js", "translation-providers.js"))
 assert_facade("functions/_shared/blog-renderer.js", 50, ("blog-content.js", "blog-cards.js", "blog-page.js", "blog-repository.js"))
 assert_facade("functions/_shared/forms.js", 20, ("form-schema.js", "form-crypto.js", "form-mailer.js"))
