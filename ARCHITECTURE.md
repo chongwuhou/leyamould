@@ -13,9 +13,9 @@ framework that remains in the repository for compatibility.
 Cloudflare D1/CMS + R2
         │  authenticated build snapshot (read only)
         ▼
-scripts/fetch_build_snapshot.py
+scripts/release/fetch_build_snapshot.py
         ▼
-scripts/build_release.py
+scripts/release/build_release.py
         ▼
 leya_build.py
         ▼
@@ -55,7 +55,7 @@ never performs per-card namespace copying.
 | Inquiry delivery | `functions/_shared/form-schema.js`, `form-crypto.js`, `form-mailer.js` + `forms.js` facade | Form schema/readiness, encrypted SMTP settings, and transport | Own page rendering or silently accept unverified enquiries |
 | Schema models | `seo_schema.py` | Typed Product/Article/FAQ/Breadcrumb graph from renderer models | Parse or regex-rewrite generated HTML |
 | Manual publishing | `functions/_shared/publish-queue-schema.js`, `publish-queue-repository.js`, `publish-queue-runner.js`, `blog-publisher.js` via `publish-queue-runtime.js` | Authenticated queue records, quota checks and explicit actions | Run an automatic timer |
-| Release | `scripts/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
+| Release | `scripts/release/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
 | Verification | `scripts/test_*.py` | Contracts and regression checks | Silently rewrite production data |
 
 Article source boundary:
@@ -65,7 +65,7 @@ facade `renderer_domains/news.py` only re-exports the split domains:
 `news_listing.py` owns cards/indexing, `article_page.py` owns article body and
 schema, and `generic_page.py` owns generic pages. This keeps strict-D1
 classification, images, routes and last-modified metadata on one projection.
-The source-boundary regression is `scripts/test_editorial_source_boundary.py`.
+The source-boundary regression is `scripts/tests/test_editorial_source_boundary.py`.
 
 ## Compatibility boundary
 
@@ -80,7 +80,7 @@ The following historical surfaces are archived outside the production path:
 
 Production code cannot import these surfaces. The machine-readable inventory
 and its contract are
-`scripts/legacy_boundary_manifest.py` and the architecture contract test.
+`scripts/legacy/legacy_boundary_manifest.py` and the architecture contract test.
 
 ## Safe change recipe
 
@@ -102,4 +102,5 @@ fixtures and are not part of the LEYA build or Pages Functions runtime.
 Every production architecture change is accepted only after the canonical
 workflow rebuilds from the reviewed D1 snapshot and reports the resulting
 revision in `build-meta.json`.
+
 

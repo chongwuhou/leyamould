@@ -121,7 +121,8 @@ for item in tree.getroot():
         assert link is not None and "/excel/" not in (link.text or ""),link.text if link is not None else None
         image_count+=1
 assert image_count>=100,image_count
-assert "apply_product_share_images(DIST)" not in (ROOT/"scripts/build_release.py").read_text(encoding="utf8")
+assert "apply_product_share_images(DIST)" not in (ROOT/"scripts/release/build_release.py").read_text(encoding="utf8")
 print("XUYI_SOURCE_SOCIAL_IMAGE_TRUTH_CMS_OWNER_LOCALE_SITEMAP_PASSED",
       "products",len(SERIES),"locale_pages",total,"model_images",verified,
       "category_preview_only",unverified,"sitemap_images",image_count)
+

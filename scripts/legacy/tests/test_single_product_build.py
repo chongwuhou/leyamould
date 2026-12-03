@@ -31,7 +31,7 @@ data.setdefault("translations",[]).append({"locale":locale,"resourceId":"page:/p
  "title":"Botella sintética de prueba | XUYI","description":"Esta página de prueba local verifica las traducciones de productos nuevos.","mainHtml":main
 }})
 def build():
- subprocess.run([sys.executable,"scripts/build_release.py"],cwd=ROOT,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+ subprocess.run([sys.executable,"scripts/release/build_release.py"],cwd=ROOT,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
 try:
  snapshot.write_text(json.dumps(data,ensure_ascii=False),encoding="utf-8")
  build()
@@ -59,3 +59,4 @@ finally:
  build()
  assert not (ROOT/"dist/products"/model/"index.html").exists()
  print("XUYI_ORIGINAL_RELEASE_RESTORED")
+

@@ -109,9 +109,10 @@ assert "status='published'" in (ROOT/"functions/api/build-snapshot.js").read_tex
 reviews_source=(ROOT/"functions/_shared/product-reviews.js").read_text("utf8")
 assert "source_url" in reviews_source and "可核验的 HTTPS 评价来源" in reviews_source
 assert "product_reviews_source import at_product_source" in (ROOT/"legacy/site_renderer.py").read_text("utf8")
-assert "product_reviews_source import at_product_source" in (ROOT/"scripts/render_locales.py").read_text("utf8")
+assert "product_reviews_source import at_product_source" in (ROOT/"scripts/content/render_locales.py").read_text("utf8")
 admin=(ROOT/"admin/index.html").read_text("utf8")
 assert 'data-admin-target="reviews"' in admin and 'id="review-admin-panel"' in admin
 assert '<script src="/assets/admin-reviews.js" defer></script>' in admin
 print("XUYI_AUTHENTIC_SKU_REVIEWS_SOURCE_5_LOCALES_CMS_OWNER_AND_SCHEMA_PASS")
+
 

@@ -8,7 +8,7 @@ import shutil
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
-spec = importlib.util.spec_from_file_location("xuyi_locale_renderer", ROOT / "scripts/render_locales.py")
+spec = importlib.util.spec_from_file_location("xuyi_locale_renderer", ROOT / "scripts/content/render_locales.py")
 locale = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(locale)
 
@@ -68,3 +68,4 @@ with tempfile.TemporaryDirectory(prefix="xuyi-locale-qa-") as workspace:
     again=(dist/"sitemap.xml").read_text(encoding="utf-8")
     assert again.count("<loc>https://leyamould.com/es/about/</loc>")==1
     print("XUYI_LOCALIZED_TEMPLATE_REGRESSION_PASSED 13 checks, temporary fixture only")
+

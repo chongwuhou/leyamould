@@ -90,12 +90,13 @@ for model in ("2095","2514","5247"):
     assert (DIST/"products"/model/"index.html").is_file(),model
 assert (DIST/"sitemap.xml").read_text(encoding="utf8").count("<loc>")>=755
 
-release=(ROOT/"scripts/build_release.py").read_text(encoding="utf8")
+release=(ROOT/"scripts/release/build_release.py").read_text(encoding="utf8")
 assert "improve_application_feature_answers(DIST)" not in release
 source=(ROOT/"legacy/site_renderer.py").read_text(encoding="utf8")
-locales=(ROOT/"scripts/render_locales.py").read_text(encoding="utf8")
+locales=(ROOT/"scripts/content/render_locales.py").read_text(encoding="utf8")
 assert 'render_buyer_evidence(route,"en",main)' in source
 assert 'render_buyer_evidence(route,loc,body)' in locales
 assert (ROOT/"functions/_shared/blog-renderer.js").read_text(encoding="utf8").count("renderBuyerDecisionTable(post)")>=2
 print("XUYI_REVIEWED_SOURCE_CONTENT_GATE_PASSED",len(buyer),"blog tables",len(TOPICS)*len(LOCALES),"locale modules",blog_links,"linked CTAs; prior URLs retained")
+
 

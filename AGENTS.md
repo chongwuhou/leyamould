@@ -39,7 +39,7 @@ test reproducing a realistic owner/CMS update before publishing.
 
 7. **永久规则 / Permanent rule:** 用户后续随时可能在后台改图片、SEO、语言、内链和文章，或增加新型号与语言。所有修复必须改正式源模板/数据/CMS 感知构建器，并随每次全站重建自动复现；严禁把改动 `dist/`、手工线上编辑或临时修补当成完成。发布前验证「后台修改优先、重复运行幂等、新增内容不被旧计数卡住」。必须把回归测试接入自动发布门禁。
 
-8. **海外零售容量规格永久规则（2026-10-14 修订）：**工厂准确毫升容量始终保留在参数表。海外营销 SEO、产品卡片采用 `data/retail-oz-size-classes.json` 的海外常用 oz 规格档位（例如 800ml→28 oz class、1000ml→32 oz class、1200ml→40 oz class、2000ml→64 oz class），**不得当作精确 US fl oz 等式**。必须明确标注 size class/approximate，实际容量按源数据 ml 为准。多容量逐一标注，异常 2506、未知 G 型号不猜测。Tritan / BPA Free 用于定制材料询盘，不冒充现有材质或认证；后台 SEO 修改优先保留。唯一构建入口 `scripts/source_catalog_capacity_oz.py` + 审核规格表 + 测试。
+8. **海外零售容量规格永久规则（2026-10-14 修订）：**工厂准确毫升容量始终保留在参数表。海外营销 SEO、产品卡片采用 `data/retail-oz-size-classes.json` 的海外常用 oz 规格档位（例如 800ml→28 oz class、1000ml→32 oz class、1200ml→40 oz class、2000ml→64 oz class），**不得当作精确 US fl oz 等式**。必须明确标注 size class/approximate，实际容量按源数据 ml 为准。多容量逐一标注，异常 2506、未知 G 型号不猜测。Tritan / BPA Free 用于定制材料询盘，不冒充现有材质或认证；后台 SEO 修改优先保留。唯一构建入口 `scripts/content/source_catalog_capacity_oz.py` + 审核规格表 + 测试。
 
 
 ## 博客新文章编辑发布规则（2026-10-15，永久执行）
@@ -51,7 +51,7 @@ test reproducing a realistic owner/CMS update before publishing.
 
 **今后每篇 B 端文章的封面必须一眼对应标题的行业/采购场景/目标读者；不能拿“水杯通用素材”随便配，不能用旧 SKU 图或同一图片跨行业凑数。** 先完整读文章，再实际看图，再逐篇记录行业、画面、用途、真假声明、版权来源、SHA-256 和审核结论。只凭提示词/图片文件名/CI 技术检查视为**未审核**。以站长 2026-10-29 亲选的仓储员工、旅行零售货架、共享办公会议三幅情境图作为选题契合度范例；人物场景不得冒充真实 XUYI 产品型号。
 
-**图片统一 1200×800、3:2、WebP，30–350 KB，清晰无错位与水印。** AI 新文章视觉评审 5 项各≥4、总分≥22/25；不合适即重新选图，绝不自动拿通用图兜底。所有 AI 批量发布先过 `scripts/test_blog_cover_editorial_standard.py` 正式 CI 门禁，再按 D1/CMS 优先完成 R2、所有已发布语种和线上核验。详细不可省略规定见 `docs/BLOG_COVER_VISUAL_STANDARD.md`；审核记录 `data/blog-cover-editorial-approvals.json`。站长通过后台主动换的图始终优先，不允许旧源覆盖。
+**图片统一 1200×800、3:2、WebP，30–350 KB，清晰无错位与水印。** AI 新文章视觉评审 5 项各≥4、总分≥22/25；不合适即重新选图，绝不自动拿通用图兜底。所有 AI 批量发布先过 `scripts/legacy/tests/test_blog_cover_editorial_standard.py` 正式 CI 门禁，再按 D1/CMS 优先完成 R2、所有已发布语种和线上核验。详细不可省略规定见 `docs/BLOG_COVER_VISUAL_STANDARD.md`；审核记录 `data/blog-cover-editorial-approvals.json`。站长通过后台主动换的图始终优先，不允许旧源覆盖。
 
 ## 永久执行标准（2026-11-05 定稿：简单、统一、可重复）
 
@@ -85,7 +85,7 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 
 - Blog 详情页的 FAQPage、BreadcrumbList、首图 eager/宽高、正文图片几何属性和 sitemap lastmod 均由共享渲染器读取 D1 快照自动生成；新文章只要进入 D1 的 published 数据，不能再新增人工补丁或静态页面特判。
 - 多语翻译内容只能通过 D1/CMS 正式字段修改；已核实的术语错误使用可审计、条件写入、可重复执行的 D1 迁移完成，禁止在模板中硬编码翻译替换。后台再次编辑后，以后台值为准。
-- scripts/test_phase2_blog_seo.py 是发布门禁：按后台配置语种、D1 已发布文章和当前 sitemap 动态核验，另拦截已知跨语种术语回归。新增语种或文章不依赖固定数量。
+- scripts/tests/test_phase2_blog_seo.py 是发布门禁：按后台配置语种、D1 已发布文章和当前 sitemap 动态核验，另拦截已知跨语种术语回归。新增语种或文章不依赖固定数量。
 - 阶段二仍未把 TDK 长度提示、外部证据和主题去重变成自动篡改；这些属于 D1/CMS 编辑审核项，必须有真实来源和新增信息后再写回，不能靠截断、伪造引用或生成 HTML 代替。
 
 
@@ -95,10 +95,11 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 - Blog 的 JSON-LD `keywords` 必须由共享渲染器 `seo_structured_components.py` 从最终 D1/CMS 页面内容派生：标题、描述、H1/H2/H3 和 FAQ 问题。英语缺失时自动补齐；非英语必须使用当前语种最终页面内容，禁止继承英语关键词、固定五语列表或固定文章数量。
 - GEO 证据必须由共享模块 `blog_geo_evidence.py` 在源渲染阶段生成，不能对 `dist/`、线上 HTML 或缓存做后处理。模块按文章主题选择不同的官方/权威来源组合，并按当前语种渲染说明、参考来源和核验边界；新 D1 文章、新语种自动进入同一流程。
 - 量化内容只能使用文章最终可见正文中已经存在、可核验的数字（容量、尺寸、比例、交期、包装数量等），由渲染器提取到可见证据区和 JSON-LD `additionalProperty`；没有真实来源时必须明确提示买家索取/核对，严禁补造 MOQ、耐温、壁厚、交期、认证或工厂实测数据。
-- 每个已发布 Blog 详情页必须有一组 `citation` 权威来源和一个可见 GEO 证据区；`scripts/test_phase2_blog_seo.py` 按 D1 当前 published 文章和后台配置语种动态核验，不依赖固定数量。后台再次修改正文、标题、描述或翻译后，以 D1/CMS 值为准，下一次静态构建自动重算。
+- 每个已发布 Blog 详情页必须有一组 `citation` 权威来源和一个可见 GEO 证据区；`scripts/tests/test_phase2_blog_seo.py` 按 D1 当前 published 文章和后台配置语种动态核验，不依赖固定数量。后台再次修改正文、标题、描述或翻译后，以 D1/CMS 值为准，下一次静态构建自动重算。
 - 本规则解决的是关键词本地化、证据边界、引用和结构化输出；TDK 过长、主题蚕食和缺少真实正文数据仍必须通过 D1/CMS 人工审核后写回，不能用截断、通用话术或模板伪造“已优化”。
 
 
 ## 近期问题的固定复盘入口
 
 遇到重复 Bug、返工、回滚、缓存错觉、构建失败或多次修改同一问题，必须按 [LEYA 项目圣经](项目圣经/LEYA统一执行手册.md) 的根因分类和门禁执行；不能只做局部补丁。
+

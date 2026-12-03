@@ -48,10 +48,11 @@ assert new_or_changed(start,end)==["https://leyamould.com/products/2095/","https
 assert new_or_changed(end,end)==[]
 workflow=(ROOT/".github/workflows/publish-leyamould.yml").read_text(encoding="utf8")
 assert workflow.index("Verify XUYI live deployment")<workflow.index("Notify IndexNow of verified changed URLs")
-assert "python scripts/search_submission.py --submit" in workflow
+assert "python scripts/content/search_submission.py --submit" in workflow
 assert "LEYA_INDEXNOW_KEY" in workflow
 assert "Prepare stable IndexNow ownership key" in workflow
 assert "::add-mask::$derived" in workflow
 assert "hmac.new(" in workflow and "indexnow:leyamould.com:v2" in workflow
 assert workflow.index("Prepare stable IndexNow ownership key")<workflow.index("Build from shared templates and source data")
 print("XUYI_ENTITY_LLM_GUIDE_INDEXNOW_GUARDS_PASSED",len(facts["questionRefs"]),"FAQs",15,"page schemas")
+

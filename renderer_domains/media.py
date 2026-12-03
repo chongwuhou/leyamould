@@ -44,6 +44,11 @@ def editorial_news_items(category: str) -> list[dict]:
 
 
 def set_context(context) -> None:
-    bind_context(globals(), context)
+    global EDITORIAL_DATA, SAMPLE_ITEMS, SAMPLE_ITEMS_ES
+    bindings = bind_context(context)
+    EDITORIAL_DATA = bindings.EDITORIAL_DATA
+    SAMPLE_ITEMS = bindings.SAMPLE_ITEMS
+    SAMPLE_ITEMS_ES = bindings.SAMPLE_ITEMS_ES
+
 
 

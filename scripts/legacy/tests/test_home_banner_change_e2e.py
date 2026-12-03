@@ -22,7 +22,7 @@ for loc in ("es","pt","ru","tr"):
  changed["slides"][0]["translations"][loc]["cta"]="Contact "+loc
 data["banners"]=changed
 def build():
- proc=subprocess.run([sys.executable,"scripts/build_release.py"],cwd=ROOT,
+ proc=subprocess.run([sys.executable,"scripts/release/build_release.py"],cwd=ROOT,
    capture_output=True,text=True)
  if proc.returncode:raise RuntimeError(proc.stderr[-2500:]+proc.stdout[-1200:])
 try:
@@ -47,3 +47,4 @@ finally:
  build()
  assert "XUYI QA Banner" not in (ROOT/"dist/index.html").read_text(encoding="utf8")
  print("XUYI_HOME_BANNER_TEST_SNAPSHOT_AND_BUILD_RESTORED")
+

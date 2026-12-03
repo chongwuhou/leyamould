@@ -21,7 +21,8 @@ for slug,(old,new) in SOURCE_REPAIRS.items():
             assert blog_cover_from_cms_source(manual,route,loc)==manual,(slug,route,loc,'CMS owner wins')
     assert blog_cover_from_cms_source('<section>New article</section>','/blog/unrelated/', 'en')=='<section>New article</section>'
 
-assert 'repair_localized_blog_thumbnails(DIST)' not in (ROOT/'scripts/build_release.py').read_text(encoding='utf8')
+assert 'repair_localized_blog_thumbnails(DIST)' not in (ROOT/'scripts/release/build_release.py').read_text(encoding='utf8')
 assert 'blog_cover_from_cms_source(main,route,"en")' in (ROOT/'legacy/site_renderer.py').read_text(encoding='utf8')
 print('XUYI_BLOG_MEDIA_SOURCE_CMS_OVERRIDE_AND_MISSING_PAGE_SAFE_PASSED')
+
 

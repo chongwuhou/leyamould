@@ -40,11 +40,11 @@ The old SEO regex implementation is physically archived in
 `scripts/legacy/seo_structured_components.py`; the former root module has been
 removed. Historical imports use the explicit `legacy/` namespace only.
 
-`script_inventory.py` is the machine-readable index for the existing flat
-paths. It classifies every Python/Node/PowerShell helper as `release`,
-`tests`, `migrations`, `audits`, `content`, or `legacy` without breaking the
-historical command paths used by CI. New files that do not fit a class fail
-`test_script_inventory.py` before release.
+`scripts/release/script_inventory.py` is the machine-readable index for the
+physical ownership folders. It classifies every Python/Node/PowerShell helper
+as `release`, `tests`, `migrations`, `audits`, `content`, or `legacy`. New
+root-level executable files are not allowed; files that do not fit a class
+fail `scripts/tests/test_script_inventory.py` before release.
 
 The active release/test surface is intentionally small and remains at the
 paths referenced by `.github/workflows/publish-leyamould.yml`. Historical
@@ -55,4 +55,5 @@ The same rule applies to retired helpers under `scripts/legacy/`.
 Date-named or one-off scripts must not be added to the production workflow.
 When a script becomes reusable, migrate its logic into a canonical module and
 add a focused regression test before deleting or archiving the old helper.
+
 

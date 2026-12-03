@@ -32,10 +32,11 @@ LEYA catalogue only where the release contract explicitly permits it.
 `{{NAV_DESKTOP}}`, `{{PRODUCT_LINKS}}`, and SVG placeholders are strictly
 replaced during build. Unknown/unfilled placeholders fail the build.
 
-`python scripts/build_release.py` writes a clean `dist/` artifact. Do not deploy repository root. Do not manually edit generated `index.html` copies.
+`python scripts/release/build_release.py` writes a clean `dist/` artifact. Do not deploy repository root. Do not manually edit generated `index.html` copies.
 
 This is a LEYA-specific layout. Never import unrelated logos, contacts,
 catalogue data, database bindings, or CI credentials. Historical water-cup/XUYI
 helpers are archived under `legacy/` and are not the public mould rendering
 entry point.
+
 

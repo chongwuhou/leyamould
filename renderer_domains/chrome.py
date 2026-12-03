@@ -197,6 +197,27 @@ def _review_rows(locale: str, model: str | None = None) -> list[dict]:
 
 
 def set_context(context) -> None:
-    bind_context(globals(), context)
+    global ADDRESS, BRAND_CONFIG, BRAND_DISPLAY, EMAIL, LOCALES, LOGO_ALT, LOGO_SRC
+    global ORIGIN, ROOT, STATE, WA_URL, WHATSAPP, _brand_contact
+    global legacy_media_url, spanish_ui_text, structured_page_value, topbar_icon
+    bindings = bind_context(context)
+    ADDRESS = bindings.ADDRESS
+    BRAND_CONFIG = bindings.BRAND_CONFIG
+    BRAND_DISPLAY = bindings.BRAND_DISPLAY
+    EMAIL = bindings.EMAIL
+    LOCALES = bindings.LOCALES
+    LOGO_ALT = bindings.LOGO_ALT
+    LOGO_SRC = bindings.LOGO_SRC
+    ORIGIN = bindings.ORIGIN
+    ROOT = bindings.ROOT
+    STATE = bindings.STATE
+    WA_URL = bindings.WA_URL
+    WHATSAPP = bindings.WHATSAPP
+    _brand_contact = bindings._brand_contact
+    legacy_media_url = bindings.legacy_media_url
+    spanish_ui_text = bindings.spanish_ui_text
+    structured_page_value = bindings.structured_page_value
+    topbar_icon = bindings.topbar_icon
+
 
 

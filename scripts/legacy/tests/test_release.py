@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LEGACY water-cup release audit; not part of the LEYA production gate.
 
-Use ``scripts/test_mould_release.py`` for the LEYA MOULD release contract.
+Use ``scripts/tests/test_mould_release.py`` for the LEYA MOULD release contract.
 This file remains only for historical water-cup investigations and is not
 called by the deployment workflow.
 """
@@ -214,5 +214,6 @@ for hidden in ("_local_ops", "functions", "templates", ".wrangler"):
 if broken:
     print("SITE_RELEASE_ERRORS",len(broken),broken[:40]);sys.exit(1)
 print("SITE_RELEASE_TESTS_PASSED",f"html={len(pages)}",f"assets={meta['fileCount']}",f"broken={len(broken)}")
+
 
 

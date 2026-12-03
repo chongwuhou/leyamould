@@ -13,7 +13,7 @@ This repository reuses the verified static-site framework and Pages Functions fr
 
 ## Canonical architecture
 
-- **Build entry:** `scripts/build_release.py` calls `leya_build.py` exactly once.
+- **Build entry:** `scripts/release/build_release.py` calls `leya_build.py` exactly once.
 - **Renderer:** `leya_renderer.py` is the build facade; semantic page, News,
   chrome, locale, state and SEO boundaries live in the `leya_renderer_*.py`
   modules, with canonical implementations in `renderer_domains/`, and share
@@ -59,10 +59,11 @@ The mould website front-end will follow the information architecture and visual 
 **READ BEFORE EVERY TASK:** `AGENTS.md`, `PROJECT_CHANGE_POLICY.md` and [`项目圣经/LEYA统一执行手册.md`](项目圣经/LEYA统一执行手册.md). The repository-level compatibility constraints in `docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md` remain read-only mandatory rules for this mould project; LEYA-specific content, media and release decisions follow the project Bible.
 
 ```powershell
-python scripts/preflight.py
-python scripts/build_release.py
-python scripts/test_mould_release.py
+python scripts/release/preflight.py
+python scripts/release/build_release.py
+python scripts/tests/test_mould_release.py
 ```
 
 Do not deploy until DNS, independent bindings, CI credentials and a successful clean build are verified.
+
 
