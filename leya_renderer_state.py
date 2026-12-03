@@ -40,82 +40,13 @@ from renderer_state_content import (
     structured_section_items as _structured_section_items,
 )
 
-ROOT = Path(__file__).resolve().parent
-# The supplied logo is kept as a source asset so the published header can scale it without stretching.
-CONFIG = json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf-8"))
-ORIGIN = CONFIG["site"]["origin"]
-INDEXING_APPROVED = CONFIG["site"].get("indexingApproved") is True
-CONTENT_POLICY = ContentSourcePolicy.from_environment()
-# Kept as a read-only compatibility name for existing tests and importers.
-# Domain modules use CONTENT_POLICY through the runtime context.
-OUTPUT = ROOT / (os.environ.get("LEYA_OUTPUT_DIR") or ".")
-CATALOG = json.loads((ROOT / "data/mould-catalog.json").read_text(encoding="utf-8"))
-MODEL_DATA = json.loads((ROOT / "data/mould-models.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-models.json").is_file() else {"models": []}
-STATIC_HMOULD_MODELS = [row for row in MODEL_DATA.get("models", []) if isinstance(row, dict)]
-EDITORIAL_DATA = json.loads((ROOT / "data/mould-news-editorial.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-news-editorial.json").is_file() else {"items": []}
-EDITORIAL_BY_SLUG = {str(row.get("slug")): row for row in EDITORIAL_DATA.get("items", []) if isinstance(row, dict) and row.get("slug")}
-# This reviewed bilingual pack is an offline authoring source for the formal
-# D1 product-content endpoint. It may enrich a clean local preview, but strict
-# production builds never use it as a business-content fallback.
-PRODUCT_CONTENT_DRAFT = json.loads((ROOT / "data/mould-product-content-draft.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-product-content-draft.json").is_file() else {}
-NEWS_VISUAL_GATE = json.loads((ROOT / "data/mould-news-visual-gate.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-news-visual-gate.json").is_file() else {"blocked": {}}
-NEWS_SOURCE_REGISTRY = json.loads((ROOT / "data/mould-news-source-registry.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-news-source-registry.json").is_file() else {}
-LEGACY_MEDIA_MANIFEST = json.loads((ROOT / "data/mould-legacy-media-manifest.json").read_text(encoding="utf-8")) if (ROOT / "data/mould-legacy-media-manifest.json").is_file() else {"items": []}
-LEGACY_MEDIA_MAP = {str(row.get("source")): str(row.get("target")) for row in LEGACY_MEDIA_MANIFEST.get("items", []) if isinstance(row, dict) and row.get("source") and row.get("target")}
-def legacy_media_url(path: str) -> str:
-    value = str(path or "")
-    full = value if value.startswith(("http://", "https://")) else "https://www.cap-molds.com" + (value if value.startswith("/") else "/" + value)
-    return LEGACY_MEDIA_MAP.get(full, full)
-
-def article_visual_status(item: dict) -> dict:
-    """Return the reviewed visual status for an article cover.
-
-    The project standard requires a natural, scene-matched photograph.  A
-    dimension/byte check alone cannot prove that, so covers explicitly marked
-    as illustrative graphics stay out of the public image markup until the
-    owner supplies a reviewed replacement through D1/R2.
-    """
-    slug = str(item.get("slug") or "")
-    blocked = NEWS_VISUAL_GATE.get("blocked") if isinstance(NEWS_VISUAL_GATE, dict) else {}
-    reason = blocked.get(slug) if isinstance(blocked, dict) else None
-    if isinstance(reason, dict):
-        return {"approved": False, "reason": str(reason.get("reason") or "Verified natural project photo pending.")}
-    if isinstance(reason, str) and reason.strip():
-        return {"approved": False, "reason": reason.strip()}
-    return {"approved": True, "reason": ""}
-
-def article_source_links(item: dict) -> list[dict]:
-    """Return topic-specific external references from the reviewed registry."""
-    slug = str(item.get("slug") or "")
-    row = NEWS_SOURCE_REGISTRY.get(slug) if isinstance(NEWS_SOURCE_REGISTRY, dict) else None
-    if not isinstance(row, list):
-        # Keep the registry compact while still separating process, quality
-        # and material topics.  A new article can provide an explicit slug
-        # entry at any time; this heuristic is only the reviewed default.
-        if any(token in slug for token in ("pcr", "resin", "liner", "weight", "shrinkage", "material")):
-            row = NEWS_SOURCE_REGISTRY.get("materials") if isinstance(NEWS_SOURCE_REGISTRY, dict) else []
-        elif any(token in slug for token in ("quality", "inspection", "defect", "service-life", "wear-part", "acceptance")):
-            row = NEWS_SOURCE_REGISTRY.get("quality") if isinstance(NEWS_SOURCE_REGISTRY, dict) else []
-        else:
-            row = NEWS_SOURCE_REGISTRY.get("process") if isinstance(NEWS_SOURCE_REGISTRY, dict) else []
-    if not isinstance(row, list):
-        row = NEWS_SOURCE_REGISTRY.get("default") if isinstance(NEWS_SOURCE_REGISTRY, dict) else []
-    return [value for value in row if isinstance(value, dict) and value.get("label") and value.get("url")]
-SNAPSHOT = ROOT / "_local_ops/build-snapshot.json"
-
-# Only images that contain identifiable people are replaced with compressed
-# LEYA-specific assets. All other About-page media continues to use the
-# reference site's non-portrait images, preserving the approved page design.
-ABOUT_MEDIA = {
-    "team": "/assets/about/about-team-generated.webp",
-    "assembly": "/assets/about/about-assembly-generated.webp",
-}
-STATE = {}
-if SNAPSHOT.is_file():
-    candidate = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-    if candidate.get("site") == "leyamould":
-        STATE = candidate
-
+from renderer_state_snapshot import (
+    ABOUT_MEDIA, CATALOG, CONFIG, CONTENT_POLICY, EDITORIAL_BY_SLUG,
+    EDITORIAL_DATA, INDEXING_APPROVED, LEGACY_MEDIA_MANIFEST, LEGACY_MEDIA_MAP,
+    MODEL_DATA, NEWS_SOURCE_REGISTRY, NEWS_VISUAL_GATE, ORIGIN, OUTPUT,
+    PRODUCT_CONTENT_DRAFT, ROOT, SNAPSHOT, STATE, STATIC_HMOULD_MODELS,
+    article_source_links, article_visual_status, legacy_media_url,
+)
 def _normalise_model_reference(row: dict) -> dict:
     """Normalise the D1 snapshot without allowing it to change layout code.
 

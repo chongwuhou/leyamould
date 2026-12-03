@@ -57,5 +57,9 @@ content_domain = ROOT / "renderer_state_content.py"
 assert content_domain.is_file(), "structured page content must have a semantic state domain"
 assert "def bind_state" in content_domain.read_text(encoding="utf-8")
 assert len(content_domain.read_text(encoding="utf-8").splitlines()) < 180
+snapshot_domain = ROOT / "renderer_state_snapshot.py"
+assert snapshot_domain.is_file(), "snapshot loading must have a dedicated state domain"
+assert "STATE = {}" in snapshot_domain.read_text(encoding="utf-8")
+assert "def legacy_media_url" in snapshot_domain.read_text(encoding="utf-8")
 print("LEYA_RENDERER_MODULE_BOUNDARIES_OK")
 
