@@ -1,83 +1,63 @@
-"""Thin public renderer facade.
+"""Explicit public renderer facade for the LEYA MOULD site.
 
-State/source loading lives in :mod:`leya_renderer_state`; page domains are
-semantic modules under :mod:`renderer_domains`. The ``legacy`` tree is
-compatibility-only. This file owns only explicit dispatch and the stable
-import surface used by the release builder.
+The state assembly and every page domain are named here once. Compatibility
+modules are not part of this production import graph.
 """
 from __future__ import annotations
-
 from typing import Any
-
-import leya_renderer_state as _state
-from content_source_policy import ContentSourcePolicy
+import renderer_state_assembly as _state
 from leya_runtime_context import RuntimeContext
 from leya_renderer_api import RendererAPI, RendererOperation
 from renderer_bootstrap import RendererSnapshot, exported_names, runtime_values, snapshot_from_state
 from renderer_domains import (
-    site_chrome as _renderer_chrome_domain,
-    site_pages as _renderer_site_pages_domain,
-    news as _renderer_news_domain,
-    release as _renderer_release_domain,
+    navigation as _navigation, media as _media, chrome as _chrome, cta as _cta, seo as _seo,
+    home_page as _home, catalog_page as _catalog, company_pages as _company, media_pages as _media_pages,
+    news_listing as _news_listing, article_page as _article, generic_page as _generic,
+    release_renderer as _release,
 )
-
-# The root ``leya_renderer_*`` modules remain import-compatible for historical
-# callers, but the production graph binds directly to the canonical domains.
-# This keeps compatibility shims out of the normal build path.
-_site_pages = _renderer_site_pages_domain
-_product_pages = _renderer_site_pages_domain
-_news = _renderer_news_domain
-_generic_page = _renderer_news_domain
-_state_domain = _state
-_release = _renderer_release_domain
-
 CONTENT_POLICY = _state.CONTENT_POLICY
 _STATE_FIELDS: tuple[str, ...] = exported_names(_state)
 RENDERER_SNAPSHOT: RendererSnapshot = snapshot_from_state(_state, _STATE_FIELDS)
 RENDERER_STATE = RENDERER_SNAPSHOT
-# Only the stable build inputs are exported from this module. The complete
-# snapshot remains available through the explicit grouped object above.
 CATALOG = _state.CATALOG
 ES_SEO = _state.ES_SEO
 HMOULD_MODELS = _state.HMOULD_MODELS
+_CANONICAL_MODULES = (
+    _navigation, _media, _chrome, _cta, _seo, _home, _catalog,
+    _company, _media_pages, _news_listing, _article, _generic, _release,
+)
 PUBLIC_RENDERER_MODULES = {
-    "shared": _renderer_chrome_domain,
-    "site_pages": _site_pages,
-    "product_pages": _product_pages,
-    "news": _news,
-    "generic_page": _generic_page,
-    "state": _state_domain,
-    "release": _release,
+    "navigation": _navigation, "media": _media, "chrome": _chrome, "cta": _cta,
+    "seo": _seo, "home": _home, "catalog": _catalog, "company": _company,
+    "media_pages": _media_pages, "news_listing": _news_listing, "article": _article,
+    "generic": _generic, "release": _release, "state": _state,
 }
 _RENDERER_API: RendererAPI | None = None
 _RUNTIME_CONTEXT: RuntimeContext | None = None
 
-# Names are intentionally explicit. New public operations must be added here
-# and assigned to a semantic domain; no state namespace copying or dynamic
-# globals injection is allowed in the production facade.
 def _operations() -> dict[str, RendererOperation]:
-    """Resolve the stable public surface once; no string dispatch at call time."""
-    shared = _renderer_chrome_domain
-    pages = _site_pages
-    products = _product_pages
-    news = _news
-    generic = _generic_page
-    release = _release
-    state = _state_domain
+    """Build the explicit operation table from canonical domain modules."""
+    groups = (
+        ("navigation", _navigation, ("navigation_label", "product_navigation_items", "localized_override", "product_slug_for_route", "page_override_for", "effective_robots", "sitemap_enabled", "canonical_route_from_localized", "effective_banners", "esc", "text", "data", "route_for", "local_link", "localized_href", "catalog_text", "image")),
+        ("media", _media, ("spanish_sample_items", "editorial_news_items")),
+        ("chrome", _chrome, ("render_template", "header", "footer", "rail", "shell", "intro", "section_heading", "cap_series_card", "_review_rows")),
+        ("cta", _cta, ("shared_cta",)),
+        ("seo", _seo, ("seo_page_title", "_product_item_for_route", "_product_image_url", "_absolute_social_image", "_product_faq_pairs", "_json_ld", "head")),
+        ("site_pages", _home, ("home",)),
+        ("site_pages", _catalog, ("catalog_support_sections", "products_page", "cap_product_page")),
+        ("site_pages", _company, ("about_page", "capabilities_page", "service_page", "contact_page", "faq_page")),
+        ("site_pages", _media_pages, ("samples_page", "video_card", "video_page", "catalog_video_section")),
+        ("news", _news_listing, ("localized_item_text", "effective_news_items", "published_editorial_by_slug", "published_editorial_for_slug", "news_card", "news_listing_page", "_editorial_route")),
+        ("news", _article, ("rich_news_body", "news_detail_page")),
+        ("generic_page", _generic, ("simple_page",)),
+        ("release", _release, ("write", "add_alias_page", "generate")),
+        ("state", _state, ("structured_page_copy", "structured_page_value", "structured_section", "structured_section_items")),
+    )
     return {
         name: RendererOperation(domain, getattr(module, name))
-        for domain, module, names in (
-            ("shared", shared, ("navigation_label", "product_navigation_items", "localized_override", "product_slug_for_route", "page_override_for", "effective_robots", "sitemap_enabled", "canonical_route_from_localized", "effective_banners", "esc", "text", "data", "route_for", "local_link", "localized_href", "catalog_text", "image", "seo_page_title", "render_template", "spanish_sample_items", "editorial_news_items", "header", "footer", "_product_item_for_route", "_product_image_url", "_absolute_social_image", "_product_faq_pairs", "_json_ld", "head", "rail", "shell", "intro", "section_heading", "cap_series_card", "shared_cta", "_review_rows")),
-            ("site_pages", pages, ("home", "catalog_support_sections", "about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "samples_page", "video_card", "video_page", "catalog_video_section")),
-            ("product_pages", products, ("products_page", "cap_product_page")),
-            ("news", news, ("localized_item_text", "effective_news_items", "published_editorial_by_slug", "published_editorial_for_slug", "news_card", "news_listing_page", "_editorial_route", "rich_news_body", "news_detail_page")),
-            ("generic_page", generic, ("simple_page",)),
-            ("release", release, ("write", "add_alias_page", "generate")),
-            ("state", state, ("structured_page_copy", "structured_page_value", "structured_section", "structured_section_items")),
-        )
+        for domain, module, names in groups
         for name in names
     }
-
 
 _RENDERER_OPERATIONS = _operations()
 
@@ -88,12 +68,7 @@ def _ensure_runtime_context() -> RuntimeContext:
     global _RUNTIME_CONTEXT, _RENDERER_API
     if _RUNTIME_CONTEXT is None:
         _RUNTIME_CONTEXT = RuntimeContext.from_state(_context_values())
-        _RUNTIME_CONTEXT.bind(
-            _renderer_chrome_domain,
-            _renderer_site_pages_domain,
-            _renderer_news_domain,
-            _renderer_release_domain,
-        )
+        _RUNTIME_CONTEXT.bind(*_CANONICAL_MODULES)
         _RENDERER_API = RendererAPI(_RUNTIME_CONTEXT, PUBLIC_RENDERER_MODULES)
     return _RUNTIME_CONTEXT
 
@@ -108,17 +83,12 @@ def _public(name: str):
     return call
 
 def generate(*args, **kwargs):
-    """Generate the reviewed static site through the canonical release domain."""
     return _public("generate")(*args, **kwargs)
 
-
 def render_template(*args, **kwargs):
-    """Render one shared template through the canonical chrome domain."""
     return _public("render_template")(*args, **kwargs)
 
-
-# Explicit compatibility aliases for tests and historical helpers. These are
-# ordinary module attributes, not a dynamic module-level dispatcher.
+# Stable explicit aliases used by the release builder and semantic tests.
 navigation_label = _public("navigation_label")
 product_navigation_items = _public("product_navigation_items")
 localized_override = _public("localized_override")
@@ -184,7 +154,4 @@ structured_page_value = _public("structured_page_value")
 structured_section = _public("structured_section")
 structured_section_items = _public("structured_section_items")
 
-
 __all__ = ["CATALOG", "CONTENT_POLICY", "ES_SEO", "HMOULD_MODELS", "RendererSnapshot", "RENDERER_SNAPSHOT", "RENDERER_STATE", "generate", "render_template"]
-
-
