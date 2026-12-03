@@ -22,9 +22,21 @@ assert "def bind_context(context" in binding and "def bind_domains(context" in b
 assert "namespace[" not in binding and "globals()" not in binding
 for module in ("navigation.py", "chrome.py", "media.py", "seo.py", "cta.py"):
     source = (ROOT / "renderer_domains" / module).read_text(encoding="utf-8")
-assert "bind_context(globals()" not in source
+    assert "bind_context(globals()" not in source
 assert "class DomainBinding" in binding
 assert "getattr(module, \"configure\")" not in binding
+
+for module in (
+    "about_page.py", "article_page.py", "capabilities_page.py", "catalog_page.py",
+    "chrome.py", "contact_page.py", "cta.py", "faq_page.py", "generic_page.py",
+    "home_page.py", "media.py", "media_pages.py", "navigation_banners.py",
+    "navigation_locale.py", "navigation_routes.py", "news_listing.py",
+    "release_helpers.py", "release_routes.py", "seo.py", "service_page.py",
+):
+    source = (ROOT / "renderer_domains" / module).read_text(encoding="utf-8")
+    assert "from contextvars import ContextVar" in source
+    assert "global _DOMAIN_STATE" not in source
+    assert "_DOMAIN_STATE = bind_context" not in source
 
 for path in (
     "functions/_shared/form-schema.js",
