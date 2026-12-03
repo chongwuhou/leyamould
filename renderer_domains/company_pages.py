@@ -24,8 +24,5 @@ def configure(context) -> None:
     _contact.configure(context)
     _faq.configure(context)
 
-def set_context(context) -> None:
-    """Historical alias; new runtime binding uses :func:`configure`."""
-    configure(context)
+__all__ = ["about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "configure"]
 
-__all__ = ["about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "configure", "set_context"]

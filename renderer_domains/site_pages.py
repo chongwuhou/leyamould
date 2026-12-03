@@ -21,11 +21,7 @@ def configure(context) -> None:
     _company.configure(context)
     _media.configure(context)
 
-def set_context(context) -> None:
-    """Historical alias; new runtime binding uses :func:`configure`."""
-    configure(context)
+__all__ = ["home", "catalog_support_sections", "products_page", "cap_product_page", "about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "samples_page", "video_card", "video_page", "catalog_video_section", "configure"]
 
-
-__all__ = ["home", "catalog_support_sections", "products_page", "cap_product_page", "about_page", "capabilities_page", "service_page", "contact_page", "faq_page", "samples_page", "video_card", "video_page", "catalog_video_section", "configure", "set_context"]
 
 
