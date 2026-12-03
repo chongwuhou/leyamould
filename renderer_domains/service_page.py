@@ -4,6 +4,7 @@ This module owns only the service route; shared rendering helpers are
 injected through the explicit runtime context by ``configure``.
 """
 from __future__ import annotations
+from contextvars import ContextVar
 import html
 import json
 import os
@@ -37,14 +38,19 @@ def service_page(locale: str, service: dict) -> str:
     else:
         service_title = service["title"]
         service_text = service["text"]
-    body = _DOMAIN_STATE.intro(locale, service_title, service_text, "/capabilities/" + service["slug"] + "/")
-    body += '<section class="section"><div class="shell"><div class="split"><div><h2 class="section__title">' + _DOMAIN_STATE.esc(service_title) + '</h2><p class="copy-muted">' + _DOMAIN_STATE.esc(service_text) + '</p><p class="copy-muted">' + _DOMAIN_STATE.esc(_DOMAIN_STATE.text(locale, "technical_text")) + '</p></div><div class="split__placeholder"><strong>' + _DOMAIN_STATE.esc("ARCHIVOS DEL PROYECTO POR REVISAR" if locale == "es" else "PROJECT FILES TO BE REVIEWED") + '</strong><p>' + _DOMAIN_STATE.esc("Plano · muestra · PDF · notas de revisión" if locale == "es" else "Drawing · sample · PDF · revision notes") + '</p></div></div><p style="margin-top:28px"><a class="button" href="' + _DOMAIN_STATE.localized_href(locale, "/contact/#inquiry") + '">' + _DOMAIN_STATE.esc(_DOMAIN_STATE.text(locale, "quote")) + ' →</a></p></div></section>'
+    body = _domain_state().intro(locale, service_title, service_text, "/capabilities/" + service["slug"] + "/")
+    body += '<section class="section"><div class="shell"><div class="split"><div><h2 class="section__title">' + _domain_state().esc(service_title) + '</h2><p class="copy-muted">' + _domain_state().esc(service_text) + '</p><p class="copy-muted">' + _domain_state().esc(_domain_state().text(locale, "technical_text")) + '</p></div><div class="split__placeholder"><strong>' + _domain_state().esc("ARCHIVOS DEL PROYECTO POR REVISAR" if locale == "es" else "PROJECT FILES TO BE REVIEWED") + '</strong><p>' + _domain_state().esc("Plano · muestra · PDF · notas de revisión" if locale == "es" else "Drawing · sample · PDF · revision notes") + '</p></div></div><p style="margin-top:28px"><a class="button" href="' + _domain_state().localized_href(locale, "/contact/#inquiry") + '">' + _domain_state().esc(_domain_state().text(locale, "quote")) + ' →</a></p></div></section>'
     return body
 
 
-_DOMAIN_STATE = None
+_DOMAIN_STATE: ContextVar = ContextVar("renderer_domain_state")
+
+def _domain_state():
+    try:
+        return _DOMAIN_STATE.get()
+    except LookupError as exc:
+        raise RuntimeError("renderer domain is not bound") from exc
 
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
-    global _DOMAIN_STATE
-    _DOMAIN_STATE = bind_context(context)
+    _DOMAIN_STATE.set(bind_context(context))

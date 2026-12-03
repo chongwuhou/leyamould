@@ -1,5 +1,6 @@
 """News listing and editorial index domain."""
 from __future__ import annotations
+from contextvars import ContextVar
 import json
 import re
 
@@ -8,12 +9,12 @@ from .context_binding import bind_context
 def localized_item_text(item: dict, locale: str, field: str) -> str:
     """Read an article's translated field without replacing CMS-owned values."""
     if locale == "es":
-        value = item.get(field + "Es") or ("" if _DOMAIN_STATE.CONTENT_POLICY.strict_d1 else item.get(field, ""))
+        value = item.get(field + "Es") or ("" if _domain_state().CONTENT_POLICY.strict_d1 else item.get(field, ""))
         # D1 summaries/titles can contain the same legacy mixed-language
         # fragments as the rich editorial branch.  Apply the reviewed Spanish
         # glossary at the final render boundary so listing cards and the
         # Article schema cannot expose an English fallback.
-        return _DOMAIN_STATE.spanish_ui_text(value)
+        return _domain_state().spanish_ui_text(value)
     return item.get(field, "")
 
 def effective_news_items(category: str = "news") -> list[dict]:
@@ -26,8 +27,8 @@ def effective_news_items(category: str = "news") -> list[dict]:
     # The checked-in editorial registry is a local fixture only.  In a strict
     # production build the published D1 rows are the complete list; no deleted
     # or unpublished article may be resurrected from the repository.
-    reviewed = [] if _DOMAIN_STATE.CONTENT_POLICY.strict_d1 else _DOMAIN_STATE.editorial_news_items(category)
-    rows = _DOMAIN_STATE.STATE.get("blogPosts") if isinstance(_DOMAIN_STATE.STATE.get("blogPosts"), list) else []
+    reviewed = [] if _domain_state().CONTENT_POLICY.strict_d1 else _domain_state().editorial_news_items(category)
+    rows = _domain_state().STATE.get("blogPosts") if isinstance(_domain_state().STATE.get("blogPosts"), list) else []
     mapped = []
     for row in rows:
         if not isinstance(row, dict):
@@ -74,7 +75,7 @@ def effective_news_items(category: str = "news") -> list[dict]:
         date = str(source.get("date") or source.get("publishedAt") or source.get("published_at") or source.get("updated_at") or "")[:10].replace("-", "/")
         image_src = str(source.get("image") or source.get("cover") or "/assets/mould-news-placeholder.svg")
         d1_editorial = source.get("editorial") if isinstance(source.get("editorial"), dict) else None
-        editorial = d1_editorial or ({} if _DOMAIN_STATE.CONTENT_POLICY.strict_d1 else _DOMAIN_STATE.EDITORIAL_BY_SLUG.get(slug))
+        editorial = d1_editorial or ({} if _domain_state().CONTENT_POLICY.strict_d1 else _domain_state().EDITORIAL_BY_SLUG.get(slug))
         d1_category = str((editorial or {}).get("category") or source.get("category") or "news").strip().lower()
         machine_categories = {"machine", "machines", "cap-machine", "bottle-cap-machine", "capabilities"}
         if category == "news":
@@ -118,7 +119,7 @@ def effective_news_items(category: str = "news") -> list[dict]:
         return mapped
     # A strict D1 build must fail its completeness gate rather than resurrect
     # deleted/unpublished repository articles from a static fixture.
-    return [] if _DOMAIN_STATE.CONTENT_POLICY.strict_d1 else (_DOMAIN_STATE.NEWS_ITEMS if category == "news" else _DOMAIN_STATE.MACHINE_NEWS_ITEMS)
+    return [] if _domain_state().CONTENT_POLICY.strict_d1 else (_domain_state().NEWS_ITEMS if category == "news" else _domain_state().MACHINE_NEWS_ITEMS)
 
 def published_editorial_by_slug() -> dict[str, dict]:
     """Return the editorial index for the *current* build projection.
@@ -144,11 +145,11 @@ def published_editorial_by_slug() -> dict[str, dict]:
                 if item.get(key) and key not in row:
                     row[key] = item[key]
             index[slug] = row
-    if index or _DOMAIN_STATE.CONTENT_POLICY.strict_d1:
+    if index or _domain_state().CONTENT_POLICY.strict_d1:
         return index
     # Local clean-checkout previews retain the reviewed source registry so
     # historical tools that render without a snapshot remain deterministic.
-    return dict(_DOMAIN_STATE.EDITORIAL_BY_SLUG)
+    return dict(_domain_state().EDITORIAL_BY_SLUG)
 
 def published_editorial_for_slug(slug: str) -> dict:
     return published_editorial_by_slug().get(str(slug or "").strip(), {})
@@ -159,21 +160,21 @@ def news_card(locale: str, item: dict, detail_prefix: str, category_label: str) 
     title = localized_item_text(item, locale, "title")
     summary = localized_item_text(item, locale, "summary")
     alt = item.get("altEs" if locale == "es" else "alt") or title
-    visual = _DOMAIN_STATE.article_visual_status(item)
+    visual = _domain_state().article_visual_status(item)
     if visual["approved"]:
-        media = '<img src="' + _DOMAIN_STATE.esc(item["image"]) + '" alt="' + _DOMAIN_STATE.esc(alt) + '" loading="lazy" decoding="async">'
+        media = '<img src="' + _domain_state().esc(item["image"]) + '" alt="' + _domain_state().esc(alt) + '" loading="lazy" decoding="async">'
     else:
         pending = "Verified natural project photo pending" if locale == "en" else "Fotografía natural verificada pendiente"
-        media = '<span class="news-card__media-pending" role="img" aria-label="' + _DOMAIN_STATE.esc(pending) + '">' + _DOMAIN_STATE.esc(pending) + '</span>'
+        media = '<span class="news-card__media-pending" role="img" aria-label="' + _domain_state().esc(pending) + '">' + _domain_state().esc(pending) + '</span>'
     return ('<article class="news-card">'
-        '<a class="news-card__media" href="' + _DOMAIN_STATE.localized_href(locale, detail_route) + '">' + media + '</a>'
-        '<div class="news-card__content"><span class="eyebrow">' + _DOMAIN_STATE.esc(category_label) + '</span><time datetime="' + _DOMAIN_STATE.esc(item["date"]) + '">' + _DOMAIN_STATE.esc(item["date"]) + '</time>'
-        '<h2><a href="' + _DOMAIN_STATE.localized_href(locale, detail_route) + '">' + _DOMAIN_STATE.esc(title) + '</a></h2><p>' + _DOMAIN_STATE.esc(summary) + '</p>'
-        '<a class="news-card__link" href="' + _DOMAIN_STATE.localized_href(locale, detail_route) + '">' + _DOMAIN_STATE.esc(read_more) + ' →</a></div></article>')
+        '<a class="news-card__media" href="' + _domain_state().localized_href(locale, detail_route) + '">' + media + '</a>'
+        '<div class="news-card__content"><span class="eyebrow">' + _domain_state().esc(category_label) + '</span><time datetime="' + _domain_state().esc(item["date"]) + '">' + _domain_state().esc(item["date"]) + '</time>'
+        '<h2><a href="' + _domain_state().localized_href(locale, detail_route) + '">' + _domain_state().esc(title) + '</a></h2><p>' + _domain_state().esc(summary) + '</p>'
+        '<a class="news-card__link" href="' + _domain_state().localized_href(locale, detail_route) + '">' + _domain_state().esc(read_more) + ' →</a></div></article>')
 
 def news_listing_page(locale: str, route: str, title: str, subtitle: str, items: list[dict], detail_prefix: str, category_label: str) -> str:
     cards = ''.join(news_card(locale, item, detail_prefix, category_label) for item in items)
-    return _DOMAIN_STATE.intro(locale, title, subtitle, route) + '<section class="section news-listing-page"><div class="shell"><div class="blog-listing__grid">' + cards + '</div></div></section>'
+    return _domain_state().intro(locale, title, subtitle, route) + '<section class="section news-listing-page"><div class="shell"><div class="blog-listing__grid">' + cards + '</div></div></section>'
 
 def _editorial_route(slug: str) -> str:
     # Resolve the link from the same effective collections that the release
@@ -182,15 +183,15 @@ def _editorial_route(slug: str) -> str:
     # the machine collection; consulting the rendered collections first keeps
     # related links aligned with the routes that actually exist in this build.
     wanted = str(slug or "").strip()
-    for item in _DOMAIN_STATE.MACHINE_NEWS_ITEMS if isinstance(_DOMAIN_STATE.MACHINE_NEWS_ITEMS, list) else []:
+    for item in _domain_state().MACHINE_NEWS_ITEMS if isinstance(_domain_state().MACHINE_NEWS_ITEMS, list) else []:
         if str(item.get("slug") or "").strip() == wanted:
             return "/Bottle-Cap-Machine/"
-    for item in _DOMAIN_STATE.NEWS_ITEMS if isinstance(_DOMAIN_STATE.NEWS_ITEMS, list) else []:
+    for item in _domain_state().NEWS_ITEMS if isinstance(_domain_state().NEWS_ITEMS, list) else []:
         if str(item.get("slug") or "").strip() == wanted:
             return "/news/"
     row = published_editorial_for_slug(slug)
     if not row:
-        for candidate in _DOMAIN_STATE.STATE.get("blogPosts", []) if isinstance(_DOMAIN_STATE.STATE.get("blogPosts"), list) else []:
+        for candidate in _domain_state().STATE.get("blogPosts", []) if isinstance(_domain_state().STATE.get("blogPosts"), list) else []:
             if str(candidate.get("slug") or "") != str(slug):
                 continue
             row = candidate.get("editorial") if isinstance(candidate.get("editorial"), dict) else candidate
@@ -199,9 +200,14 @@ def _editorial_route(slug: str) -> str:
 
 
 
-_DOMAIN_STATE = None
+_DOMAIN_STATE: ContextVar = ContextVar("renderer_domain_state")
+
+def _domain_state():
+    try:
+        return _DOMAIN_STATE.get()
+    except LookupError as exc:
+        raise RuntimeError("renderer domain is not bound") from exc
 
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
-    global _DOMAIN_STATE
-    _DOMAIN_STATE = bind_context(context)
+    _DOMAIN_STATE.set(bind_context(context))

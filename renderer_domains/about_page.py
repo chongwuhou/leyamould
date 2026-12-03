@@ -4,6 +4,7 @@ This module owns only the about route; shared rendering helpers are
 injected through the explicit runtime context by ``configure``.
 """
 from __future__ import annotations
+from contextvars import ContextVar
 import html
 import json
 import os
@@ -38,15 +39,15 @@ def about_page(locale: str) -> str:
         journey, why, facility, certs, production, together = "Our Journey", "Why Choose LEYA MOULD", "Our Facility & Equipment", "Certifications & Quality", "Our Production Facilities", "Let's Work Together"
         together_text = "Have a mould project? Contact our team for a practical technical conversation and quotation."
 
-    structured = _DOMAIN_STATE.structured_page_copy(locale, "/about/")
+    structured = _domain_state().structured_page_copy(locale, "/about/")
     structured_sections = structured.get("sections", {}) if isinstance(structured.get("sections", {}), dict) else {}
     def section_title(key: str, fallback: str) -> str:
         row = structured_sections.get(key, {})
         value = str(row.get("title") or fallback) if isinstance(row, dict) else fallback
-        return _DOMAIN_STATE.spanish_ui_text(value) if es else value
-    story = _DOMAIN_STATE.structured_page_value(locale, "/about/", "story", story)
-    title = _DOMAIN_STATE.structured_page_value(locale, "/about/", "title", title)
-    subtitle = _DOMAIN_STATE.structured_page_value(locale, "/about/", "subtitle", subtitle)
+        return _domain_state().spanish_ui_text(value) if es else value
+    story = _domain_state().structured_page_value(locale, "/about/", "story", story)
+    title = _domain_state().structured_page_value(locale, "/about/", "title", title)
+    subtitle = _domain_state().structured_page_value(locale, "/about/", "subtitle", subtitle)
     who = section_title("overview", who)
     journey = section_title("journey", journey)
     why = section_title("advantages", why)
@@ -96,52 +97,57 @@ def about_page(locale: str) -> str:
         certifications = ["Registros de calidad del proyecto", "Trazabilidad del material", "Evidencia de pruebas e inspección", "Documentación específica del comprador"]
     reference_images = "https://www.cap-molds.com/images/"
     facility_images = [
-        (_DOMAIN_STATE.legacy_media_url("/images/CNC-machining-workshop.jpg"), "CNC machining workshop"),
-        (_DOMAIN_STATE.ABOUT_MEDIA["assembly"], "EDM machine area"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Quality-inspection-room.jpg"), "Quality inspection room"),
-        (_DOMAIN_STATE.ABOUT_MEDIA["assembly"], "Mould assembly area"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Injection-trial-machine.jpg"), "Injection trial machine"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Warehouse-and-shipping-area.jpg"), "Warehouse and shipping area"),
-        (_DOMAIN_STATE.ABOUT_MEDIA["assembly"], "5-axis machining center"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Engineering-design-office.jpg"), "Engineering design office"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Showroom01.jpg"), "Showroom 01"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Showroom02.jpg"), "Showroom 02"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Showroom03.jpg"), "Showroom 03"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Showroom04.jpg"), "Showroom 04"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Showroom05.jpg"), "Showroom 05"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Showroom06.jpg"), "Showroom 06"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Showroom07.jpg"), "Showroom 07"),
-        (_DOMAIN_STATE.legacy_media_url("/images/Showroom08.jpg"), "Showroom 08"),
+        (_domain_state().legacy_media_url("/images/CNC-machining-workshop.jpg"), "CNC machining workshop"),
+        (_domain_state().ABOUT_MEDIA["assembly"], "EDM machine area"),
+        (_domain_state().legacy_media_url("/images/Quality-inspection-room.jpg"), "Quality inspection room"),
+        (_domain_state().ABOUT_MEDIA["assembly"], "Mould assembly area"),
+        (_domain_state().legacy_media_url("/images/Injection-trial-machine.jpg"), "Injection trial machine"),
+        (_domain_state().legacy_media_url("/images/Warehouse-and-shipping-area.jpg"), "Warehouse and shipping area"),
+        (_domain_state().ABOUT_MEDIA["assembly"], "5-axis machining center"),
+        (_domain_state().legacy_media_url("/images/Engineering-design-office.jpg"), "Engineering design office"),
+        (_domain_state().legacy_media_url("/images/Showroom01.jpg"), "Showroom 01"),
+        (_domain_state().legacy_media_url("/images/Showroom02.jpg"), "Showroom 02"),
+        (_domain_state().legacy_media_url("/images/Showroom03.jpg"), "Showroom 03"),
+        (_domain_state().legacy_media_url("/images/Showroom04.jpg"), "Showroom 04"),
+        (_domain_state().legacy_media_url("/images/Showroom05.jpg"), "Showroom 05"),
+        (_domain_state().legacy_media_url("/images/Showroom06.jpg"), "Showroom 06"),
+        (_domain_state().legacy_media_url("/images/Showroom07.jpg"), "Showroom 07"),
+        (_domain_state().legacy_media_url("/images/Showroom08.jpg"), "Showroom 08"),
     ]
-    intro_body = _DOMAIN_STATE.intro(locale, title, subtitle, "/about/")
-    about_stats = _DOMAIN_STATE.structured_page_copy(locale, "/about/").get("stats")
+    intro_body = _domain_state().intro(locale, title, subtitle, "/about/")
+    about_stats = _domain_state().structured_page_copy(locale, "/about/").get("stats")
     if not isinstance(about_stats, list) or not about_stats:
         about_stats = [{"label": value, "title": label} for value, label in [("15+", "Years of Experience"), ("60+", "Countries Served"), ("500+", "Moulds Delivered"), ("80+", "Skilled Team Members")]]
     if es:
         # D1 may contain the English baseline for a statistic row.  Keep the
         # number but always pass the visible label through the reviewed UI
         # glossary before rendering the Spanish page.
-        about_stats = _DOMAIN_STATE.spanish_ui_copy(about_stats)
+        about_stats = _domain_state().spanish_ui_copy(about_stats)
     team_alt = "Equipo de ingeniería de LEYA MOULD revisando un proyecto de moldes" if es else "LEYA MOULD engineering team reviewing a mould project"
-    overview = '<section class="mould-about-block"><div class="mould-about-overview"><div class="mould-about-overview-image"><img src="' + _DOMAIN_STATE.ABOUT_MEDIA["team"] + '" alt="' + _DOMAIN_STATE.esc(team_alt) + '" loading="eager" decoding="async"></div><div><h2>' + _DOMAIN_STATE.esc(who) + '</h2>' + ''.join('<p>' + _DOMAIN_STATE.esc(p) + '</p>' for p in who_paras) + '</div></div><div class="mould-about-stats">' + ''.join('<div class="mould-about-stat"><span class="number">' + _DOMAIN_STATE.esc(str(item.get("label") or "")) + '</span><span class="label">' + _DOMAIN_STATE.esc(str(item.get("title") or "")) + '</span></div>' for item in about_stats[:4] if isinstance(item, dict)) + '</div></section>'
-    journey_html = '<section class="mould-about-block"><h2>' + _DOMAIN_STATE.esc(journey) + '</h2><div class="mould-about-timeline">' + ''.join('<div class="mould-about-timeline-item"><span class="year">' + _DOMAIN_STATE.esc(year) + '</span><div><h3>' + _DOMAIN_STATE.esc(head) + '</h3><p>' + _DOMAIN_STATE.esc(desc) + '</p></div></div>' for year, head, desc in timeline) + '</div></section>'
-    advantages_html = '<section class="mould-about-block"><h2>' + _DOMAIN_STATE.esc(why) + '</h2><div class="mould-about-advantages">' + ''.join('<article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + icon + '</svg></div><h3>' + _DOMAIN_STATE.esc(head) + '</h3><p>' + _DOMAIN_STATE.esc(desc) + '</p></article>' for head, desc, icon in advantages) + '</div></section>'
+    overview = '<section class="mould-about-block"><div class="mould-about-overview"><div class="mould-about-overview-image"><img src="' + _domain_state().ABOUT_MEDIA["team"] + '" alt="' + _domain_state().esc(team_alt) + '" loading="eager" decoding="async"></div><div><h2>' + _domain_state().esc(who) + '</h2>' + ''.join('<p>' + _domain_state().esc(p) + '</p>' for p in who_paras) + '</div></div><div class="mould-about-stats">' + ''.join('<div class="mould-about-stat"><span class="number">' + _domain_state().esc(str(item.get("label") or "")) + '</span><span class="label">' + _domain_state().esc(str(item.get("title") or "")) + '</span></div>' for item in about_stats[:4] if isinstance(item, dict)) + '</div></section>'
+    journey_html = '<section class="mould-about-block"><h2>' + _domain_state().esc(journey) + '</h2><div class="mould-about-timeline">' + ''.join('<div class="mould-about-timeline-item"><span class="year">' + _domain_state().esc(year) + '</span><div><h3>' + _domain_state().esc(head) + '</h3><p>' + _domain_state().esc(desc) + '</p></div></div>' for year, head, desc in timeline) + '</div></section>'
+    advantages_html = '<section class="mould-about-block"><h2>' + _domain_state().esc(why) + '</h2><div class="mould-about-advantages">' + ''.join('<article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + icon + '</svg></div><h3>' + _domain_state().esc(head) + '</h3><p>' + _domain_state().esc(desc) + '</p></article>' for head, desc, icon in advantages) + '</div></section>'
     equipment_intro = "Nuestros recursos de fabricación utilizan mecanizado, inspección y equipos de prueba modernos para que cada decisión de utillaje pueda comprobarse frente al documento técnico de producción." if es else "Our manufacturing references use modern machining, inspection and trial equipment so every tooling decision can be checked against the production brief."
-    equipment_html = '<section class="mould-about-block"><h2>' + _DOMAIN_STATE.esc(facility) + '</h2><p>' + equipment_intro + '</p><ul class="mould-about-equipment">' + ''.join('<li><span>✓</span>' + _DOMAIN_STATE.esc(item) + '</li>' for item in equipment) + '</ul></section>'
+    equipment_html = '<section class="mould-about-block"><h2>' + _domain_state().esc(facility) + '</h2><p>' + equipment_intro + '</p><ul class="mould-about-equipment">' + ''.join('<li><span>✓</span>' + _domain_state().esc(item) + '</li>' for item in equipment) + '</ul></section>'
     cert_intro = "La evidencia de calidad se conserva con el proyecto y se revisa antes del envío. La documentación final sigue los requisitos confirmados por el comprador." if es else "Quality evidence is kept with the project and reviewed before shipment. The final documentation follows the confirmed buyer requirements."
     facility_intro = "Las referencias de producción de LEYA MOULD muestran el trabajo de ingeniería, inspección y revisión de muestras que respalda cada proyecto de utillaje." if es else "LEYA MOULD production references show the engineering, inspection and sample-review work behind each tooling project."
     if es:
-        cert_intro = _DOMAIN_STATE.spanish_ui_text(cert_intro)
-        facility_intro = _DOMAIN_STATE.spanish_ui_text(facility_intro)
-    cert_html = '<section class="mould-about-block"><h2>' + _DOMAIN_STATE.esc(certs) + '</h2><p>' + _DOMAIN_STATE.esc(cert_intro) + '</p><div class="mould-about-certifications">' + ''.join('<span>' + _DOMAIN_STATE.esc(item) + '</span>' for item in certifications) + '</div></section>'
-    facilities_html = '<section class="mould-about-block"><h2>' + _DOMAIN_STATE.esc(production) + '</h2><p>' + _DOMAIN_STATE.esc(facility_intro) + '</p><div class="mould-about-facilities">' + ''.join('<figure><img src="' + _DOMAIN_STATE.esc(file_name) + '" alt="' + _DOMAIN_STATE.esc(_DOMAIN_STATE.spanish_ui_text(alt) if es else alt) + '" loading="lazy" decoding="async"></figure>' for file_name, alt in facility_images) + '</div></section>'
-    contact_html = _DOMAIN_STATE.shared_cta(locale, "about", title_override=together, text_override=together_text)
+        cert_intro = _domain_state().spanish_ui_text(cert_intro)
+        facility_intro = _domain_state().spanish_ui_text(facility_intro)
+    cert_html = '<section class="mould-about-block"><h2>' + _domain_state().esc(certs) + '</h2><p>' + _domain_state().esc(cert_intro) + '</p><div class="mould-about-certifications">' + ''.join('<span>' + _domain_state().esc(item) + '</span>' for item in certifications) + '</div></section>'
+    facilities_html = '<section class="mould-about-block"><h2>' + _domain_state().esc(production) + '</h2><p>' + _domain_state().esc(facility_intro) + '</p><div class="mould-about-facilities">' + ''.join('<figure><img src="' + _domain_state().esc(file_name) + '" alt="' + _domain_state().esc(_domain_state().spanish_ui_text(alt) if es else alt) + '" loading="lazy" decoding="async"></figure>' for file_name, alt in facility_images) + '</div></section>'
+    contact_html = _domain_state().shared_cta(locale, "about", title_override=together, text_override=together_text)
     return '<div class="mould-about-page">' + intro_body + overview + journey_html + advantages_html + equipment_html + cert_html + facilities_html + contact_html + '</div>'
 
 
-_DOMAIN_STATE = None
+_DOMAIN_STATE: ContextVar = ContextVar("renderer_domain_state")
+
+def _domain_state():
+    try:
+        return _DOMAIN_STATE.get()
+    except LookupError as exc:
+        raise RuntimeError("renderer domain is not bound") from exc
 
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
-    global _DOMAIN_STATE
-    _DOMAIN_STATE = bind_context(context)
+    _DOMAIN_STATE.set(bind_context(context))
