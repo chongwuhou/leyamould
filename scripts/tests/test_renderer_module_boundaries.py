@@ -45,7 +45,8 @@ for filename, names in EXPECTED.items():
         defined |= {"home", "about_page", "contact_page", "video_page"}
     missing = sorted(names - defined)
     assert not missing, f"{filename} missing domain functions: {missing}"
-assert "def _public" in facade
+assert "def _operation_callable" in facade
+assert "def _public" not in facade
 assert "PUBLIC_RENDERER_MODULES" in facade
 assert "RendererOperation" in facade
 assert "_RENDERER_OPERATIONS" in facade
