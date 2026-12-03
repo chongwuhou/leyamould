@@ -23,13 +23,13 @@ def load_manifest() -> dict:
 
 def render_python(manifest: dict) -> str:
     rows = ",\n".join(f'    {key!r}: {value!r}' for key, value in manifest["tables"].items())
-    return f'''"""Generated Python view of the LEYA D1 compatibility table manifest.\n\nDO NOT EDIT: update data/d1-table-manifest.json and regenerate.\n"""\nfrom __future__ import annotations\n\nTABLES = {{\n{rows}\n}}\nLEGACY_D1_TABLES = TABLES\n\n__all__ = ["TABLES", "LEGACY_D1_TABLES"]\n'''
+    return f'''"""Generated Python view of the LEYA D1 compatibility table manifest.\n\nDO NOT EDIT: update data/d1-table-manifest.json and regenerate.\n"""\nfrom __future__ import annotations\n\nTABLES = {{\n{rows}\n}}\n\n__all__ = ["TABLES"]\n'''
 
 
 def render_js(manifest: dict) -> str:
     table_rows = ",\n".join(f' {key}:{json.dumps(value, ensure_ascii=False)}' for key, value in manifest["tables"].items())
     index_rows = ",\n".join(f' {key}:{json.dumps(value, ensure_ascii=False)}' for key, value in manifest["indexes"].items())
-    return f'''// Generated from data/d1-table-manifest.json.\n// Do not edit this adapter directly; regenerate both language views together.\nexport const TABLES=Object.freeze({{\n{table_rows}\n}});\nexport const LEGACY_D1_TABLES=TABLES;\nexport const INDEXES=Object.freeze({{\n{index_rows}\n}});\n'''
+    return f'''// Generated from data/d1-table-manifest.json.\n// Do not edit this adapter directly; regenerate both language views together.\nexport const TABLES=Object.freeze({{\n{table_rows}\n}});\nexport const INDEXES=Object.freeze({{\n{index_rows}\n}});\n'''
 
 
 def main() -> None:
