@@ -19,15 +19,15 @@ assert "pageCopy:parseJson(config.page_copy,null)" in snapshot
 assert "TABLES.blogPosts" in snapshot and "status='published'" in snapshot
 
 renderer = read("leya_renderer.py")
-renderer_blog = read("renderer_domains/news.py")
+renderer_blog = read("renderer_domains/compat/news.py")
 renderer_news_listing = read("renderer_domains/news_listing.py")
-renderer_shared = read("renderer_domains/site_chrome.py")
+renderer_shared = read("renderer_domains/compat/site_chrome.py")
 renderer_navigation = read("renderer_domains/navigation_locale.py")
 renderer_chrome = read("renderer_domains/chrome.py")
-assert "COMMON_COPY = STATE.get(\"commonCopy\")" in read("leya_renderer_state.py")
-assert "PAGE_COPY = STATE.get(\"pageCopy\")" in read("leya_renderer_state.py")
+assert "COMMON_COPY = STATE.get(\"commonCopy\")" in read("renderer_state_assembly.py")
+assert "PAGE_COPY = STATE.get(\"pageCopy\")" in read("renderer_state_assembly.py")
 assert "COMMON_COPY.get(locale)" in renderer_navigation
-assert "from .news_listing import" in renderer_blog
+assert "from ..news_listing import" in renderer_blog
 assert "d1_editorial = row.get(\"editorial\")" in renderer_news_listing
 assert 'value["editorial"] = overrides[base["slug"]].get("editorial") or base.get("editorial")' in renderer_news_listing
 assert "FOOTER_LOGO" in renderer_chrome and "FOOTER_COPYRIGHT" in renderer_chrome
