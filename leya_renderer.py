@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import Any
 import leya_renderer_state as _state
 from leya_runtime_context import RuntimeContext
-from leya_renderer_api import RendererAPI, RendererOperation
+from leya_renderer_api import RendererOperation
 from renderer_bootstrap import RendererSnapshot, exported_names, runtime_values, snapshot_from_state
 from renderer_domains.context_binding import DomainBinding, bind_domains
 from renderer_domains import (
@@ -44,7 +44,6 @@ PUBLIC_RENDERER_MODULES = {
     "media_pages": _media_pages, "news_listing": _news_listing, "article": _article,
     "generic": _generic, "release": _release, "state": _state,
 }
-_RENDERER_API: RendererAPI | None = None
 _RUNTIME_CONTEXT: RuntimeContext | None = None
 
 # The operation registry is deliberately explicit: each public name points to
@@ -124,8 +123,7 @@ def _operation_callable(name: str):
     operation = _RENDERER_OPERATIONS[name]
     def call(*args, **kwargs):
         _ensure_runtime_context()
-        assert _RENDERER_API is not None
-        return _RENDERER_API.call(operation, *args, **kwargs)
+        return operation.function(*args, **kwargs)
     call.__name__ = name
     call.__qualname__ = name
     return call
@@ -134,11 +132,10 @@ def _context_values() -> dict[str, Any]:
     return runtime_values(_state, _RENDERER_OPERATIONS, _operation_callable)
 
 def _ensure_runtime_context() -> RuntimeContext:
-    global _RUNTIME_CONTEXT, _RENDERER_API
+    global _RUNTIME_CONTEXT
     if _RUNTIME_CONTEXT is None:
         _RUNTIME_CONTEXT = RuntimeContext.from_state(_context_values(), snapshot=RENDERER_SNAPSHOT)
         bind_domains(_RUNTIME_CONTEXT, *_CANONICAL_BINDINGS)
-        _RENDERER_API = RendererAPI(_RUNTIME_CONTEXT, PUBLIC_RENDERER_MODULES)
     return _RUNTIME_CONTEXT
 
 def generate(*args, **kwargs):
