@@ -38,12 +38,17 @@ pages, News and generic pages; their canonical implementations live under
 historical shims and are not in the production renderer graph. The facade
 never performs per-card namespace copying.
 
-The composition boundary is `renderer_bootstrap.py`: it reads the declared
-`__all__` of `leya_renderer_state.py` and adds the resolved public operations
-to the runtime context. Do not add a second hand-maintained state-name list to
-`leya_renderer.py`. The `renderer_domains/*` facade files and root
-`leya_renderer_*.py` files are compatibility boundaries; page logic belongs in
-the split semantic modules beside them.
+State assembly is canonical in `renderer_state_assembly.py`: it loads the
+reviewed snapshot and returns the grouped renderer state used by the semantic
+domains. `leya_renderer_state.py` is now a thin, explicit compatibility export
+for content tools and tests; it contains no state assembly or dynamic binding.
+`renderer_bootstrap.py` composes one runtime context from that explicit state
+surface and the canonical domain operations. Do not add a second hand-maintained
+state-name list to `leya_renderer.py`. The old `renderer_domains/site_chrome.py`,
+`site_pages.py` and `news.py` paths are thin compatibility facades; their
+historical implementations live under `renderer_domains/compat/` and are not
+part of the production renderer graph. Page logic belongs in the split semantic
+modules beside them.
 
 Product-family page rendering is canonical in `renderer_domains/product_category.py`.
 Its responsibilities are deliberately split: `product_category_data.py` owns
