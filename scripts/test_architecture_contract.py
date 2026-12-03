@@ -45,6 +45,9 @@ def main() -> None:
     renderer_state = read("leya_renderer_state.py")
     renderer_shared = read("renderer_domains/site_chrome.py")
     renderer_blog = read("renderer_domains/news.py")
+    renderer_news_listing = read("renderer_domains/news_listing.py")
+    renderer_article_page = read("renderer_domains/article_page.py")
+    renderer_generic_page = read("renderer_domains/generic_page.py")
     renderer_release = read("renderer_domains/release.py")
     locale_catalog = read("mould_locale_catalog.py")
     policy = read("content_source_policy.py")
@@ -109,7 +112,10 @@ def main() -> None:
     assert "CONTENT_POLICY" in renderer and "ContentSourcePolicy" in policy
     assert "legacy.renderer_compat" not in renderer
     assert '"editorial_by_slug": {str(item.get("slug"))' in renderer_shared
-    assert "def published_editorial_by_slug" in renderer_blog
+    assert "from .news_listing import" in renderer_blog
+    assert "def published_editorial_by_slug" in renderer_news_listing
+    assert "def rich_news_body" in renderer_article_page
+    assert "def simple_page" in renderer_generic_page
     assert "published_editorial_for_slug" in renderer_blog
     assert "i18n.catalog" in locale_catalog
     assert "Canonical manual publish-queue boundary" in queue
@@ -165,5 +171,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
