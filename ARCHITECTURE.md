@@ -78,8 +78,10 @@ compatibility facade retained only for content export tools.
 | Inquiry delivery | `functions/_shared/form-schema.js`, `form-crypto.js`, `form-mailer.js` + `forms.js` facade | Form schema/readiness, encrypted SMTP settings, and transport | Own page rendering or silently accept unverified enquiries |
 | Schema models | `seo_schema.py` | Typed Product/Article/FAQ/Breadcrumb graph from renderer models | Parse or regex-rewrite generated HTML |
 | Manual publishing | `functions/_shared/publish-queue-schema.js`, `publish-queue-repository.js`, `publish-queue-runner.js`, `blog-publisher.js` via `publish-queue-runtime.js` | Authenticated queue records, quota checks and explicit actions | Run an automatic timer |
-| Release | `scripts/release/build_release.py` | Clean output, metadata and packaging | Seed/bootstrap D1 |
+| Release | `scripts/release/build_release.py` → `renderer_domains/release_routes.py` + `release_helpers.py` + `release_manifest.py` | Clean output, route rendering, metadata and packaging | Seed/bootstrap D1 |
 | Verification | `scripts/test_*.py` | Contracts and regression checks | Silently rewrite production data |
+
+`renderer_domains/release_renderer.py` is a thin compatibility facade; route/page generation is canonical in `release_routes.py`, file/link helpers in `release_helpers.py`, and sitemap/manifest output in `release_manifest.py`.
 
 Article source boundary:
 `renderer_domains/news_listing.py::effective_news_items()` is the single
