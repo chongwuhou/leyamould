@@ -914,9 +914,19 @@
       "buyerContext": "importers comparing landed cost before a wholesale order",
       "articleUse": "landed cost, packing and destination charge comparison",
       "sceneMatch": "The importer, cost worksheet, cartons and calculator visibly match the article's landed-cost comparison process before ordering.",
-      "topicAnchors": ["landed", "importers", "cost"],
+      "topicAnchors": [
+        "landed",
+        "importers",
+        "cost"
+      ],
       "productVisibility": "clearly-visible",
-      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated editorial photograph; generated for XUYI's B2B landed-cost buying guide and reviewed as a contextual sourcing image, not a real customer, factory, order or certification record.",
@@ -932,9 +942,19 @@
       "buyerContext": "wholesale buyers approving artwork before sampling",
       "articleUse": "artwork proof, color reference and sample approval",
       "sceneMatch": "The proof sheet, color swatches, bottle sample and two-person review directly match the article's artwork approval workflow.",
-      "topicAnchors": ["artwork", "proof", "sampling"],
+      "topicAnchors": [
+        "artwork",
+        "proof",
+        "sampling"
+      ],
       "productVisibility": "clearly-visible",
-      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated editorial photograph; generated for XUYI's B2B artwork-proof guide and reviewed as a contextual sourcing image, not a real customer approval, factory proof, order or certification record.",
@@ -950,14 +970,107 @@
       "buyerContext": "wholesale buyers checking cap compatibility across sizes",
       "articleUse": "cap, seal and cross-size compatibility review",
       "sceneMatch": "The caps, seals, bottle bodies and measuring tool visibly support the article's compatibility check before a wholesale reorder.",
-      "topicAnchors": ["cap", "compatibility", "sizes"],
+      "topicAnchors": [
+        "cap",
+        "compatibility",
+        "sizes"
+      ],
       "productVisibility": "clearly-visible",
-      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated editorial photograph; generated for XUYI's B2B cap-compatibility guide and reviewed as a contextual sourcing image, not a real customer measurement, factory specification, order or certification record.",
       "usageDisclosure": "Contextual editorial photograph; it does not prove a pictured XUYI component, universal compatibility, certification or test result."
+    },
+    {
+      "slug": "bottle-cap-mould-neck-finish-rfq",
+      "articleTitle": "What Neck-Finish and Thread Data Should You Send in a Bottle Cap Mould RFQ?",
+      "cover": "/media/blog/bottle-cap-mould-neck-finish-rfq.webp",
+      "source": "https://www.cap-molds.com/images/samples/csd-cap.jpg",
+      "sha256": "43c968d8c63bc67fc002001003bc79adc1f3f9db39054952a635a30205256d61",
+      "visualScene": "Natural product photograph of transparent coloured bottle closures arranged on a clean white surface.",
+      "buyerContext": "B2B buyers preparing neck-finish and thread data for a mould RFQ.",
+      "articleUse": "Neck-finish, thread, sealing, tamper and quotation-input discussion.",
+      "sceneMatch": "The closure samples visibly support a discussion of neck and thread definition without presenting a customer drawing or dimensional result.",
+      "topicAnchors": [
+        "neck-finish",
+        "thread",
+        "RFQ"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Owner-controlled product photograph from the cap-molds.com reference site; used as contextual editorial imagery, not as a customer drawing, dimensional report, order or production approval.",
+      "usageDisclosure": "Owner-controlled product photograph. It illustrates the RFQ topic and does not prove a neck-finish standard, dimensional tolerance or customer result."
+    },
+    {
+      "slug": "bottle-cap-mould-steel-selection-buyers",
+      "articleTitle": "How Should Buyers Choose Steel for a Bottle Cap Mould?",
+      "cover": "/media/blog/bottle-cap-mould-steel-selection-buyers.webp",
+      "source": "https://www.cap-molds.com/upload/Engine-Oil-Cap/PCO38-engine-oil-cap-mould.jpg",
+      "sha256": "6973ce4ea1981de7e76ca13cb266c3209fa887b1f50d55fb0a4bdd3651909ee7",
+      "visualScene": "Owner-controlled technical photograph of mould tooling and orange closures in a clean production setting.",
+      "buyerContext": "Wholesale buyers comparing mould steel, wear, corrosion and traceability questions.",
+      "articleUse": "Steel-selection, component identity, maintenance and trial-evidence discussion.",
+      "sceneMatch": "The open tooling and visible closures support a material and maintenance discussion without claiming a customer steel certificate or life result.",
+      "topicAnchors": [
+        "steel",
+        "wear",
+        "traceability"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Owner-controlled technical photograph from the cap-molds.com reference site; contextual tooling image, not a customer mould, material certificate, service-life guarantee or production result.",
+      "usageDisclosure": "Contextual technical photograph. It does not establish a steel grade, treatment, certificate or service-life outcome for any project."
+    },
+    {
+      "slug": "hot-runner-vs-cold-runner-cap-mould",
+      "articleTitle": "Hot Runner or Cold Runner Cap Mould: What Should a Wholesale Buyer Compare?",
+      "cover": "/media/blog/hot-runner-vs-cold-runner-cap-mould.webp",
+      "source": "https://www.cap-molds.com/Upload/20260617/202606171650511166.jpg",
+      "sha256": "433978722cbaf902bf7e2f6197b53bfb1330941147c2f0412b9fc03abfe17432",
+      "visualScene": "Owner-controlled technical photograph of open multi-cavity cap mould tooling in a clean production setting.",
+      "buyerContext": "Wholesale buyers comparing runner architecture, machine interface, scrap and maintenance.",
+      "articleUse": "Hot-runner versus cold-runner procurement and trial-evidence discussion.",
+      "sceneMatch": "The open tooling supports a runner-architecture discussion without claiming a specific hot/cold configuration, cycle or scrap study.",
+      "topicAnchors": [
+        "hot-runner",
+        "cold-runner",
+        "procurement"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Owner-controlled technical photograph from the cap-molds.com reference site; contextual mould image, not a customer cycle result, scrap study, machine approval or guaranteed configuration.",
+      "usageDisclosure": "Contextual technical photograph. It does not prove a runner architecture, scrap percentage, cycle time or production result."
     }
   ]
 }
-
