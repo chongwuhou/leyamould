@@ -164,7 +164,7 @@ def _catalog_from_state() -> list[dict]:
     )
     return _build_catalog()
 
-CATALOG["categories"] = _catalog_from_state()
+CATALOG = {**CATALOG, "categories": _catalog_from_state()}
 _header_logo = (BRAND_CONFIG.get("logos", {}).get("header", {}) if isinstance(BRAND_CONFIG, dict) else {})
 LOGO_SRC = str(_header_logo.get("src") or "/assets/leyamould-logo.svg?v=logo1")
 if not (LOGO_SRC.startswith("/") or LOGO_SRC.startswith("https://")):
