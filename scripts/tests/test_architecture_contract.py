@@ -118,8 +118,8 @@ def main() -> None:
     assert "export const PRODUCT_FAMILIES" in route_manifest
     assert "LEGACY_ALIASES" in renderer_state
     assert "assemble_context(" in renderer
-    assert "_RENDERER_OPERATIONS = build_operation_registry()" in renderer
-    assert "from renderer_domains.compat.operation_registry import build_operation_registry" in renderer
+    assert "_RENDERER_OPERATIONS, _COMPAT_OPERATION_CALLER = build_operation_callers" in renderer
+    assert "from renderer_domains.compat.operation_facade import build_operation_callers" in renderer
     operation_registry = read("renderer_domains/compat/operation_registry.py")
     assert "def build_operation_registry" in operation_registry
     assert "_RENDERER_OPERATIONS: dict[str, RendererOperation] = {" not in renderer
