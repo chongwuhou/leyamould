@@ -144,7 +144,7 @@ LEYA D1/CMS + R2
 4. 从同一审核快照执行两次干净构建；
 5. 只有 CI、Pages revision、代表 URL 和媒体回读齐全，才可报告完成。
 
-当前架构拆分按显式语义边界收敛：`leya_renderer.py` 是窄兼容外壳，公开调用经过显式 operation 表和一次性 `RuntimeContext`；`leya_renderer_api.py` 仅保留历史导入兼容；翻译、Blog、表单、设置和发布队列均按职责拆分；路由适配器由
+当前架构拆分按显式语义边界收敛：`leya_renderer.py` 是窄兼容外壳，稳定入口通过 `renderer_domains/compat/operation_facade.py` 调用，历史 `RendererOperation` 表由 `renderer_domains/compat/operation_registry.py` 持有，并在一次性 `RenderContext` 组合边界前完成适配；`leya_renderer_api.py` 仅保留历史导入兼容；翻译、Blog、表单、设置和发布队列均按职责拆分；路由适配器由
 `data/mould-route-manifest.json` 生成；`scripts/` 由机器索引分类。历史
 实现已移入 `legacy/` 归档区，旧 JS 入口已清除，不能被生产入口重新引入。
 `scripts/tests/test_architecture_completion.py` 是这组边界的
