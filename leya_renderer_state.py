@@ -79,12 +79,39 @@ def _catalog_from_state() -> list[dict]:
     )
 
 
+def _compat_value(module: ModuleType, name: str) -> Any:
+    """Prefer a historical module override over the canonical assembly value."""
+    return globals()[name] if name in globals() else getattr(module, name)
+
+
 def structured_page_copy(locale: str, route: str) -> dict:
-    return _assembly().structured_page_copy(locale, route)
+    module = _assembly()
+    return module._structured_page_copy(
+        locale,
+        route,
+        page_copy=_compat_value(module, "PAGE_COPY"),
+        page_source=module._PAGE_SOURCE,
+        content_policy=_compat_value(module, "CONTENT_POLICY"),
+    )
 
 
-def structured_page_value(locale: str, route: str, key: str, fallback: str = "") -> str:
-    return _assembly().structured_page_value(locale, route, key, fallback)
+def structured_page_value(
+    locale: str,
+    route: str,
+    key: str,
+    fallback: str = "",
+) -> str:
+    module = _assembly()
+    return module._structured_page_value(
+        locale,
+        route,
+        key,
+        fallback,
+        page_copy=_compat_value(module, "PAGE_COPY"),
+        page_source=module._PAGE_SOURCE,
+        content_policy=_compat_value(module, "CONTENT_POLICY"),
+        spanish_text=module.spanish_ui_text,
+    )
 
 
 def structured_section(
@@ -95,8 +122,18 @@ def structured_section(
     fallback_body: str = "",
     fallback_eyebrow: str = "",
 ) -> dict:
-    return _assembly().structured_section(
-        locale, route, section_id, fallback_title, fallback_body, fallback_eyebrow
+    module = _assembly()
+    return module._structured_section(
+        locale,
+        route,
+        section_id,
+        fallback_title,
+        fallback_body,
+        fallback_eyebrow,
+        page_copy=_compat_value(module, "PAGE_COPY"),
+        page_source=module._PAGE_SOURCE,
+        content_policy=_compat_value(module, "CONTENT_POLICY"),
+        spanish_copy=module.spanish_ui_copy,
     )
 
 
@@ -106,4 +143,14 @@ def structured_section_items(
     section_id: str,
     fallback: list[dict] | None = None,
 ) -> list[dict]:
-    return _assembly().structured_section_items(locale, route, section_id, fallback)
+    module = _assembly()
+    return module._structured_section_items(
+        locale,
+        route,
+        section_id,
+        fallback,
+        page_copy=_compat_value(module, "PAGE_COPY"),
+        page_source=module._PAGE_SOURCE,
+        content_policy=_compat_value(module, "CONTENT_POLICY"),
+        spanish_copy=module.spanish_ui_copy,
+    )
