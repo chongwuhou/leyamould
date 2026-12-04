@@ -50,7 +50,7 @@
     const root = $("youtube-video-list");
     if (!root) return;
     root.innerHTML = items.length ? items.map(item =>
-      '<article class="blog-admin-row"><div><strong>' + esc(item.titleEn || item.title || "LEYA MOULD video") + '</strong><small>ES: ' + esc(item.titleEs || "回退英文") + ' · ' + esc(item.category || "mould-trial") + ' · ' + esc(item.youtubeUrl) + ' · ' + esc(item.publishedAt || item.createdAt || "") + '</small></div><div class="row-actions"><button type="button" class="btn ghost" data-youtube-edit="' + esc(item.id) + '">编辑</button><button type="button" class="btn ghost" data-youtube-delete="' + esc(item.id) + '">删除</button></div></article>'
+      '<article class="blog-admin-row"><div><strong>' + esc(item.titleEn || item.title || "LEYA MOULD video") + '</strong><small>ES: ' + esc(item.titleEs || "未填写（西语页不发布）") + ' · ' + esc(item.category || "mould-trial") + ' · ' + esc(item.youtubeUrl) + ' · ' + esc(item.publishedAt || item.createdAt || "") + '</small></div><div class="row-actions"><button type="button" class="btn ghost" data-youtube-edit="' + esc(item.id) + '">编辑</button><button type="button" class="btn ghost" data-youtube-delete="' + esc(item.id) + '">删除</button></div></article>'
     ).join("") : '<p class="muted">暂无视频链接。</p>';
   }
   async function load() {
@@ -67,7 +67,7 @@
     const publishedAt = $("youtube-video-published-at");
     const button = $("youtube-video-save");
     const url = input.value.trim();
-    if (!url || !titleEn.value.trim() || !publishedAt.value) { status("请填写 YouTube 地址、英文标题和发布时间。"); return; }
+    if (!url || !titleEn.value.trim() || !titleEs.value.trim() || !publishedAt.value) { status("请填写 YouTube 地址、英文标题、西班牙语标题和发布时间。"); return; }
     const wasEditing = Boolean(editingId);
     button.disabled = true;
     try {
