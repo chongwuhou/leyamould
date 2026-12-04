@@ -48,7 +48,8 @@ for filename, names in EXPECTED.items():
 assert "def _operation_callable" in facade
 assert "def _public" not in facade
 assert "PUBLIC_RENDERER_MODULES" in facade
-assert "RendererOperation" in facade
+assert "from renderer_domains.compat.operation_registry import build_operation_registry" in facade
+assert "def build_operation_registry" in (ROOT / "renderer_domains/compat/operation_registry.py").read_text(encoding="utf-8")
 assert "_RENDERER_OPERATIONS" in facade
 assert "_PUBLIC_DISPATCH" not in facade
 assert "renderer_domains" in facade
