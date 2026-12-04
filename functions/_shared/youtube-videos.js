@@ -45,7 +45,7 @@ export async function ensureYoutubeVideos(db) {
   // Version the catalogue seed so an existing installation can receive newly
   // discovered target-site videos without re-seeding on every request.
   const seeded = await db.prepare("SELECT value FROM leya_youtube_video_meta WHERE key='seeded'").first();
-  if (seeded?.value === "2") return;
+  if (seeded?.value === "3") return;
   for (let i = 0; i < VIDEO_SEED.length; i += 1) {
     const item = VIDEO_SEED[i];
     await db.prepare(`INSERT OR IGNORE INTO leya_youtube_videos
@@ -56,7 +56,7 @@ export async function ensureYoutubeVideos(db) {
         "https://i.ytimg.com/vi/" + item.videoId + "/mqdefault.jpg", "youtube", "published", item.publishedAt, i)
       .run();
   }
-  await db.prepare("INSERT INTO leya_youtube_video_meta(key,value) VALUES('seeded','2') ON CONFLICT(key) DO UPDATE SET value='2'").run();
+  await db.prepare("INSERT INTO leya_youtube_video_meta(key,value) VALUES('seeded','3') ON CONFLICT(key) DO UPDATE SET value='3'").run();
 }
 
 export function extractYoutubeId(value) {

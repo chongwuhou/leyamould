@@ -55,6 +55,7 @@ export async function onRequestPost(context) {
     const titleEn = String(input?.titleEn || input?.title || "").trim().slice(0, 180);
     const titleEs = String(input?.titleEs || "").trim().slice(0, 180);
     if (!titleEn) return json({ error: "请填写英文标题" }, 400);
+    if (!titleEs) return json({ error: "请填写西班牙语标题；未完成翻译的视频不会进入西语公开页" }, 400);
     const title = titleEn || titleEs || "LEYA MOULD video";
     const description = String(input?.description || "").trim().slice(0, 500);
     const category = String(input?.category || "mould-trial").trim().slice(0, 80) || "mould-trial";
