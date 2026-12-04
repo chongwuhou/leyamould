@@ -16,13 +16,9 @@ from renderer_domains import (
     news_listing as _news_listing, article_page as _article, generic_page as _generic,
     release_renderer as _release,
 )
-CONTENT_POLICY = _state.CONTENT_POLICY
-_STATE_FIELDS: tuple[str, ...] = exported_names(_state)
-RENDERER_SNAPSHOT: RendererSnapshot = snapshot_from_state(_state, _STATE_FIELDS)
-RENDERER_STATE = RENDERER_SNAPSHOT
-CATALOG = _state.CATALOG
-ES_SEO = _state.ES_SEO
-HMOULD_MODELS = _state.HMOULD_MODELS
+_STATE_EXPORTS = frozenset({"CONTENT_POLICY", "CATALOG", "ES_SEO", "HMOULD_MODELS", "RENDERER_SNAPSHOT", "RENDERER_STATE"})
+_STATE_FIELDS: tuple[str, ...] | None = None
+_RENDERER_SNAPSHOT: RendererSnapshot | None = None
 _CANONICAL_BINDINGS = (
     DomainBinding("navigation", _navigation.bind),
     DomainBinding("media", _media.bind),
@@ -59,6 +55,15 @@ def _operation_callable(name: str):
     call.__qualname__ = name
     return call
 
+def _load_renderer_snapshot() -> RendererSnapshot:
+    """Load reviewed state only at the explicit renderer composition boundary."""
+    global _STATE_FIELDS, _RENDERER_SNAPSHOT
+    if _RENDERER_SNAPSHOT is None:
+        _STATE_FIELDS = exported_names(_state)
+        _RENDERER_SNAPSHOT = snapshot_from_state(_state, _STATE_FIELDS)
+    return _RENDERER_SNAPSHOT
+
+
 def _ensure_runtime_context() -> RenderContext:
     global _RUNTIME_CONTEXT
     if _RUNTIME_CONTEXT is None:
@@ -66,10 +71,22 @@ def _ensure_runtime_context() -> RenderContext:
             _state,
             _RENDERER_OPERATIONS,
             _operation_callable,
-            snapshot=RENDERER_SNAPSHOT,
+            snapshot=_load_renderer_snapshot(),
         )
         bind_domains(_RUNTIME_CONTEXT, *_CANONICAL_BINDINGS)
     return _RUNTIME_CONTEXT
+
+
+def __getattr__(name: str):
+    """Resolve historical state exports only when a caller asks for them."""
+    if name in _STATE_EXPORTS:
+        snapshot = _load_renderer_snapshot()
+        if name in {"RENDERER_SNAPSHOT", "RENDERER_STATE"}:
+            return snapshot
+        value = getattr(_state, name)
+        globals()[name] = value
+        return value
+    raise AttributeError(name)
 
 def generate(*args, **kwargs):
     return _operation_callable("generate")(*args, **kwargs)

@@ -8,7 +8,6 @@ legacy caller or the release builder requires the name.
 from __future__ import annotations
 
 from renderer_operations import RendererOperation
-import leya_renderer_state as _state
 from renderer_domains import (
     navigation as _navigation,
     media as _media,
@@ -24,6 +23,17 @@ from renderer_domains import (
     generic_page as _generic,
     release_renderer as _release,
 )
+
+
+def _state_operation(name: str) -> RendererOperation:
+    """Resolve one historical state helper only when that operation is called."""
+    def call(*args, **kwargs):
+        from leya_renderer_state import _assembly
+        return getattr(_assembly(), name)(*args, **kwargs)
+
+    call.__name__ = name
+    call.__qualname__ = name
+    return RendererOperation("state", call)
 
 
 def build_operation_registry() -> dict[str, RendererOperation]:
@@ -91,10 +101,10 @@ def build_operation_registry() -> dict[str, RendererOperation]:
         "write": RendererOperation("release", _release.write),
         "add_alias_page": RendererOperation("release", _release.add_alias_page),
         "generate": RendererOperation("release", _release.generate),
-        "structured_page_copy": RendererOperation("state", _state.structured_page_copy),
-        "structured_page_value": RendererOperation("state", _state.structured_page_value),
-        "structured_section": RendererOperation("state", _state.structured_section),
-        "structured_section_items": RendererOperation("state", _state.structured_section_items),
+        "structured_page_copy": _state_operation("structured_page_copy"),
+        "structured_page_value": _state_operation("structured_page_value"),
+        "structured_section": _state_operation("structured_section"),
+        "structured_section_items": _state_operation("structured_section_items"),
     }
 
 

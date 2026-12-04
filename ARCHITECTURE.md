@@ -53,7 +53,9 @@ domains. Locale and common-copy normalization is pure and isolated in
 in place. `leya_renderer_state.py` is now a thin, explicit compatibility export
 for content tools and tests; it contains no state assembly or dynamic binding.
 `renderer_bootstrap.py` composes one runtime context from that explicit state
-surface and the canonical domain operations. Do not add a second hand-maintained
+surface and the canonical domain operations. The compatibility state export is lazy:
+importing the formal renderer does not load the reviewed snapshot; the first explicit
+composition call does. Do not add a second hand-maintained
 state-name list to `leya_renderer.py`. The old `renderer_domains/site_chrome.py`,
 `site_pages.py` and `news.py` paths are thin compatibility facades; their
 historical implementations live under `renderer_domains/compat/` and are not
