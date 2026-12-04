@@ -754,3 +754,45 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 不得修改水杯项目，不得连接水杯项目 D1/R2，不得复制水杯项目业务数据或凭据，不得把参考资料写成 LEYA 事实，也不得在 D1/R2、CI、revision 和线上回读未完成前宣称内容已上线。
 
 
+
+
+## 附录 I：架构闭环状态与兼容边界（2026-12-04）
+
+本节用于接手验收，避免把“生产链路已闭环”和“所有历史兼容代码都删除”混为一谈。验收以线上 `build-meta.json` 的 `sourceRevision`、GitHub `main` 和发布工作流结果为准；不要以旧审计文本或本地生成目录为准。
+
+### 已完成并受生产门禁保护
+
+- `scripts/release/build_release.py → leya_build.py → leya_renderer.py → renderer_domains/ → templates/site/ → Pages` 是唯一生产构建主链。
+- canonical renderer 不再使用 `configure()`、`set_context()`、`bind_state(globals())`、`namespace[...]` 或扫描模块命名空间来注入依赖。
+- 各页面域使用一次性、上下文隔离的绑定；`DomainBindings` 只是历史类型别名，不是第二套状态代理。
+- D1 快照、双重干净构建、路由/多语言/SEO/媒体门禁和线上 source revision 对账已纳入发布验收。
+- 脚本已按 release、tests、content、audits、migrations、legacy 物理归档；`scripts/` 根目录不得新增可执行脚本。
+- 产品族数据、正文规范化、FAQ 和页面组合已有明确的三层职责；`mould_category_pages.py`、`company_pages.py` 等旧入口仅供兼容导入。
+
+### 有意保留，不视为遗留 Bug
+
+以下项目是为了兼容历史后台、迁移脚本和旧导入而保留，不进入生产业务主路径：
+
+- `leya_renderer_api.py` 中的 `RendererAPI`；
+- `RendererSnapshot.__getattr__` 的只读属性兼容；
+- `renderer_domains/compat/`、`legacy/renderer_compat/` 下的薄 facade；
+- `LEGACY_D1_TABLES` 兼容别名；
+- 物理 D1 表名中的 `xuyi_*` 前缀。
+
+`functions/_shared/table-names.js` 和根目录 `d1_tables.py` 是当前正式表名适配器；它们把语义字段映射到已经存在的物理表。仅有本地备份不能证明线上表已无引用，因此不得直接删表或擅自重命名。除非另立 D1 迁移任务并完成只读引用核对、备份、灰度构建和线上回读，否则保持现状最简单且最安全。
+
+### 仍可优化，但不是生产阻塞项
+
+- `_RENDERER_OPERATIONS` 仍承载稳定入口和历史别名；
+- `renderer_state_assembly.py` 仍是导入阶段的集中装配器；
+- 页面域仍通过上下文隔离的 `_domain_state()` 读取状态，尚未全部改成显式参数；
+- 产品目录和 release 路由还可以继续按目录/页面组合拆分。
+
+这些项目属于后续架构简化，不影响当前生产发布。没有新的迁移计划、完整回归门禁和线上回读时，不要为了“看起来更干净”删除兼容层。
+
+### 下一位工程师的最小验收
+
+1. 打开 `https://leyamould.com/build-meta.json`，确认 `sourceRevision` 等于待验收的 `main` 提交。
+2. 检查生产 workflow 的双构建、部署后 source revision、路由、多语言、SEO 和媒体门禁均为成功。
+3. 只读搜索 canonical 生产路径，确认没有重新引入 `configure()`、`set_context()`、`globals()` 或隐式 namespace 注入。
+4. 看到上述兼容文件或 `xuyi_*` 表名时，按本节标记为“保留兼容”，不要重复开同一整改任务。
