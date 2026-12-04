@@ -803,3 +803,17 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 - `RendererOperation` 的数据类型已移到根目录 `renderer_operations.py`；`leya_renderer.py` 只保留组合根和显式操作表，`leya_renderer_api.py` 仅转出类型并保留历史 `RendererAPI` 兼容类。
 - `renderer_bootstrap.assemble_context(...)` 是生产运行时上下文的唯一明确组合入口；它接收状态模块、已解析操作和快照，返回不可变 `RenderContext`。
 - 这一步不删除旧导入、不改旧 URL、不改 `xuyi_*` 物理表名，也不改变 D1/R2 数据；后续若要把状态模块的导入期装配完全改为惰性，必须另行执行快照 fixture、双构建和线上回读门禁。
+
+
+## 附录 J：渲染器导入期惰性边界（2026-12-04）
+
+本轮把正式入口的快照装配移到首次实际渲染：`leya_renderer.py` 导入时只注册
+稳定操作和页面域，`_load_renderer_snapshot()` 仅由 `_ensure_runtime_context()` 调用。
+`leya_renderer_state.py` 是历史兼容出口，采用惰性 `__getattr__`，导入本身不会读取
+D1 快照、页面正文或型号目录；结构化页面操作也由
+`renderer_domains/compat/operation_registry.py` 在调用时解析状态。
+
+验收门禁必须在全新进程中执行 `import leya_renderer`，并确认
+`leya_renderer_state._ASSEMBLY_MODULE is None`；随后再通过正式 D1 snapshot 运行双构建。
+旧导入名、66 个公开操作、旧 URL、`xuyi_*` 物理表名和归档 facade 继续保留，不能通过
+删除兼容面或跳过契约测试来“修复”。
