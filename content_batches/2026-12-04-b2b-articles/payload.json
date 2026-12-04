@@ -1,0 +1,1763 @@
+{
+  "promoteDrafts": true,
+  "mode": "leya-mould",
+  "posts": [
+    {
+      "slug": "bottle-cap-mould-injection-machine-interface-checklist",
+      "publishedAt": "2026-12-04T12:00:00.000Z",
+      "post": {
+        "slug": "bottle-cap-mould-injection-machine-interface-checklist",
+        "date": "2026/12/04",
+        "category": "news",
+        "title": "Which Injection Machine Data Should You Confirm Before Ordering a Bottle Cap Mould?",
+        "titleEs": "¿Qué datos de la máquina de inyección debe confirmar antes de pedir un molde de tapas?",
+        "description": "A practical buyer guide to press, tie-bar, ejection, cooling and cavity data that make a bottle cap mould quotation comparable.",
+        "summary": "A practical buyer guide to press, tie-bar, ejection, cooling and cavity data that make a bottle cap mould quotation comparable.",
+        "summaryEs": "Guía práctica para comparar ofertas de moldes de tapas con datos de prensa, columnas, expulsión, refrigeración y cavidades.",
+        "intro": "A bottle cap mould quote is comparable only when the supplier understands the press that will run it. This guide turns a machine sheet into a buyer brief: what to send, what to ask and which answers still need a design review or trial.",
+        "intent": "bottle cap mould injection machine interface",
+        "audience": "overseas packaging buyers, wholesale procurement teams and tooling engineers",
+        "focus": "bottle cap mould injection machine interface",
+        "inputs": "approved drawings, machine and material data, trial questions and acceptance evidence",
+        "decisionBoundary": {
+          "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+          "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+        },
+        "primaryKeyword": "bottle cap mould injection machine interface",
+        "secondaryKeywords": {
+          "en": [
+            "cap mould press compatibility checklist",
+            "injection mould tie bar spacing",
+            "bottle closure mould machine data"
+          ],
+          "es": [
+            "lista de compatibilidad entre prensa y molde de tapas",
+            "distancia entre columnas para moldes de inyección",
+            "datos de máquina para moldes de cierres"
+          ]
+        },
+        "coveredQuestions": {
+          "en": [
+            "Which injection machine data should be sent with a bottle cap mould RFQ?",
+            "How do tie bars, mould height and ejection affect scope?",
+            "What should remain open until a machine trial?"
+          ],
+          "es": [
+            "¿Qué datos de máquina deben acompañar una RFQ de moldes?",
+            "¿Cómo afectan las columnas, la altura y la expulsión al alcance?",
+            "¿Qué debe quedar abierto hasta la prueba en máquina?"
+          ]
+        },
+        "evidenceSources": [
+          "ISO 20430:2020 injection moulding machine safety: https://www.iso.org/standard/68000.html",
+          "ISO 9001 quality-management principles: https://www.iso.org/insights/iso-9001-explained",
+          "ASTM D955 shrinkage from mould dimensions: https://store.astm.org/d0955-08r14.html"
+        ],
+        "canonicalRole": "independent B2B buyer guide",
+        "lastReviewed": "2026-12-04",
+        "cover": "/media/blog/cap-mould-machine-interface-rfq.webp",
+        "image": "/media/blog/cap-mould-machine-interface-rfq.webp",
+        "alt": {
+          "en": "Owner-controlled photograph of cap tooling and closure samples used to discuss injection machine interface data",
+          "es": "Fotografía de utillaje y muestras de cierres para hablar de la interfaz de máquina de inyección"
+        },
+        "author": "Amy Hu",
+        "authorRole": "Engineering review, LEYA MOULD",
+        "sections": {
+          "en": [
+            {
+              "heading": "Start with the press that will actually run the mould",
+              "paragraph": "A machine brand and tonnage number are not a complete interface brief. Send the press model, mould height, daylight, tie-bar spacing, platen dimensions, nozzle position, injection-unit limits and ejection arrangement. If the tool may move between plants, list every candidate press. Ask whether closure, runner, cooling and ejection assumptions can be checked on the intended machine."
+            },
+            {
+              "heading": "Tie-bar spacing and mould height set the hard boundary",
+              "paragraph": "Tie-bar spacing, platen size and minimum–maximum mould height define whether the tool can be mounted and opened safely. Ask for the assumed mould outline, locating-ring position, sprue or nozzle relationship and plate overhang. Clamp force alone does not prove fit: cavity count, projected area, resin and packing still need engineering review."
+            },
+            {
+              "heading": "Describe injection, nozzle and runner assumptions",
+              "paragraph": "Provide shot size or injection-unit data, nozzle radius and position, material family, colour or additive plan, and whether hot runner or cold runner is a preference or an approved requirement. Ask each offer to identify runner balance, gates, start-up waste and temperature-control points."
+            },
+            {
+              "heading": "Check ejection and cooling before discussing cycle claims",
+              "paragraph": "Give ejection stroke, hydraulic or mechanical interface, return confirmation and robot constraints. For cooling, identify water connections, hose space, circuit count and temperature-control expectations. A cycle statement without these inputs is only a target; ask which trial conditions would support it."
+            },
+            {
+              "heading": "Make cavity count a capacity question, not a fixed number",
+              "paragraph": "Discuss cavities with demand, press envelope, balance, quality risk, maintenance access and evidence. A lower-cavity tool may be safer for a new closure; a higher-cavity tool may make sense after geometry, resin and machine are controlled. Ask what changes in size, cooling, spares and inspection."
+            },
+            {
+              "heading": "Build a machine trial plan into the quotation",
+              "paragraph": "The quotation should name the trial machine, resin assumption, process window, samples, measurements and approval owner. Include the mating neck, torque or seal questions, tamper checks and cosmetic limits. If the production press is unavailable, state the substitute and what must be rechecked later."
+            },
+            {
+              "heading": "What to send LEYA before a comparable quote",
+              "paragraph": "Send the closure drawings, machine sheets, tie-bar and height limits, nozzle and ejection data, cooling connections, resin assumptions, cavity target, runner preference, sample photos, automation notes and trial questions. LEYA can separate confirmed data, assumptions, deliverables and exclusions. The final outcome is subject to the approved drawing, mould trial and project confirmation records."
+            }
+          ],
+          "es": [
+            {
+              "heading": "Comience con la prensa que realmente ejecutará el molde",
+              "paragraph": "La marca y las toneladas no forman un brief completo. Envíe modelo, altura, apertura, distancia entre columnas, platinas, boquilla, unidad de inyección y expulsión. Si el molde cambiará de planta, indique todas las prensas candidatas. Pregunte si las hipótesis de cierre, runner, refrigeración y expulsión pueden comprobarse."
+            },
+            {
+              "heading": "La distancia entre columnas y la altura fijan el límite",
+              "paragraph": "Columnas, platinas y altura mínima y máxima indican si el molde puede montarse y abrirse. Pida contorno, anillo de centraje, relación de boquilla y voladizos. La fuerza de cierre no demuestra el ajuste: cavidades, área, resina y compactación requieren revisión."
+            },
+            {
+              "heading": "Describa las hipótesis de inyección, boquilla y runner",
+              "paragraph": "Facilite tamaño de disparo, radio y posición de boquilla, familia de material, color o aditivos y si hot runner o cold runner es preferencia o requisito. Pida balance, gates, desperdicio y control térmico."
+            },
+            {
+              "heading": "Revise expulsión y refrigeración antes del ciclo",
+              "paragraph": "Entregue carrera de expulsión, interfaz, retorno y restricciones de robot. Para refrigeración indique conexiones, mangueras, circuitos y temperatura. Un ciclo sin estos datos es solo un objetivo; pida condiciones de prueba."
+            },
+            {
+              "heading": "Trate las cavidades como capacidad, no como número fijo",
+              "paragraph": "Discuta cavidades con demanda, prensa, balance, riesgo, mantenimiento y evidencia. Menos cavidades puede ser más seguro para un cierre nuevo; más puede tener sentido cuando geometría, resina y máquina están controladas."
+            },
+            {
+              "heading": "Incluya un plan de prueba en máquina",
+              "paragraph": "La oferta debe nombrar máquina, resina, ventana, muestras, medidas y responsable. Incluya cuello, torque o sellado, precinto y estética. Si no está disponible la prensa de producción, declare sustituto y qué deberá revisarse."
+            },
+            {
+              "heading": "Qué enviar a LEYA para una oferta comparable",
+              "paragraph": "Envíe planos, fichas, límites de columnas y altura, boquilla, expulsión, refrigeración, resina, cavidades, runner, fotos, automatización y preguntas. LEYA separa datos, hipótesis, entregables y exclusiones. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+            }
+          ]
+        },
+        "checklist": {
+          "en": [
+            "Machine model and current data sheet",
+            "Tie-bar spacing, platen size and mould-height range",
+            "Nozzle radius, position and injection-unit limits",
+            "Ejection stroke, return confirmation and automation interface",
+            "Cooling connections, circuit expectations and hose clearance",
+            "Resin family, grade assumptions, colour and additives",
+            "Cavity target with demand range and quality risks",
+            "Runner or gate preference clearly marked",
+            "Trial machine, samples, measurements and approval owner",
+            "Open interface questions, exclusions and target dates"
+          ],
+          "es": [
+            "Modelo y ficha vigente de máquina",
+            "Columnas, platinas y rango de altura",
+            "Radio, posición de boquilla y límites de inyección",
+            "Carrera, retorno e interfaz de automatización",
+            "Conexiones, circuitos y espacio de refrigeración",
+            "Familia y grado de resina, color y aditivos",
+            "Cavidades, demanda y riesgos de calidad",
+            "Preferencia o requisito de runner identificado",
+            "Máquina de prueba, muestras, medidas y responsable",
+            "Preguntas, exclusiones y fechas marcadas como objetivos"
+          ]
+        },
+        "faqs": {
+          "en": [
+            {
+              "question": "Is clamp tonnage alone enough to select a cap mould press?",
+              "answer": "No. Tie-bar spacing, mould height, platen layout, injection-unit limits, ejection and cooling interfaces also need checking."
+            },
+            {
+              "question": "Should I give the supplier every machine option?",
+              "answer": "Yes, if the mould may run on several presses. List the candidates and preferred trial press."
+            },
+            {
+              "question": "Can a machine sheet guarantee cycle time?",
+              "answer": "No. Cycle depends on geometry, resin, cooling, process window, trial evidence and production conditions."
+            },
+            {
+              "question": "What should I send LEYA for an interface review?",
+              "answer": "Send drawings, machine sheets, limits, nozzle and ejection data, cooling notes, cavity target, resin and trial questions."
+            }
+          ],
+          "es": [
+            {
+              "question": "¿La fuerza de cierre basta para elegir la prensa?",
+              "answer": "No. También deben comprobarse columnas, altura, platinas, unidad, expulsión y refrigeración."
+            },
+            {
+              "question": "¿Debo enviar todas las opciones de máquina?",
+              "answer": "Sí, si el molde puede trabajar en varias prensas. Liste las máquinas reales y la preferida para prueba."
+            },
+            {
+              "question": "¿La ficha permite garantizar el ciclo?",
+              "answer": "No. Depende también de geometría, resina, refrigeración, proceso, prueba y producción."
+            },
+            {
+              "question": "¿Qué envío a LEYA para revisar la interfaz?",
+              "answer": "Plano, fichas, límites, boquilla, expulsión, refrigeración, cavidades, resina y preguntas de prueba."
+            }
+          ]
+        },
+        "products": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "Matches a beverage neck and press interface review.",
+              "es": "Para revisar cuello de bebidas e interfaz de prensa."
+            }
+          },
+          {
+            "route": "/product/Functional-Cap-Mould.html",
+            "label": {
+              "en": "Functional cap moulds",
+              "es": "Moldes para tapas funcionales"
+            },
+            "reason": {
+              "en": "Useful when ejection and moving features affect the scope.",
+              "es": "Útil cuando expulsión y funciones móviles afectan al alcance."
+            }
+          },
+          {
+            "route": "/product/PET-Preform-Mould.html",
+            "label": {
+              "en": "PET preform moulds",
+              "es": "Moldes de preformas PET"
+            },
+            "reason": {
+              "en": "Related when cap and preform programmes share machine planning.",
+              "es": "Relacionada cuando tapas y preformas comparten planificación."
+            }
+          }
+        ],
+        "related": [
+          "cap-mould-quotation-brief-checklist",
+          "bottle-cap-mould-neck-finish-rfq",
+          "choosing-cap-mould-cavity-count"
+        ],
+        "cta": {
+          "en": "Send the machine sheet, closure drawing, cavity target and trial questions so LEYA can review the mould interface before quotation.",
+          "es": "Envíe la ficha de máquina, el plano del cierre, el objetivo de cavidades y las preguntas de prueba para revisar la interfaz antes de cotizar."
+        },
+        "imageDisclosure": {
+          "en": "Owner-controlled reference photograph from cap-molds.com. It illustrates tooling discussion and is not a LEYA production record, customer drawing or performance claim.",
+          "es": "Fotografía de referencia controlada por el propietario procedente de cap-molds.com. Ilustra la conversación y no es un registro de producción, plano de cliente ni afirmación de rendimiento de LEYA."
+        },
+        "product_notes": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "Matches a beverage neck and press interface review.",
+              "es": "Para revisar cuello de bebidas e interfaz de prensa."
+            }
+          },
+          {
+            "route": "/product/Functional-Cap-Mould.html",
+            "label": {
+              "en": "Functional cap moulds",
+              "es": "Moldes para tapas funcionales"
+            },
+            "reason": {
+              "en": "Useful when ejection and moving features affect the scope.",
+              "es": "Útil cuando expulsión y funciones móviles afectan al alcance."
+            }
+          },
+          {
+            "route": "/product/PET-Preform-Mould.html",
+            "label": {
+              "en": "PET preform moulds",
+              "es": "Moldes de preformas PET"
+            },
+            "reason": {
+              "en": "Related when cap and preform programmes share machine planning.",
+              "es": "Relacionada cuando tapas y preformas comparten planificación."
+            }
+          }
+        ],
+        "publishedAt": "2026-12-04T12:00:00.000Z",
+        "editorial": {
+          "slug": "bottle-cap-mould-injection-machine-interface-checklist",
+          "date": "2026/12/04",
+          "category": "news",
+          "title": {
+            "en": "Which Injection Machine Data Should You Confirm Before Ordering a Bottle Cap Mould?",
+            "es": "¿Qué datos de la máquina de inyección debe confirmar antes de pedir un molde de tapas?"
+          },
+          "description": {
+            "en": "A practical buyer guide to press, tie-bar, ejection, cooling and cavity data that make a bottle cap mould quotation comparable.",
+            "es": "Guía práctica para comparar ofertas de moldes de tapas con datos de prensa, columnas, expulsión, refrigeración y cavidades."
+          },
+          "intro": {
+            "en": "A bottle cap mould quote is comparable only when the supplier understands the press that will run it. This guide turns a machine sheet into a buyer brief: what to send, what to ask and which answers still need a design review or trial.",
+            "es": "Una cotización de moldes para tapas solo es comparable cuando el proveedor entiende la prensa. Esta guía convierte la ficha de máquina en un brief: qué enviar, qué preguntar y qué respuestas necesitan revisión o prueba."
+          },
+          "intent": "bottle cap mould injection machine interface",
+          "audience": "overseas packaging buyers, wholesale procurement teams and tooling engineers",
+          "focus": "bottle cap mould injection machine interface",
+          "inputs": "approved drawings, machine and material data, trial questions and acceptance evidence",
+          "decisionBoundary": {
+            "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+            "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+          },
+          "primaryKeyword": "bottle cap mould injection machine interface",
+          "secondaryKeywords": {
+            "en": [
+              "cap mould press compatibility checklist",
+              "injection mould tie bar spacing",
+              "bottle closure mould machine data"
+            ],
+            "es": [
+              "lista de compatibilidad entre prensa y molde de tapas",
+              "distancia entre columnas para moldes de inyección",
+              "datos de máquina para moldes de cierres"
+            ]
+          },
+          "coveredQuestions": {
+            "en": [
+              "Which injection machine data should be sent with a bottle cap mould RFQ?",
+              "How do tie bars, mould height and ejection affect scope?",
+              "What should remain open until a machine trial?"
+            ],
+            "es": [
+              "¿Qué datos de máquina deben acompañar una RFQ de moldes?",
+              "¿Cómo afectan las columnas, la altura y la expulsión al alcance?",
+              "¿Qué debe quedar abierto hasta la prueba en máquina?"
+            ]
+          },
+          "evidenceSources": [
+            "ISO 20430:2020 injection moulding machine safety: https://www.iso.org/standard/68000.html",
+            "ISO 9001 quality-management principles: https://www.iso.org/insights/iso-9001-explained",
+            "ASTM D955 shrinkage from mould dimensions: https://store.astm.org/d0955-08r14.html"
+          ],
+          "canonicalRole": "independent B2B buyer guide",
+          "lastReviewed": "2026-12-04",
+          "cover": "/media/blog/cap-mould-machine-interface-rfq.webp",
+          "image": "/media/blog/cap-mould-machine-interface-rfq.webp",
+          "alt": {
+            "en": "Owner-controlled photograph of cap tooling and closure samples used to discuss injection machine interface data",
+            "es": "Fotografía de utillaje y muestras de cierres para hablar de la interfaz de máquina de inyección"
+          },
+          "author": "Amy Hu",
+          "authorRole": "Engineering review, LEYA MOULD",
+          "sections": {
+            "en": [
+              {
+                "heading": "Start with the press that will actually run the mould",
+                "paragraph": "A machine brand and tonnage number are not a complete interface brief. Send the press model, mould height, daylight, tie-bar spacing, platen dimensions, nozzle position, injection-unit limits and ejection arrangement. If the tool may move between plants, list every candidate press. Ask whether closure, runner, cooling and ejection assumptions can be checked on the intended machine."
+              },
+              {
+                "heading": "Tie-bar spacing and mould height set the hard boundary",
+                "paragraph": "Tie-bar spacing, platen size and minimum–maximum mould height define whether the tool can be mounted and opened safely. Ask for the assumed mould outline, locating-ring position, sprue or nozzle relationship and plate overhang. Clamp force alone does not prove fit: cavity count, projected area, resin and packing still need engineering review."
+              },
+              {
+                "heading": "Describe injection, nozzle and runner assumptions",
+                "paragraph": "Provide shot size or injection-unit data, nozzle radius and position, material family, colour or additive plan, and whether hot runner or cold runner is a preference or an approved requirement. Ask each offer to identify runner balance, gates, start-up waste and temperature-control points."
+              },
+              {
+                "heading": "Check ejection and cooling before discussing cycle claims",
+                "paragraph": "Give ejection stroke, hydraulic or mechanical interface, return confirmation and robot constraints. For cooling, identify water connections, hose space, circuit count and temperature-control expectations. A cycle statement without these inputs is only a target; ask which trial conditions would support it."
+              },
+              {
+                "heading": "Make cavity count a capacity question, not a fixed number",
+                "paragraph": "Discuss cavities with demand, press envelope, balance, quality risk, maintenance access and evidence. A lower-cavity tool may be safer for a new closure; a higher-cavity tool may make sense after geometry, resin and machine are controlled. Ask what changes in size, cooling, spares and inspection."
+              },
+              {
+                "heading": "Build a machine trial plan into the quotation",
+                "paragraph": "The quotation should name the trial machine, resin assumption, process window, samples, measurements and approval owner. Include the mating neck, torque or seal questions, tamper checks and cosmetic limits. If the production press is unavailable, state the substitute and what must be rechecked later."
+              },
+              {
+                "heading": "What to send LEYA before a comparable quote",
+                "paragraph": "Send the closure drawings, machine sheets, tie-bar and height limits, nozzle and ejection data, cooling connections, resin assumptions, cavity target, runner preference, sample photos, automation notes and trial questions. LEYA can separate confirmed data, assumptions, deliverables and exclusions. The final outcome is subject to the approved drawing, mould trial and project confirmation records."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Comience con la prensa que realmente ejecutará el molde",
+                "paragraph": "La marca y las toneladas no forman un brief completo. Envíe modelo, altura, apertura, distancia entre columnas, platinas, boquilla, unidad de inyección y expulsión. Si el molde cambiará de planta, indique todas las prensas candidatas. Pregunte si las hipótesis de cierre, runner, refrigeración y expulsión pueden comprobarse."
+              },
+              {
+                "heading": "La distancia entre columnas y la altura fijan el límite",
+                "paragraph": "Columnas, platinas y altura mínima y máxima indican si el molde puede montarse y abrirse. Pida contorno, anillo de centraje, relación de boquilla y voladizos. La fuerza de cierre no demuestra el ajuste: cavidades, área, resina y compactación requieren revisión."
+              },
+              {
+                "heading": "Describa las hipótesis de inyección, boquilla y runner",
+                "paragraph": "Facilite tamaño de disparo, radio y posición de boquilla, familia de material, color o aditivos y si hot runner o cold runner es preferencia o requisito. Pida balance, gates, desperdicio y control térmico."
+              },
+              {
+                "heading": "Revise expulsión y refrigeración antes del ciclo",
+                "paragraph": "Entregue carrera de expulsión, interfaz, retorno y restricciones de robot. Para refrigeración indique conexiones, mangueras, circuitos y temperatura. Un ciclo sin estos datos es solo un objetivo; pida condiciones de prueba."
+              },
+              {
+                "heading": "Trate las cavidades como capacidad, no como número fijo",
+                "paragraph": "Discuta cavidades con demanda, prensa, balance, riesgo, mantenimiento y evidencia. Menos cavidades puede ser más seguro para un cierre nuevo; más puede tener sentido cuando geometría, resina y máquina están controladas."
+              },
+              {
+                "heading": "Incluya un plan de prueba en máquina",
+                "paragraph": "La oferta debe nombrar máquina, resina, ventana, muestras, medidas y responsable. Incluya cuello, torque o sellado, precinto y estética. Si no está disponible la prensa de producción, declare sustituto y qué deberá revisarse."
+              },
+              {
+                "heading": "Qué enviar a LEYA para una oferta comparable",
+                "paragraph": "Envíe planos, fichas, límites de columnas y altura, boquilla, expulsión, refrigeración, resina, cavidades, runner, fotos, automatización y preguntas. LEYA separa datos, hipótesis, entregables y exclusiones. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Machine model and current data sheet",
+              "Tie-bar spacing, platen size and mould-height range",
+              "Nozzle radius, position and injection-unit limits",
+              "Ejection stroke, return confirmation and automation interface",
+              "Cooling connections, circuit expectations and hose clearance",
+              "Resin family, grade assumptions, colour and additives",
+              "Cavity target with demand range and quality risks",
+              "Runner or gate preference clearly marked",
+              "Trial machine, samples, measurements and approval owner",
+              "Open interface questions, exclusions and target dates"
+            ],
+            "es": [
+              "Modelo y ficha vigente de máquina",
+              "Columnas, platinas y rango de altura",
+              "Radio, posición de boquilla y límites de inyección",
+              "Carrera, retorno e interfaz de automatización",
+              "Conexiones, circuitos y espacio de refrigeración",
+              "Familia y grado de resina, color y aditivos",
+              "Cavidades, demanda y riesgos de calidad",
+              "Preferencia o requisito de runner identificado",
+              "Máquina de prueba, muestras, medidas y responsable",
+              "Preguntas, exclusiones y fechas marcadas como objetivos"
+            ]
+          },
+          "matrix": {
+            "headers": {
+              "en": [
+                "Machine input",
+                "Buyer question",
+                "Closing evidence"
+              ],
+              "es": [
+                "Dato de máquina",
+                "Pregunta",
+                "Evidencia"
+              ]
+            },
+            "rows": {
+              "en": [
+                [
+                  "Mounting",
+                  "Do columns, platens and mould height fit?",
+                  "Machine sheet plus mould layout"
+                ],
+                [
+                  "Injection",
+                  "Are nozzle, shot and runner assumptions compatible?",
+                  "Press data and feed review"
+                ],
+                [
+                  "Ejection",
+                  "Can the tool eject without conflict?",
+                  "Ejection drawing and trial"
+                ],
+                [
+                  "Trial",
+                  "What proves the interface?",
+                  "Record with samples and measurements"
+                ]
+              ],
+              "es": [
+                [
+                  "Montaje",
+                  "¿Encajan columnas, platinas y altura?",
+                  "Ficha y layout"
+                ],
+                [
+                  "Inyección",
+                  "¿Son compatibles boquilla y runner?",
+                  "Datos y revisión"
+                ],
+                [
+                  "Expulsión",
+                  "¿Puede expulsar sin conflicto?",
+                  "Plano y prueba"
+                ],
+                [
+                  "Prueba",
+                  "¿Qué demuestra la interfaz?",
+                  "Registro y mediciones"
+                ]
+              ]
+            }
+          },
+          "faqs": {
+            "en": [
+              {
+                "question": "Is clamp tonnage alone enough to select a cap mould press?",
+                "answer": "No. Tie-bar spacing, mould height, platen layout, injection-unit limits, ejection and cooling interfaces also need checking."
+              },
+              {
+                "question": "Should I give the supplier every machine option?",
+                "answer": "Yes, if the mould may run on several presses. List the candidates and preferred trial press."
+              },
+              {
+                "question": "Can a machine sheet guarantee cycle time?",
+                "answer": "No. Cycle depends on geometry, resin, cooling, process window, trial evidence and production conditions."
+              },
+              {
+                "question": "What should I send LEYA for an interface review?",
+                "answer": "Send drawings, machine sheets, limits, nozzle and ejection data, cooling notes, cavity target, resin and trial questions."
+              }
+            ],
+            "es": [
+              {
+                "question": "¿La fuerza de cierre basta para elegir la prensa?",
+                "answer": "No. También deben comprobarse columnas, altura, platinas, unidad, expulsión y refrigeración."
+              },
+              {
+                "question": "¿Debo enviar todas las opciones de máquina?",
+                "answer": "Sí, si el molde puede trabajar en varias prensas. Liste las máquinas reales y la preferida para prueba."
+              },
+              {
+                "question": "¿La ficha permite garantizar el ciclo?",
+                "answer": "No. Depende también de geometría, resina, refrigeración, proceso, prueba y producción."
+              },
+              {
+                "question": "¿Qué envío a LEYA para revisar la interfaz?",
+                "answer": "Plano, fichas, límites, boquilla, expulsión, refrigeración, cavidades, resina y preguntas de prueba."
+              }
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "Matches a beverage neck and press interface review.",
+                "es": "Para revisar cuello de bebidas e interfaz de prensa."
+              }
+            },
+            {
+              "route": "/product/Functional-Cap-Mould.html",
+              "label": {
+                "en": "Functional cap moulds",
+                "es": "Moldes para tapas funcionales"
+              },
+              "reason": {
+                "en": "Useful when ejection and moving features affect the scope.",
+                "es": "Útil cuando expulsión y funciones móviles afectan al alcance."
+              }
+            },
+            {
+              "route": "/product/PET-Preform-Mould.html",
+              "label": {
+                "en": "PET preform moulds",
+                "es": "Moldes de preformas PET"
+              },
+              "reason": {
+                "en": "Related when cap and preform programmes share machine planning.",
+                "es": "Relacionada cuando tapas y preformas comparten planificación."
+              }
+            }
+          ],
+          "related": [
+            "cap-mould-quotation-brief-checklist",
+            "bottle-cap-mould-neck-finish-rfq",
+            "choosing-cap-mould-cavity-count"
+          ],
+          "cta": {
+            "en": "Send the machine sheet, closure drawing, cavity target and trial questions so LEYA can review the mould interface before quotation.",
+            "es": "Envíe la ficha de máquina, el plano del cierre, el objetivo de cavidades y las preguntas de prueba para revisar la interfaz antes de cotizar."
+          },
+          "imageDisclosure": {
+            "en": "Owner-controlled reference photograph from cap-molds.com. It illustrates tooling discussion and is not a LEYA production record, customer drawing or performance claim.",
+            "es": "Fotografía de referencia controlada por el propietario procedente de cap-molds.com. Ilustra la conversación y no es un registro de producción, plano de cliente ni afirmación de rendimiento de LEYA."
+          }
+        }
+      }
+    },
+    {
+      "slug": "cap-mould-pre-shipment-inspection-checklist",
+      "publishedAt": "2026-12-04T12:00:00.000Z",
+      "post": {
+        "slug": "cap-mould-pre-shipment-inspection-checklist",
+        "date": "2026/12/04",
+        "category": "news",
+        "title": "What Should a Buyer Inspect Before a Bottle Cap Mould Ships?",
+        "titleEs": "¿Qué debe inspeccionar un comprador antes de enviar un molde de tapas?",
+        "description": "A practical pre-shipment checklist covering drawings, critical dimensions, trial samples, records, spares and handover evidence for cap mould buyers.",
+        "summary": "A practical pre-shipment checklist covering drawings, critical dimensions, trial samples, records, spares and handover evidence for cap mould buyers.",
+        "summaryEs": "Lista práctica de preenvío sobre planos, cotas críticas, muestras, registros, repuestos y evidencias de entrega para compradores.",
+        "intro": "Before a bottle cap mould leaves the supplier, the buyer needs more than a finished-looking tool or packing photo. A controlled review connects the approved drawing, trial parts, measurements, spares and documents to one project revision. This guide gives procurement and quality teams a practical sequence without pretending that a checklist replaces the approved acceptance record.",
+        "intent": "cap mould pre-shipment inspection checklist",
+        "audience": "overseas packaging buyers, wholesale procurement teams and tooling engineers",
+        "focus": "cap mould pre-shipment inspection checklist",
+        "inputs": "approved drawings, machine and material data, trial questions and acceptance evidence",
+        "decisionBoundary": {
+          "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+          "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+        },
+        "primaryKeyword": "cap mould pre-shipment inspection checklist",
+        "secondaryKeywords": {
+          "en": [
+            "bottle cap mould acceptance inspection",
+            "mould trial records for buyers",
+            "pre-shipment tooling checklist"
+          ],
+          "es": [
+            "lista de inspección de preenvío de moldes de tapas",
+            "inspección de aceptación de moldes de tapas",
+            "registros de prueba para compradores"
+          ]
+        },
+        "coveredQuestions": {
+          "en": [
+            "What should be checked before a cap mould ships?",
+            "Which trial and measurement records belong in handover?",
+            "How can procurement separate appearance from acceptance evidence?"
+          ],
+          "es": [
+            "¿Qué debe comprobarse antes de enviar un molde?",
+            "¿Qué registros deben entregarse?",
+            "¿Cómo separa compras aspecto y evidencia?"
+          ]
+        },
+        "evidenceSources": [
+          "ISO 9001 quality-management principles: https://www.iso.org/insights/iso-9001-explained",
+          "ISO 2859-1:2026 sampling procedures: https://www.iso.org/standard/2859-1",
+          "ASTM D955 shrinkage from mould dimensions: https://store.astm.org/d0955-08r14.html"
+        ],
+        "canonicalRole": "independent B2B buyer guide",
+        "lastReviewed": "2026-12-04",
+        "cover": "/media/blog/cap-mould-pre-shipment-inspection-checklist.webp",
+        "image": "/media/blog/cap-mould-pre-shipment-inspection-checklist.webp",
+        "alt": {
+          "en": "Owner-controlled photograph of injection tooling used to discuss cap mould inspection and handover evidence",
+          "es": "Fotografía de utillaje de inyección para hablar de inspección y entrega de moldes"
+        },
+        "author": "Amy Hu",
+        "authorRole": "Engineering review, LEYA MOULD",
+        "sections": {
+          "en": [
+            {
+              "heading": "Start with the approved revision and acceptance question",
+              "paragraph": "Match mould identification, part drawing, cavity map, revision, sample lot and inspection plan. If the final drawing is not approved, call the review provisional and list the open point. Ask whether the cap fits the intended neck, whether the tamper feature behaves as agreed and whether cosmetic limits match the brief."
+            },
+            {
+              "heading": "Inspect features that protect fit, seal and function",
+              "paragraph": "Focus on neck interface, thread or snap, sealing surfaces, tamper band, hinge, gate vestige, parting line, flash and cosmetic areas named in the drawing. Record method, instrument or report reference and sample identity. If visual, state lighting, comparison sample or agreed limit."
+            },
+            {
+              "heading": "Use trial parts as evidence, not decoration",
+              "paragraph": "Request identified parts from agreed resin and machine conditions, with cavity and lot information. Check whether samples answer fit, seal, opening, torque, tamper or appearance questions. A small attractive set may hide cavity variation. Use the project acceptance plan."
+            },
+            {
+              "heading": "Keep measurements connected to the sample",
+              "paragraph": "Each result should trace to cavity, sample, instrument and drawing revision. Request critical dimensions, variation, fit or seal observations, process notes and deviations. If sampling is used, explain method and criteria; ISO 2859-1 is a reference, not an automatic substitute."
+            },
+            {
+              "heading": "Check the tool and maintenance evidence",
+              "paragraph": "Cover mould ID, cavity and insert marks, cooling and hydraulic circuits, ejection and return, sensors, spare wear parts, drawings, BOM, maintenance points and safe handling. Ask what is included, what is consumable and what remains a plant requirement."
+            },
+            {
+              "heading": "Write the handover record with open actions visible",
+              "paragraph": "If accepted, record evidence. If accepted with an action, name owner, due date and closure evidence. If not verified, keep it open. State which changes require a new drawing review and which service questions remain outside shipment."
+            },
+            {
+              "heading": "What to request from LEYA before shipment",
+              "paragraph": "Send approved drawing and history, cavity map, inspection plan, critical dimensions, trial conditions, sample and measurement records, deviations, spare list, maintenance notes, photos and acceptance questions. LEYA can structure evidence and identify open confirmations. A checklist supports a decision; it does not replace the approved drawing, mould trial or project confirmation record. The final outcome is subject to the approved drawing, mould trial and project confirmation records."
+            }
+          ],
+          "es": [
+            {
+              "heading": "Comience por la revisión aprobada y la pregunta de aceptación",
+              "paragraph": "Haga coincidir identificación, plano, mapa de cavidades, revisión, lote y plan. Si el plano final no está aprobado, marque la revisión como provisional y liste el punto abierto. Pregunte por ajuste, precinto y límites cosméticos. Una lista de embalaje no responde por sí sola."
+            },
+            {
+              "heading": "Inspeccione funciones que protegen ajuste, sellado y uso",
+              "paragraph": "Centre la revisión en cuello, rosca o encaje, sellado, precinto, bisagra, vestigio, partición, rebaba y estética. Registre método, instrumento o informe e identidad de muestra. Si es visual, indique iluminación, comparación o límite."
+            },
+            {
+              "heading": "Use piezas de prueba como evidencia",
+              "paragraph": "Solicite piezas identificadas de resina y máquina acordadas, con cavidad y lote. Revise ajuste, sellado, apertura, torque, precinto y apariencia. Pocas piezas pueden ocultar variación entre cavidades. Siga el plan de aceptación."
+            },
+            {
+              "heading": "Conecte mediciones con la muestra",
+              "paragraph": "Cada resultado debe rastrearse a cavidad, muestra, instrumento y revisión. Solicite cotas, variación, ajuste, sellado, proceso y desviaciones. ISO 2859-1 es referencia, no sustituto automático."
+            },
+            {
+              "heading": "Compruebe el molde y mantenimiento",
+              "paragraph": "Cubra identificación, marcas, refrigeración, hidráulica, expulsión, retorno, sensores, repuestos, planos, BOM, mantenimiento y manipulación. Pida qué incluye, qué es consumible y qué corresponde a planta."
+            },
+            {
+              "heading": "Redacte la entrega dejando acciones abiertas",
+              "paragraph": "Si se acepta, registre evidencia. Si hay acción, nombre responsable, fecha y cierre. Si no está verificado, manténgalo abierto. Indique cambios que requieren nueva revisión y servicio fuera."
+            },
+            {
+              "heading": "Qué pedir a LEYA antes del envío",
+              "paragraph": "Envíe plano e historial, mapa, plan, cotas, condiciones, muestras, mediciones, desviaciones, repuestos, mantenimiento, fotos y preguntas. LEYA puede ordenar evidencia. La lista apoya una decisión; no sustituye plano, prueba ni registro. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+            }
+          ]
+        },
+        "checklist": {
+          "en": [
+            "Approved drawing revision and mould identification",
+            "Critical dimensions with method and instrument reference",
+            "Cavity map, sample identity and resin/machine conditions",
+            "Fit, seal, torque, tamper and cosmetic observations",
+            "Cavity-to-cavity evidence where required",
+            "Trial report, deviations and corrective-action status",
+            "Cooling, ejection, sensors and circuit identification",
+            "Spare wear parts, BOM, maintenance and handling notes",
+            "Packing, shipment and open-action ownership",
+            "Acceptance record with evidence and final boundary"
+          ],
+          "es": [
+            "Revisión aprobada e identificación del molde",
+            "Cotas críticas con método e instrumento",
+            "Mapa, muestras y condiciones",
+            "Observaciones de ajuste, sellado, torque, precinto y estética",
+            "Evidencia entre cavidades cuando corresponda",
+            "Informe, desviaciones y acciones",
+            "Identificación de refrigeración y expulsión",
+            "Repuestos, BOM, mantenimiento y manipulación",
+            "Embalaje, envío y responsables",
+            "Registro de aceptación con evidencias y límite final"
+          ]
+        },
+        "faqs": {
+          "en": [
+            {
+              "question": "Can a packing photo prove a cap mould is ready to ship?",
+              "answer": "No. Readiness needs the approved revision, trial evidence, critical measurements, open actions, spares and handover records."
+            },
+            {
+              "question": "Do buyers need to measure every cavity?",
+              "answer": "Coverage should follow the project plan. High-cavity tools may need cavity-to-cavity evidence; do not invent a universal number."
+            },
+            {
+              "question": "Is ISO 2859-1 the acceptance plan for every mould?",
+              "answer": "No. It is a sampling reference. The project defines characteristics, sample basis, criteria and deviation approval."
+            },
+            {
+              "question": "What should LEYA review with quality?",
+              "answer": "Send the drawing, cavity map, plan, trial report, dimensions, deviations, spares and open questions."
+            }
+          ],
+          "es": [
+            {
+              "question": "¿Una foto del embalaje demuestra que el molde está listo?",
+              "answer": "No. Se necesitan revisión aprobada, prueba, mediciones, acciones abiertas, repuestos y actas."
+            },
+            {
+              "question": "¿Hay que medir todas las cavidades?",
+              "answer": "La cobertura sigue el plan. Un molde de muchas cavidades puede requerir evidencia entre cavidades; no hay número universal."
+            },
+            {
+              "question": "¿ISO 2859-1 es el plan de todo molde?",
+              "answer": "No. Es referencia de muestreo. El proyecto define característica, muestra, criterio y aprobación."
+            },
+            {
+              "question": "¿Qué revisa LEYA con calidad?",
+              "answer": "Plano, mapa, plan, informe de prueba, cotas, desviaciones, repuestos, mantenimiento y preguntas abiertas."
+            }
+          ]
+        },
+        "products": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "Matches a beverage neck and press interface review.",
+              "es": "Para revisar cuello de bebidas e interfaz de prensa."
+            }
+          },
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": {
+              "en": "Food packaging cap moulds",
+              "es": "Moldes para tapas de envases alimentarios"
+            },
+            "reason": {
+              "en": "Useful when inspection and material-use boundaries need ownership.",
+              "es": "Útil cuando inspección y límites de material necesitan responsables."
+            }
+          },
+          {
+            "route": "/product/Medical-Cap-Mould.html",
+            "label": {
+              "en": "Medical cap moulds",
+              "es": "Moldes para tapas médicas"
+            },
+            "reason": {
+              "en": "Documentation and acceptance evidence are especially important.",
+              "es": "Documentación y aceptación son especialmente importantes."
+            }
+          }
+        ],
+        "related": [
+          "cap-mould-trial-acceptance-records",
+          "cap-mould-quotation-brief-checklist",
+          "high-cavity-cap-mould-ownership-cost-checklist"
+        ],
+        "cta": {
+          "en": "Send the approved drawing revision, trial report and acceptance questions so LEYA can align the handover checklist with the project record.",
+          "es": "Envíe la revisión aprobada, el informe de prueba y las preguntas de aceptación para alinear la entrega con el registro."
+        },
+        "imageDisclosure": {
+          "en": "Owner-controlled reference photograph from cap-molds.com. It is illustrative and is not a LEYA inspection report, customer sample or shipment certificate.",
+          "es": "Fotografía de referencia controlada por el propietario procedente de cap-molds.com. Es ilustrativa y no es un informe de inspección, muestra de cliente ni certificado de LEYA."
+        },
+        "product_notes": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "Matches a beverage neck and press interface review.",
+              "es": "Para revisar cuello de bebidas e interfaz de prensa."
+            }
+          },
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": {
+              "en": "Food packaging cap moulds",
+              "es": "Moldes para tapas de envases alimentarios"
+            },
+            "reason": {
+              "en": "Useful when inspection and material-use boundaries need ownership.",
+              "es": "Útil cuando inspección y límites de material necesitan responsables."
+            }
+          },
+          {
+            "route": "/product/Medical-Cap-Mould.html",
+            "label": {
+              "en": "Medical cap moulds",
+              "es": "Moldes para tapas médicas"
+            },
+            "reason": {
+              "en": "Documentation and acceptance evidence are especially important.",
+              "es": "Documentación y aceptación son especialmente importantes."
+            }
+          }
+        ],
+        "publishedAt": "2026-12-04T12:00:00.000Z",
+        "editorial": {
+          "slug": "cap-mould-pre-shipment-inspection-checklist",
+          "date": "2026/12/04",
+          "category": "news",
+          "title": {
+            "en": "What Should a Buyer Inspect Before a Bottle Cap Mould Ships?",
+            "es": "¿Qué debe inspeccionar un comprador antes de enviar un molde de tapas?"
+          },
+          "description": {
+            "en": "A practical pre-shipment checklist covering drawings, critical dimensions, trial samples, records, spares and handover evidence for cap mould buyers.",
+            "es": "Lista práctica de preenvío sobre planos, cotas críticas, muestras, registros, repuestos y evidencias de entrega para compradores."
+          },
+          "intro": {
+            "en": "Before a bottle cap mould leaves the supplier, the buyer needs more than a finished-looking tool or packing photo. A controlled review connects the approved drawing, trial parts, measurements, spares and documents to one project revision. This guide gives procurement and quality teams a practical sequence without pretending that a checklist replaces the approved acceptance record.",
+            "es": "Antes de que un molde de tapas salga del proveedor, el comprador necesita más que un molde con buen aspecto o una foto. Una revisión conecta plano, piezas, mediciones, repuestos y documentos con una revisión del proyecto. Esta guía ofrece una secuencia práctica sin sustituir el registro aprobado."
+          },
+          "intent": "cap mould pre-shipment inspection checklist",
+          "audience": "overseas packaging buyers, wholesale procurement teams and tooling engineers",
+          "focus": "cap mould pre-shipment inspection checklist",
+          "inputs": "approved drawings, machine and material data, trial questions and acceptance evidence",
+          "decisionBoundary": {
+            "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+            "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+          },
+          "primaryKeyword": "cap mould pre-shipment inspection checklist",
+          "secondaryKeywords": {
+            "en": [
+              "bottle cap mould acceptance inspection",
+              "mould trial records for buyers",
+              "pre-shipment tooling checklist"
+            ],
+            "es": [
+              "lista de inspección de preenvío de moldes de tapas",
+              "inspección de aceptación de moldes de tapas",
+              "registros de prueba para compradores"
+            ]
+          },
+          "coveredQuestions": {
+            "en": [
+              "What should be checked before a cap mould ships?",
+              "Which trial and measurement records belong in handover?",
+              "How can procurement separate appearance from acceptance evidence?"
+            ],
+            "es": [
+              "¿Qué debe comprobarse antes de enviar un molde?",
+              "¿Qué registros deben entregarse?",
+              "¿Cómo separa compras aspecto y evidencia?"
+            ]
+          },
+          "evidenceSources": [
+            "ISO 9001 quality-management principles: https://www.iso.org/insights/iso-9001-explained",
+            "ISO 2859-1:2026 sampling procedures: https://www.iso.org/standard/2859-1",
+            "ASTM D955 shrinkage from mould dimensions: https://store.astm.org/d0955-08r14.html"
+          ],
+          "canonicalRole": "independent B2B buyer guide",
+          "lastReviewed": "2026-12-04",
+          "cover": "/media/blog/cap-mould-pre-shipment-inspection-checklist.webp",
+          "image": "/media/blog/cap-mould-pre-shipment-inspection-checklist.webp",
+          "alt": {
+            "en": "Owner-controlled photograph of injection tooling used to discuss cap mould inspection and handover evidence",
+            "es": "Fotografía de utillaje de inyección para hablar de inspección y entrega de moldes"
+          },
+          "author": "Amy Hu",
+          "authorRole": "Engineering review, LEYA MOULD",
+          "sections": {
+            "en": [
+              {
+                "heading": "Start with the approved revision and acceptance question",
+                "paragraph": "Match mould identification, part drawing, cavity map, revision, sample lot and inspection plan. If the final drawing is not approved, call the review provisional and list the open point. Ask whether the cap fits the intended neck, whether the tamper feature behaves as agreed and whether cosmetic limits match the brief."
+              },
+              {
+                "heading": "Inspect features that protect fit, seal and function",
+                "paragraph": "Focus on neck interface, thread or snap, sealing surfaces, tamper band, hinge, gate vestige, parting line, flash and cosmetic areas named in the drawing. Record method, instrument or report reference and sample identity. If visual, state lighting, comparison sample or agreed limit."
+              },
+              {
+                "heading": "Use trial parts as evidence, not decoration",
+                "paragraph": "Request identified parts from agreed resin and machine conditions, with cavity and lot information. Check whether samples answer fit, seal, opening, torque, tamper or appearance questions. A small attractive set may hide cavity variation. Use the project acceptance plan."
+              },
+              {
+                "heading": "Keep measurements connected to the sample",
+                "paragraph": "Each result should trace to cavity, sample, instrument and drawing revision. Request critical dimensions, variation, fit or seal observations, process notes and deviations. If sampling is used, explain method and criteria; ISO 2859-1 is a reference, not an automatic substitute."
+              },
+              {
+                "heading": "Check the tool and maintenance evidence",
+                "paragraph": "Cover mould ID, cavity and insert marks, cooling and hydraulic circuits, ejection and return, sensors, spare wear parts, drawings, BOM, maintenance points and safe handling. Ask what is included, what is consumable and what remains a plant requirement."
+              },
+              {
+                "heading": "Write the handover record with open actions visible",
+                "paragraph": "If accepted, record evidence. If accepted with an action, name owner, due date and closure evidence. If not verified, keep it open. State which changes require a new drawing review and which service questions remain outside shipment."
+              },
+              {
+                "heading": "What to request from LEYA before shipment",
+                "paragraph": "Send approved drawing and history, cavity map, inspection plan, critical dimensions, trial conditions, sample and measurement records, deviations, spare list, maintenance notes, photos and acceptance questions. LEYA can structure evidence and identify open confirmations. A checklist supports a decision; it does not replace the approved drawing, mould trial or project confirmation record. The final outcome is subject to the approved drawing, mould trial and project confirmation records."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Comience por la revisión aprobada y la pregunta de aceptación",
+                "paragraph": "Haga coincidir identificación, plano, mapa de cavidades, revisión, lote y plan. Si el plano final no está aprobado, marque la revisión como provisional y liste el punto abierto. Pregunte por ajuste, precinto y límites cosméticos. Una lista de embalaje no responde por sí sola."
+              },
+              {
+                "heading": "Inspeccione funciones que protegen ajuste, sellado y uso",
+                "paragraph": "Centre la revisión en cuello, rosca o encaje, sellado, precinto, bisagra, vestigio, partición, rebaba y estética. Registre método, instrumento o informe e identidad de muestra. Si es visual, indique iluminación, comparación o límite."
+              },
+              {
+                "heading": "Use piezas de prueba como evidencia",
+                "paragraph": "Solicite piezas identificadas de resina y máquina acordadas, con cavidad y lote. Revise ajuste, sellado, apertura, torque, precinto y apariencia. Pocas piezas pueden ocultar variación entre cavidades. Siga el plan de aceptación."
+              },
+              {
+                "heading": "Conecte mediciones con la muestra",
+                "paragraph": "Cada resultado debe rastrearse a cavidad, muestra, instrumento y revisión. Solicite cotas, variación, ajuste, sellado, proceso y desviaciones. ISO 2859-1 es referencia, no sustituto automático."
+              },
+              {
+                "heading": "Compruebe el molde y mantenimiento",
+                "paragraph": "Cubra identificación, marcas, refrigeración, hidráulica, expulsión, retorno, sensores, repuestos, planos, BOM, mantenimiento y manipulación. Pida qué incluye, qué es consumible y qué corresponde a planta."
+              },
+              {
+                "heading": "Redacte la entrega dejando acciones abiertas",
+                "paragraph": "Si se acepta, registre evidencia. Si hay acción, nombre responsable, fecha y cierre. Si no está verificado, manténgalo abierto. Indique cambios que requieren nueva revisión y servicio fuera."
+              },
+              {
+                "heading": "Qué pedir a LEYA antes del envío",
+                "paragraph": "Envíe plano e historial, mapa, plan, cotas, condiciones, muestras, mediciones, desviaciones, repuestos, mantenimiento, fotos y preguntas. LEYA puede ordenar evidencia. La lista apoya una decisión; no sustituye plano, prueba ni registro. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Approved drawing revision and mould identification",
+              "Critical dimensions with method and instrument reference",
+              "Cavity map, sample identity and resin/machine conditions",
+              "Fit, seal, torque, tamper and cosmetic observations",
+              "Cavity-to-cavity evidence where required",
+              "Trial report, deviations and corrective-action status",
+              "Cooling, ejection, sensors and circuit identification",
+              "Spare wear parts, BOM, maintenance and handling notes",
+              "Packing, shipment and open-action ownership",
+              "Acceptance record with evidence and final boundary"
+            ],
+            "es": [
+              "Revisión aprobada e identificación del molde",
+              "Cotas críticas con método e instrumento",
+              "Mapa, muestras y condiciones",
+              "Observaciones de ajuste, sellado, torque, precinto y estética",
+              "Evidencia entre cavidades cuando corresponda",
+              "Informe, desviaciones y acciones",
+              "Identificación de refrigeración y expulsión",
+              "Repuestos, BOM, mantenimiento y manipulación",
+              "Embalaje, envío y responsables",
+              "Registro de aceptación con evidencias y límite final"
+            ]
+          },
+          "matrix": {
+            "headers": {
+              "en": [
+                "Inspection area",
+                "Buyer question",
+                "Closing evidence"
+              ],
+              "es": [
+                "Área",
+                "Pregunta",
+                "Evidencia"
+              ]
+            },
+            "rows": {
+              "en": [
+                [
+                  "Revision",
+                  "Is tool and sample set tied to the approved revision?",
+                  "Drawing, cavity map and sample ID"
+                ],
+                [
+                  "Critical features",
+                  "Which dimensions control acceptance?",
+                  "Measurement report and fit/seal observation"
+                ],
+                [
+                  "Trial",
+                  "Do samples represent agreed conditions?",
+                  "Trial record with lot and conditions"
+                ],
+                [
+                  "Handover",
+                  "Are open actions, spares and documents owned?",
+                  "Acceptance record and closure list"
+                ]
+              ],
+              "es": [
+                [
+                  "Revisión",
+                  "¿Molde y muestras corresponden?",
+                  "Plano, mapa y muestra"
+                ],
+                [
+                  "Funciones",
+                  "¿Qué cotas controlan aceptación?",
+                  "Informe y observación"
+                ],
+                [
+                  "Prueba",
+                  "¿Muestras representan condiciones?",
+                  "Registro con lote"
+                ],
+                [
+                  "Entrega",
+                  "¿Tienen responsable acciones?",
+                  "Acta y cierre"
+                ]
+              ]
+            }
+          },
+          "faqs": {
+            "en": [
+              {
+                "question": "Can a packing photo prove a cap mould is ready to ship?",
+                "answer": "No. Readiness needs the approved revision, trial evidence, critical measurements, open actions, spares and handover records."
+              },
+              {
+                "question": "Do buyers need to measure every cavity?",
+                "answer": "Coverage should follow the project plan. High-cavity tools may need cavity-to-cavity evidence; do not invent a universal number."
+              },
+              {
+                "question": "Is ISO 2859-1 the acceptance plan for every mould?",
+                "answer": "No. It is a sampling reference. The project defines characteristics, sample basis, criteria and deviation approval."
+              },
+              {
+                "question": "What should LEYA review with quality?",
+                "answer": "Send the drawing, cavity map, plan, trial report, dimensions, deviations, spares and open questions."
+              }
+            ],
+            "es": [
+              {
+                "question": "¿Una foto del embalaje demuestra que el molde está listo?",
+                "answer": "No. Se necesitan revisión aprobada, prueba, mediciones, acciones abiertas, repuestos y actas."
+              },
+              {
+                "question": "¿Hay que medir todas las cavidades?",
+                "answer": "La cobertura sigue el plan. Un molde de muchas cavidades puede requerir evidencia entre cavidades; no hay número universal."
+              },
+              {
+                "question": "¿ISO 2859-1 es el plan de todo molde?",
+                "answer": "No. Es referencia de muestreo. El proyecto define característica, muestra, criterio y aprobación."
+              },
+              {
+                "question": "¿Qué revisa LEYA con calidad?",
+                "answer": "Plano, mapa, plan, informe de prueba, cotas, desviaciones, repuestos, mantenimiento y preguntas abiertas."
+              }
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "Matches a beverage neck and press interface review.",
+                "es": "Para revisar cuello de bebidas e interfaz de prensa."
+              }
+            },
+            {
+              "route": "/product/Food-Packaging-Cap-Mould.html",
+              "label": {
+                "en": "Food packaging cap moulds",
+                "es": "Moldes para tapas de envases alimentarios"
+              },
+              "reason": {
+                "en": "Useful when inspection and material-use boundaries need ownership.",
+                "es": "Útil cuando inspección y límites de material necesitan responsables."
+              }
+            },
+            {
+              "route": "/product/Medical-Cap-Mould.html",
+              "label": {
+                "en": "Medical cap moulds",
+                "es": "Moldes para tapas médicas"
+              },
+              "reason": {
+                "en": "Documentation and acceptance evidence are especially important.",
+                "es": "Documentación y aceptación son especialmente importantes."
+              }
+            }
+          ],
+          "related": [
+            "cap-mould-trial-acceptance-records",
+            "cap-mould-quotation-brief-checklist",
+            "high-cavity-cap-mould-ownership-cost-checklist"
+          ],
+          "cta": {
+            "en": "Send the approved drawing revision, trial report and acceptance questions so LEYA can align the handover checklist with the project record.",
+            "es": "Envíe la revisión aprobada, el informe de prueba y las preguntas de aceptación para alinear la entrega con el registro."
+          },
+          "imageDisclosure": {
+            "en": "Owner-controlled reference photograph from cap-molds.com. It is illustrative and is not a LEYA inspection report, customer sample or shipment certificate.",
+            "es": "Fotografía de referencia controlada por el propietario procedente de cap-molds.com. Es ilustrativa y no es un informe de inspección, muestra de cliente ni certificado de LEYA."
+          }
+        }
+      }
+    },
+    {
+      "slug": "can-one-cap-mould-run-pp-and-hdpe",
+      "publishedAt": "2026-12-04T12:00:00.000Z",
+      "post": {
+        "slug": "can-one-cap-mould-run-pp-and-hdpe",
+        "date": "2026/12/04",
+        "category": "news",
+        "title": "Can One Cap Mould Run Both PP and HDPE? What Buyers Should Verify",
+        "titleEs": "¿Un mismo molde de tapas puede trabajar con PP y HDPE? Qué debe verificar el comprador",
+        "description": "A practical material-change guide for buyers comparing PP and HDPE cap mould plans, focused on shrinkage, sealing, process validation and change control.",
+        "summary": "A practical material-change guide for buyers comparing PP and HDPE cap mould plans, focused on shrinkage, sealing, process validation and change control.",
+        "summaryEs": "Guía práctica para comparar PP y HDPE en moldes de tapas, centrada en contracción, sellado, validación y control de cambios.",
+        "intro": "A buyer may ask whether one cap mould can run both PP and HDPE when a wholesale programme wants resin flexibility. The honest answer is a design and process question, not a yes-or-no promise. Compare grade, shrinkage, temperature, sealing, tamper behaviour, machine conditions and evidence before approving the second resin.",
+        "intent": "PP HDPE cap mould compatibility",
+        "audience": "overseas packaging buyers, wholesale procurement teams and tooling engineers",
+        "focus": "PP HDPE cap mould compatibility",
+        "inputs": "approved drawings, machine and material data, trial questions and acceptance evidence",
+        "decisionBoundary": {
+          "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+          "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+        },
+        "primaryKeyword": "PP HDPE cap mould compatibility",
+        "secondaryKeywords": {
+          "en": [
+            "can one cap mould run PP and HDPE",
+            "polypropylene polyethylene cap mould buyer checklist",
+            "plastic closure material change validation"
+          ],
+          "es": [
+            "compatibilidad de moldes de tapas PP y HDPE",
+            "un molde de tapas puede trabajar PP y HDPE",
+            "validación del cambio de material en cierres"
+          ]
+        },
+        "coveredQuestions": {
+          "en": [
+            "Can the same cap mould run PP and HDPE?",
+            "Which material and process variables must a buyer verify?",
+            "What evidence should approve a second resin for production?"
+          ],
+          "es": [
+            "¿Puede el mismo molde trabajar PP y HDPE?",
+            "¿Qué variables debe verificar el comprador?",
+            "¿Qué evidencia aprueba una segunda resina?"
+          ]
+        },
+        "evidenceSources": [
+          "ASTM D5857-17(2024) polypropylene materials: https://store.astm.org/d5857-17r24.html",
+          "ASTM D4976-12a(2020) polyethylene moulding materials: https://store.astm.org/d4976-12ar20.html",
+          "ASTM D955 shrinkage from mould dimensions: https://store.astm.org/d0955-08r14.html"
+        ],
+        "canonicalRole": "independent B2B buyer guide",
+        "lastReviewed": "2026-12-04",
+        "cover": "/media/blog/cap-mould-pp-hdpe-compatibility.webp",
+        "image": "/media/blog/cap-mould-pp-hdpe-compatibility.webp",
+        "alt": {
+          "en": "Owner-controlled photograph of plastic closure samples used to discuss PP and HDPE material validation",
+          "es": "Fotografía de muestras de cierres plásticos para hablar de validación de PP y HDPE"
+        },
+        "author": "Amy Hu",
+        "authorRole": "Engineering review, LEYA MOULD",
+        "sections": {
+          "en": [
+            {
+              "heading": "Treat PP-to-HDPE as validation, not a catalogue feature",
+              "paragraph": "A mould may be designed with flexibility in mind, but the mould alone does not approve two resins. PP and HDPE grades can differ in melt behaviour, shrinkage, cooling, stiffness, appearance and sealing. Start with exact grades or a controlled range, the cap drawing and the performance question. If only the family is known, keep the second material provisional."
+            },
+            {
+              "heading": "Confirm geometry, shrinkage and critical surfaces",
+              "paragraph": "Compare approved geometry, thread or snap, sealing surface, tamper feature, hinge and cosmetic areas with each grade’s expected behaviour. ASTM D955 is a shrinkage reference, but results depend on material, process and specimen. Ask which dimensions control fit and sealing and how each resin will be measured."
+            },
+            {
+              "heading": "Name the grade, additives and colour system",
+              "paragraph": "Record supplier or approved grade, MFR or equivalent data when available, colour masterbatch, slip or processing additives, recycled content, drying instructions and any market review owned by the buyer. ASTM D5857 and D4976 provide material references; they do not select a commercial grade."
+            },
+            {
+              "heading": "Check the process window on the actual press",
+              "paragraph": "PP and HDPE may need different melt and mould temperatures, injection speed, packing, cooling and ejection settings. Provide machine data and define whether one or more presses will trial the materials. If the second resin needs a gate, vent, cooling or ejection adjustment, identify it before production."
+            },
+            {
+              "heading": "Test sealing, tamper and appearance with the mating package",
+              "paragraph": "Test the cap against the intended neck, liner or seal system. Define fit, application or removal torque, leakage question, tamper behaviour, hinge operation and cosmetic limits. State who supplies the mating neck and how samples are identified. A package or equipment change may require new confirmation."
+            },
+            {
+              "heading": "Use a two-material trial matrix",
+              "paragraph": "Compare PP and HDPE across grade, machine, temperature, packing, cooling, cavity, dimensions, fit, seal, tamper and appearance. Mark each result passed, provisional, failed or not tested, with the next action. Do not average materials into one generic score; show whether the second resin meets the same requirement."
+            },
+            {
+              "heading": "What to send LEYA before requesting material flexibility",
+              "paragraph": "Send cap and neck drawings, exact grades or ranges, additives and colour, machine data, cavity target, runner preference, seal and tamper requirements, trial matrix and sample IDs. LEYA can separate material assumptions, design choices, evidence, spares and change-control boundaries. The final outcome is subject to the approved drawing, mould trial and project confirmation records."
+            }
+          ],
+          "es": [
+            {
+              "heading": "Trate el cambio de PP a HDPE como validación",
+              "paragraph": "Un molde puede diseñarse pensando en flexibilidad, pero no aprueba dos resinas. Los grados PP y HDPE difieren en fluidez, contracción, refrigeración, rigidez, aspecto y sellado. Comience con grados exactos o rango controlado, plano y pregunta de desempeño. Si solo conoce la familia, deje el segundo material como provisional."
+            },
+            {
+              "heading": "Confirme geometría, contracción y superficies críticas",
+              "paragraph": "Compare geometría, rosca, sellado, precinto, bisagra y estética con el comportamiento esperado de cada grado. ASTM D955 es referencia de contracción, pero el resultado depende de material, proceso y probeta. Pregunte qué cotas controlan ajuste y sellado y cómo se medirá cada resina."
+            },
+            {
+              "heading": "Nombre el grado, aditivos y color",
+              "paragraph": "Registre proveedor o grado, MFR equivalente cuando exista, masterbatch, aditivos, reciclado, secado y cualquier revisión de mercado que corresponda al comprador. ASTM D5857 y D4976 aportan referencias, pero no eligen el grado comercial."
+            },
+            {
+              "heading": "Compruebe la ventana de proceso en la prensa",
+              "paragraph": "PP y HDPE pueden requerir temperaturas, velocidad, compactación, refrigeración y expulsión distintas. Entregue datos de máquina y defina prensas. Si la segunda resina necesita ajustar gate, venteo, refrigeración o expulsión, identifíquelo antes de producir."
+            },
+            {
+              "heading": "Pruebe sellado, precinto y aspecto con el envase",
+              "paragraph": "Pruebe la tapa con cuello, liner o sellado previsto. Defina ajuste, torque, fuga, precinto, bisagra y estética. Indique quién suministra cuello y cómo se identifican muestras. Cambiar envase o equipo puede requerir nueva confirmación."
+            },
+            {
+              "heading": "Use una matriz de prueba para dos materiales",
+              "paragraph": "Compare PP y HDPE por grado, máquina, temperatura, compactación, refrigeración, cavidad, cotas, ajuste, sellado, precinto y aspecto. Marque aprobado, provisional, fallido o no probado y la acción siguiente. No promedie: muestre si la segunda resina cumple el requisito."
+            },
+            {
+              "heading": "Qué enviar a LEYA antes de pedir flexibilidad",
+              "paragraph": "Envíe planos, grados, aditivos y color, máquina, cavidades, runner, requisitos de sellado, matriz y muestras. LEYA puede separar hipótesis, diseño, evidencia, repuestos y límites de cambio. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+            }
+          ]
+        },
+        "checklist": {
+          "en": [
+            "Approved cap and mating-neck drawings",
+            "Exact PP and HDPE grades or controlled candidate range",
+            "MFR or equivalent information when available",
+            "Colour, additives, recycled content and drying assumptions",
+            "Machine, melt, mould, packing and cooling trial conditions",
+            "Critical fit, seal, torque, tamper and cosmetic requirements",
+            "Runner, gate, venting and ejection assumptions",
+            "Two-material sample and measurement identification",
+            "Pass/provisional/fail criteria with action owner",
+            "Change-control record for insert, process or drawing changes"
+          ],
+          "es": [
+            "Planos aprobados de tapa y cuello",
+            "Grados PP y HDPE exactos o rango controlado",
+            "Datos MFR o equivalentes cuando existan",
+            "Color, aditivos, reciclado y secado",
+            "Máquina, masa, molde, compactación y refrigeración",
+            "Requisitos de ajuste, sellado, torque, precinto y estética",
+            "Hipótesis de runner, gate, venteo y expulsión",
+            "Identificación de muestras y mediciones",
+            "Criterios aprobado/provisional/fallido y responsable",
+            "Registro de cambios de inserto, proceso o plano"
+          ]
+        },
+        "faqs": {
+          "en": [
+            {
+              "question": "Can one cap mould automatically run both PP and HDPE?",
+              "answer": "No automatic approval exists. Exact grades, geometry, process, fit, seal, tamper behaviour and trial evidence must be checked for both."
+            },
+            {
+              "question": "Do ASTM material standards choose the commercial resin?",
+              "answer": "No. They provide material references and test context. The buyer and processor approve the commercial grade and use conditions."
+            },
+            {
+              "question": "Will the same dimensions guarantee the same seal?",
+              "answer": "No. Shrinkage, stiffness, process, neck variation and application equipment can change fit and sealing."
+            },
+            {
+              "question": "What should I send LEYA for a PP/HDPE review?",
+              "answer": "Send drawings, exact grades, additives, machine data, trial conditions, seal requirements, sample IDs and acceptance questions."
+            }
+          ],
+          "es": [
+            {
+              "question": "¿Un mismo molde trabaja automáticamente con PP y HDPE?",
+              "answer": "No hay aprobación automática. Hay que comprobar grados, geometría, proceso, ajuste, sellado, precinto y prueba para ambos."
+            },
+            {
+              "question": "¿Las normas ASTM eligen la resina comercial?",
+              "answer": "No. Aportan referencias y contexto; comprador y transformador aprueban grado y condiciones."
+            },
+            {
+              "question": "¿Las mismas cotas garantizan el mismo sellado?",
+              "answer": "No. Contracción, rigidez, proceso, cuello y equipo pueden cambiar ajuste y estanqueidad."
+            },
+            {
+              "question": "¿Qué envío a LEYA para revisar PP/HDPE?",
+              "answer": "Planos, grados, aditivos, máquina, prueba, sellado, muestras y preguntas de aceptación."
+            }
+          ]
+        },
+        "products": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "Matches a beverage neck and press interface review.",
+              "es": "Para revisar cuello de bebidas e interfaz de prensa."
+            }
+          },
+          {
+            "route": "/product/Edible-Oil-Cap-Mould.html",
+            "label": {
+              "en": "Edible oil cap moulds",
+              "es": "Moldes para tapas de aceite comestible"
+            },
+            "reason": {
+              "en": "Relevant when resin and sealing affect oil packaging.",
+              "es": "Relevante cuando resina y sellado afectan al envase de aceite."
+            }
+          },
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": {
+              "en": "Food packaging cap moulds",
+              "es": "Moldes para tapas de envases alimentarios"
+            },
+            "reason": {
+              "en": "Useful when inspection and material-use boundaries need ownership.",
+              "es": "Útil cuando inspección y límites de material necesitan responsables."
+            }
+          }
+        ],
+        "related": [
+          "processing-pcr-hdpe-pp-cap-molds",
+          "running-pcr-content-cap-molds",
+          "reducing-cap-weight-seal-performance"
+        ],
+        "cta": {
+          "en": "Send the cap drawing, candidate PP and HDPE grades, machine data and seal questions so LEYA can scope a material-change trial.",
+          "es": "Envíe el plano, los grados PP y HDPE, los datos de máquina y las preguntas de sellado para definir una prueba de cambio."
+        },
+        "imageDisclosure": {
+          "en": "Owner-controlled reference photograph from cap-molds.com. It illustrates material-validation discussion and is not proof that one mould runs both resins.",
+          "es": "Fotografía de referencia controlada por el propietario procedente de cap-molds.com. Ilustra la validación y no demuestra que un molde funcione con ambas resinas."
+        },
+        "product_notes": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "Matches a beverage neck and press interface review.",
+              "es": "Para revisar cuello de bebidas e interfaz de prensa."
+            }
+          },
+          {
+            "route": "/product/Edible-Oil-Cap-Mould.html",
+            "label": {
+              "en": "Edible oil cap moulds",
+              "es": "Moldes para tapas de aceite comestible"
+            },
+            "reason": {
+              "en": "Relevant when resin and sealing affect oil packaging.",
+              "es": "Relevante cuando resina y sellado afectan al envase de aceite."
+            }
+          },
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": {
+              "en": "Food packaging cap moulds",
+              "es": "Moldes para tapas de envases alimentarios"
+            },
+            "reason": {
+              "en": "Useful when inspection and material-use boundaries need ownership.",
+              "es": "Útil cuando inspección y límites de material necesitan responsables."
+            }
+          }
+        ],
+        "publishedAt": "2026-12-04T12:00:00.000Z",
+        "editorial": {
+          "slug": "can-one-cap-mould-run-pp-and-hdpe",
+          "date": "2026/12/04",
+          "category": "news",
+          "title": {
+            "en": "Can One Cap Mould Run Both PP and HDPE? What Buyers Should Verify",
+            "es": "¿Un mismo molde de tapas puede trabajar con PP y HDPE? Qué debe verificar el comprador"
+          },
+          "description": {
+            "en": "A practical material-change guide for buyers comparing PP and HDPE cap mould plans, focused on shrinkage, sealing, process validation and change control.",
+            "es": "Guía práctica para comparar PP y HDPE en moldes de tapas, centrada en contracción, sellado, validación y control de cambios."
+          },
+          "intro": {
+            "en": "A buyer may ask whether one cap mould can run both PP and HDPE when a wholesale programme wants resin flexibility. The honest answer is a design and process question, not a yes-or-no promise. Compare grade, shrinkage, temperature, sealing, tamper behaviour, machine conditions and evidence before approving the second resin.",
+            "es": "Un comprador puede preguntar si un molde de tapas trabaja con PP y HDPE cuando busca flexibilidad. La respuesta honesta es una pregunta de diseño y proceso. Compare grado, contracción, temperatura, sellado, precinto, máquina y evidencia antes de aprobar la segunda resina."
+          },
+          "intent": "PP HDPE cap mould compatibility",
+          "audience": "overseas packaging buyers, wholesale procurement teams and tooling engineers",
+          "focus": "PP HDPE cap mould compatibility",
+          "inputs": "approved drawings, machine and material data, trial questions and acceptance evidence",
+          "decisionBoundary": {
+            "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+            "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+          },
+          "primaryKeyword": "PP HDPE cap mould compatibility",
+          "secondaryKeywords": {
+            "en": [
+              "can one cap mould run PP and HDPE",
+              "polypropylene polyethylene cap mould buyer checklist",
+              "plastic closure material change validation"
+            ],
+            "es": [
+              "compatibilidad de moldes de tapas PP y HDPE",
+              "un molde de tapas puede trabajar PP y HDPE",
+              "validación del cambio de material en cierres"
+            ]
+          },
+          "coveredQuestions": {
+            "en": [
+              "Can the same cap mould run PP and HDPE?",
+              "Which material and process variables must a buyer verify?",
+              "What evidence should approve a second resin for production?"
+            ],
+            "es": [
+              "¿Puede el mismo molde trabajar PP y HDPE?",
+              "¿Qué variables debe verificar el comprador?",
+              "¿Qué evidencia aprueba una segunda resina?"
+            ]
+          },
+          "evidenceSources": [
+            "ASTM D5857-17(2024) polypropylene materials: https://store.astm.org/d5857-17r24.html",
+            "ASTM D4976-12a(2020) polyethylene moulding materials: https://store.astm.org/d4976-12ar20.html",
+            "ASTM D955 shrinkage from mould dimensions: https://store.astm.org/d0955-08r14.html"
+          ],
+          "canonicalRole": "independent B2B buyer guide",
+          "lastReviewed": "2026-12-04",
+          "cover": "/media/blog/cap-mould-pp-hdpe-compatibility.webp",
+          "image": "/media/blog/cap-mould-pp-hdpe-compatibility.webp",
+          "alt": {
+            "en": "Owner-controlled photograph of plastic closure samples used to discuss PP and HDPE material validation",
+            "es": "Fotografía de muestras de cierres plásticos para hablar de validación de PP y HDPE"
+          },
+          "author": "Amy Hu",
+          "authorRole": "Engineering review, LEYA MOULD",
+          "sections": {
+            "en": [
+              {
+                "heading": "Treat PP-to-HDPE as validation, not a catalogue feature",
+                "paragraph": "A mould may be designed with flexibility in mind, but the mould alone does not approve two resins. PP and HDPE grades can differ in melt behaviour, shrinkage, cooling, stiffness, appearance and sealing. Start with exact grades or a controlled range, the cap drawing and the performance question. If only the family is known, keep the second material provisional."
+              },
+              {
+                "heading": "Confirm geometry, shrinkage and critical surfaces",
+                "paragraph": "Compare approved geometry, thread or snap, sealing surface, tamper feature, hinge and cosmetic areas with each grade’s expected behaviour. ASTM D955 is a shrinkage reference, but results depend on material, process and specimen. Ask which dimensions control fit and sealing and how each resin will be measured."
+              },
+              {
+                "heading": "Name the grade, additives and colour system",
+                "paragraph": "Record supplier or approved grade, MFR or equivalent data when available, colour masterbatch, slip or processing additives, recycled content, drying instructions and any market review owned by the buyer. ASTM D5857 and D4976 provide material references; they do not select a commercial grade."
+              },
+              {
+                "heading": "Check the process window on the actual press",
+                "paragraph": "PP and HDPE may need different melt and mould temperatures, injection speed, packing, cooling and ejection settings. Provide machine data and define whether one or more presses will trial the materials. If the second resin needs a gate, vent, cooling or ejection adjustment, identify it before production."
+              },
+              {
+                "heading": "Test sealing, tamper and appearance with the mating package",
+                "paragraph": "Test the cap against the intended neck, liner or seal system. Define fit, application or removal torque, leakage question, tamper behaviour, hinge operation and cosmetic limits. State who supplies the mating neck and how samples are identified. A package or equipment change may require new confirmation."
+              },
+              {
+                "heading": "Use a two-material trial matrix",
+                "paragraph": "Compare PP and HDPE across grade, machine, temperature, packing, cooling, cavity, dimensions, fit, seal, tamper and appearance. Mark each result passed, provisional, failed or not tested, with the next action. Do not average materials into one generic score; show whether the second resin meets the same requirement."
+              },
+              {
+                "heading": "What to send LEYA before requesting material flexibility",
+                "paragraph": "Send cap and neck drawings, exact grades or ranges, additives and colour, machine data, cavity target, runner preference, seal and tamper requirements, trial matrix and sample IDs. LEYA can separate material assumptions, design choices, evidence, spares and change-control boundaries. The final outcome is subject to the approved drawing, mould trial and project confirmation records."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Trate el cambio de PP a HDPE como validación",
+                "paragraph": "Un molde puede diseñarse pensando en flexibilidad, pero no aprueba dos resinas. Los grados PP y HDPE difieren en fluidez, contracción, refrigeración, rigidez, aspecto y sellado. Comience con grados exactos o rango controlado, plano y pregunta de desempeño. Si solo conoce la familia, deje el segundo material como provisional."
+              },
+              {
+                "heading": "Confirme geometría, contracción y superficies críticas",
+                "paragraph": "Compare geometría, rosca, sellado, precinto, bisagra y estética con el comportamiento esperado de cada grado. ASTM D955 es referencia de contracción, pero el resultado depende de material, proceso y probeta. Pregunte qué cotas controlan ajuste y sellado y cómo se medirá cada resina."
+              },
+              {
+                "heading": "Nombre el grado, aditivos y color",
+                "paragraph": "Registre proveedor o grado, MFR equivalente cuando exista, masterbatch, aditivos, reciclado, secado y cualquier revisión de mercado que corresponda al comprador. ASTM D5857 y D4976 aportan referencias, pero no eligen el grado comercial."
+              },
+              {
+                "heading": "Compruebe la ventana de proceso en la prensa",
+                "paragraph": "PP y HDPE pueden requerir temperaturas, velocidad, compactación, refrigeración y expulsión distintas. Entregue datos de máquina y defina prensas. Si la segunda resina necesita ajustar gate, venteo, refrigeración o expulsión, identifíquelo antes de producir."
+              },
+              {
+                "heading": "Pruebe sellado, precinto y aspecto con el envase",
+                "paragraph": "Pruebe la tapa con cuello, liner o sellado previsto. Defina ajuste, torque, fuga, precinto, bisagra y estética. Indique quién suministra cuello y cómo se identifican muestras. Cambiar envase o equipo puede requerir nueva confirmación."
+              },
+              {
+                "heading": "Use una matriz de prueba para dos materiales",
+                "paragraph": "Compare PP y HDPE por grado, máquina, temperatura, compactación, refrigeración, cavidad, cotas, ajuste, sellado, precinto y aspecto. Marque aprobado, provisional, fallido o no probado y la acción siguiente. No promedie: muestre si la segunda resina cumple el requisito."
+              },
+              {
+                "heading": "Qué enviar a LEYA antes de pedir flexibilidad",
+                "paragraph": "Envíe planos, grados, aditivos y color, máquina, cavidades, runner, requisitos de sellado, matriz y muestras. LEYA puede separar hipótesis, diseño, evidencia, repuestos y límites de cambio. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Approved cap and mating-neck drawings",
+              "Exact PP and HDPE grades or controlled candidate range",
+              "MFR or equivalent information when available",
+              "Colour, additives, recycled content and drying assumptions",
+              "Machine, melt, mould, packing and cooling trial conditions",
+              "Critical fit, seal, torque, tamper and cosmetic requirements",
+              "Runner, gate, venting and ejection assumptions",
+              "Two-material sample and measurement identification",
+              "Pass/provisional/fail criteria with action owner",
+              "Change-control record for insert, process or drawing changes"
+            ],
+            "es": [
+              "Planos aprobados de tapa y cuello",
+              "Grados PP y HDPE exactos o rango controlado",
+              "Datos MFR o equivalentes cuando existan",
+              "Color, aditivos, reciclado y secado",
+              "Máquina, masa, molde, compactación y refrigeración",
+              "Requisitos de ajuste, sellado, torque, precinto y estética",
+              "Hipótesis de runner, gate, venteo y expulsión",
+              "Identificación de muestras y mediciones",
+              "Criterios aprobado/provisional/fallido y responsable",
+              "Registro de cambios de inserto, proceso o plano"
+            ]
+          },
+          "matrix": {
+            "headers": {
+              "en": [
+                "Material question",
+                "Buyer question",
+                "Closing evidence"
+              ],
+              "es": [
+                "Pregunta",
+                "Pregunta del comprador",
+                "Evidencia"
+              ]
+            },
+            "rows": {
+              "en": [
+                [
+                  "Grade",
+                  "Are PP and HDPE grades controlled?",
+                  "Supplier data and approved record"
+                ],
+                [
+                  "Geometry",
+                  "Which dimensions protect fit and sealing?",
+                  "Drawing revision and samples"
+                ],
+                [
+                  "Process",
+                  "Can both materials be trialled on the press?",
+                  "Trial conditions and record"
+                ],
+                [
+                  "Approval",
+                  "Does the second resin meet the requirement?",
+                  "Two-material acceptance record"
+                ]
+              ],
+              "es": [
+                [
+                  "Grado",
+                  "¿Los grados están controlados?",
+                  "Datos y registro"
+                ],
+                [
+                  "Geometría",
+                  "¿Qué cotas protegen sellado?",
+                  "Revisión y muestras"
+                ],
+                [
+                  "Proceso",
+                  "¿Ambos se pueden probar?",
+                  "Condiciones y registro"
+                ],
+                [
+                  "Aprobación",
+                  "¿La segunda resina cumple?",
+                  "Acta de materiales"
+                ]
+              ]
+            }
+          },
+          "faqs": {
+            "en": [
+              {
+                "question": "Can one cap mould automatically run both PP and HDPE?",
+                "answer": "No automatic approval exists. Exact grades, geometry, process, fit, seal, tamper behaviour and trial evidence must be checked for both."
+              },
+              {
+                "question": "Do ASTM material standards choose the commercial resin?",
+                "answer": "No. They provide material references and test context. The buyer and processor approve the commercial grade and use conditions."
+              },
+              {
+                "question": "Will the same dimensions guarantee the same seal?",
+                "answer": "No. Shrinkage, stiffness, process, neck variation and application equipment can change fit and sealing."
+              },
+              {
+                "question": "What should I send LEYA for a PP/HDPE review?",
+                "answer": "Send drawings, exact grades, additives, machine data, trial conditions, seal requirements, sample IDs and acceptance questions."
+              }
+            ],
+            "es": [
+              {
+                "question": "¿Un mismo molde trabaja automáticamente con PP y HDPE?",
+                "answer": "No hay aprobación automática. Hay que comprobar grados, geometría, proceso, ajuste, sellado, precinto y prueba para ambos."
+              },
+              {
+                "question": "¿Las normas ASTM eligen la resina comercial?",
+                "answer": "No. Aportan referencias y contexto; comprador y transformador aprueban grado y condiciones."
+              },
+              {
+                "question": "¿Las mismas cotas garantizan el mismo sellado?",
+                "answer": "No. Contracción, rigidez, proceso, cuello y equipo pueden cambiar ajuste y estanqueidad."
+              },
+              {
+                "question": "¿Qué envío a LEYA para revisar PP/HDPE?",
+                "answer": "Planos, grados, aditivos, máquina, prueba, sellado, muestras y preguntas de aceptación."
+              }
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "Matches a beverage neck and press interface review.",
+                "es": "Para revisar cuello de bebidas e interfaz de prensa."
+              }
+            },
+            {
+              "route": "/product/Edible-Oil-Cap-Mould.html",
+              "label": {
+                "en": "Edible oil cap moulds",
+                "es": "Moldes para tapas de aceite comestible"
+              },
+              "reason": {
+                "en": "Relevant when resin and sealing affect oil packaging.",
+                "es": "Relevante cuando resina y sellado afectan al envase de aceite."
+              }
+            },
+            {
+              "route": "/product/Food-Packaging-Cap-Mould.html",
+              "label": {
+                "en": "Food packaging cap moulds",
+                "es": "Moldes para tapas de envases alimentarios"
+              },
+              "reason": {
+                "en": "Useful when inspection and material-use boundaries need ownership.",
+                "es": "Útil cuando inspección y límites de material necesitan responsables."
+              }
+            }
+          ],
+          "related": [
+            "processing-pcr-hdpe-pp-cap-molds",
+            "running-pcr-content-cap-molds",
+            "reducing-cap-weight-seal-performance"
+          ],
+          "cta": {
+            "en": "Send the cap drawing, candidate PP and HDPE grades, machine data and seal questions so LEYA can scope a material-change trial.",
+            "es": "Envíe el plano, los grados PP y HDPE, los datos de máquina y las preguntas de sellado para definir una prueba de cambio."
+          },
+          "imageDisclosure": {
+            "en": "Owner-controlled reference photograph from cap-molds.com. It illustrates material-validation discussion and is not proof that one mould runs both resins.",
+            "es": "Fotografía de referencia controlada por el propietario procedente de cap-molds.com. Ilustra la validación y no demuestra que un molde funcione con ambas resinas."
+          }
+        }
+      }
+    }
+  ],
+  "translations": [
+    {
+      "route": "/blog/bottle-cap-mould-injection-machine-interface-checklist/",
+      "locale": "es",
+      "title": "¿Qué datos de la máquina de inyección debe confirmar antes de pedir un molde de tapas?",
+      "description": "Guía práctica para comparar ofertas de moldes de tapas con datos de prensa, columnas, expulsión, refrigeración y cavidades.",
+      "mainHtml": "<article class=\"blog-article\"><div class=\"page-intro\"><p class=\"eyebrow\">GUÍA DE COMPRA B2B</p><h1>¿Qué datos de la máquina de inyección debe confirmar antes de pedir un molde de tapas?</h1><p>Guía práctica para comparar ofertas de moldes de tapas con datos de prensa, columnas, expulsión, refrigeración y cavidades.</p></div><p class=\"blog-article__author\">Amy Hu · revisión de ingeniería de LEYA MOULD</p><p class=\"blog-article__intro\">Una cotización de moldes para tapas solo es comparable cuando el proveedor entiende la prensa. Esta guía convierte la ficha de máquina en un brief: qué enviar, qué preguntar y qué respuestas necesitan revisión o prueba.</p><section class=\"blog-section\"><h2>Comience con la prensa que realmente ejecutará el molde</h2><p>La marca y las toneladas no forman un brief completo. Envíe modelo, altura, apertura, distancia entre columnas, platinas, boquilla, unidad de inyección y expulsión. Si el molde cambiará de planta, indique todas las prensas candidatas. Pregunte si las hipótesis de cierre, runner, refrigeración y expulsión pueden comprobarse.</p></section><section class=\"blog-section\"><h2>La distancia entre columnas y la altura fijan el límite</h2><p>Columnas, platinas y altura mínima y máxima indican si el molde puede montarse y abrirse. Pida contorno, anillo de centraje, relación de boquilla y voladizos. La fuerza de cierre no demuestra el ajuste: cavidades, área, resina y compactación requieren revisión.</p></section><section class=\"blog-section\"><h2>Describa las hipótesis de inyección, boquilla y runner</h2><p>Facilite tamaño de disparo, radio y posición de boquilla, familia de material, color o aditivos y si hot runner o cold runner es preferencia o requisito. Pida balance, gates, desperdicio y control térmico.</p></section><section class=\"blog-section\"><h2>Revise expulsión y refrigeración antes del ciclo</h2><p>Entregue carrera de expulsión, interfaz, retorno y restricciones de robot. Para refrigeración indique conexiones, mangueras, circuitos y temperatura. Un ciclo sin estos datos es solo un objetivo; pida condiciones de prueba.</p></section><section class=\"blog-section\"><h2>Trate las cavidades como capacidad, no como número fijo</h2><p>Discuta cavidades con demanda, prensa, balance, riesgo, mantenimiento y evidencia. Menos cavidades puede ser más seguro para un cierre nuevo; más puede tener sentido cuando geometría, resina y máquina están controladas.</p></section><section class=\"blog-section\"><h2>Incluya un plan de prueba en máquina</h2><p>La oferta debe nombrar máquina, resina, ventana, muestras, medidas y responsable. Incluya cuello, torque o sellado, precinto y estética. Si no está disponible la prensa de producción, declare sustituto y qué deberá revisarse.</p></section><section class=\"blog-section\"><h2>Qué enviar a LEYA para una oferta comparable</h2><p>Envíe planos, fichas, límites de columnas y altura, boquilla, expulsión, refrigeración, resina, cavidades, runner, fotos, automatización y preguntas. LEYA separa datos, hipótesis, entregables y exclusiones. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p></section><section class=\"blog-section\"><h2>Lista de comprobación para compras</h2><ol><li>Modelo y ficha vigente de máquina</li><li>Columnas, platinas y rango de altura</li><li>Radio, posición de boquilla y límites de inyección</li><li>Carrera, retorno e interfaz de automatización</li><li>Conexiones, circuitos y espacio de refrigeración</li><li>Familia y grado de resina, color y aditivos</li><li>Cavidades, demanda y riesgos de calidad</li><li>Preferencia o requisito de runner identificado</li><li>Máquina de prueba, muestras, medidas y responsable</li><li>Preguntas, exclusiones y fechas marcadas como objetivos</li></ol></section><section class=\"blog-section\"><h2>Matriz de decisión</h2><table><thead><tr><th>Dato de máquina</th><th>Pregunta</th><th>Evidencia</th></tr></thead><tbody><tr><td>Montaje</td><td>¿Encajan columnas, platinas y altura?</td><td>Ficha y layout</td></tr><tr><td>Inyección</td><td>¿Son compatibles boquilla y runner?</td><td>Datos y revisión</td></tr><tr><td>Expulsión</td><td>¿Puede expulsar sin conflicto?</td><td>Plano y prueba</td></tr><tr><td>Prueba</td><td>¿Qué demuestra la interfaz?</td><td>Registro y mediciones</td></tr></tbody></table></section><section class=\"blog-section\"><h2>Preguntas frecuentes</h2><details><summary>¿La fuerza de cierre basta para elegir la prensa?</summary><p>No. También deben comprobarse columnas, altura, platinas, unidad, expulsión y refrigeración.</p></details><details><summary>¿Debo enviar todas las opciones de máquina?</summary><p>Sí, si el molde puede trabajar en varias prensas. Liste las máquinas reales y la preferida para prueba.</p></details><details><summary>¿La ficha permite garantizar el ciclo?</summary><p>No. Depende también de geometría, resina, refrigeración, proceso, prueba y producción.</p></details><details><summary>¿Qué envío a LEYA para revisar la interfaz?</summary><p>Plano, fichas, límites, boquilla, expulsión, refrigeración, cavidades, resina y preguntas de prueba.</p></details></section><section class=\"blog-section\"><h2>Familias de moldes relacionadas</h2><ul><li><a href=\"/es/product/Mineral-Water-Closure-cap-Molds.html\">Moldes para tapas de agua mineral</a> — Para revisar cuello de bebidas e interfaz de prensa.</li><li><a href=\"/es/product/Functional-Cap-Mould.html\">Moldes para tapas funcionales</a> — Útil cuando expulsión y funciones móviles afectan al alcance.</li><li><a href=\"/es/product/PET-Preform-Mould.html\">Moldes de preformas PET</a> — Relacionada cuando tapas y preformas comparten planificación.</li></ul></section><section class=\"blog-section\"><h2>Lecturas relacionadas</h2><ul><li><a href=\"/es/news/cap-mould-quotation-brief-checklist.html\">cap mould quotation brief checklist</a></li><li><a href=\"/es/news/bottle-cap-mould-neck-finish-rfq.html\">bottle cap mould neck finish rfq</a></li><li><a href=\"/es/news/choosing-cap-mould-cavity-count.html\">choosing cap mould cavity count</a></li></ul></section><section class=\"blog-section blog-sources\"><h2>Fuentes y alcance</h2><ul><li>ISO 20430:2020 injection moulding machine safety: https://www.iso.org/standard/68000.html</li><li>ISO 9001 quality-management principles: https://www.iso.org/insights/iso-9001-explained</li><li>ASTM D955 shrinkage from mould dimensions: https://store.astm.org/d0955-08r14.html</li></ul><p class=\"blog-editorial__boundary\">El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p><p class=\"blog-image-disclosure\">Fotografía de referencia controlada por el propietario procedente de cap-molds.com. Ilustra la conversación y no es un registro de producción, plano de cliente ni afirmación de rendimiento de LEYA.</p></section><section class=\"blog-cta\"><p>Envíe la ficha de máquina, el plano del cierre, el objetivo de cavidades y las preguntas de prueba para revisar la interfaz antes de cotizar.</p><a href=\"/es/contact/#inquiry\">Hablar con LEYA MOULD →</a></section></article>"
+    },
+    {
+      "route": "/blog/cap-mould-pre-shipment-inspection-checklist/",
+      "locale": "es",
+      "title": "¿Qué debe inspeccionar un comprador antes de enviar un molde de tapas?",
+      "description": "Lista práctica de preenvío sobre planos, cotas críticas, muestras, registros, repuestos y evidencias de entrega para compradores.",
+      "mainHtml": "<article class=\"blog-article\"><div class=\"page-intro\"><p class=\"eyebrow\">GUÍA DE COMPRA B2B</p><h1>¿Qué debe inspeccionar un comprador antes de enviar un molde de tapas?</h1><p>Lista práctica de preenvío sobre planos, cotas críticas, muestras, registros, repuestos y evidencias de entrega para compradores.</p></div><p class=\"blog-article__author\">Amy Hu · revisión de ingeniería de LEYA MOULD</p><p class=\"blog-article__intro\">Antes de que un molde de tapas salga del proveedor, el comprador necesita más que un molde con buen aspecto o una foto. Una revisión conecta plano, piezas, mediciones, repuestos y documentos con una revisión del proyecto. Esta guía ofrece una secuencia práctica sin sustituir el registro aprobado.</p><section class=\"blog-section\"><h2>Comience por la revisión aprobada y la pregunta de aceptación</h2><p>Haga coincidir identificación, plano, mapa de cavidades, revisión, lote y plan. Si el plano final no está aprobado, marque la revisión como provisional y liste el punto abierto. Pregunte por ajuste, precinto y límites cosméticos. Una lista de embalaje no responde por sí sola.</p></section><section class=\"blog-section\"><h2>Inspeccione funciones que protegen ajuste, sellado y uso</h2><p>Centre la revisión en cuello, rosca o encaje, sellado, precinto, bisagra, vestigio, partición, rebaba y estética. Registre método, instrumento o informe e identidad de muestra. Si es visual, indique iluminación, comparación o límite.</p></section><section class=\"blog-section\"><h2>Use piezas de prueba como evidencia</h2><p>Solicite piezas identificadas de resina y máquina acordadas, con cavidad y lote. Revise ajuste, sellado, apertura, torque, precinto y apariencia. Pocas piezas pueden ocultar variación entre cavidades. Siga el plan de aceptación.</p></section><section class=\"blog-section\"><h2>Conecte mediciones con la muestra</h2><p>Cada resultado debe rastrearse a cavidad, muestra, instrumento y revisión. Solicite cotas, variación, ajuste, sellado, proceso y desviaciones. ISO 2859-1 es referencia, no sustituto automático.</p></section><section class=\"blog-section\"><h2>Compruebe el molde y mantenimiento</h2><p>Cubra identificación, marcas, refrigeración, hidráulica, expulsión, retorno, sensores, repuestos, planos, BOM, mantenimiento y manipulación. Pida qué incluye, qué es consumible y qué corresponde a planta.</p></section><section class=\"blog-section\"><h2>Redacte la entrega dejando acciones abiertas</h2><p>Si se acepta, registre evidencia. Si hay acción, nombre responsable, fecha y cierre. Si no está verificado, manténgalo abierto. Indique cambios que requieren nueva revisión y servicio fuera.</p></section><section class=\"blog-section\"><h2>Qué pedir a LEYA antes del envío</h2><p>Envíe plano e historial, mapa, plan, cotas, condiciones, muestras, mediciones, desviaciones, repuestos, mantenimiento, fotos y preguntas. LEYA puede ordenar evidencia. La lista apoya una decisión; no sustituye plano, prueba ni registro. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p></section><section class=\"blog-section\"><h2>Lista de comprobación para compras</h2><ol><li>Revisión aprobada e identificación del molde</li><li>Cotas críticas con método e instrumento</li><li>Mapa, muestras y condiciones</li><li>Observaciones de ajuste, sellado, torque, precinto y estética</li><li>Evidencia entre cavidades cuando corresponda</li><li>Informe, desviaciones y acciones</li><li>Identificación de refrigeración y expulsión</li><li>Repuestos, BOM, mantenimiento y manipulación</li><li>Embalaje, envío y responsables</li><li>Registro de aceptación con evidencias y límite final</li></ol></section><section class=\"blog-section\"><h2>Matriz de decisión</h2><table><thead><tr><th>Área</th><th>Pregunta</th><th>Evidencia</th></tr></thead><tbody><tr><td>Revisión</td><td>¿Molde y muestras corresponden?</td><td>Plano, mapa y muestra</td></tr><tr><td>Funciones</td><td>¿Qué cotas controlan aceptación?</td><td>Informe y observación</td></tr><tr><td>Prueba</td><td>¿Muestras representan condiciones?</td><td>Registro con lote</td></tr><tr><td>Entrega</td><td>¿Tienen responsable acciones?</td><td>Acta y cierre</td></tr></tbody></table></section><section class=\"blog-section\"><h2>Preguntas frecuentes</h2><details><summary>¿Una foto del embalaje demuestra que el molde está listo?</summary><p>No. Se necesitan revisión aprobada, prueba, mediciones, acciones abiertas, repuestos y actas.</p></details><details><summary>¿Hay que medir todas las cavidades?</summary><p>La cobertura sigue el plan. Un molde de muchas cavidades puede requerir evidencia entre cavidades; no hay número universal.</p></details><details><summary>¿ISO 2859-1 es el plan de todo molde?</summary><p>No. Es referencia de muestreo. El proyecto define característica, muestra, criterio y aprobación.</p></details><details><summary>¿Qué revisa LEYA con calidad?</summary><p>Plano, mapa, plan, informe de prueba, cotas, desviaciones, repuestos, mantenimiento y preguntas abiertas.</p></details></section><section class=\"blog-section\"><h2>Familias de moldes relacionadas</h2><ul><li><a href=\"/es/product/Mineral-Water-Closure-cap-Molds.html\">Moldes para tapas de agua mineral</a> — Para revisar cuello de bebidas e interfaz de prensa.</li><li><a href=\"/es/product/Food-Packaging-Cap-Mould.html\">Moldes para tapas de envases alimentarios</a> — Útil cuando inspección y límites de material necesitan responsables.</li><li><a href=\"/es/product/Medical-Cap-Mould.html\">Moldes para tapas médicas</a> — Documentación y aceptación son especialmente importantes.</li></ul></section><section class=\"blog-section\"><h2>Lecturas relacionadas</h2><ul><li><a href=\"/es/news/cap-mould-trial-acceptance-records.html\">cap mould trial acceptance records</a></li><li><a href=\"/es/news/cap-mould-quotation-brief-checklist.html\">cap mould quotation brief checklist</a></li><li><a href=\"/es/news/high-cavity-cap-mould-ownership-cost-checklist.html\">high cavity cap mould ownership cost checklist</a></li></ul></section><section class=\"blog-section blog-sources\"><h2>Fuentes y alcance</h2><ul><li>ISO 9001 quality-management principles: https://www.iso.org/insights/iso-9001-explained</li><li>ISO 2859-1:2026 sampling procedures: https://www.iso.org/standard/2859-1</li><li>ASTM D955 shrinkage from mould dimensions: https://store.astm.org/d0955-08r14.html</li></ul><p class=\"blog-editorial__boundary\">El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p><p class=\"blog-image-disclosure\">Fotografía de referencia controlada por el propietario procedente de cap-molds.com. Es ilustrativa y no es un informe de inspección, muestra de cliente ni certificado de LEYA.</p></section><section class=\"blog-cta\"><p>Envíe la revisión aprobada, el informe de prueba y las preguntas de aceptación para alinear la entrega con el registro.</p><a href=\"/es/contact/#inquiry\">Hablar con LEYA MOULD →</a></section></article>"
+    },
+    {
+      "route": "/blog/can-one-cap-mould-run-pp-and-hdpe/",
+      "locale": "es",
+      "title": "¿Un mismo molde de tapas puede trabajar con PP y HDPE? Qué debe verificar el comprador",
+      "description": "Guía práctica para comparar PP y HDPE en moldes de tapas, centrada en contracción, sellado, validación y control de cambios.",
+      "mainHtml": "<article class=\"blog-article\"><div class=\"page-intro\"><p class=\"eyebrow\">GUÍA DE COMPRA B2B</p><h1>¿Un mismo molde de tapas puede trabajar con PP y HDPE? Qué debe verificar el comprador</h1><p>Guía práctica para comparar PP y HDPE en moldes de tapas, centrada en contracción, sellado, validación y control de cambios.</p></div><p class=\"blog-article__author\">Amy Hu · revisión de ingeniería de LEYA MOULD</p><p class=\"blog-article__intro\">Un comprador puede preguntar si un molde de tapas trabaja con PP y HDPE cuando busca flexibilidad. La respuesta honesta es una pregunta de diseño y proceso. Compare grado, contracción, temperatura, sellado, precinto, máquina y evidencia antes de aprobar la segunda resina.</p><section class=\"blog-section\"><h2>Trate el cambio de PP a HDPE como validación</h2><p>Un molde puede diseñarse pensando en flexibilidad, pero no aprueba dos resinas. Los grados PP y HDPE difieren en fluidez, contracción, refrigeración, rigidez, aspecto y sellado. Comience con grados exactos o rango controlado, plano y pregunta de desempeño. Si solo conoce la familia, deje el segundo material como provisional.</p></section><section class=\"blog-section\"><h2>Confirme geometría, contracción y superficies críticas</h2><p>Compare geometría, rosca, sellado, precinto, bisagra y estética con el comportamiento esperado de cada grado. ASTM D955 es referencia de contracción, pero el resultado depende de material, proceso y probeta. Pregunte qué cotas controlan ajuste y sellado y cómo se medirá cada resina.</p></section><section class=\"blog-section\"><h2>Nombre el grado, aditivos y color</h2><p>Registre proveedor o grado, MFR equivalente cuando exista, masterbatch, aditivos, reciclado, secado y cualquier revisión de mercado que corresponda al comprador. ASTM D5857 y D4976 aportan referencias, pero no eligen el grado comercial.</p></section><section class=\"blog-section\"><h2>Compruebe la ventana de proceso en la prensa</h2><p>PP y HDPE pueden requerir temperaturas, velocidad, compactación, refrigeración y expulsión distintas. Entregue datos de máquina y defina prensas. Si la segunda resina necesita ajustar gate, venteo, refrigeración o expulsión, identifíquelo antes de producir.</p></section><section class=\"blog-section\"><h2>Pruebe sellado, precinto y aspecto con el envase</h2><p>Pruebe la tapa con cuello, liner o sellado previsto. Defina ajuste, torque, fuga, precinto, bisagra y estética. Indique quién suministra cuello y cómo se identifican muestras. Cambiar envase o equipo puede requerir nueva confirmación.</p></section><section class=\"blog-section\"><h2>Use una matriz de prueba para dos materiales</h2><p>Compare PP y HDPE por grado, máquina, temperatura, compactación, refrigeración, cavidad, cotas, ajuste, sellado, precinto y aspecto. Marque aprobado, provisional, fallido o no probado y la acción siguiente. No promedie: muestre si la segunda resina cumple el requisito.</p></section><section class=\"blog-section\"><h2>Qué enviar a LEYA antes de pedir flexibilidad</h2><p>Envíe planos, grados, aditivos y color, máquina, cavidades, runner, requisitos de sellado, matriz y muestras. LEYA puede separar hipótesis, diseño, evidencia, repuestos y límites de cambio. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p></section><section class=\"blog-section\"><h2>Lista de comprobación para compras</h2><ol><li>Planos aprobados de tapa y cuello</li><li>Grados PP y HDPE exactos o rango controlado</li><li>Datos MFR o equivalentes cuando existan</li><li>Color, aditivos, reciclado y secado</li><li>Máquina, masa, molde, compactación y refrigeración</li><li>Requisitos de ajuste, sellado, torque, precinto y estética</li><li>Hipótesis de runner, gate, venteo y expulsión</li><li>Identificación de muestras y mediciones</li><li>Criterios aprobado/provisional/fallido y responsable</li><li>Registro de cambios de inserto, proceso o plano</li></ol></section><section class=\"blog-section\"><h2>Matriz de decisión</h2><table><thead><tr><th>Pregunta</th><th>Pregunta del comprador</th><th>Evidencia</th></tr></thead><tbody><tr><td>Grado</td><td>¿Los grados están controlados?</td><td>Datos y registro</td></tr><tr><td>Geometría</td><td>¿Qué cotas protegen sellado?</td><td>Revisión y muestras</td></tr><tr><td>Proceso</td><td>¿Ambos se pueden probar?</td><td>Condiciones y registro</td></tr><tr><td>Aprobación</td><td>¿La segunda resina cumple?</td><td>Acta de materiales</td></tr></tbody></table></section><section class=\"blog-section\"><h2>Preguntas frecuentes</h2><details><summary>¿Un mismo molde trabaja automáticamente con PP y HDPE?</summary><p>No hay aprobación automática. Hay que comprobar grados, geometría, proceso, ajuste, sellado, precinto y prueba para ambos.</p></details><details><summary>¿Las normas ASTM eligen la resina comercial?</summary><p>No. Aportan referencias y contexto; comprador y transformador aprueban grado y condiciones.</p></details><details><summary>¿Las mismas cotas garantizan el mismo sellado?</summary><p>No. Contracción, rigidez, proceso, cuello y equipo pueden cambiar ajuste y estanqueidad.</p></details><details><summary>¿Qué envío a LEYA para revisar PP/HDPE?</summary><p>Planos, grados, aditivos, máquina, prueba, sellado, muestras y preguntas de aceptación.</p></details></section><section class=\"blog-section\"><h2>Familias de moldes relacionadas</h2><ul><li><a href=\"/es/product/Mineral-Water-Closure-cap-Molds.html\">Moldes para tapas de agua mineral</a> — Para revisar cuello de bebidas e interfaz de prensa.</li><li><a href=\"/es/product/Edible-Oil-Cap-Mould.html\">Moldes para tapas de aceite comestible</a> — Relevante cuando resina y sellado afectan al envase de aceite.</li><li><a href=\"/es/product/Food-Packaging-Cap-Mould.html\">Moldes para tapas de envases alimentarios</a> — Útil cuando inspección y límites de material necesitan responsables.</li></ul></section><section class=\"blog-section\"><h2>Lecturas relacionadas</h2><ul><li><a href=\"/es/news/processing-pcr-hdpe-pp-cap-molds.html\">processing pcr hdpe pp cap molds</a></li><li><a href=\"/es/news/running-pcr-content-cap-molds.html\">running pcr content cap molds</a></li><li><a href=\"/es/news/reducing-cap-weight-seal-performance.html\">reducing cap weight seal performance</a></li></ul></section><section class=\"blog-section blog-sources\"><h2>Fuentes y alcance</h2><ul><li>ASTM D5857-17(2024) polypropylene materials: https://store.astm.org/d5857-17r24.html</li><li>ASTM D4976-12a(2020) polyethylene moulding materials: https://store.astm.org/d4976-12ar20.html</li><li>ASTM D955 shrinkage from mould dimensions: https://store.astm.org/d0955-08r14.html</li></ul><p class=\"blog-editorial__boundary\">El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p><p class=\"blog-image-disclosure\">Fotografía de referencia controlada por el propietario procedente de cap-molds.com. Ilustra la validación y no demuestra que un molde funcione con ambas resinas.</p></section><section class=\"blog-cta\"><p>Envíe el plano, los grados PP y HDPE, los datos de máquina y las preguntas de sellado para definir una prueba de cambio.</p><a href=\"/es/contact/#inquiry\">Hablar con LEYA MOULD →</a></section></article>"
+    }
+  ],
+  "indexCards": [],
+  "media": [
+    {
+      "path": "/media/blog/cap-mould-machine-interface-rfq.webp",
+      "contentType": "image/webp",
+      "sourcePath": "cap-mould-machine-interface-rfq.webp"
+    },
+    {
+      "path": "/media/blog/cap-mould-pre-shipment-inspection-checklist.webp",
+      "contentType": "image/webp",
+      "sourcePath": "cap-mould-pre-shipment-inspection-checklist.webp"
+    },
+    {
+      "path": "/media/blog/cap-mould-pp-hdpe-compatibility.webp",
+      "contentType": "image/webp",
+      "sourcePath": "cap-mould-pp-hdpe-compatibility.webp"
+    }
+  ]
+}
