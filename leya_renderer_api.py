@@ -6,22 +6,9 @@ the renderer's implementation modules or their runtime binding details.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
 
-
-@dataclass(frozen=True, slots=True)
-class RendererOperation:
-    """A named renderer operation with its callable resolved at import time.
-
-    Keeping the callable here makes the public facade an explicit export table;
-    callers no longer need to understand a second string-to-string dispatch
-    protocol just to find the implementation function.
-    """
-
-    domain: str
-    function: Callable[..., Any]
-
+from renderer_operations import RendererOperation
 
 class RendererAPI:
     """Dispatch public page operations through a bound runtime context."""

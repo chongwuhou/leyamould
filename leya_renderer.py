@@ -6,9 +6,9 @@ modules are not part of this production import graph.
 from __future__ import annotations
 from typing import Any
 import leya_renderer_state as _state
-from leya_runtime_context import RuntimeContext
-from leya_renderer_api import RendererOperation
-from renderer_bootstrap import RendererSnapshot, exported_names, runtime_values, snapshot_from_state
+from leya_runtime_context import RenderContext
+from renderer_operations import RendererOperation
+from renderer_bootstrap import RendererSnapshot, assemble_context, exported_names, snapshot_from_state
 from renderer_domains.context_binding import DomainBinding, bind_domains
 from renderer_domains import (
     navigation as _navigation, media as _media, chrome as _chrome, cta as _cta, seo as _seo,
@@ -44,7 +44,7 @@ PUBLIC_RENDERER_MODULES = {
     "media_pages": _media_pages, "news_listing": _news_listing, "article": _article,
     "generic": _generic, "release": _release, "state": _state,
 }
-_RUNTIME_CONTEXT: RuntimeContext | None = None
+_RUNTIME_CONTEXT: RenderContext | None = None
 
 # The operation registry is deliberately explicit: each public name points to
 # one canonical domain function. It is the only compatibility table in this
@@ -128,13 +128,15 @@ def _operation_callable(name: str):
     call.__qualname__ = name
     return call
 
-def _context_values() -> dict[str, Any]:
-    return runtime_values(_state, _RENDERER_OPERATIONS, _operation_callable)
-
-def _ensure_runtime_context() -> RuntimeContext:
+def _ensure_runtime_context() -> RenderContext:
     global _RUNTIME_CONTEXT
     if _RUNTIME_CONTEXT is None:
-        _RUNTIME_CONTEXT = RuntimeContext.from_state(_context_values(), snapshot=RENDERER_SNAPSHOT)
+        _RUNTIME_CONTEXT = assemble_context(
+            _state,
+            _RENDERER_OPERATIONS,
+            _operation_callable,
+            snapshot=RENDERER_SNAPSHOT,
+        )
         bind_domains(_RUNTIME_CONTEXT, *_CANONICAL_BINDINGS)
     return _RUNTIME_CONTEXT
 

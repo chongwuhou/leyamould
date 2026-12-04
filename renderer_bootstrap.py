@@ -83,4 +83,23 @@ def runtime_values(
     return values
 
 
-__all__ = ["RendererSnapshot", "exported_names", "runtime_values", "snapshot_from_state", "state_values"]
+def assemble_context(
+    state_module: ModuleType,
+    operations: Iterable[str],
+    resolve_operation: Callable[[str], Any],
+    *,
+    snapshot: RendererSnapshot | None = None,
+):
+    """Build one immutable RenderContext at the explicit composition boundary.
+
+    State modules remain import-compatible for content tools, while the
+    production facade performs runtime composition here instead of recreating
+    the values and context protocol itself.
+    """
+    from leya_runtime_context import RenderContext
+
+    values = runtime_values(state_module, operations, resolve_operation)
+    return RenderContext.from_state(values, snapshot=snapshot)
+
+
+__all__ = ["RendererSnapshot", "exported_names", "runtime_values", "snapshot_from_state", "state_values", "assemble_context"]

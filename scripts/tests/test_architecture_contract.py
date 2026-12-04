@@ -116,8 +116,10 @@ def main() -> None:
     assert "translation-approval.js" in translation_jobs
     assert "export const PRODUCT_FAMILIES" in route_manifest
     assert "LEGACY_ALIASES" in renderer_state
-    assert "runtime_values(_state" in renderer
+    assert "assemble_context(" in renderer
+    assert "from renderer_operations import RendererOperation" in renderer
     assert "def runtime_values" in renderer_bootstrap
+    assert "def assemble_context" in renderer_bootstrap
     assert "_STATE_CONTEXT_NAMES" not in renderer
     assert "_STATE_FUNCTION_NAMES" not in renderer
     assert "def __getattr__" not in renderer
