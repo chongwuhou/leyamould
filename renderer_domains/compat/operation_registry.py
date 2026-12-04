@@ -83,6 +83,7 @@ def build_operation_registry() -> dict[str, RendererOperation]:
         "published_editorial_by_slug": RendererOperation("news", _news_listing.published_editorial_by_slug),
         "published_editorial_for_slug": RendererOperation("news", _news_listing.published_editorial_for_slug),
         "news_card": RendererOperation("news", _news_listing.news_card),
+        "news_listing_page": RendererOperation("news", _news_listing.news_listing_page),
         "_editorial_route": RendererOperation("news", _news_listing._editorial_route),
         "rich_news_body": RendererOperation("news", _article.rich_news_body),
         "news_detail_page": RendererOperation("news", _article.news_detail_page),
