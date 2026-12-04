@@ -1,1 +1,41 @@
-"""Compatibility operation-call adapters for the public renderer facade.\n\nThe canonical domains own page logic. This module owns the historical operation\ntable and turns each compatibility operation into a callable that initializes\none explicit renderer context before dispatch.\n"""\nfrom __future__ import annotations\n\nfrom collections.abc import Callable\nfrom typing import Any\n\nfrom renderer_operations import RendererOperation\nfrom renderer_domains.compat.operation_registry import build_operation_registry\n\n\ndef build_operation_callers(\n    ensure_context: Callable[[], Any],\n) -> tuple[dict[str, RendererOperation], Callable[[str], Callable[..., Any]]]:\n    """Build the legacy registry and its lazy context-bound call adapters.\n\n    Keeping this table outside leya_renderer.py makes the production\n    facade’s stable API obvious while preserving every historical operation\n    name used by the release builder and compatibility imports.\n    """\n    registry = build_operation_registry()\n\n    def operation_callable(name: str) -> Callable[..., Any]:\n        operation = registry[name]\n\n        def call(*args: Any, **kwargs: Any) -> Any:\n            ensure_context()\n            return operation.function(*args, **kwargs)\n\n        call.__name__ = name\n        call.__qualname__ = name\n        return call\n\n    return registry, operation_callable\n\n\n__all__ = ["build_operation_callers"]\n
+"""Compatibility operation-call adapters for the public renderer facade.
+
+The canonical domains own page logic. This module owns the historical operation
+table and turns each compatibility operation into a callable that initializes
+one explicit renderer context before dispatch.
+"""
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from renderer_operations import RendererOperation
+from renderer_domains.compat.operation_registry import build_operation_registry
+
+
+def build_operation_callers(
+    ensure_context: Callable[[], Any],
+) -> tuple[dict[str, RendererOperation], Callable[[str], Callable[..., Any]]]:
+    """Build the legacy registry and its lazy context-bound call adapters.
+
+    Keeping this table outside leya_renderer.py makes the production
+    facade’s stable API obvious while preserving every historical operation
+    name used by the release builder and compatibility imports.
+    """
+    registry = build_operation_registry()
+
+    def operation_callable(name: str) -> Callable[..., Any]:
+        operation = registry[name]
+
+        def call(*args: Any, **kwargs: Any) -> Any:
+            ensure_context()
+            return operation.function(*args, **kwargs)
+
+        call.__name__ = name
+        call.__qualname__ = name
+        return call
+
+    return registry, operation_callable
+
+
+__all__ = ["build_operation_callers"]
