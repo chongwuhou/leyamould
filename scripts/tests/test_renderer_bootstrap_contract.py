@@ -14,7 +14,11 @@ release = (ROOT / "renderer_domains/release_renderer.py").read_text(encoding="ut
 assert "_STATE_CONTEXT_NAMES" not in renderer
 assert "_STATE_FUNCTION_NAMES" not in renderer
 assert "def __getattr__" not in renderer
-assert "_RENDERER_OPERATIONS" in renderer
+assert "_RENDERER_OPERATIONS = build_operation_registry()" in renderer
+assert "from renderer_domains.compat.operation_registry import build_operation_registry" in renderer
+registry = (ROOT / "renderer_domains/compat/operation_registry.py").read_text(encoding="utf-8")
+assert "def build_operation_registry" in registry
+assert "_RENDERER_OPERATIONS: dict[str, RendererOperation] = {" not in renderer
 assert "def generate(" in renderer and "def render_template(" in renderer
 assert "from renderer_operations import RendererOperation" in renderer
 assert "def assemble_context(" in bootstrap
