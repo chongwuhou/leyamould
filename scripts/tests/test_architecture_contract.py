@@ -118,6 +118,11 @@ def main() -> None:
     assert "LEGACY_ALIASES" in renderer_state
     assert "assemble_context(" in renderer
     assert "from renderer_operations import RendererOperation" in renderer
+    assert "_RENDERER_OPERATIONS = build_operation_registry()" in renderer
+    assert "from renderer_domains.compat.operation_registry import build_operation_registry" in renderer
+    operation_registry = read("renderer_domains/compat/operation_registry.py")
+    assert "def build_operation_registry" in operation_registry
+    assert "_RENDERER_OPERATIONS: dict[str, RendererOperation] = {" not in renderer
     assert "def runtime_values" in renderer_bootstrap
     assert "def assemble_context" in renderer_bootstrap
     assert "_STATE_CONTEXT_NAMES" not in renderer
