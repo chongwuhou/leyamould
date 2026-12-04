@@ -64,13 +64,18 @@ def __dir__() -> list[str]:
 
 
 def _catalog_from_state() -> list[dict]:
+    """Rebuild the catalogue while honoring historical module overrides."""
     module = _assembly()
+
+    def value(name: str) -> Any:
+        return globals()[name] if name in globals() else getattr(module, name)
+
     return module._build_catalog(
-        catalog=module.CATALOG,
-        state=module.STATE,
-        content_policy=module.CONTENT_POLICY,
-        draft=module.PRODUCT_CONTENT_DRAFT,
-        route_by_slug=module.PRODUCT_ROUTE_BY_SLUG,
+        catalog=value("CATALOG"),
+        state=value("STATE"),
+        content_policy=value("CONTENT_POLICY"),
+        draft=value("PRODUCT_CONTENT_DRAFT"),
+        route_by_slug=value("PRODUCT_ROUTE_BY_SLUG"),
     )
 
 
