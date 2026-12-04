@@ -42,7 +42,17 @@ PUBLIC_RENDERER_MODULES = {
 }
 _RUNTIME_CONTEXT: RenderContext | None = None
 
-_RENDERER_OPERATIONS = {}\n_COMPAT_OPERATION_CALLER = None\n\n\ndef _operation_callable(name: str):\n    """Return one stable compatibility callable for a named operation."""\n    if _COMPAT_OPERATION_CALLER is None:\n        raise RuntimeError("renderer operation facade is not initialized")\n    return _COMPAT_OPERATION_CALLER(name)\n\ndef _load_renderer_snapshot() -> RendererSnapshot:
+_RENDERER_OPERATIONS = {}
+_COMPAT_OPERATION_CALLER = None
+
+
+def _operation_callable(name: str):
+    """Return one stable compatibility callable for a named operation."""
+    if _COMPAT_OPERATION_CALLER is None:
+        raise RuntimeError("renderer operation facade is not initialized")
+    return _COMPAT_OPERATION_CALLER(name)
+
+def _load_renderer_snapshot() -> RendererSnapshot:
     """Load reviewed state only at the explicit renderer composition boundary."""
     global _STATE_FIELDS, _RENDERER_SNAPSHOT
     if _RENDERER_SNAPSHOT is None:
@@ -64,7 +74,12 @@ def _ensure_runtime_context() -> RenderContext:
     return _RUNTIME_CONTEXT
 
 
-# The historical operation table lives in the compatibility module; only the\n# stable callable adapter remains visible in this production facade.\n_RENDERER_OPERATIONS, _COMPAT_OPERATION_CALLER = build_operation_callers(_ensure_runtime_context)\n\n\ndef __getattr__(name: str):
+# The historical operation table lives in the compatibility module; only the
+# stable callable adapter remains visible in this production facade.
+_RENDERER_OPERATIONS, _COMPAT_OPERATION_CALLER = build_operation_callers(_ensure_runtime_context)
+
+
+def __getattr__(name: str):
     """Resolve historical state exports only when a caller asks for them."""
     if name in _STATE_EXPORTS:
         snapshot = _load_renderer_snapshot()
