@@ -31,9 +31,11 @@ The single human handoff and maintenance reference is
 [`项目圣经/LEYA统一执行手册.md`](项目圣经/LEYA统一执行手册.md). This map remains a
 compact contract index for code and CI; it is not a second operating guide.
 `leya_renderer.py` is the stable build entry and narrow facade. The
-`RendererOperation` value type is canonical in `renderer_operations.py`; public
-calls use its explicit table and one data-only `RenderContext`
-from `leya_runtime_context.py` per build. `leya_renderer_api.py` re-exports the operation type and retains only the
+`RendererOperation` value type is canonical in `renderer_operations.py`; the
+historical operation-name registry is isolated in
+`renderer_domains/compat/operation_registry.py`, while the facade only composes
+that registry and one data-only `RenderContext` from
+`leya_runtime_context.py` per build. `leya_renderer_api.py` re-exports the operation type and retains only the
 historical `RendererAPI` compatibility class. The context exposes immutable `content`,
 `catalog`, `locale`, `brand`, `seo` and `chrome` groups from the reviewed
 snapshot. Canonical domain binding is centralized in
