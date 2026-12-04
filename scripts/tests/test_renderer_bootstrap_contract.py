@@ -20,8 +20,8 @@ assert "def __getattr__(name: str)" in renderer
 assert "def _load_renderer_snapshot" in renderer
 assert "def _assembly()" in state_compat
 assert "from renderer_state_assembly import" not in state_compat
-assert "_RENDERER_OPERATIONS = build_operation_registry()" in renderer
-assert "from renderer_domains.compat.operation_registry import build_operation_registry" in renderer
+assert "_RENDERER_OPERATIONS, _COMPAT_OPERATION_CALLER = build_operation_callers" in renderer
+assert "from renderer_domains.compat.operation_facade import build_operation_callers" in renderer
 registry = (ROOT / "renderer_domains/compat/operation_registry.py").read_text(encoding="utf-8")
 assert "def build_operation_registry" in registry
 assert "_RENDERER_OPERATIONS: dict[str, RendererOperation] = {" not in renderer
