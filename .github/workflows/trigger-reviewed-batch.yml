@@ -1,0 +1,41 @@
+name: One-time reviewed LEYA mould batch publish
+on:
+  push:
+    branches:
+      - content/20261204-b2b-articles
+    paths:
+      - ".github/workflows/trigger-reviewed-batch.yml"
+      - "content_batches/2026-12-04-b2b-articles/payload.json"
+      - "content_batches/2026-12-04-b2b-articles/*.webp.b64"
+permissions:
+  contents: read
+  actions: write
+jobs:
+  publish-reviewed-batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      LEYA_SITE_ORIGIN: https://leyamould.com
+      BATCH_PATH: content_batches/2026-12-04-b2b-articles/payload.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Restore reviewed WebP covers
+        run: |
+          set -euo pipefail
+          batch_dir="$(dirname "$BATCH_PATH")"
+          test -f "$BATCH_PATH"
+          for file in "$batch_dir"/*.webp.b64; do
+            test -f "$file" || continue
+            base="${file%.b64}"
+            base64 --decode "$file" > "$base"
+          done
+      - name: Publish reviewed covers and content through formal APIs
+        run: python scripts/content/publish_mould_api_batch.py "$BATCH_PATH"
+      - name: Trigger canonical read-only source build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-leyamould.yml --ref main
