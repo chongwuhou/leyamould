@@ -9,7 +9,7 @@ import leya_renderer_state as _state
 from leya_runtime_context import RenderContext
 from renderer_bootstrap import RendererSnapshot, assemble_context, exported_names, snapshot_from_state
 from renderer_domains.context_binding import DomainBinding, bind_domains
-from renderer_domains.compat.operation_registry import build_operation_registry
+from renderer_domains.compat.operation_facade import build_operation_callers
 from renderer_domains import (
     navigation as _navigation, media as _media, chrome as _chrome, cta as _cta, seo as _seo,
     home_page as _home, catalog_page as _catalog, company_pages as _company, media_pages as _media_pages,
@@ -42,18 +42,15 @@ PUBLIC_RENDERER_MODULES = {
 }
 _RUNTIME_CONTEXT: RenderContext | None = None
 
-_RENDERER_OPERATIONS = build_operation_registry()
+_RENDERER_OPERATIONS = {}
+_COMPAT_OPERATION_CALLER = None
 
 
 def _operation_callable(name: str):
     """Return one stable compatibility callable for a named operation."""
-    operation = _RENDERER_OPERATIONS[name]
-    def call(*args, **kwargs):
-        _ensure_runtime_context()
-        return operation.function(*args, **kwargs)
-    call.__name__ = name
-    call.__qualname__ = name
-    return call
+    if _COMPAT_OPERATION_CALLER is None:
+        raise RuntimeError("renderer operation facade is not initialized")
+    return _COMPAT_OPERATION_CALLER(name)
 
 def _load_renderer_snapshot() -> RendererSnapshot:
     """Load reviewed state only at the explicit renderer composition boundary."""
@@ -75,6 +72,11 @@ def _ensure_runtime_context() -> RenderContext:
         )
         bind_domains(_RUNTIME_CONTEXT, *_CANONICAL_BINDINGS)
     return _RUNTIME_CONTEXT
+
+
+# The historical operation table lives in the compatibility module; only the
+# stable callable adapter remains visible in this production facade.
+_RENDERER_OPERATIONS, _COMPAT_OPERATION_CALLER = build_operation_callers(_ensure_runtime_context)
 
 
 def __getattr__(name: str):
