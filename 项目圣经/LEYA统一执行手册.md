@@ -796,3 +796,10 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 2. 检查生产 workflow 的双构建、部署后 source revision、路由、多语言、SEO 和媒体门禁均为成功。
 3. 只读搜索 canonical 生产路径，确认没有重新引入 `configure()`、`set_context()`、`globals()` 或隐式 namespace 注入。
 4. 看到上述兼容文件或 `xuyi_*` 表名时，按本节标记为“保留兼容”，不要重复开同一整改任务。
+
+
+### 本轮低风险架构收口（2026-12-04）
+
+- `RendererOperation` 的数据类型已移到根目录 `renderer_operations.py`；`leya_renderer.py` 只保留组合根和显式操作表，`leya_renderer_api.py` 仅转出类型并保留历史 `RendererAPI` 兼容类。
+- `renderer_bootstrap.assemble_context(...)` 是生产运行时上下文的唯一明确组合入口；它接收状态模块、已解析操作和快照，返回不可变 `RenderContext`。
+- 这一步不删除旧导入、不改旧 URL、不改 `xuyi_*` 物理表名，也不改变 D1/R2 数据；后续若要把状态模块的导入期装配完全改为惰性，必须另行执行快照 fixture、双构建和线上回读门禁。
