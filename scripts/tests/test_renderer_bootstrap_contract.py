@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Keep renderer composition explicit and discoverable."""
 from pathlib import Path
+import os
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,4 +36,18 @@ assert "TABLES =" in tables and "LEGACY_D1_TABLES" not in tables
 assert "LEGACY_D1_TABLES = TABLES" in (ROOT / "legacy/renderer_compat/d1_tables.py").read_text(encoding="utf-8")
 assert "from .release_manifest import" in release
 assert "LEGACY_D1_TABLES[" not in release
+
+# A fresh production-style import must not load D1/page-body state. The first
+# actual renderer operation is the explicit composition boundary.
+probe = "import leya_renderer, leya_renderer_state; assert leya_renderer_state._ASSEMBLY_MODULE is None"
+probe_env = os.environ.copy()
+probe_env["LEYA_REQUIRE_D1_SNAPSHOT"] = "1"
+probe_result = subprocess.run(
+    [sys.executable, "-c", probe],
+    cwd=ROOT,
+    env=probe_env,
+    capture_output=True,
+    text=True,
+)
+assert probe_result.returncode == 0, probe_result.stderr
 print("LEYA_RENDERER_BOOTSTRAP_CONTRACT_OK")
