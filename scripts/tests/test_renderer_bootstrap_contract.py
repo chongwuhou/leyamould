@@ -10,17 +10,20 @@ renderer = (ROOT / "leya_renderer.py").read_text(encoding="utf-8")
 bootstrap = (ROOT / "renderer_bootstrap.py").read_text(encoding="utf-8")
 tables = (ROOT / "d1_tables.py").read_text(encoding="utf-8")
 release = (ROOT / "renderer_domains/release_renderer.py").read_text(encoding="utf-8")
+state_compat = (ROOT / "leya_renderer_state.py").read_text(encoding="utf-8")
 
 assert "_STATE_CONTEXT_NAMES" not in renderer
 assert "_STATE_FUNCTION_NAMES" not in renderer
-assert "def __getattr__" not in renderer
+assert "def __getattr__(name: str)" in renderer
+assert "def _load_renderer_snapshot" in renderer
+assert "def _assembly()" in state_compat
+assert "from renderer_state_assembly import" not in state_compat
 assert "_RENDERER_OPERATIONS = build_operation_registry()" in renderer
 assert "from renderer_domains.compat.operation_registry import build_operation_registry" in renderer
 registry = (ROOT / "renderer_domains/compat/operation_registry.py").read_text(encoding="utf-8")
 assert "def build_operation_registry" in registry
 assert "_RENDERER_OPERATIONS: dict[str, RendererOperation] = {" not in renderer
 assert "def generate(" in renderer and "def render_template(" in renderer
-assert "from renderer_operations import RendererOperation" in renderer
 assert "def assemble_context(" in bootstrap
 assert "def runtime_values" in bootstrap
 assert "from renderer_operations import RendererOperation" in (ROOT / "leya_renderer_api.py").read_text(encoding="utf-8")
