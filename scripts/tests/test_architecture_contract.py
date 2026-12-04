@@ -43,6 +43,7 @@ def main() -> None:
     queue_runtime = read("functions/_shared/publish-queue-runtime.js")
     renderer = read("leya_renderer.py")
     renderer_bootstrap = read("renderer_bootstrap.py")
+    renderer_state_compat = read("leya_renderer_state.py")
     renderer_state = read("renderer_state_assembly.py")
     renderer_content = read("renderer_state_content_snapshot.py")
     renderer_snapshot = read("renderer_state_snapshot_loader.py")
@@ -122,16 +123,14 @@ def main() -> None:
     operation_registry = read("renderer_domains/compat/operation_registry.py")
     assert "def build_operation_registry" in operation_registry
     assert "_RENDERER_OPERATIONS: dict[str, RendererOperation] = {" not in renderer
-    assert "_RENDERER_OPERATIONS = build_operation_registry()" in renderer
-    assert "from renderer_domains.compat.operation_registry import build_operation_registry" in renderer
-    operation_registry = read("renderer_domains/compat/operation_registry.py")
-    assert "def build_operation_registry" in operation_registry
-    assert "_RENDERER_OPERATIONS: dict[str, RendererOperation] = {" not in renderer
     assert "def runtime_values" in renderer_bootstrap
     assert "def assemble_context" in renderer_bootstrap
     assert "_STATE_CONTEXT_NAMES" not in renderer
     assert "_STATE_FUNCTION_NAMES" not in renderer
-    assert "def __getattr__" not in renderer
+    assert "def __getattr__(name: str)" in renderer
+    assert "def _load_renderer_snapshot" in renderer
+    assert "def _assembly()" in renderer_state_compat
+    assert "from renderer_state_assembly import" not in renderer_state_compat
     for compatibility in (
         "import leya_renderer_site_pages",
         "import leya_renderer_product_pages",
