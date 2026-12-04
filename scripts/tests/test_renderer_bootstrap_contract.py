@@ -16,8 +16,10 @@ assert "_STATE_FUNCTION_NAMES" not in renderer
 assert "def __getattr__" not in renderer
 assert "_RENDERER_OPERATIONS" in renderer
 assert "def generate(" in renderer and "def render_template(" in renderer
-assert "runtime_values(_state" in renderer
+assert "from renderer_operations import RendererOperation" in renderer
+assert "def assemble_context(" in bootstrap
 assert "def runtime_values" in bootstrap
+assert "from renderer_operations import RendererOperation" in (ROOT / "leya_renderer_api.py").read_text(encoding="utf-8")
 assert "class RendererSnapshot" in bootstrap
 assert "def snapshot_from_state" in bootstrap
 assert "RENDERER_SNAPSHOT" in renderer
