@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 renderer = (ROOT / "leya_renderer.py").read_text(encoding="utf-8")
 context = (ROOT / "leya_runtime_context.py").read_text(encoding="utf-8")
 
-assert "from leya_runtime_context import RuntimeContext" in renderer
+assert "from leya_runtime_context import RenderContext" in renderer
 assert "def _ensure_runtime_context()" in renderer
 assert "def _operation_callable" in renderer
 assert "def _public" not in renderer
