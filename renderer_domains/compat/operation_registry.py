@@ -28,8 +28,8 @@ from renderer_domains import (
 def _state_operation(name: str) -> RendererOperation:
     """Resolve one historical state helper only when that operation is called."""
     def call(*args, **kwargs):
-        from leya_renderer_state import _assembly
-        return getattr(_assembly(), name)(*args, **kwargs)
+        import leya_renderer_state as compat_state
+        return getattr(compat_state, name)(*args, **kwargs)
 
     call.__name__ = name
     call.__qualname__ = name
