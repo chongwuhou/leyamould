@@ -23,7 +23,7 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     checklist = (editorial.get("checklist") or {}).get(lang, [])
     faqs = (editorial.get("faqs") or {}).get(lang, [])
     matrix = editorial.get("matrix") or {}
-    products = editorial.get("products") or []
+    products = editorial.get("products") or item.get("products") or []
     related_slugs = editorial.get("related") or []
     if not sections:
         boundary = "The final outcome is subject to the approved drawing, mould trial and project confirmation records." if lang == "en" else "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
