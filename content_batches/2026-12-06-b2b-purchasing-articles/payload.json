@@ -141,40 +141,40 @@
         },
         "faqs": {
           "en": [
-            [
-              "Is a FAT the same as a production validation?",
-              "No. FAT is a documented factory decision gate. Production validation and ongoing control may require further evidence on the intended line."
-            ],
-            [
-              "Can a video replace a witnessed FAT?",
-              "No. A video can support remote review, but the protocol, conditions, measurements and signed decision still need to be defined."
-            ],
-            [
-              "Should every cavity be sampled?",
-              "The agreed sampling plan decides coverage. High-cavity tools often need cavity identity and evidence that the sample represents the tool."
-            ],
-            [
-              "What should be held if the FAT is conditional?",
-              "Hold the unresolved requirement, owner, due date, repeat test and release authority in the signed deviation record."
-            ]
+            {
+              "question": "Is a FAT the same as a production validation?",
+              "answer": "No. FAT is a documented factory decision gate. Production validation and ongoing control may require further evidence on the intended line."
+            },
+            {
+              "question": "Can a video replace a witnessed FAT?",
+              "answer": "No. A video can support remote review, but the protocol, conditions, measurements and signed decision still need to be defined."
+            },
+            {
+              "question": "Should every cavity be sampled?",
+              "answer": "The agreed sampling plan decides coverage. High-cavity tools often need cavity identity and evidence that the sample represents the tool."
+            },
+            {
+              "question": "What should be held if the FAT is conditional?",
+              "answer": "Hold the unresolved requirement, owner, due date, repeat test and release authority in the signed deviation record."
+            }
           ],
           "es": [
-            [
-              "¿La FAT equivale a validar la producción?",
-              "No. Es una puerta documentada en fábrica. La validación y el control continuo pueden necesitar pruebas en la línea prevista."
-            ],
-            [
-              "¿Un vídeo sustituye una FAT presencial?",
-              "No. Puede apoyar una revisión remota, pero deben definirse protocolo, condiciones, medidas y decisión firmada."
-            ],
-            [
-              "¿Hay que muestrear cada cavidad?",
-              "La cobertura sigue el plan acordado. En alta cavitación se necesita identificar cavidades y demostrar representatividad."
-            ],
-            [
-              "¿Qué se retiene si la FAT es condicional?",
-              "El requisito pendiente, responsable, fecha, repetición y autoridad de liberación deben quedar en la desviación firmada."
-            ]
+            {
+              "question": "¿La FAT equivale a validar la producción?",
+              "answer": "No. Es una puerta documentada en fábrica. La validación y el control continuo pueden necesitar pruebas en la línea prevista."
+            },
+            {
+              "question": "¿Un vídeo sustituye una FAT presencial?",
+              "answer": "No. Puede apoyar una revisión remota, pero deben definirse protocolo, condiciones, medidas y decisión firmada."
+            },
+            {
+              "question": "¿Hay que muestrear cada cavidad?",
+              "answer": "La cobertura sigue el plan acordado. En alta cavitación se necesita identificar cavidades y demostrar representatividad."
+            },
+            {
+              "question": "¿Qué se retiene si la FAT es condicional?",
+              "answer": "El requisito pendiente, responsable, fecha, repetición y autoridad de liberación deben quedar en la desviación firmada."
+            }
           ]
         },
         "products": [
@@ -405,40 +405,40 @@
           },
           "faqs": {
             "en": [
-              [
-                "Is a FAT the same as a production validation?",
-                "No. FAT is a documented factory decision gate. Production validation and ongoing control may require further evidence on the intended line."
-              ],
-              [
-                "Can a video replace a witnessed FAT?",
-                "No. A video can support remote review, but the protocol, conditions, measurements and signed decision still need to be defined."
-              ],
-              [
-                "Should every cavity be sampled?",
-                "The agreed sampling plan decides coverage. High-cavity tools often need cavity identity and evidence that the sample represents the tool."
-              ],
-              [
-                "What should be held if the FAT is conditional?",
-                "Hold the unresolved requirement, owner, due date, repeat test and release authority in the signed deviation record."
-              ]
+              {
+                "question": "Is a FAT the same as a production validation?",
+                "answer": "No. FAT is a documented factory decision gate. Production validation and ongoing control may require further evidence on the intended line."
+              },
+              {
+                "question": "Can a video replace a witnessed FAT?",
+                "answer": "No. A video can support remote review, but the protocol, conditions, measurements and signed decision still need to be defined."
+              },
+              {
+                "question": "Should every cavity be sampled?",
+                "answer": "The agreed sampling plan decides coverage. High-cavity tools often need cavity identity and evidence that the sample represents the tool."
+              },
+              {
+                "question": "What should be held if the FAT is conditional?",
+                "answer": "Hold the unresolved requirement, owner, due date, repeat test and release authority in the signed deviation record."
+              }
             ],
             "es": [
-              [
-                "¿La FAT equivale a validar la producción?",
-                "No. Es una puerta documentada en fábrica. La validación y el control continuo pueden necesitar pruebas en la línea prevista."
-              ],
-              [
-                "¿Un vídeo sustituye una FAT presencial?",
-                "No. Puede apoyar una revisión remota, pero deben definirse protocolo, condiciones, medidas y decisión firmada."
-              ],
-              [
-                "¿Hay que muestrear cada cavidad?",
-                "La cobertura sigue el plan acordado. En alta cavitación se necesita identificar cavidades y demostrar representatividad."
-              ],
-              [
-                "¿Qué se retiene si la FAT es condicional?",
-                "El requisito pendiente, responsable, fecha, repetición y autoridad de liberación deben quedar en la desviación firmada."
-              ]
+              {
+                "question": "¿La FAT equivale a validar la producción?",
+                "answer": "No. Es una puerta documentada en fábrica. La validación y el control continuo pueden necesitar pruebas en la línea prevista."
+              },
+              {
+                "question": "¿Un vídeo sustituye una FAT presencial?",
+                "answer": "No. Puede apoyar una revisión remota, pero deben definirse protocolo, condiciones, medidas y decisión firmada."
+              },
+              {
+                "question": "¿Hay que muestrear cada cavidad?",
+                "answer": "La cobertura sigue el plan acordado. En alta cavitación se necesita identificar cavidades y demostrar representatividad."
+              },
+              {
+                "question": "¿Qué se retiene si la FAT es condicional?",
+                "answer": "El requisito pendiente, responsable, fecha, repetición y autoridad de liberación deben quedar en la desviación firmada."
+              }
             ]
           },
           "products": [
@@ -666,40 +666,40 @@
         },
         "faqs": {
           "en": [
-            [
-              "Does SAT repeat every FAT check?",
-              "No. Repeat checks that transport or installation can affect, and carry forward unchanged evidence with a clear justification."
-            ],
-            [
-              "Can SAT be done on a substitute machine?",
-              "It can be a provisional check if the machine difference is recorded and the production interface is repeated before release."
-            ],
-            [
-              "Does a good cap sample prove the whole line?",
-              "No. It supports the mould decision. Filling, capping and downstream validation belong to the line owner and agreed project scope."
-            ],
-            [
-              "What makes a deviation closed?",
-              "A documented requirement, observation, evidence, owner, due date, containment and successful retest or approved disposition."
-            ]
+            {
+              "question": "Does SAT repeat every FAT check?",
+              "answer": "No. Repeat checks that transport or installation can affect, and carry forward unchanged evidence with a clear justification."
+            },
+            {
+              "question": "Can SAT be done on a substitute machine?",
+              "answer": "It can be a provisional check if the machine difference is recorded and the production interface is repeated before release."
+            },
+            {
+              "question": "Does a good cap sample prove the whole line?",
+              "answer": "No. It supports the mould decision. Filling, capping and downstream validation belong to the line owner and agreed project scope."
+            },
+            {
+              "question": "What makes a deviation closed?",
+              "answer": "A documented requirement, observation, evidence, owner, due date, containment and successful retest or approved disposition."
+            }
           ],
           "es": [
-            [
-              "¿La SAT repite todos los controles FAT?",
-              "No. Repite lo que puede cambiar con transporte o instalación y conserva lo demás con justificación."
-            ],
-            [
-              "¿Puede hacerse SAT en otra máquina?",
-              "Puede ser una comprobación provisional si se registra la diferencia y se repite la interfaz de producción."
-            ],
-            [
-              "¿Una buena tapa demuestra toda la línea?",
-              "No. Apoya la decisión del molde. Llenado, taponado y validación posterior pertenecen al alcance de la línea."
-            ],
-            [
-              "¿Cuándo se cierra una desviación?",
-              "Cuando quedan requisito, observación, evidencia, responsable, fecha, contención y repetición o disposición aprobada."
-            ]
+            {
+              "question": "¿La SAT repite todos los controles FAT?",
+              "answer": "No. Repite lo que puede cambiar con transporte o instalación y conserva lo demás con justificación."
+            },
+            {
+              "question": "¿Puede hacerse SAT en otra máquina?",
+              "answer": "Puede ser una comprobación provisional si se registra la diferencia y se repite la interfaz de producción."
+            },
+            {
+              "question": "¿Una buena tapa demuestra toda la línea?",
+              "answer": "No. Apoya la decisión del molde. Llenado, taponado y validación posterior pertenecen al alcance de la línea."
+            },
+            {
+              "question": "¿Cuándo se cierra una desviación?",
+              "answer": "Cuando quedan requisito, observación, evidencia, responsable, fecha, contención y repetición o disposición aprobada."
+            }
           ]
         },
         "products": [
@@ -930,40 +930,40 @@
           },
           "faqs": {
             "en": [
-              [
-                "Does SAT repeat every FAT check?",
-                "No. Repeat checks that transport or installation can affect, and carry forward unchanged evidence with a clear justification."
-              ],
-              [
-                "Can SAT be done on a substitute machine?",
-                "It can be a provisional check if the machine difference is recorded and the production interface is repeated before release."
-              ],
-              [
-                "Does a good cap sample prove the whole line?",
-                "No. It supports the mould decision. Filling, capping and downstream validation belong to the line owner and agreed project scope."
-              ],
-              [
-                "What makes a deviation closed?",
-                "A documented requirement, observation, evidence, owner, due date, containment and successful retest or approved disposition."
-              ]
+              {
+                "question": "Does SAT repeat every FAT check?",
+                "answer": "No. Repeat checks that transport or installation can affect, and carry forward unchanged evidence with a clear justification."
+              },
+              {
+                "question": "Can SAT be done on a substitute machine?",
+                "answer": "It can be a provisional check if the machine difference is recorded and the production interface is repeated before release."
+              },
+              {
+                "question": "Does a good cap sample prove the whole line?",
+                "answer": "No. It supports the mould decision. Filling, capping and downstream validation belong to the line owner and agreed project scope."
+              },
+              {
+                "question": "What makes a deviation closed?",
+                "answer": "A documented requirement, observation, evidence, owner, due date, containment and successful retest or approved disposition."
+              }
             ],
             "es": [
-              [
-                "¿La SAT repite todos los controles FAT?",
-                "No. Repite lo que puede cambiar con transporte o instalación y conserva lo demás con justificación."
-              ],
-              [
-                "¿Puede hacerse SAT en otra máquina?",
-                "Puede ser una comprobación provisional si se registra la diferencia y se repite la interfaz de producción."
-              ],
-              [
-                "¿Una buena tapa demuestra toda la línea?",
-                "No. Apoya la decisión del molde. Llenado, taponado y validación posterior pertenecen al alcance de la línea."
-              ],
-              [
-                "¿Cuándo se cierra una desviación?",
-                "Cuando quedan requisito, observación, evidencia, responsable, fecha, contención y repetición o disposición aprobada."
-              ]
+              {
+                "question": "¿La SAT repite todos los controles FAT?",
+                "answer": "No. Repite lo que puede cambiar con transporte o instalación y conserva lo demás con justificación."
+              },
+              {
+                "question": "¿Puede hacerse SAT en otra máquina?",
+                "answer": "Puede ser una comprobación provisional si se registra la diferencia y se repite la interfaz de producción."
+              },
+              {
+                "question": "¿Una buena tapa demuestra toda la línea?",
+                "answer": "No. Apoya la decisión del molde. Llenado, taponado y validación posterior pertenecen al alcance de la línea."
+              },
+              {
+                "question": "¿Cuándo se cierra una desviación?",
+                "answer": "Cuando quedan requisito, observación, evidencia, responsable, fecha, contención y repetición o disposición aprobada."
+              }
             ]
           },
           "products": [
@@ -1191,40 +1191,40 @@
         },
         "faqs": {
           "en": [
-            [
-              "Is moving the mould enough to keep the old approval?",
-              "No. The tool may be the same, but the plant interfaces and process evidence must be checked."
-            ],
-            [
-              "Should the new plant copy every old setting?",
-              "Use the old run as a baseline, not a recipe. Record differences and adjust one variable at a time."
-            ],
-            [
-              "Who owns a transfer deviation?",
-              "The transfer brief should name the owner for each check, containment, corrective action and approval."
-            ],
-            [
-              "When is requalification needed?",
-              "When the change can affect fit, seal, function, dimensions, material, machine interface or the approved drawing."
-            ]
+            {
+              "question": "Is moving the mould enough to keep the old approval?",
+              "answer": "No. The tool may be the same, but the plant interfaces and process evidence must be checked."
+            },
+            {
+              "question": "Should the new plant copy every old setting?",
+              "answer": "Use the old run as a baseline, not a recipe. Record differences and adjust one variable at a time."
+            },
+            {
+              "question": "Who owns a transfer deviation?",
+              "answer": "The transfer brief should name the owner for each check, containment, corrective action and approval."
+            },
+            {
+              "question": "When is requalification needed?",
+              "answer": "When the change can affect fit, seal, function, dimensions, material, machine interface or the approved drawing."
+            }
           ],
           "es": [
-            [
-              "¿Mover el molde conserva la aprobación anterior?",
-              "No. El molde puede ser el mismo, pero hay que comprobar interfaces y evidencia de proceso."
-            ],
-            [
-              "¿La nueva planta debe copiar todos los ajustes?",
-              "Use la prueba anterior como base, no como receta. Registre diferencias y cambie una variable cada vez."
-            ],
-            [
-              "¿Quién es responsable de una desviación?",
-              "El brief debe nombrar responsable de control, contención, corrección y aprobación."
-            ],
-            [
-              "¿Cuándo hace falta recalificar?",
-              "Cuando el cambio puede afectar ajuste, sellado, función, cotas, material, máquina o plano aprobado."
-            ]
+            {
+              "question": "¿Mover el molde conserva la aprobación anterior?",
+              "answer": "No. El molde puede ser el mismo, pero hay que comprobar interfaces y evidencia de proceso."
+            },
+            {
+              "question": "¿La nueva planta debe copiar todos los ajustes?",
+              "answer": "Use la prueba anterior como base, no como receta. Registre diferencias y cambie una variable cada vez."
+            },
+            {
+              "question": "¿Quién es responsable de una desviación?",
+              "answer": "El brief debe nombrar responsable de control, contención, corrección y aprobación."
+            },
+            {
+              "question": "¿Cuándo hace falta recalificar?",
+              "answer": "Cuando el cambio puede afectar ajuste, sellado, función, cotas, material, máquina o plano aprobado."
+            }
           ]
         },
         "products": [
@@ -1455,40 +1455,40 @@
           },
           "faqs": {
             "en": [
-              [
-                "Is moving the mould enough to keep the old approval?",
-                "No. The tool may be the same, but the plant interfaces and process evidence must be checked."
-              ],
-              [
-                "Should the new plant copy every old setting?",
-                "Use the old run as a baseline, not a recipe. Record differences and adjust one variable at a time."
-              ],
-              [
-                "Who owns a transfer deviation?",
-                "The transfer brief should name the owner for each check, containment, corrective action and approval."
-              ],
-              [
-                "When is requalification needed?",
-                "When the change can affect fit, seal, function, dimensions, material, machine interface or the approved drawing."
-              ]
+              {
+                "question": "Is moving the mould enough to keep the old approval?",
+                "answer": "No. The tool may be the same, but the plant interfaces and process evidence must be checked."
+              },
+              {
+                "question": "Should the new plant copy every old setting?",
+                "answer": "Use the old run as a baseline, not a recipe. Record differences and adjust one variable at a time."
+              },
+              {
+                "question": "Who owns a transfer deviation?",
+                "answer": "The transfer brief should name the owner for each check, containment, corrective action and approval."
+              },
+              {
+                "question": "When is requalification needed?",
+                "answer": "When the change can affect fit, seal, function, dimensions, material, machine interface or the approved drawing."
+              }
             ],
             "es": [
-              [
-                "¿Mover el molde conserva la aprobación anterior?",
-                "No. El molde puede ser el mismo, pero hay que comprobar interfaces y evidencia de proceso."
-              ],
-              [
-                "¿La nueva planta debe copiar todos los ajustes?",
-                "Use la prueba anterior como base, no como receta. Registre diferencias y cambie una variable cada vez."
-              ],
-              [
-                "¿Quién es responsable de una desviación?",
-                "El brief debe nombrar responsable de control, contención, corrección y aprobación."
-              ],
-              [
-                "¿Cuándo hace falta recalificar?",
-                "Cuando el cambio puede afectar ajuste, sellado, función, cotas, material, máquina o plano aprobado."
-              ]
+              {
+                "question": "¿Mover el molde conserva la aprobación anterior?",
+                "answer": "No. El molde puede ser el mismo, pero hay que comprobar interfaces y evidencia de proceso."
+              },
+              {
+                "question": "¿La nueva planta debe copiar todos los ajustes?",
+                "answer": "Use la prueba anterior como base, no como receta. Registre diferencias y cambie una variable cada vez."
+              },
+              {
+                "question": "¿Quién es responsable de una desviación?",
+                "answer": "El brief debe nombrar responsable de control, contención, corrección y aprobación."
+              },
+              {
+                "question": "¿Cuándo hace falta recalificar?",
+                "answer": "Cuando el cambio puede afectar ajuste, sellado, función, cotas, material, máquina o plano aprobado."
+              }
             ]
           },
           "products": [
