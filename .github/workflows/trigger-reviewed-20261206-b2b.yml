@@ -1,0 +1,31 @@
+name: One-time LEYA mould content publish 2026-12-06
+on:
+  push:
+    branches: [content/20261206-b2b-purchasing-articles]
+    paths:
+      - content_batches/2026-12-06-b2b-purchasing-articles/payload.json
+      - media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp
+      - media/blog/bottle-cap-mould-site-acceptance-after-installation.webp
+      - media/blog/cap-mould-plant-transfer-qualification-for-contract-packers.webp
+      - .github/workflows/trigger-reviewed-20261206-b2b.yml
+permissions:
+  contents: read
+  actions: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      LEYA_SITE_ORIGIN: https://leyamould.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Publish reviewed covers to R2 and content to D1
+        run: python scripts/content/publish_mould_api_batch.py content_batches/2026-12-06-b2b-purchasing-articles/payload.json
+      - name: Trigger canonical source build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-leyamould.yml --ref main
