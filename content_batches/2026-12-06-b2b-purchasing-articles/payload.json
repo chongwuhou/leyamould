@@ -1,0 +1,1622 @@
+{
+  "promoteDrafts": true,
+  "mode": "leya-mould",
+  "posts": [
+    {
+      "slug": "cap-mould-factory-acceptance-test-checklist-overseas-buyers",
+      "publishedAt": "2026-12-06T12:00:00.000Z",
+      "post": {
+        "slug": "cap-mould-factory-acceptance-test-checklist-overseas-buyers",
+        "date": "2026/12/06",
+        "category": "news",
+        "title": "What Should an Overseas Buyer Check in a Cap Mould Factory Acceptance Test?",
+        "titleEs": "¿Qué debe comprobar un comprador internacional en la FAT de un molde de tapas?",
+        "description": "A practical cap mould factory acceptance test checklist for overseas buyers before a tool is released for packing and shipment.",
+        "summary": "A practical cap mould factory acceptance test checklist for overseas buyers before a tool is released for packing and shipment.",
+        "summaryEs": "Lista práctica para la FAT de un molde de tapas antes de autorizar el embalaje y el envío internacional.",
+        "intro": "A factory acceptance test is a decision gate agreed before the mould leaves the toolmaker. It should connect the released closure drawing, mould revision, resin grade, trial machine, cavity identity, inspection method and open actions. A clean-looking tool or a short video is useful evidence, but it is not acceptance by itself. Ask the supplier to mark each check as pass, fail, conditional or not tested, with an owner and due date for every deviation. The buyer should be able to read the record later and understand exactly what was observed, under which conditions, and which point still depends on the production line. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run.",
+        "intent": "cap mould factory acceptance test checklist overseas buyers",
+        "audience": "overseas packaging buyers, contract packers and tooling procurement teams",
+        "focus": "cap mould factory acceptance test checklist",
+        "inputs": "approved drawings, machine data, acceptance evidence and plant responsibilities",
+        "decisionBoundary": {
+          "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+          "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+        },
+        "primaryKeyword": "cap mould factory acceptance test checklist",
+        "secondaryKeywords": {
+          "en": [
+            "bottle cap mould FAT checklist",
+            "mould acceptance before shipment",
+            "overseas tooling sign-off"
+          ],
+          "es": [
+            "lista FAT para moldes de tapas",
+            "aceptación del molde antes del envío",
+            "aprobación de utillaje internacional"
+          ]
+        },
+        "evidenceSources": [
+          "FDA Process Validation: General Principles and Practices: https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf",
+          "ISO 9001 quality management standard: https://www.iso.org/standard/9001",
+          "Injection mould acceptance checklist reference: https://axiommolds.com/mold-manufacturing/resources/mold-acceptance-checklist/"
+        ],
+        "canonicalRole": "independent B2B buyer guide",
+        "lastReviewed": "2026-12-06",
+        "cover": "/media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp",
+        "image": "/media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp",
+        "alt": {
+          "en": "Generated photorealistic editorial view of a cap mould factory acceptance check with samples and a caliper",
+          "es": "Vista editorial fotorrealista generada de una comprobación FAT de un molde de tapas con muestras y calibre"
+        },
+        "author": "Amy Hu",
+        "authorRole": "Engineering review, LEYA MOULD",
+        "sections": {
+          "en": [
+            {
+              "heading": "Start with a written FAT gate, not a showroom walk-through",
+              "paragraph": "A factory acceptance test is a decision gate agreed before the mould leaves the toolmaker. It should connect the released closure drawing, mould revision, resin grade, trial machine, cavity identity, inspection method and open actions. A clean-looking tool or a short video is useful evidence, but it is not acceptance by itself. Ask the supplier to mark each check as pass, fail, conditional or not tested, with an owner and due date for every deviation. The buyer should be able to read the record later and understand exactly what was observed, under which conditions, and which point still depends on the production line. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run."
+            },
+            {
+              "heading": "Freeze the inputs that make the test meaningful",
+              "paragraph": "Before the run, list the drawing revision, neck finish, cap weight target, resin or approved range, colour, additives, machine model, cavity target and process assumptions. Record whether the sample is from the intended press and whether all cavities are producing. If any input is provisional, label it rather than silently treating it as final. This is where many disputes begin: one party thinks the FAT proves the tool, while the other thinks it only demonstrates a setup. A one-page protocol signed by buyer, supplier and engineering prevents that ambiguity. When a value is not available yet, record it as an open input with an owner and a date. A visible gap is safer than an invented number that later becomes an accidental promise."
+            },
+            {
+              "heading": "Inspect the mould as a production asset",
+              "paragraph": "The FAT should cover the items a maintenance team will later need: cavity and core identification, parting-line condition, vents, cooling connections, hot-runner or cold-runner identification, ejector return, sensors, slide or hinge movement, lifting points and nameplate. Ask for the final mould layout, component list, wiring or manifold drawing where relevant, and a maintenance schedule. A measurement without the sample and instrument identity is hard to audit. For a high-cavity tool, confirm how cavity positions are referenced so a later defect can be traced to a repeatable location. Use the same names in the layout, sample labels and report. That small discipline makes a later service call faster because a person can point to one cavity, one component and one revision."
+            },
+            {
+              "heading": "Run representative parts and record the method",
+              "paragraph": "The sample run should state machine, resin lot, temperatures, injection and hold settings, cooling time, cycle target and start-up conditions. Collect parts by cavity or by a documented sampling plan and record what was inspected: dimensions, fit, torque, seal, tamper evidence, hinge action or cosmetic limits. Do not turn one attractive piece into a capability claim. The result is stronger when the buyer can see the relation between a requirement, a measurement, a sample and an action. If the production press is unavailable, record the substitute and the checks that must be repeated after installation. Keep the conditions beside the result, not in a separate message thread. A result without its machine, material and sampling context cannot be compared fairly with the next run."
+            },
+            {
+              "heading": "Use a buyer checklist that forces a decision",
+              "paragraph": "Ask ten simple questions: Is the drawing revision approved? Is the tool identity clear? Are all intended cavities represented? Are the resin and machine conditions recorded? Are critical fit and seal dimensions measured with a named method? Are moving and cooling functions checked? Are deviations listed with owners? Are the final drawings, BOM and maintenance files ready? Are packing and lifting instructions agreed? Does the sign-off state pass, conditional release or hold? The checklist is not a standard by itself; it is a compact way to make the agreed project requirements visible. The checklist should help a buyer decide what to release, what to hold and what to request. It should not be used to claim a universal tolerance, lifetime or cycle that the project did not approve."
+            },
+            {
+              "heading": "Separate release from unresolved work",
+              "paragraph": "A conditional FAT can be useful when the open point is controlled and has a clear closure path. It is risky when “to be checked at site” hides a missing requirement, an untested cavity or an unknown material. Write the boundary in plain language: what is released for packing, what is retained by the supplier, what will be repeated at SAT and who can approve a change. Keep the signed FAT, sample labels, measurement report, photos and deviation log together. That package protects both the buyer and the toolmaker when the mould crosses a border. If an action remains open, state the temporary protection and the event that closes it. This makes the commercial decision visible without disguising a technical risk as a completed result."
+            },
+            {
+              "heading": "What to send LEYA before requesting a FAT plan",
+              "paragraph": "Send the approved cap and neck drawings, machine information, cavity target, resin and colour assumptions, acceptance dimensions, seal or torque questions, cosmetic limits, sampling expectations and the documents your quality team requires. LEYA can turn those inputs into a reviewable FAT plan and identify what must wait for the site trial. The image on this page is an approved generated editorial visual for explanation only; it is not a LEYA production record, customer sample or test certificate. The final outcome is subject to the approved drawing, mould trial and project confirmation records. A short, traceable handover gives the next engineer enough context to repeat the check without relying on informal memory, supplier marketing language or a single unlabelled sample."
+            }
+          ],
+          "es": [
+            {
+              "heading": "Empiece con una puerta FAT escrita, no con una visita de exposición",
+              "paragraph": "La prueba de aceptación en fábrica es una puerta de decisión acordada antes de que el molde salga del fabricante. Debe relacionar el plano liberado del cierre, la revisión del molde, la resina, la máquina de prueba, la identificación de cavidades, el método de inspección y las acciones abiertas. Un molde limpio o un vídeo corto ayudan, pero no son aceptación por sí solos. Pida que cada punto figure como aprobado, rechazado, condicional o no probado, con responsable y fecha para cada desviación. El comprador debe poder leer el acta después y saber qué se observó, en qué condiciones y qué depende aún de la línea de producción. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo."
+            },
+            {
+              "heading": "Fije las entradas que hacen útil la prueba",
+              "paragraph": "Antes de la prueba, liste revisión de plano, cuello, peso objetivo, grado de resina, color, aditivos, máquina, cavidades y supuestos de proceso. Indique si la muestra procede de la prensa prevista y si todas las cavidades producen. Si un dato es provisional, márquelo. Muchos conflictos nacen porque una parte cree que la FAT valida el molde y otra cree que solo demuestra un ajuste. Un protocolo de una página firmado por comprador, proveedor e ingeniería evita esa ambigüedad. Cuando aún falte un dato, regístrelo como entrada abierta con responsable y fecha. Una brecha visible es más segura que inventar un número que luego parezca una promesa. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Inspeccione el molde como activo de producción",
+              "paragraph": "La FAT debe cubrir lo que necesitará mantenimiento: identificación de cavidades y machos, línea de partición, venteos, conexiones de refrigeración, identificación de runner, retorno de expulsión, sensores, movimientos, puntos de izado y placa. Solicite layout final, lista de componentes, esquema eléctrico o de manifold cuando corresponda y plan de mantenimiento. Una medida sin identidad de muestra e instrumento es difícil de auditar. En alta cavitación, confirme cómo se referencia cada posición para rastrear un defecto. Use los mismos nombres en layout, etiquetas de muestra e informe. Así una llamada de servicio puede señalar una cavidad, un componente y una revisión sin interpretar mensajes antiguos."
+            },
+            {
+              "heading": "Ejecute piezas representativas y registre el método",
+              "paragraph": "El ensayo debe indicar máquina, lote, temperaturas, inyección, compactación, refrigeración, ciclo y arranque. Recoja piezas por cavidad o según un plan y registre dimensiones, ajuste, torque, sellado, precinto, bisagra y estética. No convierta una pieza bonita en una afirmación de capacidad. La evidencia mejora cuando se ve la relación entre requisito, medida, muestra y acción. Si falta la prensa de producción, registre la sustituta y lo que se repetirá al instalar. Mantenga las condiciones junto al resultado, no en otro hilo de mensajes. Un resultado sin máquina, material y muestreo no puede compararse de forma justa con la siguiente prueba. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Use una lista que obligue a decidir",
+              "paragraph": "Haga diez preguntas: ¿está aprobado el plano? ¿se identifica el molde? ¿están representadas las cavidades? ¿constan resina y máquina? ¿se miden ajuste y sellado con método? ¿se revisan funciones y refrigeración? ¿hay desviaciones con responsable? ¿están listos planos, BOM y mantenimiento? ¿se acordó embalaje? ¿el acta dice aprobado, condicional o retenido? La lista no es una norma por sí sola; hace visibles los requisitos del proyecto. La lista debe ayudar a decidir qué liberar, qué retener y qué pedir. No sirve para afirmar una tolerancia, vida útil o ciclo universal que el proyecto no aprobó. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Separe la liberación de los trabajos pendientes",
+              "paragraph": "Una FAT condicional puede servir si el punto abierto está controlado y tiene cierre claro. Es arriesgada cuando “se revisará en planta” oculta un requisito ausente o una cavidad no probada. Escriba qué se libera para embalar, qué conserva el proveedor, qué se repetirá en SAT y quién aprueba cambios. Guarde acta, etiquetas de muestras, informe de medidas, fotos y desviaciones juntos. Así se protege el comprador y el fabricante al cruzar la frontera. Si queda una acción abierta, indique la protección temporal y el evento que la cierra. Así la decisión comercial es visible sin disfrazar un riesgo técnico como resultado terminado. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Qué enviar a LEYA antes de pedir un plan FAT",
+              "paragraph": "Envíe planos de tapa y cuello, datos de máquina, cavidades, resina y color, cotas de aceptación, preguntas de sellado o torque, límites estéticos, muestreo y documentos de calidad. LEYA puede convertirlos en un plan FAT revisable e indicar qué debe esperar a la prueba en planta. La imagen es una visual editorial generada y aprobada solo para explicar; no es registro de producción, muestra de cliente ni certificado de prueba. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto. Una entrega breve y rastreable permite al siguiente ingeniero repetir la comprobación sin depender de memoria informal, marketing del proveedor o una sola muestra sin identificar."
+            }
+          ]
+        },
+        "checklist": {
+          "en": [
+            "Approved cap and neck drawing revision",
+            "Mould identity, cavity map and revision",
+            "Machine, resin lot and process conditions",
+            "Cavity sampling and part identification method",
+            "Critical fit, seal, torque and cosmetic criteria",
+            "Cooling, ejection, sensors and moving features",
+            "Measurement method, instrument and record owner",
+            "Deviation log with action, owner and due date",
+            "Final layout, BOM, maintenance and packing files",
+            "Pass, conditional release or hold decision"
+          ],
+          "es": [
+            "Revisión aprobada de tapa y cuello",
+            "Identidad, mapa de cavidades y revisión",
+            "Máquina, lote de resina y proceso",
+            "Método de muestreo e identificación",
+            "Criterios de ajuste, sellado, torque y estética",
+            "Refrigeración, expulsión, sensores y movimientos",
+            "Método, instrumento y responsable del registro",
+            "Desviaciones con acción, responsable y fecha",
+            "Layout, BOM, mantenimiento y embalaje",
+            "Decisión aprobado, condicional o retenido"
+          ]
+        },
+        "faqs": {
+          "en": [
+            [
+              "Is a FAT the same as a production validation?",
+              "No. FAT is a documented factory decision gate. Production validation and ongoing control may require further evidence on the intended line."
+            ],
+            [
+              "Can a video replace a witnessed FAT?",
+              "No. A video can support remote review, but the protocol, conditions, measurements and signed decision still need to be defined."
+            ],
+            [
+              "Should every cavity be sampled?",
+              "The agreed sampling plan decides coverage. High-cavity tools often need cavity identity and evidence that the sample represents the tool."
+            ],
+            [
+              "What should be held if the FAT is conditional?",
+              "Hold the unresolved requirement, owner, due date, repeat test and release authority in the signed deviation record."
+            ]
+          ],
+          "es": [
+            [
+              "¿La FAT equivale a validar la producción?",
+              "No. Es una puerta documentada en fábrica. La validación y el control continuo pueden necesitar pruebas en la línea prevista."
+            ],
+            [
+              "¿Un vídeo sustituye una FAT presencial?",
+              "No. Puede apoyar una revisión remota, pero deben definirse protocolo, condiciones, medidas y decisión firmada."
+            ],
+            [
+              "¿Hay que muestrear cada cavidad?",
+              "La cobertura sigue el plan acordado. En alta cavitación se necesita identificar cavidades y demostrar representatividad."
+            ],
+            [
+              "¿Qué se retiene si la FAT es condicional?",
+              "El requisito pendiente, responsable, fecha, repetición y autoridad de liberación deben quedar en la desviación firmada."
+            ]
+          ]
+        },
+        "products": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+              "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+            }
+          },
+          {
+            "route": "/product/Functional-Cap-Mould.html",
+            "label": {
+              "en": "Functional cap moulds",
+              "es": "Moldes para tapas funcionales"
+            },
+            "reason": {
+              "en": "Useful when moving features and ejection need a written acceptance plan.",
+              "es": "Útil cuando las funciones móviles y la expulsión necesitan un plan escrito de aceptación."
+            }
+          },
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": {
+              "en": "Food packaging cap moulds",
+              "es": "Moldes para tapas de envases alimentarios"
+            },
+            "reason": {
+              "en": "Relevant when a packaging line needs controlled transfer and documented evidence.",
+              "es": "Relevante cuando una línea de envases necesita transferencia controlada y evidencia documentada."
+            }
+          }
+        ],
+        "product_notes": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+              "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+            }
+          },
+          {
+            "route": "/product/Functional-Cap-Mould.html",
+            "label": {
+              "en": "Functional cap moulds",
+              "es": "Moldes para tapas funcionales"
+            },
+            "reason": {
+              "en": "Useful when moving features and ejection need a written acceptance plan.",
+              "es": "Útil cuando las funciones móviles y la expulsión necesitan un plan escrito de aceptación."
+            }
+          },
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": {
+              "en": "Food packaging cap moulds",
+              "es": "Moldes para tapas de envases alimentarios"
+            },
+            "reason": {
+              "en": "Relevant when a packaging line needs controlled transfer and documented evidence.",
+              "es": "Relevante cuando una línea de envases necesita transferencia controlada y evidencia documentada."
+            }
+          }
+        ],
+        "related": [
+          "cap-mould-pre-shipment-inspection-checklist",
+          "cap-mould-trial-acceptance-records",
+          "cap-mould-drawing-revision-control-oem-buyers"
+        ],
+        "cta": {
+          "en": "Send the approved drawing, machine data and acceptance questions to LEYA before quotation.",
+          "es": "Envíe a LEYA el plano aprobado, los datos de máquina y las preguntas de aceptación antes de cotizar."
+        },
+        "imageDisclosure": {
+          "en": "Photorealistic generated editorial image reviewed for explanation; it is not a production record or customer evidence.",
+          "es": "Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente."
+        },
+        "editorial": {
+          "slug": "cap-mould-factory-acceptance-test-checklist-overseas-buyers",
+          "date": "2026/12/06",
+          "category": "news",
+          "title": {
+            "en": "What Should an Overseas Buyer Check in a Cap Mould Factory Acceptance Test?",
+            "es": "¿Qué debe comprobar un comprador internacional en la FAT de un molde de tapas?"
+          },
+          "titleEs": "¿Qué debe comprobar un comprador internacional en la FAT de un molde de tapas?",
+          "description": {
+            "en": "A practical cap mould factory acceptance test checklist for overseas buyers before a tool is released for packing and shipment.",
+            "es": "Lista práctica para la FAT de un molde de tapas antes de autorizar el embalaje y el envío internacional."
+          },
+          "summary": "A practical cap mould factory acceptance test checklist for overseas buyers before a tool is released for packing and shipment.",
+          "summaryEs": "Lista práctica para la FAT de un molde de tapas antes de autorizar el embalaje y el envío internacional.",
+          "intro": {
+            "en": "A factory acceptance test is a decision gate agreed before the mould leaves the toolmaker. It should connect the released closure drawing, mould revision, resin grade, trial machine, cavity identity, inspection method and open actions. A clean-looking tool or a short video is useful evidence, but it is not acceptance by itself. Ask the supplier to mark each check as pass, fail, conditional or not tested, with an owner and due date for every deviation. The buyer should be able to read the record later and understand exactly what was observed, under which conditions, and which point still depends on the production line. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run.",
+            "es": "La prueba de aceptación en fábrica es una puerta de decisión acordada antes de que el molde salga del fabricante. Debe relacionar el plano liberado del cierre, la revisión del molde, la resina, la máquina de prueba, la identificación de cavidades, el método de inspección y las acciones abiertas. Un molde limpio o un vídeo corto ayudan, pero no son aceptación por sí solos. Pida que cada punto figure como aprobado, rechazado, condicional o no probado, con responsable y fecha para cada desviación. El comprador debe poder leer el acta después y saber qué se observó, en qué condiciones y qué depende aún de la línea de producción. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo."
+          },
+          "intent": "cap mould factory acceptance test checklist overseas buyers",
+          "audience": "overseas packaging buyers, contract packers and tooling procurement teams",
+          "focus": "cap mould factory acceptance test checklist",
+          "inputs": "approved drawings, machine data, acceptance evidence and plant responsibilities",
+          "decisionBoundary": {
+            "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+            "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+          },
+          "primaryKeyword": "cap mould factory acceptance test checklist",
+          "secondaryKeywords": {
+            "en": [
+              "bottle cap mould FAT checklist",
+              "mould acceptance before shipment",
+              "overseas tooling sign-off"
+            ],
+            "es": [
+              "lista FAT para moldes de tapas",
+              "aceptación del molde antes del envío",
+              "aprobación de utillaje internacional"
+            ]
+          },
+          "evidenceSources": [
+            "FDA Process Validation: General Principles and Practices: https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf",
+            "ISO 9001 quality management standard: https://www.iso.org/standard/9001",
+            "Injection mould acceptance checklist reference: https://axiommolds.com/mold-manufacturing/resources/mold-acceptance-checklist/"
+          ],
+          "canonicalRole": "independent B2B buyer guide",
+          "lastReviewed": "2026-12-06",
+          "cover": "/media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp",
+          "image": "/media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp",
+          "alt": {
+            "en": "Generated photorealistic editorial view of a cap mould factory acceptance check with samples and a caliper",
+            "es": "Vista editorial fotorrealista generada de una comprobación FAT de un molde de tapas con muestras y calibre"
+          },
+          "author": "Amy Hu",
+          "authorRole": "Engineering review, LEYA MOULD",
+          "sections": {
+            "en": [
+              {
+                "heading": "Start with a written FAT gate, not a showroom walk-through",
+                "paragraph": "A factory acceptance test is a decision gate agreed before the mould leaves the toolmaker. It should connect the released closure drawing, mould revision, resin grade, trial machine, cavity identity, inspection method and open actions. A clean-looking tool or a short video is useful evidence, but it is not acceptance by itself. Ask the supplier to mark each check as pass, fail, conditional or not tested, with an owner and due date for every deviation. The buyer should be able to read the record later and understand exactly what was observed, under which conditions, and which point still depends on the production line. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run."
+              },
+              {
+                "heading": "Freeze the inputs that make the test meaningful",
+                "paragraph": "Before the run, list the drawing revision, neck finish, cap weight target, resin or approved range, colour, additives, machine model, cavity target and process assumptions. Record whether the sample is from the intended press and whether all cavities are producing. If any input is provisional, label it rather than silently treating it as final. This is where many disputes begin: one party thinks the FAT proves the tool, while the other thinks it only demonstrates a setup. A one-page protocol signed by buyer, supplier and engineering prevents that ambiguity. When a value is not available yet, record it as an open input with an owner and a date. A visible gap is safer than an invented number that later becomes an accidental promise."
+              },
+              {
+                "heading": "Inspect the mould as a production asset",
+                "paragraph": "The FAT should cover the items a maintenance team will later need: cavity and core identification, parting-line condition, vents, cooling connections, hot-runner or cold-runner identification, ejector return, sensors, slide or hinge movement, lifting points and nameplate. Ask for the final mould layout, component list, wiring or manifold drawing where relevant, and a maintenance schedule. A measurement without the sample and instrument identity is hard to audit. For a high-cavity tool, confirm how cavity positions are referenced so a later defect can be traced to a repeatable location. Use the same names in the layout, sample labels and report. That small discipline makes a later service call faster because a person can point to one cavity, one component and one revision."
+              },
+              {
+                "heading": "Run representative parts and record the method",
+                "paragraph": "The sample run should state machine, resin lot, temperatures, injection and hold settings, cooling time, cycle target and start-up conditions. Collect parts by cavity or by a documented sampling plan and record what was inspected: dimensions, fit, torque, seal, tamper evidence, hinge action or cosmetic limits. Do not turn one attractive piece into a capability claim. The result is stronger when the buyer can see the relation between a requirement, a measurement, a sample and an action. If the production press is unavailable, record the substitute and the checks that must be repeated after installation. Keep the conditions beside the result, not in a separate message thread. A result without its machine, material and sampling context cannot be compared fairly with the next run."
+              },
+              {
+                "heading": "Use a buyer checklist that forces a decision",
+                "paragraph": "Ask ten simple questions: Is the drawing revision approved? Is the tool identity clear? Are all intended cavities represented? Are the resin and machine conditions recorded? Are critical fit and seal dimensions measured with a named method? Are moving and cooling functions checked? Are deviations listed with owners? Are the final drawings, BOM and maintenance files ready? Are packing and lifting instructions agreed? Does the sign-off state pass, conditional release or hold? The checklist is not a standard by itself; it is a compact way to make the agreed project requirements visible. The checklist should help a buyer decide what to release, what to hold and what to request. It should not be used to claim a universal tolerance, lifetime or cycle that the project did not approve."
+              },
+              {
+                "heading": "Separate release from unresolved work",
+                "paragraph": "A conditional FAT can be useful when the open point is controlled and has a clear closure path. It is risky when “to be checked at site” hides a missing requirement, an untested cavity or an unknown material. Write the boundary in plain language: what is released for packing, what is retained by the supplier, what will be repeated at SAT and who can approve a change. Keep the signed FAT, sample labels, measurement report, photos and deviation log together. That package protects both the buyer and the toolmaker when the mould crosses a border. If an action remains open, state the temporary protection and the event that closes it. This makes the commercial decision visible without disguising a technical risk as a completed result."
+              },
+              {
+                "heading": "What to send LEYA before requesting a FAT plan",
+                "paragraph": "Send the approved cap and neck drawings, machine information, cavity target, resin and colour assumptions, acceptance dimensions, seal or torque questions, cosmetic limits, sampling expectations and the documents your quality team requires. LEYA can turn those inputs into a reviewable FAT plan and identify what must wait for the site trial. The image on this page is an approved generated editorial visual for explanation only; it is not a LEYA production record, customer sample or test certificate. The final outcome is subject to the approved drawing, mould trial and project confirmation records. A short, traceable handover gives the next engineer enough context to repeat the check without relying on informal memory, supplier marketing language or a single unlabelled sample."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Empiece con una puerta FAT escrita, no con una visita de exposición",
+                "paragraph": "La prueba de aceptación en fábrica es una puerta de decisión acordada antes de que el molde salga del fabricante. Debe relacionar el plano liberado del cierre, la revisión del molde, la resina, la máquina de prueba, la identificación de cavidades, el método de inspección y las acciones abiertas. Un molde limpio o un vídeo corto ayudan, pero no son aceptación por sí solos. Pida que cada punto figure como aprobado, rechazado, condicional o no probado, con responsable y fecha para cada desviación. El comprador debe poder leer el acta después y saber qué se observó, en qué condiciones y qué depende aún de la línea de producción. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo."
+              },
+              {
+                "heading": "Fije las entradas que hacen útil la prueba",
+                "paragraph": "Antes de la prueba, liste revisión de plano, cuello, peso objetivo, grado de resina, color, aditivos, máquina, cavidades y supuestos de proceso. Indique si la muestra procede de la prensa prevista y si todas las cavidades producen. Si un dato es provisional, márquelo. Muchos conflictos nacen porque una parte cree que la FAT valida el molde y otra cree que solo demuestra un ajuste. Un protocolo de una página firmado por comprador, proveedor e ingeniería evita esa ambigüedad. Cuando aún falte un dato, regístrelo como entrada abierta con responsable y fecha. Una brecha visible es más segura que inventar un número que luego parezca una promesa. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Inspeccione el molde como activo de producción",
+                "paragraph": "La FAT debe cubrir lo que necesitará mantenimiento: identificación de cavidades y machos, línea de partición, venteos, conexiones de refrigeración, identificación de runner, retorno de expulsión, sensores, movimientos, puntos de izado y placa. Solicite layout final, lista de componentes, esquema eléctrico o de manifold cuando corresponda y plan de mantenimiento. Una medida sin identidad de muestra e instrumento es difícil de auditar. En alta cavitación, confirme cómo se referencia cada posición para rastrear un defecto. Use los mismos nombres en layout, etiquetas de muestra e informe. Así una llamada de servicio puede señalar una cavidad, un componente y una revisión sin interpretar mensajes antiguos."
+              },
+              {
+                "heading": "Ejecute piezas representativas y registre el método",
+                "paragraph": "El ensayo debe indicar máquina, lote, temperaturas, inyección, compactación, refrigeración, ciclo y arranque. Recoja piezas por cavidad o según un plan y registre dimensiones, ajuste, torque, sellado, precinto, bisagra y estética. No convierta una pieza bonita en una afirmación de capacidad. La evidencia mejora cuando se ve la relación entre requisito, medida, muestra y acción. Si falta la prensa de producción, registre la sustituta y lo que se repetirá al instalar. Mantenga las condiciones junto al resultado, no en otro hilo de mensajes. Un resultado sin máquina, material y muestreo no puede compararse de forma justa con la siguiente prueba. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Use una lista que obligue a decidir",
+                "paragraph": "Haga diez preguntas: ¿está aprobado el plano? ¿se identifica el molde? ¿están representadas las cavidades? ¿constan resina y máquina? ¿se miden ajuste y sellado con método? ¿se revisan funciones y refrigeración? ¿hay desviaciones con responsable? ¿están listos planos, BOM y mantenimiento? ¿se acordó embalaje? ¿el acta dice aprobado, condicional o retenido? La lista no es una norma por sí sola; hace visibles los requisitos del proyecto. La lista debe ayudar a decidir qué liberar, qué retener y qué pedir. No sirve para afirmar una tolerancia, vida útil o ciclo universal que el proyecto no aprobó. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Separe la liberación de los trabajos pendientes",
+                "paragraph": "Una FAT condicional puede servir si el punto abierto está controlado y tiene cierre claro. Es arriesgada cuando “se revisará en planta” oculta un requisito ausente o una cavidad no probada. Escriba qué se libera para embalar, qué conserva el proveedor, qué se repetirá en SAT y quién aprueba cambios. Guarde acta, etiquetas de muestras, informe de medidas, fotos y desviaciones juntos. Así se protege el comprador y el fabricante al cruzar la frontera. Si queda una acción abierta, indique la protección temporal y el evento que la cierra. Así la decisión comercial es visible sin disfrazar un riesgo técnico como resultado terminado. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Qué enviar a LEYA antes de pedir un plan FAT",
+                "paragraph": "Envíe planos de tapa y cuello, datos de máquina, cavidades, resina y color, cotas de aceptación, preguntas de sellado o torque, límites estéticos, muestreo y documentos de calidad. LEYA puede convertirlos en un plan FAT revisable e indicar qué debe esperar a la prueba en planta. La imagen es una visual editorial generada y aprobada solo para explicar; no es registro de producción, muestra de cliente ni certificado de prueba. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto. Una entrega breve y rastreable permite al siguiente ingeniero repetir la comprobación sin depender de memoria informal, marketing del proveedor o una sola muestra sin identificar."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Approved cap and neck drawing revision",
+              "Mould identity, cavity map and revision",
+              "Machine, resin lot and process conditions",
+              "Cavity sampling and part identification method",
+              "Critical fit, seal, torque and cosmetic criteria",
+              "Cooling, ejection, sensors and moving features",
+              "Measurement method, instrument and record owner",
+              "Deviation log with action, owner and due date",
+              "Final layout, BOM, maintenance and packing files",
+              "Pass, conditional release or hold decision"
+            ],
+            "es": [
+              "Revisión aprobada de tapa y cuello",
+              "Identidad, mapa de cavidades y revisión",
+              "Máquina, lote de resina y proceso",
+              "Método de muestreo e identificación",
+              "Criterios de ajuste, sellado, torque y estética",
+              "Refrigeración, expulsión, sensores y movimientos",
+              "Método, instrumento y responsable del registro",
+              "Desviaciones con acción, responsable y fecha",
+              "Layout, BOM, mantenimiento y embalaje",
+              "Decisión aprobado, condicional o retenido"
+            ]
+          },
+          "faqs": {
+            "en": [
+              [
+                "Is a FAT the same as a production validation?",
+                "No. FAT is a documented factory decision gate. Production validation and ongoing control may require further evidence on the intended line."
+              ],
+              [
+                "Can a video replace a witnessed FAT?",
+                "No. A video can support remote review, but the protocol, conditions, measurements and signed decision still need to be defined."
+              ],
+              [
+                "Should every cavity be sampled?",
+                "The agreed sampling plan decides coverage. High-cavity tools often need cavity identity and evidence that the sample represents the tool."
+              ],
+              [
+                "What should be held if the FAT is conditional?",
+                "Hold the unresolved requirement, owner, due date, repeat test and release authority in the signed deviation record."
+              ]
+            ],
+            "es": [
+              [
+                "¿La FAT equivale a validar la producción?",
+                "No. Es una puerta documentada en fábrica. La validación y el control continuo pueden necesitar pruebas en la línea prevista."
+              ],
+              [
+                "¿Un vídeo sustituye una FAT presencial?",
+                "No. Puede apoyar una revisión remota, pero deben definirse protocolo, condiciones, medidas y decisión firmada."
+              ],
+              [
+                "¿Hay que muestrear cada cavidad?",
+                "La cobertura sigue el plan acordado. En alta cavitación se necesita identificar cavidades y demostrar representatividad."
+              ],
+              [
+                "¿Qué se retiene si la FAT es condicional?",
+                "El requisito pendiente, responsable, fecha, repetición y autoridad de liberación deben quedar en la desviación firmada."
+              ]
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+                "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+              }
+            },
+            {
+              "route": "/product/Functional-Cap-Mould.html",
+              "label": {
+                "en": "Functional cap moulds",
+                "es": "Moldes para tapas funcionales"
+              },
+              "reason": {
+                "en": "Useful when moving features and ejection need a written acceptance plan.",
+                "es": "Útil cuando las funciones móviles y la expulsión necesitan un plan escrito de aceptación."
+              }
+            },
+            {
+              "route": "/product/Food-Packaging-Cap-Mould.html",
+              "label": {
+                "en": "Food packaging cap moulds",
+                "es": "Moldes para tapas de envases alimentarios"
+              },
+              "reason": {
+                "en": "Relevant when a packaging line needs controlled transfer and documented evidence.",
+                "es": "Relevante cuando una línea de envases necesita transferencia controlada y evidencia documentada."
+              }
+            }
+          ],
+          "product_notes": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+                "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+              }
+            },
+            {
+              "route": "/product/Functional-Cap-Mould.html",
+              "label": {
+                "en": "Functional cap moulds",
+                "es": "Moldes para tapas funcionales"
+              },
+              "reason": {
+                "en": "Useful when moving features and ejection need a written acceptance plan.",
+                "es": "Útil cuando las funciones móviles y la expulsión necesitan un plan escrito de aceptación."
+              }
+            },
+            {
+              "route": "/product/Food-Packaging-Cap-Mould.html",
+              "label": {
+                "en": "Food packaging cap moulds",
+                "es": "Moldes para tapas de envases alimentarios"
+              },
+              "reason": {
+                "en": "Relevant when a packaging line needs controlled transfer and documented evidence.",
+                "es": "Relevante cuando una línea de envases necesita transferencia controlada y evidencia documentada."
+              }
+            }
+          ],
+          "related": [
+            "cap-mould-pre-shipment-inspection-checklist",
+            "cap-mould-trial-acceptance-records",
+            "cap-mould-drawing-revision-control-oem-buyers"
+          ],
+          "cta": {
+            "en": "Send the approved drawing, machine data and acceptance questions to LEYA before quotation.",
+            "es": "Envíe a LEYA el plano aprobado, los datos de máquina y las preguntas de aceptación antes de cotizar."
+          },
+          "imageDisclosure": {
+            "en": "Photorealistic generated editorial image reviewed for explanation; it is not a production record or customer evidence.",
+            "es": "Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente."
+          }
+        }
+      }
+    },
+    {
+      "slug": "bottle-cap-mould-site-acceptance-after-installation",
+      "publishedAt": "2026-12-06T12:00:00.000Z",
+      "post": {
+        "slug": "bottle-cap-mould-site-acceptance-after-installation",
+        "date": "2026/12/06",
+        "category": "news",
+        "title": "How Should a Buyer Run Site Acceptance After a Bottle Cap Mould Arrives?",
+        "titleEs": "¿Cómo debe ejecutar un comprador la aceptación en planta tras recibir un molde de tapas?",
+        "description": "A practical SAT checklist for bottle cap mould buyers who need to confirm fit, function and evidence after overseas installation.",
+        "summary": "A practical SAT checklist for bottle cap mould buyers who need to confirm fit, function and evidence after overseas installation.",
+        "summaryEs": "Lista práctica de SAT para confirmar ajuste, funcionamiento y evidencia tras instalar un molde de tapas importado.",
+        "intro": "Site acceptance starts when the mould reaches the intended plant. The question is not whether the supplier’s FAT was useful; it is whether transport, mounting, utilities, machine settings and local handling left the tool able to make the approved closure. Agree the SAT protocol before installation. Carry forward only the checks that cannot be affected by transport, and repeat the checks that can. That distinction keeps the buyer from either duplicating every test or assuming that a factory result automatically proves a site result. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run.",
+        "intent": "bottle cap mould site acceptance after installation",
+        "audience": "overseas packaging buyers, contract packers and tooling procurement teams",
+        "focus": "bottle cap mould site acceptance test",
+        "inputs": "approved drawings, machine data, acceptance evidence and plant responsibilities",
+        "decisionBoundary": {
+          "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+          "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+        },
+        "primaryKeyword": "bottle cap mould site acceptance test",
+        "secondaryKeywords": {
+          "en": [
+            "cap mould SAT checklist",
+            "mould installation acceptance overseas",
+            "bottle closure trial at plant"
+          ],
+          "es": [
+            "lista SAT de moldes de tapas",
+            "aceptación tras instalar un molde importado",
+            "prueba de cierres en planta"
+          ]
+        },
+        "evidenceSources": [
+          "FDA Process Validation: General Principles and Practices: https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf",
+          "Dematic Supplier Quality Manual, FAT/SAT guidance: https://www.dematic.com/content/dam/dematic/downloads/policies/qa/Dematic_Supplier_Quality_Manual.pdf",
+          "ISO 9001 quality management standard: https://www.iso.org/standard/9001"
+        ],
+        "canonicalRole": "independent B2B buyer guide",
+        "lastReviewed": "2026-12-06",
+        "cover": "/media/blog/bottle-cap-mould-site-acceptance-after-installation.webp",
+        "image": "/media/blog/bottle-cap-mould-site-acceptance-after-installation.webp",
+        "alt": {
+          "en": "Generated photorealistic editorial view of a cap mould installed in an injection machine during site acceptance",
+          "es": "Vista editorial fotorrealista generada de un molde de tapas instalado en una inyectora durante la aceptación en planta"
+        },
+        "author": "Amy Hu",
+        "authorRole": "Engineering review, LEYA MOULD",
+        "sections": {
+          "en": [
+            {
+              "heading": "Treat SAT as a transport-and-installation check",
+              "paragraph": "Site acceptance starts when the mould reaches the intended plant. The question is not whether the supplier’s FAT was useful; it is whether transport, mounting, utilities, machine settings and local handling left the tool able to make the approved closure. Agree the SAT protocol before installation. Carry forward only the checks that cannot be affected by transport, and repeat the checks that can. That distinction keeps the buyer from either duplicating every test or assuming that a factory result automatically proves a site result. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run."
+            },
+            {
+              "heading": "Verify the receiving condition before mounting",
+              "paragraph": "Record crate condition, seals, lifting points, rust protection, loose parts, labels, accessories and document pack. Photograph the tool identity and compare it with the packing list and FAT record. If a hose, sensor, insert or spare is missing, log it before the first cycle. The receiving record should state who opened the crate, when, under which revision and with what exceptions. A quick receiving check is cheaper than discovering a missing component after the machine is booked and operators are waiting. When a value is not available yet, record it as an open input with an owner and a date. A visible gap is safer than an invented number that later becomes an accidental promise."
+            },
+            {
+              "heading": "Confirm the press and utility interfaces on the real line",
+              "paragraph": "Check mould height, tie bars, locating ring, nozzle, ejection, water connections, temperature controls, hot-runner power, robot clearance and safety interlocks on the production machine. Use the approved machine data rather than a remembered model number. Record actual connections and settings. If the mould is intended for more than one press, define which press is the SAT reference and which interfaces must be repeated on the others. This is also the point to document any local adapter, hose or fixture that is not part of the tool. Use the same names in the layout, sample labels and report. That small discipline makes a later service call faster because a person can point to one cavity, one component and one revision."
+            },
+            {
+              "heading": "Run the agreed material and process window",
+              "paragraph": "Use the approved resin or clearly mark a substitute, then record lot, colour, drying, temperatures, injection, hold, cooling, ejection and cycle. Do not change several variables while trying to make a good-looking part. If a process adjustment is necessary, identify the reason and whether the drawing, seal, torque, hinge or tamper requirement remains protected. A SAT record is valuable because it tells the next operator what was actually run, not because it promises one universal cycle for every plant. Keep the conditions beside the result, not in a separate message thread. A result without its machine, material and sampling context cannot be compared fairly with the next run."
+            },
+            {
+              "heading": "Check parts at the point of use",
+              "paragraph": "The site trial should connect parts to the bottle, neck, liner or closure system they will actually meet. Check fit, leak or seal method, opening or application torque, tamper evidence, hinge action and cosmetic limits defined by the project. Identify cavity and sample lot where relevant. If a downstream filling or capping line is part of the acceptance, state what the mould supplier can verify and what belongs to the line owner. This prevents a tooling SAT from being mistaken for a complete packaging-line validation. The checklist should help a buyer decide what to release, what to hold and what to request. It should not be used to claim a universal tolerance, lifetime or cycle that the project did not approve."
+            },
+            {
+              "heading": "Close deviations with evidence, not conversation",
+              "paragraph": "For every open item, record requirement, observation, evidence, owner, due date, containment and retest. A verbal promise to send a file later is not a closed action. Decide whether the mould is accepted, accepted with conditions, held, or rejected against the agreed criteria. Preserve FAT and SAT records together so a later change can be traced. If installation changed a parameter, fixture or component, note the revision and whether a new FAT or drawing approval is required. If an action remains open, state the temporary protection and the event that closes it. This makes the commercial decision visible without disguising a technical risk as a completed result. The agreed project record should identify the requirement, evidence, owner and next decision so the buyer can verify the conclusion without guessing."
+            },
+            {
+              "heading": "What to send LEYA before an SAT plan",
+              "paragraph": "Send the FAT record, packing list, machine and utility data, site layout, approved resin and closure drawings, acceptance checks, sample requirements and known transport exceptions. LEYA can separate installation checks from product checks and identify what evidence belongs to the tool, the press or the packaging line. The generated cover image is editorial and illustrative, not a LEYA plant photograph or a customer SAT record. The final outcome is subject to the approved drawing, mould trial and project confirmation records. A short, traceable handover gives the next engineer enough context to repeat the check without relying on informal memory, supplier marketing language or a single unlabelled sample."
+            }
+          ],
+          "es": [
+            {
+              "heading": "Trate la SAT como una comprobación de transporte e instalación",
+              "paragraph": "La aceptación en planta empieza cuando el molde llega al sitio previsto. La pregunta no es si la FAT del proveedor fue útil, sino si el transporte, montaje, servicios, ajustes y manejo local dejaron el molde capaz de producir el cierre aprobado. Acuerde el protocolo antes de instalar. Mantenga solo las comprobaciones que no pueden cambiar con el transporte y repita las que sí pueden. Así se evita duplicar todo o asumir que una prueba de fábrica demuestra automáticamente el resultado en planta. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Verifique el estado recibido antes de montar",
+              "paragraph": "Registre caja, sellos, puntos de izado, protección, piezas sueltas, etiquetas, accesorios y documentos. Fotografíe la identidad y compárela con packing list y FAT. Si falta una manguera, sensor, inserto o repuesto, anótelo antes del primer ciclo. El acta debe indicar quién abrió, cuándo, bajo qué revisión y con qué excepciones. Una recepción breve cuesta menos que descubrir un faltante cuando la prensa y los operadores ya están esperando. Cuando aún falte un dato, regístrelo como entrada abierta con responsable y fecha. Una brecha visible es más segura que inventar un número que luego parezca una promesa. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Confirme interfaces de prensa y servicios en la línea real",
+              "paragraph": "Compruebe altura, columnas, anillo, boquilla, expulsión, agua, temperatura, energía de hot runner, robot y seguridad en la máquina de producción. Use datos aprobados, no un recuerdo del modelo. Registre conexiones y ajustes reales. Si habrá varias prensas, defina la referencia SAT y las interfaces que deben repetirse. Documente cualquier adaptador, manguera o útil local que no forme parte del molde. Use los mismos nombres en layout, etiquetas de muestra e informe. Así una llamada de servicio puede señalar una cavidad, un componente y una revisión sin interpretar mensajes antiguos. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Ejecute la ventana de material y proceso acordada",
+              "paragraph": "Use la resina aprobada o marque el sustituto, y registre lote, color, secado, temperaturas, inyección, compactación, refrigeración, expulsión y ciclo. No cambie varias variables al mismo tiempo para obtener una pieza bonita. Si hace falta ajustar, indique por qué y si siguen protegidos plano, sellado, torque, bisagra y precinto. La SAT sirve porque registra lo que se ejecutó, no porque prometa un ciclo universal para toda planta. Mantenga las condiciones junto al resultado, no en otro hilo de mensajes. Un resultado sin máquina, material y muestreo no puede compararse de forma justa con la siguiente prueba. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Compruebe las piezas en el punto de uso",
+              "paragraph": "La prueba debe relacionar piezas con la botella, cuello, liner o sistema de cierre real. Compruebe ajuste, método de fuga o sellado, torque, precinto, bisagra y estética definidos por el proyecto. Identifique cavidad y lote cuando corresponda. Si se incluye llenadora o taponadora, indique qué verifica el fabricante del molde y qué pertenece al dueño de la línea. Así la SAT del molde no se confunde con validar toda la línea. La lista debe ayudar a decidir qué liberar, qué retener y qué pedir. No sirve para afirmar una tolerancia, vida útil o ciclo universal que el proyecto no aprobó. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Cierre desviaciones con evidencia, no con conversaciones",
+              "paragraph": "Para cada punto abierto registre requisito, observación, evidencia, responsable, fecha, contención y repetición. Una promesa verbal no cierra una acción. Decida aprobado, aprobado condicional, retenido o rechazado según los criterios acordados. Guarde FAT y SAT juntas para rastrear cambios. Si la instalación cambió un parámetro, útil o componente, indique revisión y si requiere nueva aprobación. Si queda una acción abierta, indique la protección temporal y el evento que la cierra. Así la decisión comercial es visible sin disfrazar un riesgo técnico como resultado terminado. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Qué enviar a LEYA antes de un plan SAT",
+              "paragraph": "Envíe FAT, packing list, datos de máquina y servicios, layout, resina, planos de cierre, controles, muestras y excepciones de transporte. LEYA puede separar controles de instalación, producto, prensa y línea. La imagen de portada es editorial e ilustrativa, no una foto de planta de LEYA ni un acta SAT de cliente. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto. Una entrega breve y rastreable permite al siguiente ingeniero repetir la comprobación sin depender de memoria informal, marketing del proveedor o una sola muestra sin identificar. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            }
+          ]
+        },
+        "checklist": {
+          "en": [
+            "FAT record and approved drawing revision",
+            "Crate, seal, accessory and document condition",
+            "Mould identity matched to packing list",
+            "Actual press, height, tie-bar and nozzle fit",
+            "Cooling, power, ejection and safety connections",
+            "Approved resin, lot, colour and process window",
+            "Sample-to-neck, seal, torque and tamper checks",
+            "Cavity and sample-lot traceability",
+            "Deviation owner, containment and retest date",
+            "Signed SAT decision and change record"
+          ],
+          "es": [
+            "FAT y revisión aprobada del plano",
+            "Estado de caja, sellos, accesorios y documentos",
+            "Identidad del molde frente a packing list",
+            "Ajuste real de prensa, altura, columnas y boquilla",
+            "Conexiones de agua, energía, expulsión y seguridad",
+            "Resina, lote, color y ventana aprobada",
+            "Ajuste, sellado, torque y precinto con cuello",
+            "Trazabilidad de cavidad y lote",
+            "Responsable, contención y repetición",
+            "Decisión SAT firmada y registro de cambios"
+          ]
+        },
+        "faqs": {
+          "en": [
+            [
+              "Does SAT repeat every FAT check?",
+              "No. Repeat checks that transport or installation can affect, and carry forward unchanged evidence with a clear justification."
+            ],
+            [
+              "Can SAT be done on a substitute machine?",
+              "It can be a provisional check if the machine difference is recorded and the production interface is repeated before release."
+            ],
+            [
+              "Does a good cap sample prove the whole line?",
+              "No. It supports the mould decision. Filling, capping and downstream validation belong to the line owner and agreed project scope."
+            ],
+            [
+              "What makes a deviation closed?",
+              "A documented requirement, observation, evidence, owner, due date, containment and successful retest or approved disposition."
+            ]
+          ],
+          "es": [
+            [
+              "¿La SAT repite todos los controles FAT?",
+              "No. Repite lo que puede cambiar con transporte o instalación y conserva lo demás con justificación."
+            ],
+            [
+              "¿Puede hacerse SAT en otra máquina?",
+              "Puede ser una comprobación provisional si se registra la diferencia y se repite la interfaz de producción."
+            ],
+            [
+              "¿Una buena tapa demuestra toda la línea?",
+              "No. Apoya la decisión del molde. Llenado, taponado y validación posterior pertenecen al alcance de la línea."
+            ],
+            [
+              "¿Cuándo se cierra una desviación?",
+              "Cuando quedan requisito, observación, evidencia, responsable, fecha, contención y repetición o disposición aprobada."
+            ]
+          ]
+        },
+        "products": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+              "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+            }
+          },
+          {
+            "route": "/product/Flip-top-caps-mould.html",
+            "label": {
+              "en": "Flip-top cap moulds",
+              "es": "Moldes para tapas flip-top"
+            },
+            "reason": {
+              "en": "A practical family for changeover, hinge and line-qualification questions.",
+              "es": "Una familia práctica para preguntas de cambio, bisagra y calificación de línea."
+            }
+          },
+          {
+            "route": "/product/PET-Preform-Mould.html",
+            "label": {
+              "en": "PET preform moulds",
+              "es": "Moldes de preformas PET"
+            },
+            "reason": {
+              "en": "Related when cap and preform programmes share line-transfer controls.",
+              "es": "Relacionada cuando tapas y preformas comparten controles de transferencia."
+            }
+          }
+        ],
+        "product_notes": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+              "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+            }
+          },
+          {
+            "route": "/product/Flip-top-caps-mould.html",
+            "label": {
+              "en": "Flip-top cap moulds",
+              "es": "Moldes para tapas flip-top"
+            },
+            "reason": {
+              "en": "A practical family for changeover, hinge and line-qualification questions.",
+              "es": "Una familia práctica para preguntas de cambio, bisagra y calificación de línea."
+            }
+          },
+          {
+            "route": "/product/PET-Preform-Mould.html",
+            "label": {
+              "en": "PET preform moulds",
+              "es": "Moldes de preformas PET"
+            },
+            "reason": {
+              "en": "Related when cap and preform programmes share line-transfer controls.",
+              "es": "Relacionada cuando tapas y preformas comparten controles de transferencia."
+            }
+          }
+        ],
+        "related": [
+          "cap-mould-pre-shipment-inspection-checklist",
+          "bottle-cap-mould-injection-machine-interface-checklist",
+          "contract-packer-cap-mould-qualification-plan"
+        ],
+        "cta": {
+          "en": "Send the approved drawing, machine data and acceptance questions to LEYA before quotation.",
+          "es": "Envíe a LEYA el plano aprobado, los datos de máquina y las preguntas de aceptación antes de cotizar."
+        },
+        "imageDisclosure": {
+          "en": "Photorealistic generated editorial image reviewed for explanation; it is not a production record or customer evidence.",
+          "es": "Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente."
+        },
+        "editorial": {
+          "slug": "bottle-cap-mould-site-acceptance-after-installation",
+          "date": "2026/12/06",
+          "category": "news",
+          "title": {
+            "en": "How Should a Buyer Run Site Acceptance After a Bottle Cap Mould Arrives?",
+            "es": "¿Cómo debe ejecutar un comprador la aceptación en planta tras recibir un molde de tapas?"
+          },
+          "titleEs": "¿Cómo debe ejecutar un comprador la aceptación en planta tras recibir un molde de tapas?",
+          "description": {
+            "en": "A practical SAT checklist for bottle cap mould buyers who need to confirm fit, function and evidence after overseas installation.",
+            "es": "Lista práctica de SAT para confirmar ajuste, funcionamiento y evidencia tras instalar un molde de tapas importado."
+          },
+          "summary": "A practical SAT checklist for bottle cap mould buyers who need to confirm fit, function and evidence after overseas installation.",
+          "summaryEs": "Lista práctica de SAT para confirmar ajuste, funcionamiento y evidencia tras instalar un molde de tapas importado.",
+          "intro": {
+            "en": "Site acceptance starts when the mould reaches the intended plant. The question is not whether the supplier’s FAT was useful; it is whether transport, mounting, utilities, machine settings and local handling left the tool able to make the approved closure. Agree the SAT protocol before installation. Carry forward only the checks that cannot be affected by transport, and repeat the checks that can. That distinction keeps the buyer from either duplicating every test or assuming that a factory result automatically proves a site result. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run.",
+            "es": "La aceptación en planta empieza cuando el molde llega al sitio previsto. La pregunta no es si la FAT del proveedor fue útil, sino si el transporte, montaje, servicios, ajustes y manejo local dejaron el molde capaz de producir el cierre aprobado. Acuerde el protocolo antes de instalar. Mantenga solo las comprobaciones que no pueden cambiar con el transporte y repita las que sí pueden. Así se evita duplicar todo o asumir que una prueba de fábrica demuestra automáticamente el resultado en planta. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+          },
+          "intent": "bottle cap mould site acceptance after installation",
+          "audience": "overseas packaging buyers, contract packers and tooling procurement teams",
+          "focus": "bottle cap mould site acceptance test",
+          "inputs": "approved drawings, machine data, acceptance evidence and plant responsibilities",
+          "decisionBoundary": {
+            "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+            "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+          },
+          "primaryKeyword": "bottle cap mould site acceptance test",
+          "secondaryKeywords": {
+            "en": [
+              "cap mould SAT checklist",
+              "mould installation acceptance overseas",
+              "bottle closure trial at plant"
+            ],
+            "es": [
+              "lista SAT de moldes de tapas",
+              "aceptación tras instalar un molde importado",
+              "prueba de cierres en planta"
+            ]
+          },
+          "evidenceSources": [
+            "FDA Process Validation: General Principles and Practices: https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf",
+            "Dematic Supplier Quality Manual, FAT/SAT guidance: https://www.dematic.com/content/dam/dematic/downloads/policies/qa/Dematic_Supplier_Quality_Manual.pdf",
+            "ISO 9001 quality management standard: https://www.iso.org/standard/9001"
+          ],
+          "canonicalRole": "independent B2B buyer guide",
+          "lastReviewed": "2026-12-06",
+          "cover": "/media/blog/bottle-cap-mould-site-acceptance-after-installation.webp",
+          "image": "/media/blog/bottle-cap-mould-site-acceptance-after-installation.webp",
+          "alt": {
+            "en": "Generated photorealistic editorial view of a cap mould installed in an injection machine during site acceptance",
+            "es": "Vista editorial fotorrealista generada de un molde de tapas instalado en una inyectora durante la aceptación en planta"
+          },
+          "author": "Amy Hu",
+          "authorRole": "Engineering review, LEYA MOULD",
+          "sections": {
+            "en": [
+              {
+                "heading": "Treat SAT as a transport-and-installation check",
+                "paragraph": "Site acceptance starts when the mould reaches the intended plant. The question is not whether the supplier’s FAT was useful; it is whether transport, mounting, utilities, machine settings and local handling left the tool able to make the approved closure. Agree the SAT protocol before installation. Carry forward only the checks that cannot be affected by transport, and repeat the checks that can. That distinction keeps the buyer from either duplicating every test or assuming that a factory result automatically proves a site result. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run."
+              },
+              {
+                "heading": "Verify the receiving condition before mounting",
+                "paragraph": "Record crate condition, seals, lifting points, rust protection, loose parts, labels, accessories and document pack. Photograph the tool identity and compare it with the packing list and FAT record. If a hose, sensor, insert or spare is missing, log it before the first cycle. The receiving record should state who opened the crate, when, under which revision and with what exceptions. A quick receiving check is cheaper than discovering a missing component after the machine is booked and operators are waiting. When a value is not available yet, record it as an open input with an owner and a date. A visible gap is safer than an invented number that later becomes an accidental promise."
+              },
+              {
+                "heading": "Confirm the press and utility interfaces on the real line",
+                "paragraph": "Check mould height, tie bars, locating ring, nozzle, ejection, water connections, temperature controls, hot-runner power, robot clearance and safety interlocks on the production machine. Use the approved machine data rather than a remembered model number. Record actual connections and settings. If the mould is intended for more than one press, define which press is the SAT reference and which interfaces must be repeated on the others. This is also the point to document any local adapter, hose or fixture that is not part of the tool. Use the same names in the layout, sample labels and report. That small discipline makes a later service call faster because a person can point to one cavity, one component and one revision."
+              },
+              {
+                "heading": "Run the agreed material and process window",
+                "paragraph": "Use the approved resin or clearly mark a substitute, then record lot, colour, drying, temperatures, injection, hold, cooling, ejection and cycle. Do not change several variables while trying to make a good-looking part. If a process adjustment is necessary, identify the reason and whether the drawing, seal, torque, hinge or tamper requirement remains protected. A SAT record is valuable because it tells the next operator what was actually run, not because it promises one universal cycle for every plant. Keep the conditions beside the result, not in a separate message thread. A result without its machine, material and sampling context cannot be compared fairly with the next run."
+              },
+              {
+                "heading": "Check parts at the point of use",
+                "paragraph": "The site trial should connect parts to the bottle, neck, liner or closure system they will actually meet. Check fit, leak or seal method, opening or application torque, tamper evidence, hinge action and cosmetic limits defined by the project. Identify cavity and sample lot where relevant. If a downstream filling or capping line is part of the acceptance, state what the mould supplier can verify and what belongs to the line owner. This prevents a tooling SAT from being mistaken for a complete packaging-line validation. The checklist should help a buyer decide what to release, what to hold and what to request. It should not be used to claim a universal tolerance, lifetime or cycle that the project did not approve."
+              },
+              {
+                "heading": "Close deviations with evidence, not conversation",
+                "paragraph": "For every open item, record requirement, observation, evidence, owner, due date, containment and retest. A verbal promise to send a file later is not a closed action. Decide whether the mould is accepted, accepted with conditions, held, or rejected against the agreed criteria. Preserve FAT and SAT records together so a later change can be traced. If installation changed a parameter, fixture or component, note the revision and whether a new FAT or drawing approval is required. If an action remains open, state the temporary protection and the event that closes it. This makes the commercial decision visible without disguising a technical risk as a completed result. The agreed project record should identify the requirement, evidence, owner and next decision so the buyer can verify the conclusion without guessing."
+              },
+              {
+                "heading": "What to send LEYA before an SAT plan",
+                "paragraph": "Send the FAT record, packing list, machine and utility data, site layout, approved resin and closure drawings, acceptance checks, sample requirements and known transport exceptions. LEYA can separate installation checks from product checks and identify what evidence belongs to the tool, the press or the packaging line. The generated cover image is editorial and illustrative, not a LEYA plant photograph or a customer SAT record. The final outcome is subject to the approved drawing, mould trial and project confirmation records. A short, traceable handover gives the next engineer enough context to repeat the check without relying on informal memory, supplier marketing language or a single unlabelled sample."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Trate la SAT como una comprobación de transporte e instalación",
+                "paragraph": "La aceptación en planta empieza cuando el molde llega al sitio previsto. La pregunta no es si la FAT del proveedor fue útil, sino si el transporte, montaje, servicios, ajustes y manejo local dejaron el molde capaz de producir el cierre aprobado. Acuerde el protocolo antes de instalar. Mantenga solo las comprobaciones que no pueden cambiar con el transporte y repita las que sí pueden. Así se evita duplicar todo o asumir que una prueba de fábrica demuestra automáticamente el resultado en planta. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Verifique el estado recibido antes de montar",
+                "paragraph": "Registre caja, sellos, puntos de izado, protección, piezas sueltas, etiquetas, accesorios y documentos. Fotografíe la identidad y compárela con packing list y FAT. Si falta una manguera, sensor, inserto o repuesto, anótelo antes del primer ciclo. El acta debe indicar quién abrió, cuándo, bajo qué revisión y con qué excepciones. Una recepción breve cuesta menos que descubrir un faltante cuando la prensa y los operadores ya están esperando. Cuando aún falte un dato, regístrelo como entrada abierta con responsable y fecha. Una brecha visible es más segura que inventar un número que luego parezca una promesa. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Confirme interfaces de prensa y servicios en la línea real",
+                "paragraph": "Compruebe altura, columnas, anillo, boquilla, expulsión, agua, temperatura, energía de hot runner, robot y seguridad en la máquina de producción. Use datos aprobados, no un recuerdo del modelo. Registre conexiones y ajustes reales. Si habrá varias prensas, defina la referencia SAT y las interfaces que deben repetirse. Documente cualquier adaptador, manguera o útil local que no forme parte del molde. Use los mismos nombres en layout, etiquetas de muestra e informe. Así una llamada de servicio puede señalar una cavidad, un componente y una revisión sin interpretar mensajes antiguos. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Ejecute la ventana de material y proceso acordada",
+                "paragraph": "Use la resina aprobada o marque el sustituto, y registre lote, color, secado, temperaturas, inyección, compactación, refrigeración, expulsión y ciclo. No cambie varias variables al mismo tiempo para obtener una pieza bonita. Si hace falta ajustar, indique por qué y si siguen protegidos plano, sellado, torque, bisagra y precinto. La SAT sirve porque registra lo que se ejecutó, no porque prometa un ciclo universal para toda planta. Mantenga las condiciones junto al resultado, no en otro hilo de mensajes. Un resultado sin máquina, material y muestreo no puede compararse de forma justa con la siguiente prueba. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Compruebe las piezas en el punto de uso",
+                "paragraph": "La prueba debe relacionar piezas con la botella, cuello, liner o sistema de cierre real. Compruebe ajuste, método de fuga o sellado, torque, precinto, bisagra y estética definidos por el proyecto. Identifique cavidad y lote cuando corresponda. Si se incluye llenadora o taponadora, indique qué verifica el fabricante del molde y qué pertenece al dueño de la línea. Así la SAT del molde no se confunde con validar toda la línea. La lista debe ayudar a decidir qué liberar, qué retener y qué pedir. No sirve para afirmar una tolerancia, vida útil o ciclo universal que el proyecto no aprobó. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Cierre desviaciones con evidencia, no con conversaciones",
+                "paragraph": "Para cada punto abierto registre requisito, observación, evidencia, responsable, fecha, contención y repetición. Una promesa verbal no cierra una acción. Decida aprobado, aprobado condicional, retenido o rechazado según los criterios acordados. Guarde FAT y SAT juntas para rastrear cambios. Si la instalación cambió un parámetro, útil o componente, indique revisión y si requiere nueva aprobación. Si queda una acción abierta, indique la protección temporal y el evento que la cierra. Así la decisión comercial es visible sin disfrazar un riesgo técnico como resultado terminado. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Qué enviar a LEYA antes de un plan SAT",
+                "paragraph": "Envíe FAT, packing list, datos de máquina y servicios, layout, resina, planos de cierre, controles, muestras y excepciones de transporte. LEYA puede separar controles de instalación, producto, prensa y línea. La imagen de portada es editorial e ilustrativa, no una foto de planta de LEYA ni un acta SAT de cliente. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto. Una entrega breve y rastreable permite al siguiente ingeniero repetir la comprobación sin depender de memoria informal, marketing del proveedor o una sola muestra sin identificar. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "FAT record and approved drawing revision",
+              "Crate, seal, accessory and document condition",
+              "Mould identity matched to packing list",
+              "Actual press, height, tie-bar and nozzle fit",
+              "Cooling, power, ejection and safety connections",
+              "Approved resin, lot, colour and process window",
+              "Sample-to-neck, seal, torque and tamper checks",
+              "Cavity and sample-lot traceability",
+              "Deviation owner, containment and retest date",
+              "Signed SAT decision and change record"
+            ],
+            "es": [
+              "FAT y revisión aprobada del plano",
+              "Estado de caja, sellos, accesorios y documentos",
+              "Identidad del molde frente a packing list",
+              "Ajuste real de prensa, altura, columnas y boquilla",
+              "Conexiones de agua, energía, expulsión y seguridad",
+              "Resina, lote, color y ventana aprobada",
+              "Ajuste, sellado, torque y precinto con cuello",
+              "Trazabilidad de cavidad y lote",
+              "Responsable, contención y repetición",
+              "Decisión SAT firmada y registro de cambios"
+            ]
+          },
+          "faqs": {
+            "en": [
+              [
+                "Does SAT repeat every FAT check?",
+                "No. Repeat checks that transport or installation can affect, and carry forward unchanged evidence with a clear justification."
+              ],
+              [
+                "Can SAT be done on a substitute machine?",
+                "It can be a provisional check if the machine difference is recorded and the production interface is repeated before release."
+              ],
+              [
+                "Does a good cap sample prove the whole line?",
+                "No. It supports the mould decision. Filling, capping and downstream validation belong to the line owner and agreed project scope."
+              ],
+              [
+                "What makes a deviation closed?",
+                "A documented requirement, observation, evidence, owner, due date, containment and successful retest or approved disposition."
+              ]
+            ],
+            "es": [
+              [
+                "¿La SAT repite todos los controles FAT?",
+                "No. Repite lo que puede cambiar con transporte o instalación y conserva lo demás con justificación."
+              ],
+              [
+                "¿Puede hacerse SAT en otra máquina?",
+                "Puede ser una comprobación provisional si se registra la diferencia y se repite la interfaz de producción."
+              ],
+              [
+                "¿Una buena tapa demuestra toda la línea?",
+                "No. Apoya la decisión del molde. Llenado, taponado y validación posterior pertenecen al alcance de la línea."
+              ],
+              [
+                "¿Cuándo se cierra una desviación?",
+                "Cuando quedan requisito, observación, evidencia, responsable, fecha, contención y repetición o disposición aprobada."
+              ]
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+                "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+              }
+            },
+            {
+              "route": "/product/Flip-top-caps-mould.html",
+              "label": {
+                "en": "Flip-top cap moulds",
+                "es": "Moldes para tapas flip-top"
+              },
+              "reason": {
+                "en": "A practical family for changeover, hinge and line-qualification questions.",
+                "es": "Una familia práctica para preguntas de cambio, bisagra y calificación de línea."
+              }
+            },
+            {
+              "route": "/product/PET-Preform-Mould.html",
+              "label": {
+                "en": "PET preform moulds",
+                "es": "Moldes de preformas PET"
+              },
+              "reason": {
+                "en": "Related when cap and preform programmes share line-transfer controls.",
+                "es": "Relacionada cuando tapas y preformas comparten controles de transferencia."
+              }
+            }
+          ],
+          "product_notes": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+                "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+              }
+            },
+            {
+              "route": "/product/Flip-top-caps-mould.html",
+              "label": {
+                "en": "Flip-top cap moulds",
+                "es": "Moldes para tapas flip-top"
+              },
+              "reason": {
+                "en": "A practical family for changeover, hinge and line-qualification questions.",
+                "es": "Una familia práctica para preguntas de cambio, bisagra y calificación de línea."
+              }
+            },
+            {
+              "route": "/product/PET-Preform-Mould.html",
+              "label": {
+                "en": "PET preform moulds",
+                "es": "Moldes de preformas PET"
+              },
+              "reason": {
+                "en": "Related when cap and preform programmes share line-transfer controls.",
+                "es": "Relacionada cuando tapas y preformas comparten controles de transferencia."
+              }
+            }
+          ],
+          "related": [
+            "cap-mould-pre-shipment-inspection-checklist",
+            "bottle-cap-mould-injection-machine-interface-checklist",
+            "contract-packer-cap-mould-qualification-plan"
+          ],
+          "cta": {
+            "en": "Send the approved drawing, machine data and acceptance questions to LEYA before quotation.",
+            "es": "Envíe a LEYA el plano aprobado, los datos de máquina y las preguntas de aceptación antes de cotizar."
+          },
+          "imageDisclosure": {
+            "en": "Photorealistic generated editorial image reviewed for explanation; it is not a production record or customer evidence.",
+            "es": "Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente."
+          }
+        }
+      }
+    },
+    {
+      "slug": "cap-mould-plant-transfer-qualification-for-contract-packers",
+      "publishedAt": "2026-12-06T12:00:00.000Z",
+      "post": {
+        "slug": "cap-mould-plant-transfer-qualification-for-contract-packers",
+        "date": "2026/12/06",
+        "category": "news",
+        "title": "How Can a Buyer Qualify a Cap Mould When Production Moves to Another Plant?",
+        "titleEs": "¿Cómo puede un comprador calificar un molde de tapas al mover la producción a otra planta?",
+        "description": "A buyer-focused plant-transfer qualification plan for cap moulds moving between contract packers, presses or countries.",
+        "summary": "A buyer-focused plant-transfer qualification plan for cap moulds moving between contract packers, presses or countries.",
+        "summaryEs": "Plan de calificación para compradores que trasladan un molde de tapas entre maquiladores, prensas o países.",
+        "intro": "Moving an existing cap mould to another contract packer or country is not just a freight task. The tool may be unchanged while the press, utilities, resin lot, operators, automation, inspection method and downstream neck are different. Start with a transfer brief that says what must remain equivalent, what is allowed to change and what evidence is required before commercial release. This turns a vague request to “run the mould at the new plant” into a controlled project with a clear owner and a safe stop point. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run.",
+        "intent": "cap mould plant transfer qualification contract packer",
+        "audience": "overseas packaging buyers, contract packers and tooling procurement teams",
+        "focus": "cap mould plant transfer qualification",
+        "inputs": "approved drawings, machine data, acceptance evidence and plant responsibilities",
+        "decisionBoundary": {
+          "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+          "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+        },
+        "primaryKeyword": "cap mould plant transfer qualification",
+        "secondaryKeywords": {
+          "en": [
+            "cap mould transfer checklist contract packer",
+            "move bottle cap mould to another plant",
+            "tooling transfer qualification"
+          ],
+          "es": [
+            "calificación de transferencia de moldes",
+            "mover un molde de tapas a otra planta",
+            "lista para maquilador de envases"
+          ]
+        },
+        "evidenceSources": [
+          "FDA Process Validation: General Principles and Practices: https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf",
+          "ISO 9001 quality management standard: https://www.iso.org/standard/9001",
+          "ISO 9001 explained by ISO: https://www.iso.org/insights/iso-9001-explained"
+        ],
+        "canonicalRole": "independent B2B buyer guide",
+        "lastReviewed": "2026-12-06",
+        "cover": "/media/blog/cap-mould-plant-transfer-qualification.webp",
+        "image": "/media/blog/cap-mould-plant-transfer-qualification.webp",
+        "alt": {
+          "en": "Generated photorealistic editorial view of a cap mould handover prepared for transfer between packaging plants",
+          "es": "Vista editorial fotorrealista generada de la entrega de un molde de tapas preparado para transferirse entre plantas"
+        },
+        "author": "Amy Hu",
+        "authorRole": "Engineering review, LEYA MOULD",
+        "sections": {
+          "en": [
+            {
+              "heading": "A plant transfer is a new qualification question",
+              "paragraph": "Moving an existing cap mould to another contract packer or country is not just a freight task. The tool may be unchanged while the press, utilities, resin lot, operators, automation, inspection method and downstream neck are different. Start with a transfer brief that says what must remain equivalent, what is allowed to change and what evidence is required before commercial release. This turns a vague request to “run the mould at the new plant” into a controlled project with a clear owner and a safe stop point. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run."
+            },
+            {
+              "heading": "Create a baseline from the last accepted run",
+              "paragraph": "Collect the approved drawing revision, mould layout, cavity map, resin grade, machine and process record, accepted samples, critical dimensions, seal or torque results, maintenance state, spare list and open deviations. The baseline is not a promise that the old conditions will copy perfectly; it is the reference used to detect meaningful change. Label the sample lot and record which cavities were represented. If the old data is incomplete, mark the gap before shipping rather than recreating a history from memory. When a value is not available yet, record it as an open input with an owner and a date. A visible gap is safer than an invented number that later becomes an accidental promise."
+            },
+            {
+              "heading": "Compare the old and new plant interfaces",
+              "paragraph": "The new plant should provide press model, platen and tie-bar layout, mould-height range, nozzle and ejection details, cooling and temperature-control capacity, hot-runner power, robot or take-out constraints, safety requirements and available inspection equipment. Compare these with the baseline line by line. A different machine may be acceptable, but the difference must have an engineering answer. If an adapter, hose, fixture or process change is needed, include it in the transfer record and assign responsibility. Use the same names in the layout, sample labels and report. That small discipline makes a later service call faster because a person can point to one cavity, one component and one revision."
+            },
+            {
+              "heading": "Run a controlled first trial instead of chasing a target cycle",
+              "paragraph": "Plan the first run with the approved resin or a clearly identified substitute, conservative start-up conditions and one change at a time. Record machine, lot, settings, cavity, samples, defects, adjustments and reasons. The goal is not to win a cycle-time contest on day one; it is to demonstrate that the transferred system can make parts that meet the released fit, seal, torque, tamper and cosmetic requirements. A stable record gives the buyer a better basis for approving the next step. Keep the conditions beside the result, not in a separate message thread. A result without its machine, material and sampling context cannot be compared fairly with the next run. The agreed project record should identify the requirement, evidence, owner and next decision so the buyer can verify the conclusion without guessing."
+            },
+            {
+              "heading": "Use risk-based sampling and functional checks",
+              "paragraph": "Sample according to the transfer risk, not a copied number from another project. High-cavity tools need a cavity map and a plan to detect variation. Check the closure against its actual neck or application, and repeat the functions that the transfer can affect: fit, sealing, opening torque, hinge, tamper evidence, leakage method and appearance. Define what is checked by the mould supplier, the contract packer and the brand owner so responsibilities do not disappear between companies. The checklist should help a buyer decide what to release, what to hold and what to request. It should not be used to claim a universal tolerance, lifetime or cycle that the project did not approve."
+            },
+            {
+              "heading": "Control documents, spares and change ownership",
+              "paragraph": "At handover, transfer the final mould layout, component list, maintenance instructions, spare-part identity, lubrication notes, cleaning method, lifting and storage instructions, process record, accepted sample and change log. State who owns the mould, who may change an insert or process, how a new drawing revision is approved and where evidence is stored. Without this ownership map, a small local adjustment can later look like a supplier defect or an unexplained design change. If an action remains open, state the temporary protection and the event that closes it. This makes the commercial decision visible without disguising a technical risk as a completed result. The agreed project record should identify the requirement, evidence, owner and next decision so the buyer can verify the conclusion without guessing."
+            },
+            {
+              "heading": "What to send LEYA before a plant transfer",
+              "paragraph": "Send the old accepted record, new plant machine sheet, utilities, closure and resin data, cavity target, sample plan, inspection method, responsibilities, open deviations and the intended release date. LEYA can help separate baseline, delta, trial evidence and approval actions. The cover image is a generated editorial visual and does not show a real customer transfer, shipment or performance result. The final outcome is subject to the approved drawing, mould trial and project confirmation records. A short, traceable handover gives the next engineer enough context to repeat the check without relying on informal memory, supplier marketing language or a single unlabelled sample."
+            }
+          ],
+          "es": [
+            {
+              "heading": "Una transferencia de planta es una nueva pregunta de calificación",
+              "paragraph": "Mover un molde de tapas a otro maquilador o país no es solo transporte. Pueden cambiar prensa, servicios, resina, operadores, automatización, inspección y cuello. Empiece con un brief que indique qué debe seguir igual, qué puede cambiar y qué evidencia se necesita antes de liberar producción. Así “ejecutar el molde en la nueva planta” se convierte en un proyecto controlado con responsable y punto de parada. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Cree una línea base con la última prueba aceptada",
+              "paragraph": "Reúna plano aprobado, layout, mapa de cavidades, resina, máquina y proceso, muestras, cotas críticas, sellado o torque, estado de mantenimiento, repuestos y desviaciones. La línea base no promete copiar condiciones; sirve para detectar cambios relevantes. Identifique lote y cavidades representadas. Si faltan datos, marque la brecha antes del envío en lugar de reconstruir la historia de memoria. Cuando aún falte un dato, regístrelo como entrada abierta con responsable y fecha. Una brecha visible es más segura que inventar un número que luego parezca una promesa. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Compare interfaces de planta antigua y nueva",
+              "paragraph": "La nueva planta debe aportar modelo de prensa, platinas y columnas, altura, boquilla, expulsión, refrigeración, energía de hot runner, robot, seguridad y equipos de medición. Compare punto por punto. Otra máquina puede ser aceptable, pero la diferencia necesita respuesta de ingeniería. Si se necesita adaptador, manguera, útil o cambio de proceso, inclúyalo en el registro y asigne responsable. Use los mismos nombres en layout, etiquetas de muestra e informe. Así una llamada de servicio puede señalar una cavidad, un componente y una revisión sin interpretar mensajes antiguos. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Ejecute una primera prueba controlada, no persiga el ciclo",
+              "paragraph": "Planifique el primer ciclo con resina aprobada o sustituto identificado, arranque conservador y un cambio cada vez. Registre máquina, lote, ajustes, cavidad, muestras, defectos y motivos. El objetivo no es ganar una competición de ciclo el primer día, sino demostrar que el sistema transferido cumple ajuste, sellado, torque, precinto y estética liberados. Un registro estable permite aprobar el siguiente paso con mejor base. Mantenga las condiciones junto al resultado, no en otro hilo de mensajes. Un resultado sin máquina, material y muestreo no puede compararse de forma justa con la siguiente prueba. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Use muestreo y funciones según el riesgo",
+              "paragraph": "El muestreo debe seguir el riesgo de transferencia, no un número copiado. En alta cavitación hace falta mapa y plan para detectar variación. Compruebe el cierre contra su cuello o aplicación real y repita ajuste, sellado, apertura, bisagra, precinto, fuga y estética. Defina qué revisan fabricante, maquilador y dueño de marca para que la responsabilidad no desaparezca entre empresas. La lista debe ayudar a decidir qué liberar, qué retener y qué pedir. No sirve para afirmar una tolerancia, vida útil o ciclo universal que el proyecto no aprobó. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Controle documentos, repuestos y propiedad de cambios",
+              "paragraph": "En la entrega transfiera layout, lista, mantenimiento, repuestos, lubricación, limpieza, izado, almacenamiento, proceso, muestra aceptada e historial. Indique quién es dueño, quién puede cambiar inserto o proceso, cómo se aprueba una revisión y dónde se guarda la evidencia. Sin este mapa, un ajuste local puede parecer un defecto del proveedor o un cambio de diseño sin explicación. Si queda una acción abierta, indique la protección temporal y el evento que la cierra. Así la decisión comercial es visible sin disfrazar un riesgo técnico como resultado terminado. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            },
+            {
+              "heading": "Qué enviar a LEYA antes de transferir la planta",
+              "paragraph": "Envíe el acta anterior, ficha de la nueva máquina, servicios, plano de cierre y resina, cavidades, muestreo, inspección, responsables, desviaciones y fecha prevista. LEYA puede separar línea base, diferencias, prueba y acciones de aprobación. La imagen es una visual editorial generada y no muestra una transferencia, envío o resultado real de cliente. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto. Una entrega breve y rastreable permite al siguiente ingeniero repetir la comprobación sin depender de memoria informal, marketing del proveedor o una sola muestra sin identificar. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+            }
+          ]
+        },
+        "checklist": {
+          "en": [
+            "Last accepted trial record and drawing revision",
+            "Cavity map, accepted sample and critical dimensions",
+            "New plant press and utility data",
+            "Nozzle, ejection, cooling, power and safety comparison",
+            "Resin, colour and downstream neck assumptions",
+            "First-trial plan with one-change-at-a-time rule",
+            "Risk-based cavity and functional sampling",
+            "Responsibilities for mould, packer and brand checks",
+            "Handover documents, spares and change ownership",
+            "Release decision, open actions and requalification trigger"
+          ],
+          "es": [
+            "Última prueba aceptada y revisión de plano",
+            "Mapa de cavidades, muestra y cotas críticas",
+            "Datos de prensa y servicios de la nueva planta",
+            "Comparación de boquilla, expulsión, agua, energía y seguridad",
+            "Resina, color y cuello de aplicación",
+            "Plan de primera prueba con un cambio cada vez",
+            "Muestreo de cavidades y funciones según riesgo",
+            "Responsables de fabricante, maquilador y marca",
+            "Documentos, repuestos y propiedad de cambios",
+            "Decisión, acciones y disparador de recalificación"
+          ]
+        },
+        "faqs": {
+          "en": [
+            [
+              "Is moving the mould enough to keep the old approval?",
+              "No. The tool may be the same, but the plant interfaces and process evidence must be checked."
+            ],
+            [
+              "Should the new plant copy every old setting?",
+              "Use the old run as a baseline, not a recipe. Record differences and adjust one variable at a time."
+            ],
+            [
+              "Who owns a transfer deviation?",
+              "The transfer brief should name the owner for each check, containment, corrective action and approval."
+            ],
+            [
+              "When is requalification needed?",
+              "When the change can affect fit, seal, function, dimensions, material, machine interface or the approved drawing."
+            ]
+          ],
+          "es": [
+            [
+              "¿Mover el molde conserva la aprobación anterior?",
+              "No. El molde puede ser el mismo, pero hay que comprobar interfaces y evidencia de proceso."
+            ],
+            [
+              "¿La nueva planta debe copiar todos los ajustes?",
+              "Use la prueba anterior como base, no como receta. Registre diferencias y cambie una variable cada vez."
+            ],
+            [
+              "¿Quién es responsable de una desviación?",
+              "El brief debe nombrar responsable de control, contención, corrección y aprobación."
+            ],
+            [
+              "¿Cuándo hace falta recalificar?",
+              "Cuando el cambio puede afectar ajuste, sellado, función, cotas, material, máquina o plano aprobado."
+            ]
+          ]
+        },
+        "products": [
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": {
+              "en": "Food packaging cap moulds",
+              "es": "Moldes para tapas de envases alimentarios"
+            },
+            "reason": {
+              "en": "Relevant when a packaging line needs controlled transfer and documented evidence.",
+              "es": "Relevante cuando una línea de envases necesita transferencia controlada y evidencia documentada."
+            }
+          },
+          {
+            "route": "/product/Flip-top-caps-mould.html",
+            "label": {
+              "en": "Flip-top cap moulds",
+              "es": "Moldes para tapas flip-top"
+            },
+            "reason": {
+              "en": "A practical family for changeover, hinge and line-qualification questions.",
+              "es": "Una familia práctica para preguntas de cambio, bisagra y calificación de línea."
+            }
+          },
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+              "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+            }
+          }
+        ],
+        "product_notes": [
+          {
+            "route": "/product/Food-Packaging-Cap-Mould.html",
+            "label": {
+              "en": "Food packaging cap moulds",
+              "es": "Moldes para tapas de envases alimentarios"
+            },
+            "reason": {
+              "en": "Relevant when a packaging line needs controlled transfer and documented evidence.",
+              "es": "Relevante cuando una línea de envases necesita transferencia controlada y evidencia documentada."
+            }
+          },
+          {
+            "route": "/product/Flip-top-caps-mould.html",
+            "label": {
+              "en": "Flip-top cap moulds",
+              "es": "Moldes para tapas flip-top"
+            },
+            "reason": {
+              "en": "A practical family for changeover, hinge and line-qualification questions.",
+              "es": "Una familia práctica para preguntas de cambio, bisagra y calificación de línea."
+            }
+          },
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+              "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+            }
+          }
+        ],
+        "related": [
+          "contract-packer-cap-mould-qualification-plan",
+          "flip-top-cap-mould-changeover-checklist-contract-packers",
+          "bottle-cap-mould-purchase-order-terms"
+        ],
+        "cta": {
+          "en": "Send the approved drawing, machine data and acceptance questions to LEYA before quotation.",
+          "es": "Envíe a LEYA el plano aprobado, los datos de máquina y las preguntas de aceptación antes de cotizar."
+        },
+        "imageDisclosure": {
+          "en": "Photorealistic generated editorial image reviewed for explanation; it is not a production record or customer evidence.",
+          "es": "Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente."
+        },
+        "editorial": {
+          "slug": "cap-mould-plant-transfer-qualification-for-contract-packers",
+          "date": "2026/12/06",
+          "category": "news",
+          "title": {
+            "en": "How Can a Buyer Qualify a Cap Mould When Production Moves to Another Plant?",
+            "es": "¿Cómo puede un comprador calificar un molde de tapas al mover la producción a otra planta?"
+          },
+          "titleEs": "¿Cómo puede un comprador calificar un molde de tapas al mover la producción a otra planta?",
+          "description": {
+            "en": "A buyer-focused plant-transfer qualification plan for cap moulds moving between contract packers, presses or countries.",
+            "es": "Plan de calificación para compradores que trasladan un molde de tapas entre maquiladores, prensas o países."
+          },
+          "summary": "A buyer-focused plant-transfer qualification plan for cap moulds moving between contract packers, presses or countries.",
+          "summaryEs": "Plan de calificación para compradores que trasladan un molde de tapas entre maquiladores, prensas o países.",
+          "intro": {
+            "en": "Moving an existing cap mould to another contract packer or country is not just a freight task. The tool may be unchanged while the press, utilities, resin lot, operators, automation, inspection method and downstream neck are different. Start with a transfer brief that says what must remain equivalent, what is allowed to change and what evidence is required before commercial release. This turns a vague request to “run the mould at the new plant” into a controlled project with a clear owner and a safe stop point. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run.",
+            "es": "Mover un molde de tapas a otro maquilador o país no es solo transporte. Pueden cambiar prensa, servicios, resina, operadores, automatización, inspección y cuello. Empiece con un brief que indique qué debe seguir igual, qué puede cambiar y qué evidencia se necesita antes de liberar producción. Así “ejecutar el molde en la nueva planta” se convierte en un proyecto controlado con responsable y punto de parada. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+          },
+          "intent": "cap mould plant transfer qualification contract packer",
+          "audience": "overseas packaging buyers, contract packers and tooling procurement teams",
+          "focus": "cap mould plant transfer qualification",
+          "inputs": "approved drawings, machine data, acceptance evidence and plant responsibilities",
+          "decisionBoundary": {
+            "en": "The final outcome is subject to the approved drawing, mould trial and project confirmation records.",
+            "es": "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+          },
+          "primaryKeyword": "cap mould plant transfer qualification",
+          "secondaryKeywords": {
+            "en": [
+              "cap mould transfer checklist contract packer",
+              "move bottle cap mould to another plant",
+              "tooling transfer qualification"
+            ],
+            "es": [
+              "calificación de transferencia de moldes",
+              "mover un molde de tapas a otra planta",
+              "lista para maquilador de envases"
+            ]
+          },
+          "evidenceSources": [
+            "FDA Process Validation: General Principles and Practices: https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf",
+            "ISO 9001 quality management standard: https://www.iso.org/standard/9001",
+            "ISO 9001 explained by ISO: https://www.iso.org/insights/iso-9001-explained"
+          ],
+          "canonicalRole": "independent B2B buyer guide",
+          "lastReviewed": "2026-12-06",
+          "cover": "/media/blog/cap-mould-plant-transfer-qualification.webp",
+          "image": "/media/blog/cap-mould-plant-transfer-qualification.webp",
+          "alt": {
+            "en": "Generated photorealistic editorial view of a cap mould handover prepared for transfer between packaging plants",
+            "es": "Vista editorial fotorrealista generada de la entrega de un molde de tapas preparado para transferirse entre plantas"
+          },
+          "author": "Amy Hu",
+          "authorRole": "Engineering review, LEYA MOULD",
+          "sections": {
+            "en": [
+              {
+                "heading": "A plant transfer is a new qualification question",
+                "paragraph": "Moving an existing cap mould to another contract packer or country is not just a freight task. The tool may be unchanged while the press, utilities, resin lot, operators, automation, inspection method and downstream neck are different. Start with a transfer brief that says what must remain equivalent, what is allowed to change and what evidence is required before commercial release. This turns a vague request to “run the mould at the new plant” into a controlled project with a clear owner and a safe stop point. Write the gate before the trial date is agreed, so the supplier, buyer and plant team are working from the same definition of evidence rather than negotiating acceptance after the run."
+              },
+              {
+                "heading": "Create a baseline from the last accepted run",
+                "paragraph": "Collect the approved drawing revision, mould layout, cavity map, resin grade, machine and process record, accepted samples, critical dimensions, seal or torque results, maintenance state, spare list and open deviations. The baseline is not a promise that the old conditions will copy perfectly; it is the reference used to detect meaningful change. Label the sample lot and record which cavities were represented. If the old data is incomplete, mark the gap before shipping rather than recreating a history from memory. When a value is not available yet, record it as an open input with an owner and a date. A visible gap is safer than an invented number that later becomes an accidental promise."
+              },
+              {
+                "heading": "Compare the old and new plant interfaces",
+                "paragraph": "The new plant should provide press model, platen and tie-bar layout, mould-height range, nozzle and ejection details, cooling and temperature-control capacity, hot-runner power, robot or take-out constraints, safety requirements and available inspection equipment. Compare these with the baseline line by line. A different machine may be acceptable, but the difference must have an engineering answer. If an adapter, hose, fixture or process change is needed, include it in the transfer record and assign responsibility. Use the same names in the layout, sample labels and report. That small discipline makes a later service call faster because a person can point to one cavity, one component and one revision."
+              },
+              {
+                "heading": "Run a controlled first trial instead of chasing a target cycle",
+                "paragraph": "Plan the first run with the approved resin or a clearly identified substitute, conservative start-up conditions and one change at a time. Record machine, lot, settings, cavity, samples, defects, adjustments and reasons. The goal is not to win a cycle-time contest on day one; it is to demonstrate that the transferred system can make parts that meet the released fit, seal, torque, tamper and cosmetic requirements. A stable record gives the buyer a better basis for approving the next step. Keep the conditions beside the result, not in a separate message thread. A result without its machine, material and sampling context cannot be compared fairly with the next run. The agreed project record should identify the requirement, evidence, owner and next decision so the buyer can verify the conclusion without guessing."
+              },
+              {
+                "heading": "Use risk-based sampling and functional checks",
+                "paragraph": "Sample according to the transfer risk, not a copied number from another project. High-cavity tools need a cavity map and a plan to detect variation. Check the closure against its actual neck or application, and repeat the functions that the transfer can affect: fit, sealing, opening torque, hinge, tamper evidence, leakage method and appearance. Define what is checked by the mould supplier, the contract packer and the brand owner so responsibilities do not disappear between companies. The checklist should help a buyer decide what to release, what to hold and what to request. It should not be used to claim a universal tolerance, lifetime or cycle that the project did not approve."
+              },
+              {
+                "heading": "Control documents, spares and change ownership",
+                "paragraph": "At handover, transfer the final mould layout, component list, maintenance instructions, spare-part identity, lubrication notes, cleaning method, lifting and storage instructions, process record, accepted sample and change log. State who owns the mould, who may change an insert or process, how a new drawing revision is approved and where evidence is stored. Without this ownership map, a small local adjustment can later look like a supplier defect or an unexplained design change. If an action remains open, state the temporary protection and the event that closes it. This makes the commercial decision visible without disguising a technical risk as a completed result. The agreed project record should identify the requirement, evidence, owner and next decision so the buyer can verify the conclusion without guessing."
+              },
+              {
+                "heading": "What to send LEYA before a plant transfer",
+                "paragraph": "Send the old accepted record, new plant machine sheet, utilities, closure and resin data, cavity target, sample plan, inspection method, responsibilities, open deviations and the intended release date. LEYA can help separate baseline, delta, trial evidence and approval actions. The cover image is a generated editorial visual and does not show a real customer transfer, shipment or performance result. The final outcome is subject to the approved drawing, mould trial and project confirmation records. A short, traceable handover gives the next engineer enough context to repeat the check without relying on informal memory, supplier marketing language or a single unlabelled sample."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Una transferencia de planta es una nueva pregunta de calificación",
+                "paragraph": "Mover un molde de tapas a otro maquilador o país no es solo transporte. Pueden cambiar prensa, servicios, resina, operadores, automatización, inspección y cuello. Empiece con un brief que indique qué debe seguir igual, qué puede cambiar y qué evidencia se necesita antes de liberar producción. Así “ejecutar el molde en la nueva planta” se convierte en un proyecto controlado con responsable y punto de parada. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Cree una línea base con la última prueba aceptada",
+                "paragraph": "Reúna plano aprobado, layout, mapa de cavidades, resina, máquina y proceso, muestras, cotas críticas, sellado o torque, estado de mantenimiento, repuestos y desviaciones. La línea base no promete copiar condiciones; sirve para detectar cambios relevantes. Identifique lote y cavidades representadas. Si faltan datos, marque la brecha antes del envío en lugar de reconstruir la historia de memoria. Cuando aún falte un dato, regístrelo como entrada abierta con responsable y fecha. Una brecha visible es más segura que inventar un número que luego parezca una promesa. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Compare interfaces de planta antigua y nueva",
+                "paragraph": "La nueva planta debe aportar modelo de prensa, platinas y columnas, altura, boquilla, expulsión, refrigeración, energía de hot runner, robot, seguridad y equipos de medición. Compare punto por punto. Otra máquina puede ser aceptable, pero la diferencia necesita respuesta de ingeniería. Si se necesita adaptador, manguera, útil o cambio de proceso, inclúyalo en el registro y asigne responsable. Use los mismos nombres en layout, etiquetas de muestra e informe. Así una llamada de servicio puede señalar una cavidad, un componente y una revisión sin interpretar mensajes antiguos. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Ejecute una primera prueba controlada, no persiga el ciclo",
+                "paragraph": "Planifique el primer ciclo con resina aprobada o sustituto identificado, arranque conservador y un cambio cada vez. Registre máquina, lote, ajustes, cavidad, muestras, defectos y motivos. El objetivo no es ganar una competición de ciclo el primer día, sino demostrar que el sistema transferido cumple ajuste, sellado, torque, precinto y estética liberados. Un registro estable permite aprobar el siguiente paso con mejor base. Mantenga las condiciones junto al resultado, no en otro hilo de mensajes. Un resultado sin máquina, material y muestreo no puede compararse de forma justa con la siguiente prueba. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Use muestreo y funciones según el riesgo",
+                "paragraph": "El muestreo debe seguir el riesgo de transferencia, no un número copiado. En alta cavitación hace falta mapa y plan para detectar variación. Compruebe el cierre contra su cuello o aplicación real y repita ajuste, sellado, apertura, bisagra, precinto, fuga y estética. Defina qué revisan fabricante, maquilador y dueño de marca para que la responsabilidad no desaparezca entre empresas. La lista debe ayudar a decidir qué liberar, qué retener y qué pedir. No sirve para afirmar una tolerancia, vida útil o ciclo universal que el proyecto no aprobó. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Controle documentos, repuestos y propiedad de cambios",
+                "paragraph": "En la entrega transfiera layout, lista, mantenimiento, repuestos, lubricación, limpieza, izado, almacenamiento, proceso, muestra aceptada e historial. Indique quién es dueño, quién puede cambiar inserto o proceso, cómo se aprueba una revisión y dónde se guarda la evidencia. Sin este mapa, un ajuste local puede parecer un defecto del proveedor o un cambio de diseño sin explicación. Si queda una acción abierta, indique la protección temporal y el evento que la cierra. Así la decisión comercial es visible sin disfrazar un riesgo técnico como resultado terminado. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              },
+              {
+                "heading": "Qué enviar a LEYA antes de transferir la planta",
+                "paragraph": "Envíe el acta anterior, ficha de la nueva máquina, servicios, plano de cierre y resina, cavidades, muestreo, inspección, responsables, desviaciones y fecha prevista. LEYA puede separar línea base, diferencias, prueba y acciones de aprobación. La imagen es una visual editorial generada y no muestra una transferencia, envío o resultado real de cliente. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto. Una entrega breve y rastreable permite al siguiente ingeniero repetir la comprobación sin depender de memoria informal, marketing del proveedor o una sola muestra sin identificar. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Last accepted trial record and drawing revision",
+              "Cavity map, accepted sample and critical dimensions",
+              "New plant press and utility data",
+              "Nozzle, ejection, cooling, power and safety comparison",
+              "Resin, colour and downstream neck assumptions",
+              "First-trial plan with one-change-at-a-time rule",
+              "Risk-based cavity and functional sampling",
+              "Responsibilities for mould, packer and brand checks",
+              "Handover documents, spares and change ownership",
+              "Release decision, open actions and requalification trigger"
+            ],
+            "es": [
+              "Última prueba aceptada y revisión de plano",
+              "Mapa de cavidades, muestra y cotas críticas",
+              "Datos de prensa y servicios de la nueva planta",
+              "Comparación de boquilla, expulsión, agua, energía y seguridad",
+              "Resina, color y cuello de aplicación",
+              "Plan de primera prueba con un cambio cada vez",
+              "Muestreo de cavidades y funciones según riesgo",
+              "Responsables de fabricante, maquilador y marca",
+              "Documentos, repuestos y propiedad de cambios",
+              "Decisión, acciones y disparador de recalificación"
+            ]
+          },
+          "faqs": {
+            "en": [
+              [
+                "Is moving the mould enough to keep the old approval?",
+                "No. The tool may be the same, but the plant interfaces and process evidence must be checked."
+              ],
+              [
+                "Should the new plant copy every old setting?",
+                "Use the old run as a baseline, not a recipe. Record differences and adjust one variable at a time."
+              ],
+              [
+                "Who owns a transfer deviation?",
+                "The transfer brief should name the owner for each check, containment, corrective action and approval."
+              ],
+              [
+                "When is requalification needed?",
+                "When the change can affect fit, seal, function, dimensions, material, machine interface or the approved drawing."
+              ]
+            ],
+            "es": [
+              [
+                "¿Mover el molde conserva la aprobación anterior?",
+                "No. El molde puede ser el mismo, pero hay que comprobar interfaces y evidencia de proceso."
+              ],
+              [
+                "¿La nueva planta debe copiar todos los ajustes?",
+                "Use la prueba anterior como base, no como receta. Registre diferencias y cambie una variable cada vez."
+              ],
+              [
+                "¿Quién es responsable de una desviación?",
+                "El brief debe nombrar responsable de control, contención, corrección y aprobación."
+              ],
+              [
+                "¿Cuándo hace falta recalificar?",
+                "Cuando el cambio puede afectar ajuste, sellado, función, cotas, material, máquina o plano aprobado."
+              ]
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Food-Packaging-Cap-Mould.html",
+              "label": {
+                "en": "Food packaging cap moulds",
+                "es": "Moldes para tapas de envases alimentarios"
+              },
+              "reason": {
+                "en": "Relevant when a packaging line needs controlled transfer and documented evidence.",
+                "es": "Relevante cuando una línea de envases necesita transferencia controlada y evidencia documentada."
+              }
+            },
+            {
+              "route": "/product/Flip-top-caps-mould.html",
+              "label": {
+                "en": "Flip-top cap moulds",
+                "es": "Moldes para tapas flip-top"
+              },
+              "reason": {
+                "en": "A practical family for changeover, hinge and line-qualification questions.",
+                "es": "Una familia práctica para preguntas de cambio, bisagra y calificación de línea."
+              }
+            },
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+                "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+              }
+            }
+          ],
+          "product_notes": [
+            {
+              "route": "/product/Food-Packaging-Cap-Mould.html",
+              "label": {
+                "en": "Food packaging cap moulds",
+                "es": "Moldes para tapas de envases alimentarios"
+              },
+              "reason": {
+                "en": "Relevant when a packaging line needs controlled transfer and documented evidence.",
+                "es": "Relevante cuando una línea de envases necesita transferencia controlada y evidencia documentada."
+              }
+            },
+            {
+              "route": "/product/Flip-top-caps-mould.html",
+              "label": {
+                "en": "Flip-top cap moulds",
+                "es": "Moldes para tapas flip-top"
+              },
+              "reason": {
+                "en": "A practical family for changeover, hinge and line-qualification questions.",
+                "es": "Una familia práctica para preguntas de cambio, bisagra y calificación de línea."
+              }
+            },
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds.html",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "A beverage closure example where fit, sealing and trial evidence must agree.",
+                "es": "Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba."
+              }
+            }
+          ],
+          "related": [
+            "contract-packer-cap-mould-qualification-plan",
+            "flip-top-cap-mould-changeover-checklist-contract-packers",
+            "bottle-cap-mould-purchase-order-terms"
+          ],
+          "cta": {
+            "en": "Send the approved drawing, machine data and acceptance questions to LEYA before quotation.",
+            "es": "Envíe a LEYA el plano aprobado, los datos de máquina y las preguntas de aceptación antes de cotizar."
+          },
+          "imageDisclosure": {
+            "en": "Photorealistic generated editorial image reviewed for explanation; it is not a production record or customer evidence.",
+            "es": "Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente."
+          }
+        }
+      }
+    }
+  ],
+  "translations": [
+    {
+      "route": "/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers/",
+      "locale": "es",
+      "title": "¿Qué debe comprobar un comprador internacional en la FAT de un molde de tapas?",
+      "description": "Lista práctica para la FAT de un molde de tapas antes de autorizar el embalaje y el envío internacional.",
+      "mainHtml": "<article class=\"blog-detail\"><section class=\"page-intro\"><p class=\"eyebrow\">GUÍA DE COMPRA B2B</p><h1>¿Qué debe comprobar un comprador internacional en la FAT de un molde de tapas?</h1><p>Lista práctica para la FAT de un molde de tapas antes de autorizar el embalaje y el envío internacional.</p></section><div class=\"blog-meta\"><span> Amy Hu · revisión de ingeniería de LEYA MOULD</span></div><img class=\"blog-detail__cover\" src=\"/media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp\" alt=\"Vista editorial fotorrealista generada de una comprobación FAT de un molde de tapas con muestras y calibre\" loading=\"eager\"><section class=\"section blog-editorial\"><div class=\"blog-editorial__body\"><p class=\"blog-editorial__intro\">La prueba de aceptación en fábrica es una puerta de decisión acordada antes de que el molde salga del fabricante. Debe relacionar el plano liberado del cierre, la revisión del molde, la resina, la máquina de prueba, la identificación de cavidades, el método de inspección y las acciones abiertas. Un molde limpio o un vídeo corto ayudan, pero no son aceptación por sí solos. Pida que cada punto figure como aprobado, rechazado, condicional o no probado, con responsable y fecha para cada desviación. El comprador debe poder leer el acta después y saber qué se observó, en qué condiciones y qué depende aún de la línea de producción. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo.</p><section class=\"blog-section\"><h2>Empiece con una puerta FAT escrita, no con una visita de exposición</h2><p>La prueba de aceptación en fábrica es una puerta de decisión acordada antes de que el molde salga del fabricante. Debe relacionar el plano liberado del cierre, la revisión del molde, la resina, la máquina de prueba, la identificación de cavidades, el método de inspección y las acciones abiertas. Un molde limpio o un vídeo corto ayudan, pero no son aceptación por sí solos. Pida que cada punto figure como aprobado, rechazado, condicional o no probado, con responsable y fecha para cada desviación. El comprador debe poder leer el acta después y saber qué se observó, en qué condiciones y qué depende aún de la línea de producción. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo.</p></section><section class=\"blog-section\"><h2>Fije las entradas que hacen útil la prueba</h2><p>Antes de la prueba, liste revisión de plano, cuello, peso objetivo, grado de resina, color, aditivos, máquina, cavidades y supuestos de proceso. Indique si la muestra procede de la prensa prevista y si todas las cavidades producen. Si un dato es provisional, márquelo. Muchos conflictos nacen porque una parte cree que la FAT valida el molde y otra cree que solo demuestra un ajuste. Un protocolo de una página firmado por comprador, proveedor e ingeniería evita esa ambigüedad. Cuando aún falte un dato, regístrelo como entrada abierta con responsable y fecha. Una brecha visible es más segura que inventar un número que luego parezca una promesa. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Inspeccione el molde como activo de producción</h2><p>La FAT debe cubrir lo que necesitará mantenimiento: identificación de cavidades y machos, línea de partición, venteos, conexiones de refrigeración, identificación de runner, retorno de expulsión, sensores, movimientos, puntos de izado y placa. Solicite layout final, lista de componentes, esquema eléctrico o de manifold cuando corresponda y plan de mantenimiento. Una medida sin identidad de muestra e instrumento es difícil de auditar. En alta cavitación, confirme cómo se referencia cada posición para rastrear un defecto. Use los mismos nombres en layout, etiquetas de muestra e informe. Así una llamada de servicio puede señalar una cavidad, un componente y una revisión sin interpretar mensajes antiguos.</p></section><section class=\"blog-section\"><h2>Ejecute piezas representativas y registre el método</h2><p>El ensayo debe indicar máquina, lote, temperaturas, inyección, compactación, refrigeración, ciclo y arranque. Recoja piezas por cavidad o según un plan y registre dimensiones, ajuste, torque, sellado, precinto, bisagra y estética. No convierta una pieza bonita en una afirmación de capacidad. La evidencia mejora cuando se ve la relación entre requisito, medida, muestra y acción. Si falta la prensa de producción, registre la sustituta y lo que se repetirá al instalar. Mantenga las condiciones junto al resultado, no en otro hilo de mensajes. Un resultado sin máquina, material y muestreo no puede compararse de forma justa con la siguiente prueba. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Use una lista que obligue a decidir</h2><p>Haga diez preguntas: ¿está aprobado el plano? ¿se identifica el molde? ¿están representadas las cavidades? ¿constan resina y máquina? ¿se miden ajuste y sellado con método? ¿se revisan funciones y refrigeración? ¿hay desviaciones con responsable? ¿están listos planos, BOM y mantenimiento? ¿se acordó embalaje? ¿el acta dice aprobado, condicional o retenido? La lista no es una norma por sí sola; hace visibles los requisitos del proyecto. La lista debe ayudar a decidir qué liberar, qué retener y qué pedir. No sirve para afirmar una tolerancia, vida útil o ciclo universal que el proyecto no aprobó. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Separe la liberación de los trabajos pendientes</h2><p>Una FAT condicional puede servir si el punto abierto está controlado y tiene cierre claro. Es arriesgada cuando “se revisará en planta” oculta un requisito ausente o una cavidad no probada. Escriba qué se libera para embalar, qué conserva el proveedor, qué se repetirá en SAT y quién aprueba cambios. Guarde acta, etiquetas de muestras, informe de medidas, fotos y desviaciones juntos. Así se protege el comprador y el fabricante al cruzar la frontera. Si queda una acción abierta, indique la protección temporal y el evento que la cierra. Así la decisión comercial es visible sin disfrazar un riesgo técnico como resultado terminado. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Qué enviar a LEYA antes de pedir un plan FAT</h2><p>Envíe planos de tapa y cuello, datos de máquina, cavidades, resina y color, cotas de aceptación, preguntas de sellado o torque, límites estéticos, muestreo y documentos de calidad. LEYA puede convertirlos en un plan FAT revisable e indicar qué debe esperar a la prueba en planta. La imagen es una visual editorial generada y aprobada solo para explicar; no es registro de producción, muestra de cliente ni certificado de prueba. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto. Una entrega breve y rastreable permite al siguiente ingeniero repetir la comprobación sin depender de memoria informal, marketing del proveedor o una sola muestra sin identificar.</p><h3>Lista de comprobación para compras</h3><ol><li>Revisión aprobada de tapa y cuello</li><li>Identidad, mapa de cavidades y revisión</li><li>Máquina, lote de resina y proceso</li><li>Método de muestreo e identificación</li><li>Criterios de ajuste, sellado, torque y estética</li><li>Refrigeración, expulsión, sensores y movimientos</li><li>Método, instrumento y responsable del registro</li><li>Desviaciones con acción, responsable y fecha</li><li>Layout, BOM, mantenimiento y embalaje</li><li>Decisión aprobado, condicional o retenido</li></ol><h3>Matriz de decisión</h3><div class=\"blog-buyer-matrix\"><table><thead><tr><th>Área</th><th>Pregunta de compra</th><th>Evidencia</th></tr></thead><tbody><tr><td>Requisito</td><td>¿Qué exige el plano?</td><td>Revisión aprobada</td></tr><tr><td>Proceso</td><td>¿Qué condiciones se ejecutaron?</td><td>Registro de prueba</td></tr><tr><td>Función</td><td>¿Qué comprueba la pieza?</td><td>Medición y muestra</td></tr><tr><td>Decisión</td><td>¿Qué queda abierto?</td><td>Acta firmada</td></tr></tbody></table></div><h3>Preguntas frecuentes</h3><details><summary>¿La FAT equivale a validar la producción?</summary><p>No. Es una puerta documentada en fábrica. La validación y el control continuo pueden necesitar pruebas en la línea prevista.</p></details><details><summary>¿Un vídeo sustituye una FAT presencial?</summary><p>No. Puede apoyar una revisión remota, pero deben definirse protocolo, condiciones, medidas y decisión firmada.</p></details><details><summary>¿Hay que muestrear cada cavidad?</summary><p>La cobertura sigue el plan acordado. En alta cavitación se necesita identificar cavidades y demostrar representatividad.</p></details><details><summary>¿Qué se retiene si la FAT es condicional?</summary><p>El requisito pendiente, responsable, fecha, repetición y autoridad de liberación deben quedar en la desviación firmada.</p></details><h3>Familias de moldes relacionadas</h3><ul><li><a class=\"blog-editorial__product-link\" href=\"/es/product/Mineral-Water-Closure-cap-Molds.html\">Moldes para tapas de agua mineral</a> — Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba.</li><li><a class=\"blog-editorial__product-link\" href=\"/es/product/Functional-Cap-Mould.html\">Moldes para tapas funcionales</a> — Útil cuando las funciones móviles y la expulsión necesitan un plan escrito de aceptación.</li><li><a class=\"blog-editorial__product-link\" href=\"/es/product/Food-Packaging-Cap-Mould.html\">Moldes para tapas de envases alimentarios</a> — Relevante cuando una línea de envases necesita transferencia controlada y evidencia documentada.</li></ul><h3>Lecturas relacionadas</h3><ul><li class=\"blog-related__item\"><a href=\"/es/news/cap-mould-pre-shipment-inspection-checklist.html\">cap mould pre shipment inspection checklist</a></li><li class=\"blog-related__item\"><a href=\"/es/news/cap-mould-trial-acceptance-records.html\">cap mould trial acceptance records</a></li><li class=\"blog-related__item\"><a href=\"/es/news/cap-mould-drawing-revision-control-oem-buyers.html\">cap mould drawing revision control oem buyers</a></li></ul><div id=\"primary-sources\"><h3>Fuentes y alcance</h3><ul><li>FDA Process Validation: General Principles and Practices: https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf</li><li>ISO 9001 quality management standard: https://www.iso.org/standard/9001</li><li>Injection mould acceptance checklist reference: https://axiommolds.com/mold-manufacturing/resources/mold-acceptance-checklist/</li></ul><p class=\"blog-editorial__boundary\">El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p><p class=\"blog-image-disclosure\">Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente.</p></div></section></div><a class=\"blog-editorial__cta\" href=\"/es/contact/#inquiry\">Envíe a LEYA el plano aprobado, los datos de máquina y las preguntas de aceptación antes de cotizar.</a></section></article>"
+    },
+    {
+      "route": "/blog/bottle-cap-mould-site-acceptance-after-installation/",
+      "locale": "es",
+      "title": "¿Cómo debe ejecutar un comprador la aceptación en planta tras recibir un molde de tapas?",
+      "description": "Lista práctica de SAT para confirmar ajuste, funcionamiento y evidencia tras instalar un molde de tapas importado.",
+      "mainHtml": "<article class=\"blog-detail\"><section class=\"page-intro\"><p class=\"eyebrow\">GUÍA DE COMPRA B2B</p><h1>¿Cómo debe ejecutar un comprador la aceptación en planta tras recibir un molde de tapas?</h1><p>Lista práctica de SAT para confirmar ajuste, funcionamiento y evidencia tras instalar un molde de tapas importado.</p></section><div class=\"blog-meta\"><span> Amy Hu · revisión de ingeniería de LEYA MOULD</span></div><img class=\"blog-detail__cover\" src=\"/media/blog/bottle-cap-mould-site-acceptance-after-installation.webp\" alt=\"Vista editorial fotorrealista generada de un molde de tapas instalado en una inyectora durante la aceptación en planta\" loading=\"eager\"><section class=\"section blog-editorial\"><div class=\"blog-editorial__body\"><p class=\"blog-editorial__intro\">La aceptación en planta empieza cuando el molde llega al sitio previsto. La pregunta no es si la FAT del proveedor fue útil, sino si el transporte, montaje, servicios, ajustes y manejo local dejaron el molde capaz de producir el cierre aprobado. Acuerde el protocolo antes de instalar. Mantenga solo las comprobaciones que no pueden cambiar con el transporte y repita las que sí pueden. Así se evita duplicar todo o asumir que una prueba de fábrica demuestra automáticamente el resultado en planta. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p><section class=\"blog-section\"><h2>Trate la SAT como una comprobación de transporte e instalación</h2><p>La aceptación en planta empieza cuando el molde llega al sitio previsto. La pregunta no es si la FAT del proveedor fue útil, sino si el transporte, montaje, servicios, ajustes y manejo local dejaron el molde capaz de producir el cierre aprobado. Acuerde el protocolo antes de instalar. Mantenga solo las comprobaciones que no pueden cambiar con el transporte y repita las que sí pueden. Así se evita duplicar todo o asumir que una prueba de fábrica demuestra automáticamente el resultado en planta. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Verifique el estado recibido antes de montar</h2><p>Registre caja, sellos, puntos de izado, protección, piezas sueltas, etiquetas, accesorios y documentos. Fotografíe la identidad y compárela con packing list y FAT. Si falta una manguera, sensor, inserto o repuesto, anótelo antes del primer ciclo. El acta debe indicar quién abrió, cuándo, bajo qué revisión y con qué excepciones. Una recepción breve cuesta menos que descubrir un faltante cuando la prensa y los operadores ya están esperando. Cuando aún falte un dato, regístrelo como entrada abierta con responsable y fecha. Una brecha visible es más segura que inventar un número que luego parezca una promesa. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Confirme interfaces de prensa y servicios en la línea real</h2><p>Compruebe altura, columnas, anillo, boquilla, expulsión, agua, temperatura, energía de hot runner, robot y seguridad en la máquina de producción. Use datos aprobados, no un recuerdo del modelo. Registre conexiones y ajustes reales. Si habrá varias prensas, defina la referencia SAT y las interfaces que deben repetirse. Documente cualquier adaptador, manguera o útil local que no forme parte del molde. Use los mismos nombres en layout, etiquetas de muestra e informe. Así una llamada de servicio puede señalar una cavidad, un componente y una revisión sin interpretar mensajes antiguos. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Ejecute la ventana de material y proceso acordada</h2><p>Use la resina aprobada o marque el sustituto, y registre lote, color, secado, temperaturas, inyección, compactación, refrigeración, expulsión y ciclo. No cambie varias variables al mismo tiempo para obtener una pieza bonita. Si hace falta ajustar, indique por qué y si siguen protegidos plano, sellado, torque, bisagra y precinto. La SAT sirve porque registra lo que se ejecutó, no porque prometa un ciclo universal para toda planta. Mantenga las condiciones junto al resultado, no en otro hilo de mensajes. Un resultado sin máquina, material y muestreo no puede compararse de forma justa con la siguiente prueba. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Compruebe las piezas en el punto de uso</h2><p>La prueba debe relacionar piezas con la botella, cuello, liner o sistema de cierre real. Compruebe ajuste, método de fuga o sellado, torque, precinto, bisagra y estética definidos por el proyecto. Identifique cavidad y lote cuando corresponda. Si se incluye llenadora o taponadora, indique qué verifica el fabricante del molde y qué pertenece al dueño de la línea. Así la SAT del molde no se confunde con validar toda la línea. La lista debe ayudar a decidir qué liberar, qué retener y qué pedir. No sirve para afirmar una tolerancia, vida útil o ciclo universal que el proyecto no aprobó. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Cierre desviaciones con evidencia, no con conversaciones</h2><p>Para cada punto abierto registre requisito, observación, evidencia, responsable, fecha, contención y repetición. Una promesa verbal no cierra una acción. Decida aprobado, aprobado condicional, retenido o rechazado según los criterios acordados. Guarde FAT y SAT juntas para rastrear cambios. Si la instalación cambió un parámetro, útil o componente, indique revisión y si requiere nueva aprobación. Si queda una acción abierta, indique la protección temporal y el evento que la cierra. Así la decisión comercial es visible sin disfrazar un riesgo técnico como resultado terminado. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Qué enviar a LEYA antes de un plan SAT</h2><p>Envíe FAT, packing list, datos de máquina y servicios, layout, resina, planos de cierre, controles, muestras y excepciones de transporte. LEYA puede separar controles de instalación, producto, prensa y línea. La imagen de portada es editorial e ilustrativa, no una foto de planta de LEYA ni un acta SAT de cliente. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto. Una entrega breve y rastreable permite al siguiente ingeniero repetir la comprobación sin depender de memoria informal, marketing del proveedor o una sola muestra sin identificar. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p><h3>Lista de comprobación para compras</h3><ol><li>FAT y revisión aprobada del plano</li><li>Estado de caja, sellos, accesorios y documentos</li><li>Identidad del molde frente a packing list</li><li>Ajuste real de prensa, altura, columnas y boquilla</li><li>Conexiones de agua, energía, expulsión y seguridad</li><li>Resina, lote, color y ventana aprobada</li><li>Ajuste, sellado, torque y precinto con cuello</li><li>Trazabilidad de cavidad y lote</li><li>Responsable, contención y repetición</li><li>Decisión SAT firmada y registro de cambios</li></ol><h3>Matriz de decisión</h3><div class=\"blog-buyer-matrix\"><table><thead><tr><th>Área</th><th>Pregunta de compra</th><th>Evidencia</th></tr></thead><tbody><tr><td>Requisito</td><td>¿Qué exige el plano?</td><td>Revisión aprobada</td></tr><tr><td>Proceso</td><td>¿Qué condiciones se ejecutaron?</td><td>Registro de prueba</td></tr><tr><td>Función</td><td>¿Qué comprueba la pieza?</td><td>Medición y muestra</td></tr><tr><td>Decisión</td><td>¿Qué queda abierto?</td><td>Acta firmada</td></tr></tbody></table></div><h3>Preguntas frecuentes</h3><details><summary>¿La SAT repite todos los controles FAT?</summary><p>No. Repite lo que puede cambiar con transporte o instalación y conserva lo demás con justificación.</p></details><details><summary>¿Puede hacerse SAT en otra máquina?</summary><p>Puede ser una comprobación provisional si se registra la diferencia y se repite la interfaz de producción.</p></details><details><summary>¿Una buena tapa demuestra toda la línea?</summary><p>No. Apoya la decisión del molde. Llenado, taponado y validación posterior pertenecen al alcance de la línea.</p></details><details><summary>¿Cuándo se cierra una desviación?</summary><p>Cuando quedan requisito, observación, evidencia, responsable, fecha, contención y repetición o disposición aprobada.</p></details><h3>Familias de moldes relacionadas</h3><ul><li><a class=\"blog-editorial__product-link\" href=\"/es/product/Mineral-Water-Closure-cap-Molds.html\">Moldes para tapas de agua mineral</a> — Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba.</li><li><a class=\"blog-editorial__product-link\" href=\"/es/product/Flip-top-caps-mould.html\">Moldes para tapas flip-top</a> — Una familia práctica para preguntas de cambio, bisagra y calificación de línea.</li><li><a class=\"blog-editorial__product-link\" href=\"/es/product/PET-Preform-Mould.html\">Moldes de preformas PET</a> — Relacionada cuando tapas y preformas comparten controles de transferencia.</li></ul><h3>Lecturas relacionadas</h3><ul><li class=\"blog-related__item\"><a href=\"/es/news/cap-mould-pre-shipment-inspection-checklist.html\">cap mould pre shipment inspection checklist</a></li><li class=\"blog-related__item\"><a href=\"/es/news/bottle-cap-mould-injection-machine-interface-checklist.html\">bottle cap mould injection machine interface checklist</a></li><li class=\"blog-related__item\"><a href=\"/es/news/contract-packer-cap-mould-qualification-plan.html\">contract packer cap mould qualification plan</a></li></ul><div id=\"primary-sources\"><h3>Fuentes y alcance</h3><ul><li>FDA Process Validation: General Principles and Practices: https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf</li><li>Dematic Supplier Quality Manual, FAT/SAT guidance: https://www.dematic.com/content/dam/dematic/downloads/policies/qa/Dematic_Supplier_Quality_Manual.pdf</li><li>ISO 9001 quality management standard: https://www.iso.org/standard/9001</li></ul><p class=\"blog-editorial__boundary\">El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p><p class=\"blog-image-disclosure\">Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente.</p></div></section></div><a class=\"blog-editorial__cta\" href=\"/es/contact/#inquiry\">Envíe a LEYA el plano aprobado, los datos de máquina y las preguntas de aceptación antes de cotizar.</a></section></article>"
+    },
+    {
+      "route": "/blog/cap-mould-plant-transfer-qualification-for-contract-packers/",
+      "locale": "es",
+      "title": "¿Cómo puede un comprador calificar un molde de tapas al mover la producción a otra planta?",
+      "description": "Plan de calificación para compradores que trasladan un molde de tapas entre maquiladores, prensas o países.",
+      "mainHtml": "<article class=\"blog-detail\"><section class=\"page-intro\"><p class=\"eyebrow\">GUÍA DE COMPRA B2B</p><h1>¿Cómo puede un comprador calificar un molde de tapas al mover la producción a otra planta?</h1><p>Plan de calificación para compradores que trasladan un molde de tapas entre maquiladores, prensas o países.</p></section><div class=\"blog-meta\"><span> Amy Hu · revisión de ingeniería de LEYA MOULD</span></div><img class=\"blog-detail__cover\" src=\"/media/blog/cap-mould-plant-transfer-qualification.webp\" alt=\"Vista editorial fotorrealista generada de la entrega de un molde de tapas preparado para transferirse entre plantas\" loading=\"eager\"><section class=\"section blog-editorial\"><div class=\"blog-editorial__body\"><p class=\"blog-editorial__intro\">Mover un molde de tapas a otro maquilador o país no es solo transporte. Pueden cambiar prensa, servicios, resina, operadores, automatización, inspección y cuello. Empiece con un brief que indique qué debe seguir igual, qué puede cambiar y qué evidencia se necesita antes de liberar producción. Así “ejecutar el molde en la nueva planta” se convierte en un proyecto controlado con responsable y punto de parada. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p><section class=\"blog-section\"><h2>Una transferencia de planta es una nueva pregunta de calificación</h2><p>Mover un molde de tapas a otro maquilador o país no es solo transporte. Pueden cambiar prensa, servicios, resina, operadores, automatización, inspección y cuello. Empiece con un brief que indique qué debe seguir igual, qué puede cambiar y qué evidencia se necesita antes de liberar producción. Así “ejecutar el molde en la nueva planta” se convierte en un proyecto controlado con responsable y punto de parada. Escriba esta puerta antes de fijar la fecha de prueba, para que proveedor, comprador y planta trabajen con la misma evidencia y no negocien la aceptación después del ensayo. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Cree una línea base con la última prueba aceptada</h2><p>Reúna plano aprobado, layout, mapa de cavidades, resina, máquina y proceso, muestras, cotas críticas, sellado o torque, estado de mantenimiento, repuestos y desviaciones. La línea base no promete copiar condiciones; sirve para detectar cambios relevantes. Identifique lote y cavidades representadas. Si faltan datos, marque la brecha antes del envío en lugar de reconstruir la historia de memoria. Cuando aún falte un dato, regístrelo como entrada abierta con responsable y fecha. Una brecha visible es más segura que inventar un número que luego parezca una promesa. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Compare interfaces de planta antigua y nueva</h2><p>La nueva planta debe aportar modelo de prensa, platinas y columnas, altura, boquilla, expulsión, refrigeración, energía de hot runner, robot, seguridad y equipos de medición. Compare punto por punto. Otra máquina puede ser aceptable, pero la diferencia necesita respuesta de ingeniería. Si se necesita adaptador, manguera, útil o cambio de proceso, inclúyalo en el registro y asigne responsable. Use los mismos nombres en layout, etiquetas de muestra e informe. Así una llamada de servicio puede señalar una cavidad, un componente y una revisión sin interpretar mensajes antiguos. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Ejecute una primera prueba controlada, no persiga el ciclo</h2><p>Planifique el primer ciclo con resina aprobada o sustituto identificado, arranque conservador y un cambio cada vez. Registre máquina, lote, ajustes, cavidad, muestras, defectos y motivos. El objetivo no es ganar una competición de ciclo el primer día, sino demostrar que el sistema transferido cumple ajuste, sellado, torque, precinto y estética liberados. Un registro estable permite aprobar el siguiente paso con mejor base. Mantenga las condiciones junto al resultado, no en otro hilo de mensajes. Un resultado sin máquina, material y muestreo no puede compararse de forma justa con la siguiente prueba. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Use muestreo y funciones según el riesgo</h2><p>El muestreo debe seguir el riesgo de transferencia, no un número copiado. En alta cavitación hace falta mapa y plan para detectar variación. Compruebe el cierre contra su cuello o aplicación real y repita ajuste, sellado, apertura, bisagra, precinto, fuga y estética. Defina qué revisan fabricante, maquilador y dueño de marca para que la responsabilidad no desaparezca entre empresas. La lista debe ayudar a decidir qué liberar, qué retener y qué pedir. No sirve para afirmar una tolerancia, vida útil o ciclo universal que el proyecto no aprobó. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Controle documentos, repuestos y propiedad de cambios</h2><p>En la entrega transfiera layout, lista, mantenimiento, repuestos, lubricación, limpieza, izado, almacenamiento, proceso, muestra aceptada e historial. Indique quién es dueño, quién puede cambiar inserto o proceso, cómo se aprueba una revisión y dónde se guarda la evidencia. Sin este mapa, un ajuste local puede parecer un defecto del proveedor o un cambio de diseño sin explicación. Si queda una acción abierta, indique la protección temporal y el evento que la cierra. Así la decisión comercial es visible sin disfrazar un riesgo técnico como resultado terminado. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p></section><section class=\"blog-section\"><h2>Qué enviar a LEYA antes de transferir la planta</h2><p>Envíe el acta anterior, ficha de la nueva máquina, servicios, plano de cierre y resina, cavidades, muestreo, inspección, responsables, desviaciones y fecha prevista. LEYA puede separar línea base, diferencias, prueba y acciones de aprobación. La imagen es una visual editorial generada y no muestra una transferencia, envío o resultado real de cliente. El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto. Una entrega breve y rastreable permite al siguiente ingeniero repetir la comprobación sin depender de memoria informal, marketing del proveedor o una sola muestra sin identificar. El registro del proyecto debe identificar requisito, evidencia, responsable y siguiente decisión para que el comprador pueda verificar la conclusión sin adivinar.</p><h3>Lista de comprobación para compras</h3><ol><li>Última prueba aceptada y revisión de plano</li><li>Mapa de cavidades, muestra y cotas críticas</li><li>Datos de prensa y servicios de la nueva planta</li><li>Comparación de boquilla, expulsión, agua, energía y seguridad</li><li>Resina, color y cuello de aplicación</li><li>Plan de primera prueba con un cambio cada vez</li><li>Muestreo de cavidades y funciones según riesgo</li><li>Responsables de fabricante, maquilador y marca</li><li>Documentos, repuestos y propiedad de cambios</li><li>Decisión, acciones y disparador de recalificación</li></ol><h3>Matriz de decisión</h3><div class=\"blog-buyer-matrix\"><table><thead><tr><th>Área</th><th>Pregunta de compra</th><th>Evidencia</th></tr></thead><tbody><tr><td>Requisito</td><td>¿Qué exige el plano?</td><td>Revisión aprobada</td></tr><tr><td>Proceso</td><td>¿Qué condiciones se ejecutaron?</td><td>Registro de prueba</td></tr><tr><td>Función</td><td>¿Qué comprueba la pieza?</td><td>Medición y muestra</td></tr><tr><td>Decisión</td><td>¿Qué queda abierto?</td><td>Acta firmada</td></tr></tbody></table></div><h3>Preguntas frecuentes</h3><details><summary>¿Mover el molde conserva la aprobación anterior?</summary><p>No. El molde puede ser el mismo, pero hay que comprobar interfaces y evidencia de proceso.</p></details><details><summary>¿La nueva planta debe copiar todos los ajustes?</summary><p>Use la prueba anterior como base, no como receta. Registre diferencias y cambie una variable cada vez.</p></details><details><summary>¿Quién es responsable de una desviación?</summary><p>El brief debe nombrar responsable de control, contención, corrección y aprobación.</p></details><details><summary>¿Cuándo hace falta recalificar?</summary><p>Cuando el cambio puede afectar ajuste, sellado, función, cotas, material, máquina o plano aprobado.</p></details><h3>Familias de moldes relacionadas</h3><ul><li><a class=\"blog-editorial__product-link\" href=\"/es/product/Food-Packaging-Cap-Mould.html\">Moldes para tapas de envases alimentarios</a> — Relevante cuando una línea de envases necesita transferencia controlada y evidencia documentada.</li><li><a class=\"blog-editorial__product-link\" href=\"/es/product/Flip-top-caps-mould.html\">Moldes para tapas flip-top</a> — Una familia práctica para preguntas de cambio, bisagra y calificación de línea.</li><li><a class=\"blog-editorial__product-link\" href=\"/es/product/Mineral-Water-Closure-cap-Molds.html\">Moldes para tapas de agua mineral</a> — Un ejemplo de cierre de bebidas donde deben coincidir ajuste, sellado y evidencia de prueba.</li></ul><h3>Lecturas relacionadas</h3><ul><li class=\"blog-related__item\"><a href=\"/es/news/contract-packer-cap-mould-qualification-plan.html\">contract packer cap mould qualification plan</a></li><li class=\"blog-related__item\"><a href=\"/es/news/flip-top-cap-mould-changeover-checklist-contract-packers.html\">flip top cap mould changeover checklist contract packers</a></li><li class=\"blog-related__item\"><a href=\"/es/news/bottle-cap-mould-purchase-order-terms.html\">bottle cap mould purchase order terms</a></li></ul><div id=\"primary-sources\"><h3>Fuentes y alcance</h3><ul><li>FDA Process Validation: General Principles and Practices: https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf</li><li>ISO 9001 quality management standard: https://www.iso.org/standard/9001</li><li>ISO 9001 explained by ISO: https://www.iso.org/insights/iso-9001-explained</li></ul><p class=\"blog-editorial__boundary\">El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p><p class=\"blog-image-disclosure\">Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente.</p></div></section></div><a class=\"blog-editorial__cta\" href=\"/es/contact/#inquiry\">Envíe a LEYA el plano aprobado, los datos de máquina y las preguntas de aceptación antes de cotizar.</a></section></article>"
+    }
+  ],
+  "indexCards": [],
+  "media": [
+    {
+      "path": "/media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp",
+      "contentType": "image/webp",
+      "sourcePath": "../../article-media/20261206-b2b-purchasing/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp"
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-site-acceptance-after-installation.webp",
+      "contentType": "image/webp",
+      "sourcePath": "../../article-media/20261206-b2b-purchasing/bottle-cap-mould-site-acceptance-after-installation.webp"
+    },
+    {
+      "path": "/media/blog/cap-mould-plant-transfer-qualification.webp",
+      "contentType": "image/webp",
+      "sourcePath": "../../article-media/20261206-b2b-purchasing/cap-mould-plant-transfer-qualification.webp"
+    }
+  ]
+}
