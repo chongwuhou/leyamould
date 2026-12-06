@@ -45,10 +45,7 @@
         "lastReviewed": "2026-12-06",
         "cover": "/media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp",
         "image": "/media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp",
-        "alt": {
-          "en": "Generated photorealistic editorial view of a cap mould factory acceptance check with samples and a caliper",
-          "es": "Vista editorial fotorrealista generada de una comprobación FAT de un molde de tapas con muestras y calibre"
-        },
+        "alt": "Generated photorealistic editorial view of a cap mould factory acceptance check with samples and a caliper",
         "author": "Amy Hu",
         "authorRole": "Engineering review, LEYA MOULD",
         "sections": {
@@ -309,10 +306,7 @@
           "lastReviewed": "2026-12-06",
           "cover": "/media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp",
           "image": "/media/blog/cap-mould-factory-acceptance-test-checklist-overseas-buyers.webp",
-          "alt": {
-            "en": "Generated photorealistic editorial view of a cap mould factory acceptance check with samples and a caliper",
-            "es": "Vista editorial fotorrealista generada de una comprobación FAT de un molde de tapas con muestras y calibre"
-          },
+          "alt": "Generated photorealistic editorial view of a cap mould factory acceptance check with samples and a caliper",
           "author": "Amy Hu",
           "authorRole": "Engineering review, LEYA MOULD",
           "sections": {
@@ -523,8 +517,10 @@
           "imageDisclosure": {
             "en": "Photorealistic generated editorial image reviewed for explanation; it is not a production record or customer evidence.",
             "es": "Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente."
-          }
-        }
+          },
+          "altEs": "Vista editorial fotorrealista generada de una comprobación FAT de un molde de tapas con muestras y calibre"
+        },
+        "altEs": "Vista editorial fotorrealista generada de una comprobación FAT de un molde de tapas con muestras y calibre"
       }
     },
     {
@@ -570,10 +566,7 @@
         "lastReviewed": "2026-12-06",
         "cover": "/media/blog/bottle-cap-mould-site-acceptance-after-installation.webp",
         "image": "/media/blog/bottle-cap-mould-site-acceptance-after-installation.webp",
-        "alt": {
-          "en": "Generated photorealistic editorial view of a cap mould installed in an injection machine during site acceptance",
-          "es": "Vista editorial fotorrealista generada de un molde de tapas instalado en una inyectora durante la aceptación en planta"
-        },
+        "alt": "Generated photorealistic editorial view of a cap mould installed in an injection machine during site acceptance",
         "author": "Amy Hu",
         "authorRole": "Engineering review, LEYA MOULD",
         "sections": {
@@ -834,10 +827,7 @@
           "lastReviewed": "2026-12-06",
           "cover": "/media/blog/bottle-cap-mould-site-acceptance-after-installation.webp",
           "image": "/media/blog/bottle-cap-mould-site-acceptance-after-installation.webp",
-          "alt": {
-            "en": "Generated photorealistic editorial view of a cap mould installed in an injection machine during site acceptance",
-            "es": "Vista editorial fotorrealista generada de un molde de tapas instalado en una inyectora durante la aceptación en planta"
-          },
+          "alt": "Generated photorealistic editorial view of a cap mould installed in an injection machine during site acceptance",
           "author": "Amy Hu",
           "authorRole": "Engineering review, LEYA MOULD",
           "sections": {
@@ -1048,8 +1038,10 @@
           "imageDisclosure": {
             "en": "Photorealistic generated editorial image reviewed for explanation; it is not a production record or customer evidence.",
             "es": "Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente."
-          }
-        }
+          },
+          "altEs": "Vista editorial fotorrealista generada de un molde de tapas instalado en una inyectora durante la aceptación en planta"
+        },
+        "altEs": "Vista editorial fotorrealista generada de un molde de tapas instalado en una inyectora durante la aceptación en planta"
       }
     },
     {
@@ -1095,10 +1087,7 @@
         "lastReviewed": "2026-12-06",
         "cover": "/media/blog/cap-mould-plant-transfer-qualification-for-contract-packers.webp",
         "image": "/media/blog/cap-mould-plant-transfer-qualification-for-contract-packers.webp",
-        "alt": {
-          "en": "Generated photorealistic editorial view of a cap mould handover prepared for transfer between packaging plants",
-          "es": "Vista editorial fotorrealista generada de la entrega de un molde de tapas preparado para transferirse entre plantas"
-        },
+        "alt": "Generated photorealistic editorial view of a cap mould handover prepared for transfer between packaging plants",
         "author": "Amy Hu",
         "authorRole": "Engineering review, LEYA MOULD",
         "sections": {
@@ -1359,10 +1348,7 @@
           "lastReviewed": "2026-12-06",
           "cover": "/media/blog/cap-mould-plant-transfer-qualification-for-contract-packers.webp",
           "image": "/media/blog/cap-mould-plant-transfer-qualification-for-contract-packers.webp",
-          "alt": {
-            "en": "Generated photorealistic editorial view of a cap mould handover prepared for transfer between packaging plants",
-            "es": "Vista editorial fotorrealista generada de la entrega de un molde de tapas preparado para transferirse entre plantas"
-          },
+          "alt": "Generated photorealistic editorial view of a cap mould handover prepared for transfer between packaging plants",
           "author": "Amy Hu",
           "authorRole": "Engineering review, LEYA MOULD",
           "sections": {
@@ -1573,8 +1559,10 @@
           "imageDisclosure": {
             "en": "Photorealistic generated editorial image reviewed for explanation; it is not a production record or customer evidence.",
             "es": "Imagen editorial fotorrealista generada y revisada para ilustrar el tema; no es un registro de producción ni una evidencia de cliente."
-          }
-        }
+          },
+          "altEs": "Vista editorial fotorrealista generada de la entrega de un molde de tapas preparado para transferirse entre plantas"
+        },
+        "altEs": "Vista editorial fotorrealista generada de la entrega de un molde de tapas preparado para transferirse entre plantas"
       }
     }
   ],
