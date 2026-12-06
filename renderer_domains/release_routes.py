@@ -110,6 +110,21 @@ def generate() -> dict:
             )
             if any(marker.lower() in plain.lower() for marker in english_markers):
                 localized_body = ""
+        # Recent mould articles have a reviewed rich D1 payload for Spanish.
+        # Older translationOverride rows contain a legacy seven-heading body;
+        # letting that fragment win makes Spanish structurally unlike English
+        # and drops the D1 FAQ/product/related modules. Keep the URL and CMS
+        # row intact, but render the canonical rich article body whenever the
+        # published row has seven Spanish sections.
+        detail_match = re.fullmatch(r"/(news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
+        if locale == "es" and _domain_state().CONTENT_POLICY.strict_d1 and detail_match:
+            detail_category = "news" if detail_match.group(1) == "news" else "machine"
+            detail_candidate = next((row for row in _domain_state().effective_news_items(detail_category)
+                                     if str(row.get("slug") or "") == detail_match.group(2)), None)
+            detail_editorial = detail_candidate.get("editorial") if isinstance(detail_candidate, dict) else None
+            detail_sections = detail_editorial.get("sections") if isinstance(detail_editorial, dict) else None
+            if isinstance(detail_sections, dict) and isinstance(detail_sections.get("es"), list) and len(detail_sections["es"]) >= 7:
+                localized_body = ""
         final_body = str(localized_body or source_body or body)
         # News and machine archive pages are generated from the published D1
         # article rows on every release. An older xuyi_page_content snapshot
@@ -362,3 +377,4 @@ def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
     _DOMAIN_STATE.set(bind_context(context))
     _release_helpers.bind(context)
+

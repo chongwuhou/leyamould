@@ -91,11 +91,18 @@ def effective_news_items(category: str = "news") -> list[dict]:
             # detail template can still render a safe structured brief until
             # the editor adds richer sections.
             editorial = {"slug": slug, "category": category, "intro": {"en": summary, "es": str(source.get("summaryEs") or summary)}, "sections": {"en": [], "es": []}, "checklist": {"en": [], "es": []}, "faqs": {"en": [], "es": []}, "products": [], "related": [], "evidenceSources": []}
+        raw_alt = source.get("alt")
+        raw_alt_es = source.get("altEs") or source.get("alt_es")
+        if isinstance(raw_alt, dict):
+            raw_alt_es = raw_alt_es or raw_alt.get("es")
+            raw_alt = raw_alt.get("en") or raw_alt.get("es")
+        if isinstance(raw_alt_es, dict):
+            raw_alt_es = raw_alt_es.get("es") or raw_alt_es.get("en")
         mapped.append({
             "slug": slug, "title": title, "titleEs": str(row.get("titleEs") or row.get("title_es") or ""),
             "date": date, "image": image_src, "summary": summary,
             "summaryEs": str(row.get("summaryEs") or row.get("summary_es") or ""),
-            "alt": str(row.get("alt") or title), "altEs": str(row.get("altEs") or row.get("alt_es") or title),
+            "alt": str(raw_alt or title).strip(), "altEs": str(raw_alt_es or title).strip(),
             "editorial": editorial,
         })
     if reviewed:
@@ -160,6 +167,9 @@ def news_card(locale: str, item: dict, detail_prefix: str, category_label: str) 
     title = localized_item_text(item, locale, "title")
     summary = localized_item_text(item, locale, "summary")
     alt = item.get("altEs" if locale == "es" else "alt") or title
+    if isinstance(alt, dict):
+        alt = alt.get(locale) or alt.get("en") or alt.get("es") or title
+    alt = str(alt).strip() or title
     visual = _domain_state().article_visual_status(item)
     if visual["approved"]:
         media = '<img src="' + _domain_state().esc(item["image"]) + '" alt="' + _domain_state().esc(alt) + '" loading="lazy" decoding="async">'
@@ -211,3 +221,4 @@ def _domain_state():
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
     _DOMAIN_STATE.set(bind_context(context))
+

@@ -13,6 +13,20 @@ def spanish_ui_text(value: Any) -> str:
     text = str(value or "")
     if re.fullmatch(r"(?:https?://|/|[A-Za-z]:[\\/])\S+\.(?:svg|png|jpe?g|webp|gif|pdf)(?:\?\S*)?", text.strip(), flags=re.I):
         return text
+    # Evidence/source copy often contains an external URL in the same text
+    # node as a translated label. Translate only the prose and reinsert the
+    # exact URL bytes; otherwise glossary replacements turn ``/standard/``
+    # into ``/estándar/`` and break the cited source.
+    url_pattern = re.compile(r"https?://[^\s<>\"']+", flags=re.I)
+    urls = url_pattern.findall(text)
+    if urls:
+        chunks = url_pattern.split(text)
+        translated_chunks = []
+        for chunk in chunks:
+            chunk = replace(chunk, _MIXED_CLEANUP_REPLACEMENTS)
+            chunk = replace(chunk, _UI_REPLACEMENTS + _EDITORIAL_REPLACEMENTS + _GENERAL_REPLACEMENTS)
+            translated_chunks.append(replace(chunk, _MIXED_CLEANUP_REPLACEMENTS))
+        return "".join(part + (urls[index] if index < len(urls) else "") for index, part in enumerate(translated_chunks))
     value = replace(text, _MIXED_CLEANUP_REPLACEMENTS)
     value = replace(value, _UI_REPLACEMENTS + _EDITORIAL_REPLACEMENTS + _GENERAL_REPLACEMENTS)
     return replace(value, _MIXED_CLEANUP_REPLACEMENTS)
@@ -63,4 +77,5 @@ def repair_es_common_copy(current: Any) -> dict:
 
 
 __all__ = ["spanish_ui_text", "spanish_html_text", "spanish_ui_copy", "repair_es_common_copy"]
+
 
