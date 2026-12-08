@@ -1,6 +1,6 @@
 # LEYA MOULD 统一执行手册（人工 + 任意 AI）
 
-版本：2026-11-30（发布链定稿）
+版本：2026-12-08（发布链定稿）
 适用仓库：`chongwuhou/leyamould`
 生产站点：`https://leyamould.com`
 统一时区：Asia/Shanghai
@@ -157,6 +157,20 @@ LEYA D1/CMS + R2
 部署后的 `scripts/release/verify_production_release.py` 还会将线上 `build-meta.json` 与本次
 `dist/build-meta.json` 逐字段对账（包含动态内容计数、文件数、语言和发布版本）；
 不匹配即失败，不接受“同一提交但空内容”的部署。
+
+
+### 3.1.1 AI/API 无浏览器发布标准（长期固定）
+
+以后无需再次询问发布方式，统一按水杯项目已经验证的 API 链执行：
+
+1. **不打开浏览器**：AI/API 不操作后台网页、不要求用户点击 GitHub Actions 的 “Run workflow”、不索取登录密码或明文 Cloudflare token。
+2. **固定写入脚本**：News/Blog 批次只调用仓库现有的 `scripts/content/publish_mould_api_batch.py`，顺序固定为 `/api/admin/blog-media-batch`（R2）→ `/api/admin/blog-batch`（D1）；请求必须带 `Authorization: Bearer <Actions Secret>` 和 `X-XUYI-PUBLISH-INTENT: explicit-owner-approval`。
+3. **凭据边界**：`CLOUDFLARE_API_TOKEN` 只由受控 GitHub Actions Secret 注入运行环境，绝不复制到本地、聊天、仓库、D1 或日志；本地没有 token 时不得改用浏览器或向用户索取密码。
+4. **构建触发**：R2/D1 返回成功并回读 `publish_revision` 后，由 reviewed-batch workflow 自动调用唯一的 `publish-leyamould.yml` 源构建；必须完成两次干净构建、全量门禁、Pages 部署和线上 `build-meta.json` 回读。
+5. **连接器没有 dispatch 能力时**：可以使用一次性、可审计的 marker commit 触发现有 reviewed-batch workflow，但不得新增业务写入口、不得改成永久 push 自动发布。运行结束后必须恢复原 workflow、删除 marker，并确认没有残留的第二次批次运行。该 marker 只是传输触发方式，不能替代正式 API。
+6. **完成口径**：只有 D1/R2 回读、CI/Pages 成功、`sourceRevision`、`publishRevision`、代表 URL、sitemap、canonical/hreflang 和媒体 HTTP/MIME 全部有证据，才报告“已发布”；否则只能报告“待验证”。
+
+这条规则是 LEYA 的长期默认流程，后续内容发布直接执行，不再重复询问浏览器或手动触发方式。
 
 ## 4. LEYA 内容模块门禁
 
