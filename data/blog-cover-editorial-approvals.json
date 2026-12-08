@@ -914,9 +914,19 @@
       "buyerContext": "importers comparing landed cost before a wholesale order",
       "articleUse": "landed cost, packing and destination charge comparison",
       "sceneMatch": "The importer, cost worksheet, cartons and calculator visibly match the article's landed-cost comparison process before ordering.",
-      "topicAnchors": ["landed", "importers", "cost"],
+      "topicAnchors": [
+        "landed",
+        "importers",
+        "cost"
+      ],
       "productVisibility": "clearly-visible",
-      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated editorial photograph; generated for XUYI's B2B landed-cost buying guide and reviewed as a contextual sourcing image, not a real customer, factory, order or certification record.",
@@ -932,9 +942,19 @@
       "buyerContext": "wholesale buyers approving artwork before sampling",
       "articleUse": "artwork proof, color reference and sample approval",
       "sceneMatch": "The proof sheet, color swatches, bottle sample and two-person review directly match the article's artwork approval workflow.",
-      "topicAnchors": ["artwork", "proof", "sampling"],
+      "topicAnchors": [
+        "artwork",
+        "proof",
+        "sampling"
+      ],
       "productVisibility": "clearly-visible",
-      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated editorial photograph; generated for XUYI's B2B artwork-proof guide and reviewed as a contextual sourcing image, not a real customer approval, factory proof, order or certification record.",
@@ -950,9 +970,19 @@
       "buyerContext": "wholesale buyers checking cap compatibility across sizes",
       "articleUse": "cap, seal and cross-size compatibility review",
       "sceneMatch": "The caps, seals, bottle bodies and measuring tool visibly support the article's compatibility check before a wholesale reorder.",
-      "topicAnchors": ["cap", "compatibility", "sizes"],
+      "topicAnchors": [
+        "cap",
+        "compatibility",
+        "sizes"
+      ],
       "productVisibility": "clearly-visible",
-      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated editorial photograph; generated for XUYI's B2B cap-compatibility guide and reviewed as a contextual sourcing image, not a real customer measurement, factory specification, order or certification record.",
@@ -1041,7 +1071,90 @@
       "visualReview": "actual-image-and-article-compared",
       "provenance": "Owner-controlled technical photograph from the cap-molds.com reference site; contextual mould image, not a customer cycle result, scrap study, machine approval or guaranteed configuration.",
       "usageDisclosure": "Contextual technical photograph. It does not prove a runner architecture, scrap percentage, cycle time or production result."
+    },
+    {
+      "slug": "bottle-cap-mould-resin-colour-masterbatch-rfq",
+      "articleTitle": "Bottle Cap Mould RFQ: What Resin, Colour and Masterbatch Data Should a Buyer Send?",
+      "cover": "/media/blog/bottle-cap-mould-resin-colour-masterbatch-rfq.webp",
+      "source": "AI-generated editorial image; generated for this B2B material-RFQ guide and visually reviewed against the article topic.",
+      "sha256": "2e3ff8ee41482a5e9b7d7c42bf4b3c814242f08cac8ed71ca5218d6e7cb29128",
+      "visualScene": "Engineer reviewing resin pellets, colour plaques and an open bottle-cap mould beside an injection machine.",
+      "buyerContext": "B2B packaging buyers specifying resin, colour and masterbatch before a mould RFQ.",
+      "articleUse": "Material brief and colour/masterbatch decision before tooling quotation.",
+      "sceneMatch": "The open mould, resin pellets, colour plaques and technical drawing directly represent the buyer's material-RFQ decision.",
+      "topicAnchors": [
+        "resin",
+        "colour",
+        "masterbatch"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Generated with the built-in image tool; contextual editorial image only, not a customer, factory, exact SKU, certification or production result.",
+      "usageDisclosure": "AI-generated contextual editorial photograph; no production or customer claim."
+    },
+    {
+      "slug": "bottle-cap-mould-remote-trial-video-evidence",
+      "articleTitle": "Remote Bottle Cap Mould Trial: What Video Evidence Should a Buyer Request?",
+      "cover": "/media/blog/bottle-cap-mould-remote-trial-video-evidence.webp",
+      "source": "AI-generated editorial image; generated for this remote-trial evidence guide and visually reviewed against the article topic.",
+      "sha256": "ff50bd5aa3da4ba9a72b7b72f314d6057f8ca9c7500823a9c0a923f4f4ae2732",
+      "visualScene": "Technicians filming an open multi-cavity bottle-cap mould while a remote reviewer watches a technical trial.",
+      "buyerContext": "Overseas buyers coordinating a remote mould trial and acceptance review.",
+      "articleUse": "Live camera views, cavity traceability and raw evidence planning.",
+      "sceneMatch": "The open mould, sample trays, camera and remote monitor directly match a remote trial evidence workflow.",
+      "topicAnchors": [
+        "remote trial",
+        "video",
+        "acceptance"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Generated with the built-in image tool; contextual editorial image only, not a customer trial or production record.",
+      "usageDisclosure": "AI-generated contextual editorial photograph; no production or customer claim."
+    },
+    {
+      "slug": "bottle-cap-mould-cavity-balance-acceptance",
+      "articleTitle": "Multi-Cavity Bottle Cap Mould Acceptance: How Can Buyers Check Cavity-to-Cavity Balance?",
+      "cover": "/media/blog/bottle-cap-mould-cavity-balance-acceptance.webp",
+      "source": "AI-generated editorial image; generated for this cavity-balance acceptance guide and visually reviewed against the article topic.",
+      "sha256": "c10d38b98c5086a39c5d5a898248d7ff7d5ae3f3868a4dde82cbcef27cb7e557",
+      "visualScene": "Quality engineers measuring cavity-identified bottle-cap samples beside an open multi-cavity mould and service trays.",
+      "buyerContext": "B2B buyers reviewing cavity-resolved samples and multi-cavity mould release evidence.",
+      "articleUse": "Cavity map, short-shot, mass, dimensions and balance acceptance.",
+      "sceneMatch": "The open multi-cavity mould, identified samples and measurement activity directly represent cavity-balance review.",
+      "topicAnchors": [
+        "multi-cavity",
+        "balance",
+        "acceptance"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Generated with the built-in image tool; contextual editorial image only, not a customer, factory, measurement report or production result.",
+      "usageDisclosure": "AI-generated contextual editorial photograph; no production or customer claim."
     }
   ]
 }
-
