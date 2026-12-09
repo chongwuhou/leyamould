@@ -158,18 +158,6 @@ def generate() -> dict:
                 localized_body = ""
                 source_body = ""
         final_body = normalize_article_links(locale, str(localized_body or source_body or body))
-        # Final cleanup for the known legacy D1 article fragment. This is
-        # intentionally narrow: it only normalizes the mixed Spanish source
-        # label and removes repeated decision-record boilerplate that was
-        # copied into every section by the first translation seed.
-        if locale == "es":
-            final_body = re.sub(re.escape("ISO 9001 calidad-management principles"), "Principios de gestión de la calidad ISO 9001", final_body, flags=re.I)
-        for legacy_tail in (
-                "Record the decision in the project file, link it to the drawing revision and name the person responsible for confirmation. If the evidence is not available yet, keep the item open and schedule it for the trial review instead of turning an assumption into a specification. This small discipline keeps a later quotation or change request auditable.",
-                "Registre la decisión en el expediente del proyecto, relaciónela con la revisión del plano e indique quién debe confirmarla. Si la evidencia aún no está disponible, mantenga el punto abierto y prográmelo para la revisión de la prueba en lugar de convertir un supuesto en una especificación. Esta disciplina sencilla mantiene auditable cualquier cotización o solicitud de cambio posterior.",
-        ):
-            if final_body.count(legacy_tail) > 1:
-                final_body = final_body.replace(legacy_tail, "")
         def _section_fragment(markup: str, class_token: str) -> str:
             marker = re.compile(r'<section\b[^>]*class=["\'][^"\']*' + re.escape(class_token) + r'[^"\']*["\'][^>]*>', re.I)
             match = marker.search(markup or "")
@@ -214,32 +202,6 @@ def generate() -> dict:
         elif route == "/products/":
             canonical_catalog_video = _section_fragment(str(body), "catalog-video-section")
             final_body = _replace_section(final_body, canonical_catalog_video, "catalog-video-section")
-
-        # Three reviewed Spanish articles had mechanically mixed source labels
-        # and section headings in legacy D1 HTML. Normalize only these exact
-        # phrases on their existing routes; do not rewrite other owner text.
-        if locale == "es" and detail_match:
-            spanish_detail_fixes = {
-                "bottle-cap-mould-cavity-balance-acceptance": (
-                    ("Mack, Molding Technologies para médicos Molding (cavidad-a-equilibrio de cavidades study)", "Mack, Molding Technologies for Medical Molding (referencia sobre el equilibrio entre cavidades)"),
-                    ("Universal Molding, Verifying llenado equilibrio", "Universal Molding, Verifying Fill Balance"),
-                    ("uso muestras de llenado parcial", "Use muestras de llenado parcial"),
-                ),
-                "bottle-cap-mould-remote-trial-video-evidence": (
-                    ("U.S. FDA, proceso validación: General Principles y Practices", "U.S. FDA, Process Validation: General Principles and Practices"),
-                    ("Othala Tech, Inyección molde prueba y Acceptance lista de comprobación", "Othala Tech, Injection Mold Trial Acceptance Checklist"),
-                    ("uso vídeo en directo para mostrar lo que un vídeo editado puede ocultar", "Use vídeo en directo para mostrar lo que un vídeo editado puede ocultar"),
-                    ("uso la llamada para recoger evidencia", "Use la llamada para recoger evidencia"),
-                    ("ISO standards catalogue — plastics Inyección MOLDEADO y moulded-pieza tolerancias", "Catálogo de normas ISO — plásticos, moldeo por inyección y tolerancias de piezas moldeadas"),
-                ),
-                "bottle-cap-mould-resin-colour-masterbatch-rfq": (
-                    ("Hyneu, plástico Color Masterbatch", "Hyneu, Plastic Color Masterbatch"),
-                    ("ISO 9001 calidad management estándar", "ISO 9001 — Sistemas de gestión de la calidad"),
-                    ("EU Regulation (EU) No 10/2011 — plástico materiales previsto a contacto Alimentario", "Reglamento (UE) n.º 10/2011 sobre materiales plásticos destinados a entrar en contacto con alimentos"),
-                ),
-            }.get(detail_match.group(2), ())
-            for needle, replacement in spanish_detail_fixes:
-                final_body = re.sub(re.escape(needle), replacement, final_body, flags=re.I)
 
         # News and machine archive pages are generated from the published D1
         # article rows on every release. An older xuyi_page_content snapshot
@@ -372,29 +334,6 @@ def generate() -> dict:
             # were assembled after the earlier override check, without
             # translating URLs, attributes or embedded script payloads.
             final_body = _domain_state().spanish_html_text(final_body)
-            # Apply the reviewed source-label and heading corrections after
-            # the legacy Spanish conversion pass. This is limited to the three
-            # audited article slugs and does not rewrite owner-authored content.
-            if detail_match:
-                final_es_output_fixes = {
-                    "bottle-cap-mould-cavity-balance-acceptance": (
-                        ("Mack, Molding Technologies para médicos Molding", "Mack, Molding Technologies for Medical Molding"),
-                        ("Universal Molding, Verifying llenado equilibrio", "Universal Molding, Verifying Fill Balance"),
-                    ),
-                    "bottle-cap-mould-remote-trial-video-evidence": (
-                        ("U.S. FDA, proceso validación: General Principles y Practices", "U.S. FDA, Process Validation: General Principles and Practices"),
-                        ("Othala Tech, Inyección molde prueba Acceptance lista de comprobación", "Othala Tech, Injection Mold Trial Acceptance Checklist"),
-                        ("uso vídeo en directo para mostrar lo que un vídeo editado puede ocultar", "Utilice un vídeo en directo para mostrar lo que un vídeo editado puede ocultar"),
-                        ("uso la llamada para recoger evidencia", "Utilice la llamada para recoger evidencia"),
-                        ("ISO standards catalogue — sampling y acceptance references", "Catálogo de normas ISO — referencias de muestreo y aceptación"),
-                    ),
-                    "bottle-cap-mould-resin-colour-masterbatch-rfq": (
-                        ("Hyneu, plástico Color Masterbatch", "Hyneu, Plastic Color Masterbatch"),
-                        ("EU Regulation (EU) No 10/2011 — plástico materiales previsto a contacto Alimentario", "Reglamento (UE) n.º 10/2011 sobre materiales plásticos destinados a entrar en contacto con alimentos"),
-                    ),
-                }.get(detail_match.group(2), ())
-                for needle, replacement in final_es_output_fixes:
-                    final_body = re.sub(re.escape(needle), replacement, final_body, flags=re.I)
         if route == "/faq/" and '"@type": "FAQPage"' not in final_body and '"@type":"FAQPage"' not in final_body:
             # D1 editors may supply the FAQ markup without the historical
             # renderer's JSON-LD block. Derive the schema from the visible
@@ -426,78 +365,11 @@ def generate() -> dict:
                 faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_pairs}
                 final_body += '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         rendered = _domain_state().shell(locale, _domain_state().seo_page_title(final_title), final_description, route, final_body)
-        # Final route-based guard for the three audited Spanish articles.
-        # The renderer may receive a route without its .html suffix, so do not
-        # rely solely on the earlier detail_match object here.
-        if locale == "es":
-            output_slug = str(route or "").strip("/").rsplit("/", 1)[-1]
-            if output_slug.endswith(".html"):
-                output_slug = output_slug[:-5]
-            final_route_fixes = {
-                "bottle-cap-mould-cavity-balance-acceptance": (
-                    ("Mack, Molding Technologies para médicos Molding", "Mack, Molding Technologies for Medical Molding"),
-                    ("Universal Molding, Verifying llenado equilibrio", "Universal Molding, Verifying Fill Balance"),
-                ),
-                "bottle-cap-mould-remote-trial-video-evidence": (
-                    ("U.S. FDA, proceso validación: General Principles y Practices", "U.S. FDA, Process Validation: General Principles and Practices"),
-                    ("Othala Tech, Inyección molde prueba Acceptance lista de comprobación", "Othala Tech, Injection Mold Trial Acceptance Checklist"),
-                    ("uso vídeo en directo para mostrar lo que un vídeo editado puede ocultar", "Utilice un vídeo en directo para mostrar lo que un vídeo editado puede ocultar"),
-                    ("uso la llamada para recoger evidencia", "Utilice la llamada para recoger evidencia"),
-                    ("ISO standards catalogue — sampling y acceptance references", "Catálogo de normas ISO — referencias de muestreo y aceptación"),
-                ),
-                "bottle-cap-mould-resin-colour-masterbatch-rfq": (
-                    ("Hyneu, plástico Color Masterbatch", "Hyneu, Plastic Color Masterbatch"),
-                    ("EU Regulation (EU) No 10/2011 — plástico materiales previsto a contacto Alimentario", "Reglamento (UE) n.º 10/2011 sobre materiales plásticos destinados a entrar en contacto con alimentos"),
-                ),
-            }.get(output_slug, ())
-            for needle, replacement in final_route_fixes:
-                final_body = re.sub(re.escape(needle), replacement, final_body, flags=re.I)
-            rendered = _domain_state().shell(locale, _domain_state().seo_page_title(final_title), final_description, route, final_body)
-        # Final-output guard for the one known legacy translation fragment.
-        # Keep this after shell composition so no shared wrapper can reintroduce
-        # the stale label or repeated audit tail before the file is written.
-        rendered = re.sub(re.escape("ISO 9001 calidad-management principles"), "Principios de gestión de la calidad ISO 9001", rendered, flags=re.I)
-        if locale == "es":
-            # These are reviewed mixed-language fragments from three legacy
-            # article source lists. Apply the final visible-output guard after
-            # shell composition so no D1/body wrapper can reintroduce them.
-            for needle, replacement in (
-                ("Mack, Molding Technologies para médicos Molding", "Mack, Molding Technologies for Medical Molding"),
-                ("Universal Molding, Verifying llenado equilibrio", "Universal Molding, Verifying Fill Balance"),
-                ("U.S. FDA, proceso validación: General Principles y Practices", "U.S. FDA, Process Validation: General Principles and Practices"),
-                ("Othala Tech, Inyección molde prueba Acceptance lista de comprobación", "Othala Tech, Injection Mold Trial Acceptance Checklist"),
-                ("uso vídeo en directo para mostrar lo que un vídeo editado puede ocultar", "Utilice un vídeo en directo para mostrar lo que un vídeo editado puede ocultar"),
-                ("uso la llamada para recoger evidencia", "Utilice la llamada para recoger evidencia"),
-                ("ISO standards catalogue — sampling y acceptance references", "Catálogo de normas ISO — referencias de muestreo y aceptación"),
-                ("Hyneu, plástico Color Masterbatch", "Hyneu, Plastic Color Masterbatch"),
-                ("EU Regulation (EU) No 10/2011 — plástico materiales previsto a contacto Alimentario", "Reglamento (UE) n.º 10/2011 sobre materiales plásticos destinados a entrar en contacto con alimentos"),
-            ):
-                rendered = re.sub(re.escape(needle), replacement, rendered, flags=re.I)
-        for legacy_tail in (
-                "Record the decision in the project file, link it to the drawing revision and name the person responsible for confirmation. If the evidence is not available yet, keep the item open and schedule it for the trial review instead of turning an assumption into a specification. This small discipline keeps a later quotation or change request auditable.",
-                "Registre la decisión en el expediente del proyecto, relaciónela con la revisión del plano e indique quién debe confirmarla. Si la evidencia aún no está disponible, mantenga el punto abierto y prográmelo para la revisión de la prueba en lugar de convertir un supuesto en una especificación. Esta disciplina sencilla mantiene auditable cualquier cotización o solicitud de cambio posterior.",
-        ):
-            if rendered.count(legacy_tail) > 1:
-                rendered = rendered.replace(legacy_tail, "")
         if locale == "es":
             # Final shell boundary: shared header/footer, title text and any
             # owner-authored fragment must use the same Spanish visible-text
             # rules. Attributes and embedded scripts remain untouched.
             rendered = _domain_state().spanish_html_text(rendered)
-            # Keep the three audited source lists natural after the final
-            # shared Spanish visible-text normalization pass.
-            for needle, replacement in (
-                ("Mack, Molding Technologies para médicos Molding", "Mack, Molding Technologies for Medical Molding"),
-                ("Universal Molding, Verifying llenado equilibrio", "Universal Molding, Verifying Fill Balance"),
-                ("U.S. FDA, proceso validación: General Principles y Practices", "U.S. FDA, Process Validation: General Principles and Practices"),
-                ("Othala Tech, Inyección molde prueba Acceptance lista de comprobación", "Othala Tech, Injection Mold Trial Acceptance Checklist"),
-                ("uso vídeo en directo para mostrar lo que un vídeo editado puede ocultar", "Utilice un vídeo en directo para mostrar lo que un vídeo editado puede ocultar"),
-                ("uso la llamada para recoger evidencia", "Utilice la llamada para recoger evidencia"),
-                ("ISO standards catalogue — sampling y acceptance references", "Catálogo de normas ISO — referencias de muestreo y aceptación"),
-                ("Hyneu, plástico Color Masterbatch", "Hyneu, Plastic Color Masterbatch"),
-                ("EU Regulation (EU) No 10/2011 — plástico materiales previsto a contacto Alimentario", "Reglamento (UE) n.º 10/2011 sobre materiales plásticos destinados a entrar en contacto con alimentos"),
-            ):
-                rendered = re.sub(re.escape(needle), replacement, rendered, flags=re.I)
         write(file_path, rendered)
         routes[localized] = title
         route_lastmod[localized] = lastmod_for(route, page_override)

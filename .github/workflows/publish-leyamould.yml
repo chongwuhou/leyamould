@@ -160,6 +160,10 @@ jobs:
           python -B scripts/tests/test_release_keeps_owner_links.py
       - name: Verify public video stays read-only
         run: node scripts/tests/test_public_video_readonly.mjs
+      - name: Verify LEYA published snapshot data integrity
+        run: node scripts/tests/test_leyamould_snapshot_integrity.mjs
+      - name: Verify Spanish article fields and CMS preservation
+        run: python -B scripts/tests/test_spanish_article_field_boundary.py
       - name: Verify LEYA architecture entrypoints and ownership map
         run: python scripts/tests/test_architecture_contract.py
       - name: Final architecture completion gate

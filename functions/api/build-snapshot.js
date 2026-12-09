@@ -53,6 +53,17 @@ const optionalColumn=(columns,name,fallback)=>columns.has(name)?name:(fallback+"
 function parseJson(value,fallback){
   try{return value?JSON.parse(value):fallback}catch{return fallback}
 }
+function requiredRevision(raw){
+  const text=String(raw??"").trim();
+  const n=Number(text);
+  if(!/^\d+$/.test(text)||!Number.isSafeInteger(n))throw new Error("Invalid publish revision");
+  return n;
+}
+function publishedObject(raw){
+  const obj=JSON.parse(raw);
+  if(!obj||typeof obj!=="object"||Array.isArray(obj))throw new Error("Invalid published content");
+  return obj;
+}
 function validSeoTitle(value){
   const text=String(value??"").trim();
   return text.length>=12&&text.length<=90&&!/[<>]/.test(text)?text:"";
@@ -79,7 +90,7 @@ function effectiveProductSeoRows(rows,products,localeCodes,sourceLocale){
   for(const product of products){
     const slug=String(product.model||"").trim().toLowerCase();
     if(!isMouldModel(slug))continue;
-    const content=parseJson(product.content_json,{});
+    const content=product.content;
     for(const locale of localeCodes){
       const key=slug+"\u0000"+locale;
       if(byKey.has(key))continue;
@@ -146,21 +157,15 @@ export async function onRequestGet(context){
     const onlyNavigation=navigation.filter(r=>managedPageRoute(r.url));
     // Existing categories remain in the static allow-list, while new CMS
     // categories are admitted only when the model and canonical route are safe.
-    const onlyProducts=products.filter(r=>{
-      const model=String(r.model||"");
-      if(!isMouldModel(model)) return false;
-      const content=parseJson(r.content_json,{});
-      const route=String(content.route||"");
-      return MOULD_MODELS.has(model)||isMouldProductRoute(route)||isMouldProductRoute("/product/"+model+".html");
-    });
-    const onlyBlogPosts=blogPosts.flatMap(r=>{
+    const onlyProducts=products.filter(r=>isMouldModel(String(r.model||""))).map(r=>({
+      ...r,content:publishedObject(r.content_json)
+    }));
+    const onlyBlogPosts=blogPosts.map(r=>{
       if(typeof r.slug!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)
-         ||r.status!=="published"||typeof r.content_json!=="string"||r.content_json.length>100000)return [];
-      try{
-        const post=JSON.parse(r.content_json);
-        if(!post||typeof post!=="object"||Array.isArray(post))return [];
-        return [{...post,slug:r.slug,status:"published",updated_at:r.updated_at||"",published_at:r.published_at||""}];
-      }catch{return [];}
+         ||r.status!=="published"||typeof r.content_json!=="string"||r.content_json.length>100000)
+        throw new Error("Invalid published article");
+      const post=publishedObject(r.content_json);
+      return {...post,slug:r.slug,status:"published",updated_at:r.updated_at||"",published_at:r.published_at||""};
     });
     // Build a complete D1-owned route registry.  Static page rows remain
     // authoritative; published product and Blog rows are promoted into the
@@ -173,7 +178,7 @@ export async function onRequestGet(context){
       pageRegistry.set(route,{...row,contentType:pageContentType(route),contentKey:route,source:"site_pages"});
     }
     for(const row of onlyProducts){
-      const content=parseJson(row.content_json,{});
+      const content=row.content;
       const route=String(content.route||"/product/"+row.model+".html");
       if(!isMouldProductRoute(route))continue;
       const title=String(content.seoTitle||content.title||content.name||row.model).trim();
@@ -187,7 +192,7 @@ export async function onRequestGet(context){
     }
     const onlyRoutes=[...pageRegistry.values()].sort((a,b)=>String(a.route).localeCompare(String(b.route)));
     const productByRoute=new Map(onlyProducts.map(row=>{
-      const content=parseJson(row.content_json,{});
+      const content=row.content;
       return [String(content.route||"/product/"+row.model+".html"),{model:row.model,content}];
     }));
     const blogByRoute=new Map(onlyBlogPosts.map(post=>[blogDetailRoute(post),post]));
@@ -220,7 +225,7 @@ export async function onRequestGet(context){
     return json({
       site:"leyamould",schemaVersion:1,
       adminPath,
-      publishRevision:Number(config.publish_revision||0),
+      publishRevision:requiredRevision(config.publish_revision),
        brand:parseJson(config.brand_config,null),
        contacts:parseJson(config.contact_config,null),
        languages:languageConfig,
@@ -234,7 +239,7 @@ export async function onRequestGet(context){
        pageBodies:pageBodies.filter(r=>managedPageRoute(r.route)&&typeof r.main_html==="string")
         .map(r=>({route:r.route,mainHtml:r.main_html})),
        products:onlyProducts.map(r=>{
-         const content=parseJson(r.content_json,{});
+         const content=r.content;
          const structured=content&&typeof content.structured==="object"&&!Array.isArray(content.structured)
            ?content.structured
            :(content&&typeof content.category==="object"&&!Array.isArray(content.category)?content.category:{});
