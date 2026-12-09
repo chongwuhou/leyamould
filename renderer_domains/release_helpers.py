@@ -32,6 +32,13 @@ def normalize_article_links(locale: str, html: str) -> str:
     collections, so normalize only local article links and leave all text and
     external URLs untouched.
     """
+    # Aggregate aliases are compatibility routes only.  Owner-authored body
+    # fragments can still contain their historical links, so normalize them
+    # to the single public owners before the page is written.
+    for alias, owner in (("/Plastic-cap-mold.html", "/products/"), ("/news/Bottle-cap-molds.html", "/news/")):
+        alias_pattern = re.compile(r'(?P<quote>["\'])' + re.escape(alias) + r'(?P=quote)')
+        html = alias_pattern.sub(lambda match: match.group("quote") + _domain_state().localized_href(locale, owner) + match.group("quote"), html)
+
     pattern = re.compile(r'(?P<quote>["\'])/(?:es/)?(?:news|Bottle-Cap-Machine)/(?P<slug>[a-z0-9-]+)\.html(?P=quote)')
     known_slugs = {
         str(item.get("slug") or "").strip()
@@ -62,5 +69,6 @@ def bind(context) -> None:
     _DOMAIN_STATE.set(bind_context(context))
 
 __all__ = ["write", "add_alias_page", "normalize_article_links", "bind"]
+
 
 

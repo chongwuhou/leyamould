@@ -130,7 +130,7 @@ def generate() -> dict:
             detail_sections = detail_editorial.get("sections") if isinstance(detail_editorial, dict) else None
             if isinstance(detail_sections, dict) and isinstance(detail_sections.get("es"), list) and len(detail_sections["es"]) >= 7:
                 localized_body = ""
-        final_body = str(localized_body or source_body or body)
+        final_body = normalize_article_links(locale, str(localized_body or source_body or body))
         # News and machine archive pages are generated from the published D1
         # article rows on every release. An older xuyi_page_content snapshot
         # may contain a frozen 12-card HTML fragment; letting it win here makes
@@ -390,4 +390,5 @@ def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
     _DOMAIN_STATE.set(bind_context(context))
     _release_helpers.bind(context)
+
 
