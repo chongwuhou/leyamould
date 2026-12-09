@@ -9,6 +9,7 @@ from .news_listing import localized_item_text, published_editorial_for_slug, _ed
 
 from .context_binding import bind_context
 from i18n.article_fields import source_label
+from i18n.reviewed_editorial import native_words
 
 
 _SECTION_TAILS = (
@@ -101,7 +102,7 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
         # branches may contain the old mixed English baseline. Clean only the
         # Spanish-facing branches at render time so English/owner content is
         # preserved only for local preview; production requires translated D1 content.
-        editorial = _domain_state().spanish_editorial_copy(editorial)
+        editorial = _domain_state().spanish_editorial_copy(editorial, native_words(item.get("slug")))
     title = localized_item_text(item, locale, "title")
     summary = localized_item_text(item, locale, "summary")
     cover_alt = item.get("altEs" if lang == "es" else "alt") or title

@@ -12,6 +12,27 @@ from renderer_domains.article_page import _source_href
 def plain(text):
     return " ".join(html.unescape(re.sub("<[^>]*>"," ",text)).split())
 
+def assert_reviewed_body(doc, body, slug, lang):
+    # Decode markup entities, never normalize the approved wording or spaces.
+    def values(pattern, scope=doc):
+        return [html.unescape(v) for v in re.findall(pattern, scope, re.S)]
+    def equal(field, got, expected):
+        assert got == expected, (slug, lang, field)
+    equal("intro", values(r'<p class="blog-editorial__intro">([^<]*)</p>'), [body["intro"][lang]])
+    sections=re.findall(r'<section class="blog-section"><h2><span[^>]*>[^<]*</span>([^<]*)</h2><p>([^<]*)</p></section>',doc,re.S)
+    equal("sections",[(html.unescape(h),html.unescape(p)) for h,p in sections],
+          [(v["heading"],v["paragraph"]) for v in body["sections"][lang]])
+    for field, cls, tag in [("checklist","blog-checklist","li"),("faqs","blog-faq","summary")]:
+        section=re.search(r'<section class="'+cls+r'">(.*?)</section>',doc,re.S)[1]
+        equal(field,values("<"+tag+">([^<]*)</"+tag+">",section),
+              body[field][lang] if field=="checklist" else [f["question"] for f in body[field][lang]])
+        if field=="faqs":equal("faq answers",values(r"<p>([^<]*)</p>",section),[f["answer"] for f in body[field][lang]])
+    matrix=re.search(r'<section class="blog-buyer-matrix">(.*?)</section>',doc,re.S)[1]
+    equal("matrix headers",values(r"<th>([^<]*)</th>",matrix),body["matrix"]["headers"][lang])
+    equal("matrix rows",[values(r"<td>([^<]*)</td>",row) for row in re.findall(r"<tbody>(.*?)</tbody>",matrix,re.S)[0].split("</tr>") if "<td>" in row],[r[lang] for r in body["matrix"]["rows"]])
+    equal("cta",values(r'<p class="blog-editorial__cta"><a[^>]+>([^<]*)</a></p>'),[body["cta"][lang]+" \u2192"])
+
+
 def main():
     original=json.loads((ROOT/"data/mould-news-editorial.json").read_text(encoding="utf8"))["items"]
     release=ROOT/"content_batches/reviewed-legacy24"
@@ -32,6 +53,23 @@ def main():
                 for i,f in enumerate(body["faqs"][l]):
                     f["question"]=f"{s} {l} question {i}?";f["answer"]=f"{s} {l} answer {i}."
             reviewed[s]=body;evidence[s]=[{"url":"https://www.iso.org/standard/fixture.html","label":{"en":"Reviewed reference","es":"Referencia revisada"},"boundary":{"en":"Limited to scope","es":"Limitado al alcance"}}]
+    from i18n.ui import spanish_html_text
+    from i18n.reviewed_editorial import native_words
+    from i18n.editorial import spanish_editorial_copy
+    slug="global-bottle-cap-mould-market-outlook"
+    paragraph=reviewed[slug]["sections"]["es"][4]["paragraph"]
+    if all(path.exists() for path in paths):
+        assert paragraph.startswith("Use una")
+        native=native_words(slug)
+        wrong=native_words("case-study-cap-line-expansion-southeast-asia")
+        probe=lambda s: '<article class="blog-editorial__body"><section class="blog-section"><p>'+html.escape(s)+'</p></section></article>'
+        assert spanish_html_text(probe(paragraph),native)==probe(paragraph)
+        assert spanish_html_text(probe(paragraph),wrong)!=probe(paragraph)
+        assert spanish_html_text(probe(paragraph+" legacy"),native)!=probe(paragraph+" legacy")
+        shell="<header>"+html.escape(paragraph)+"</header>"
+        assert spanish_html_text(shell,native)!=shell
+        related={"products":[{"reason":{"es":paragraph}}]}
+        assert spanish_editorial_copy(related,native)!=related
     rows=[]
     for old in original:
         slug=old["slug"];ed={**old,**reviewed[slug],"lastReviewed":"2026-12-09","evidenceSources":[*old["evidenceSources"],*evidence[slug]]}
@@ -44,6 +82,7 @@ def main():
             slug=r["slug"];route=("news" if r["category"]=="news" else "Bottle-Cap-Machine")+"/"+slug
             for l in ("en","es"):
                 doc=(Path(out)/("" if l=="en" else l)/(route+".html")).read_text(encoding="utf8")
+                assert_reviewed_body(doc,reviewed[slug],slug,l)
                 public="/"+("" if l=="en" else "es/")+route
                 canonical=re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"',doc)
                 assert canonical and canonical[1].rstrip("/").removesuffix(".html")=="https://leyamould.com"+public,(slug,l,"canonical")
@@ -53,6 +92,7 @@ def main():
                 faq_block=re.search(r'<section class="blog-faq">(.*?)</section>',doc,re.S)[1]
                 assert article["datePublished"]==r["date"].replace("/","-") and article["dateModified"]=="2026-12-09",(slug,l,"dates")
                 visible=re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>",faq_block,re.S)
+                assert [(n["name"],n["acceptedAnswer"]["text"]) for n in faq]==[(v["question"],v["answer"]) for v in reviewed[slug]["faqs"][l]],(slug,l,"exact FAQ schema")
                 assert len(faq)==4 and [(plain(q),plain(a)) for q,a in visible[:4]]==[(n["name"],n["acceptedAnswer"]["text"]) for n in faq],(slug,l,"FAQ",len(faq),len(visible),str(visible[:1])[:130],str(faq[:1])[:130])
                 assert len(re.findall(r'<section class="blog-section">',doc))==7 and 'class="blog-editorial__intro"' in doc
                 assert doc.count('class="blog-editorial__product-link"')==3 and doc.count('class="blog-related__item"')==3,(slug,l,"links")
@@ -61,5 +101,5 @@ def main():
                 assert article["citation"]==list(dict.fromkeys(hrefs)),(slug,l,"citation")
                 for v in evidence[slug]:
                     assert v["url"] in hrefs and plain(v["label"][l]) in plain(primary) and plain(v["boundary"][l]) in plain(primary),(slug,l,"source")
-    print("LEYA_REVIEWED_LEGACY24_RENDER_OK 48 pages, canonical/product/related, linked sources and FAQ schema")
+    print("LEYA_REVIEWED_LEGACY24_RENDER_OK 48 pages; exact six bilingual body fields and FAQ schema; canonical, links and citations")
 if __name__=="__main__":main()
