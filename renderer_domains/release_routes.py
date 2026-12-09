@@ -477,6 +477,20 @@ def generate() -> dict:
             # cannot see it. Keep this single known label localized without
             # touching URLs or executable payloads.
             rendered = re.sub(r"(?i)(?<![A-Za-z])specification(?![A-Za-z])", "especificación", rendered)
+            # Keep the three audited source lists natural after the final
+            # shared Spanish visible-text normalization pass.
+            for needle, replacement in (
+                ("Mack, Molding Technologies para médicos Molding", "Mack, Molding Technologies for Medical Molding"),
+                ("Universal Molding, Verifying llenado equilibrio", "Universal Molding, Verifying Fill Balance"),
+                ("U.S. FDA, proceso validación: General Principles y Practices", "U.S. FDA, Process Validation: General Principles and Practices"),
+                ("Othala Tech, Inyección molde prueba Acceptance lista de comprobación", "Othala Tech, Injection Mold Trial Acceptance Checklist"),
+                ("uso vídeo en directo para mostrar lo que un vídeo editado puede ocultar", "Utilice un vídeo en directo para mostrar lo que un vídeo editado puede ocultar"),
+                ("uso la llamada para recoger evidencia", "Utilice la llamada para recoger evidencia"),
+                ("ISO standards catalogue — sampling y acceptance references", "Catálogo de normas ISO — referencias de muestreo y aceptación"),
+                ("Hyneu, plástico Color Masterbatch", "Hyneu, Plastic Color Masterbatch"),
+                ("EU Regulation (EU) No 10/2011 — plástico materiales previsto a contacto Alimentario", "Reglamento (UE) n.º 10/2011 sobre materiales plásticos destinados a entrar en contacto con alimentos"),
+            ):
+                rendered = re.sub(re.escape(needle), replacement, rendered, flags=re.I)
         write(file_path, rendered)
         routes[localized] = title
         route_lastmod[localized] = lastmod_for(route, page_override)
