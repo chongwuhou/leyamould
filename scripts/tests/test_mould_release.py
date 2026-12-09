@@ -292,8 +292,8 @@ for locale, page in catalog_pages:
 if "es" in LOCALES:
     es_prefix = next(str(row.get("pathPrefix") or "es").strip("/") for row in locale_rows if str(row["code"]).lower() == "es")
     sample_product = product_routes[0]
-    es_product = (DIST / es_prefix / sample_product.strip("/")).read_text(encoding="utf-8")
-    en_product = (DIST / sample_product.strip("/")).read_text(encoding="utf-8")
+    es_product = static_route_path(DIST / es_prefix, sample_product).read_text(encoding="utf-8")
+    en_product = static_route_path(DIST, sample_product).read_text(encoding="utf-8")
     assert head_value(es_product, r'<meta name="description" content="([^"]*)"') != head_value(en_product, r'<meta name="description" content="([^"]*)"')
     assert head_value(es_product, r"<title>([^<]+)</title>").strip()
 machine_en = (DIST / "Bottle-Cap-Machine" / "Bottle-Cap-Machine.html").read_text(encoding="utf-8")
