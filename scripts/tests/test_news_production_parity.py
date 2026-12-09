@@ -92,8 +92,9 @@ def card_slugs(document: str, prefix: str, category: str) -> set[str]:
         targets = []
         for href in HREF_RE.findall(card):
             href = html.unescape(href)
-            if href.startswith(expected_prefix) and href.endswith(".html"):
-                slug = href[len(expected_prefix):-5]
+            if href.startswith(expected_prefix):
+                suffix = href[len(expected_prefix):]
+                slug = suffix[:-5] if suffix.endswith(".html") else suffix
                 if SLUG_RE.fullmatch(slug):
                     targets.append(slug)
         unique = sorted(set(targets))
@@ -118,7 +119,7 @@ def main() -> None:
         code = str(locale.get("code") or "").strip().lower()
         prefix = str(locale.get("pathPrefix") or ("" if code == "en" else code)).strip("/")
         for category, slugs in expected.items():
-            aggregate = "/news/" if category == "news" else "/Bottle-Cap-Machine/Bottle-Cap-Machine.html"
+            aggregate = "/news/" if category == "news" else "/Bottle-Cap-Machine/Bottle-Cap-Machine"
             actual = card_slugs(fetch(("/" + prefix if prefix else "") + aggregate), prefix, category)
             assert actual == slugs, (code, category, "live D1/card slug mismatch", sorted(slugs - actual), sorted(actual - slugs))
     print("LEYA_NEWS_PRODUCTION_PARITY_PASSED", {key: len(value) for key, value in expected.items()}, "locales", [row.get("code") for row in locales], "source", meta.get("sourceRevision"))
@@ -126,5 +127,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
