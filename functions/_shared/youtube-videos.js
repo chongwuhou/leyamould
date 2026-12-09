@@ -10,11 +10,29 @@ export function isLegacySpanishFallback(value) {
   return LEGACY_ES_FALLBACK_TITLES.has(String(value || "").trim().toLowerCase());
 }
 
-export function spanishSeedTitle(videoId, value = "") {
+export function spanishSeedTitle(videoId, value = "", { includeMissing = false } = {}) {
   const current = String(value || "").trim();
-  if (!isLegacySpanishFallback(current)) return current;
+  if (!isLegacySpanishFallback(current) && !(includeMissing && !current)) return current;
   const seed = VIDEO_SEED.find(item => String(item.videoId || "") === String(videoId || ""));
   return String(seed?.titleEs || "").trim();
+}
+
+// Only known, independently reviewed Spanish seed titles can represent legacy
+// missing markers. Restrict before LIMIT so untranslated rows cannot crowd out
+// translated entries. All SQL values are bound parameters.
+export function publicVideoTitleSelection(locale) {
+  if (locale !== "es") {
+    return { predicate: "COALESCE(NULLIF(TRIM(title_en),''),TRIM(title),'') <> ''", values: [] };
+  }
+  const markers = [...LEGACY_ES_FALLBACK_TITLES];
+  const known = VIDEO_SEED.filter(item => String(item.titleEs || "").trim()).map(item => item.videoId);
+  const markerSlots = markers.map(() => "?").join(",");
+  const title = "TRIM(COALESCE(title_es,''))";
+  return {
+    predicate: "((" + title + " <> '' AND LOWER(" + title + ") NOT IN (" + markerSlots + "))"
+      + " OR video_id IN (SELECT value FROM json_each(?)))",
+    values: [...markers, JSON.stringify(known)],
+  };
 }
 
 export const YOUTUBE_TABLE_SQL = `CREATE TABLE IF NOT EXISTS leya_youtube_videos (
@@ -50,8 +68,8 @@ export async function ensureYoutubeVideos(db) {
   await db.prepare("UPDATE leya_youtube_videos SET source='youtube' WHERE source='' OR source IS NULL").run();
   await db.prepare("UPDATE leya_youtube_videos SET status='published' WHERE status='' OR status IS NULL").run();
   for (const item of VIDEO_SEED) {
-    await db.prepare("UPDATE leya_youtube_videos SET title_en=?,title_es=? WHERE video_id=? AND (title_es='' OR title_es IS NULL OR LOWER(TRIM(title_es)) IN ('回退英文','english fallback','fallback to english'))")
-      .bind(item.titleEn, item.titleEs || "", item.videoId).run();
+    await db.prepare("UPDATE leya_youtube_videos SET title_es=? WHERE video_id=? AND (title_es='' OR title_es IS NULL OR LOWER(TRIM(title_es)) IN ('回退英文','english fallback','fallback to english'))")
+      .bind(item.titleEs || "", item.videoId).run();
   }
   await db.prepare("CREATE INDEX IF NOT EXISTS idx_leya_youtube_videos_order ON leya_youtube_videos(sort_order,created_at DESC)").run();
   await db.prepare("CREATE TABLE IF NOT EXISTS leya_youtube_video_meta (key TEXT PRIMARY KEY,value TEXT NOT NULL DEFAULT '')").run();
