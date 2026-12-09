@@ -5,18 +5,24 @@ import copy
 from typing import Any
 
 from i18n.ui import spanish_ui_text
+from i18n.article_fields import section_heading
 
 
 def spanish_editorial_copy(value: Any) -> Any:
-    def clean(node: Any, active: bool = False) -> Any:
+    def clean(node: Any, active: bool = False, path: tuple = ()) -> Any:
         if isinstance(node, str):
             return spanish_ui_text(node) if active else node
         if isinstance(node, list):
-            return [clean(item, active) for item in node]
+            return [clean(item, active, path) for item in node]
         if isinstance(node, dict):
             result = {}
             for key, item in node.items():
-                result[key] = clean(item, active or key == "es" or key == "evidenceSources")
+                if key == "evidenceSources":
+                    result[key] = copy.deepcopy(item)  # opaque citations; format label and URL separately
+                elif key == "heading" and path == ("sections", "es") and isinstance(item, str):
+                    result[key] = section_heading(item)
+                else:
+                    result[key] = clean(item, active or key == "es", path + (key,))
             return result
         return copy.deepcopy(node)
     return clean(value)

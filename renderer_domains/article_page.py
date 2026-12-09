@@ -7,20 +7,13 @@ from .news_listing import localized_item_text, published_editorial_for_slug, _ed
 
 
 from .context_binding import bind_context
+from i18n.article_fields import source_label
 
 
 _SECTION_TAILS = (
     "Record the decision in the project file, link it to the drawing revision and name the person responsible for confirmation. If the evidence is not available yet, keep the item open and schedule it for the trial review instead of turning an assumption into a specification. This small discipline keeps a later quotation or change request auditable.",
     "Registre la decisión en el expediente del proyecto, relaciónela con la revisión del plano e indique quién debe confirmarla. Si la evidencia aún no está disponible, mantenga el punto abierto y prográmelo para la revisión de la prueba en lugar de convertir un supuesto en una especificación. Esta disciplina sencilla mantiene auditable cualquier cotización o solicitud de cambio posterior.",
 )
-
-_ES_SOURCE_LABELS = {
-    "iso 9001 calidad-management principles": "Principios de gestión de la calidad ISO 9001",
-    "iso standards catalogue para plastics, utillaje y calidad references": "Catálogo de normas ISO para plásticos, utillaje y calidad",
-    "eu regulation (ec) no 1935/2004 para materiales previsto a contacto alimentario": "Reglamento (CE) n.º 1935/2004 de la UE para materiales destinados al contacto con alimentos",
-    "iso standards catalogue — plastics inyección moldeado y moulded-pieza tolerancias": "Catálogo de normas ISO — plásticos, moldeo por inyección y tolerancias de piezas moldeadas",
-}
-
 
 def _clean_section_paragraph(value: object) -> str:
     text = str(value or "").strip()
@@ -37,17 +30,16 @@ def _clean_section_paragraph(value: object) -> str:
 def _source_row(value: object, lang: str) -> dict:
     if isinstance(value, dict):
         label = str(value.get("label") or "").strip()
-        url = str(value.get("url") or "").strip().rstrip(".,;")
+        url = str(value.get("url") or "").strip()
     else:
         text = str(value or "").strip()
         match = re.match(r"^(.*?)\s*(https?://\S+)$", text)
         if not match:
             return {"label": text, "url": ""}
         label = match.group(1).rstrip(" :—-").strip()
-        url = match.group(2).rstrip(".,;")
+        url = match.group(2)
     if lang == "es":
-        folded = label.casefold()
-        label = next((replacement for needle, replacement in _ES_SOURCE_LABELS.items() if needle in folded), label)
+        label = source_label(label)
     return {"label": label, "url": url}
 
 
@@ -146,16 +138,13 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
         else:
             source_items.append('<li>' + _domain_state().esc(row["label"]) + '</li>')
     for value in external_sources:
-        url = str(value.get("url") or "").strip()
-        label = str(value.get("label") or "").strip()
+        row = _source_row(value, lang)
+        url, label = row["url"], row["label"]
         if not url or not label or url in seen_source_keys:
             continue
         seen_source_keys.add(url)
         source_items.append('<li><a href="' + _domain_state().esc(url) + '" rel="nofollow noopener" target="_blank">' + _domain_state().esc(label) + '</a></li>')
     source_items = ''.join(source_items)
-    if lang == "es":
-        for needle, replacement in _ES_SOURCE_LABELS.items():
-            source_items = re.sub(re.escape(needle), replacement, source_items, flags=re.I)
     sources_html = '<section id="primary-sources" class="blog-sources"><h2>' + sources_title + '</h2><ul>' + source_items + '</ul><p>' + _domain_state().esc(disclosure) + '</p><p class="blog-sources__note">' + _domain_state().esc("External links are reference material for buyer verification; they do not certify LEYA MOULD or replace the approved project record." if lang == "en" else "Los enlaces externos son material de referencia para la verificación del comprador; no certifican a LEYA MOULD ni sustituyen el registro aprobado del proyecto.") + '</p></section>'
     byline_title = "Author" if lang == "en" else "Autora"
     byline_value = "Amy Hu · LEYA MOULD engineering review" if lang == "en" else "Amy Hu · revisión de ingeniería de LEYA MOULD"
@@ -169,9 +158,6 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     schema = {"@context": "https://schema.org", "@graph": [article_schema, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": faq.get("question"), "acceptedAnswer": {"@type": "Answer", "text": faq.get("answer")}} for faq in faqs]}]}
     schema_html = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace("</", "<\\/") + '</script>'
     rendered = ('<article class="blog-editorial__body" data-editorial-source="mould-registry">' + byline_html + '<p class="blog-editorial__intro">' + _domain_state().esc(editorial.get("intro", {}).get(lang) or summary) + '</p>' + ''.join(section_html) + checklist_html + matrix_html + faq_html + product_html + related_html + sources_html + boundary_html + '<p class="blog-editorial__cta"><a class="button" href="' + _domain_state().localized_href(locale, "/contact/#inquiry") + '">' + _domain_state().esc(cta) + ' →</a></p>' + schema_html + '</article>')
-    if lang == "es":
-        for needle, replacement in _ES_SOURCE_LABELS.items():
-            rendered = re.sub(re.escape(needle), replacement, rendered, flags=re.I)
     return rendered
 
 def news_detail_page(locale: str, route: str, item: dict, category_route: str, category_label: str) -> str:
@@ -191,9 +177,6 @@ def news_detail_page(locale: str, route: str, item: dict, category_route: str, c
         + '<h1>' + _domain_state().esc(title) + '</h1><p class="news-detail-summary">' + _domain_state().esc(summary) + '</p>' + editorial_body
         + '<p><a class="text-link" href="' + _domain_state().localized_href(locale, category_route) + '">← ' + _domain_state().esc(back) + '</a></p>'
         + '</article></div></section>')
-    if locale == "es":
-        for needle, replacement in _ES_SOURCE_LABELS.items():
-            body = re.sub(re.escape(needle), replacement, body, flags=re.I)
     # The article body owns the single semantic H1; the shared banner remains
     # visual/breadcrumb-only so article pages do not publish duplicate H1s.
     return _domain_state().intro(locale, title, summary, route, include_heading=False) + body

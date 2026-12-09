@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import copy
 import html
+from html.parser import HTMLParser
+from i18n.article_fields import section_heading, source_label
 import re
 from typing import Any
 
@@ -32,27 +34,80 @@ def spanish_ui_text(value: Any) -> str:
     return replace(value, _MIXED_CLEANUP_REPLACEMENTS)
 
 
+_OPAQUE = {"script", "style", "noscript", "template", "textarea", "code", "pre"}
+_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+
+class _VisibleCopy(HTMLParser):
+    """Splice only visible text ranges; never reserialize HTML or its attributes."""
+    def __init__(self, raw: str):
+        super().__init__(convert_charrefs=False)
+        self.raw = raw
+        self.lines = [0] + [m.end() for m in re.finditer("\n", raw)]
+        self.stack = []
+        self.edits = []
+
+    def raw_offset(self):
+        line, col = self.getpos()
+        return self.lines[line - 1] + col
+
+    def handle_starttag(self, tag, attrs):
+        if tag in _VOID:
+            return
+        _, hidden, sources, section, protected, _, _ = self.stack[-1] if self.stack else ("", False, False, False, False, "", 0)
+        attrs = dict(attrs)
+        classes = (attrs.get("class") or "").split()
+        sources = sources or attrs.get("id") == "primary-sources" or "blog-sources" in classes
+        section = section or "blog-section" in classes
+        field = "source" if sources and tag == "a" else "heading" if section and tag == "h2" else ""
+        # URL-containing legacy list text, publication names and audited editor headings
+        # stay opaque to the word glossary. A complete plain label can be reviewed below.
+        protected = protected or bool(field) or (sources and tag == "li")
+        self.stack.append((tag, hidden or tag in _OPAQUE, sources, section, protected, field,
+                           self.raw_offset() + len(self.get_starttag_text())))
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack)-1, -1, -1):
+            if self.stack[i][0] != tag:
+                continue
+            _, hidden, _, _, _, field, start = self.stack[i]
+            del self.stack[i:]
+            if field and not hidden:
+                end = self.raw_offset()
+                raw = self.raw[start:end]
+                # Never edit a nested owner label, trailing notes, numbering spans or inline markup.
+                if "<" not in raw:
+                    value = html.unescape(raw)
+                    fixed = source_label(value) if field == "source" else section_heading(value)
+                    if fixed != value:
+                        self.edits.append((start, end, html.escape(fixed, quote=False)))
+            return
+
+    def handle_data(self, data):
+        if not data.strip() or (self.stack and (self.stack[-1][1] or self.stack[-1][4])):
+            return
+        value = spanish_ui_text(data)
+        if value != data:
+            start = self.raw_offset()
+            self.edits.append((start, start + len(data), html.escape(value, quote=False)))
+
+    def result(self):
+        pieces, prev = [], 0
+        for start, end, replacement in self.edits:
+            pieces.extend((self.raw[prev:start], replacement))
+            prev = end
+        return "".join(pieces) + self.raw[prev:]
+
+
 def spanish_html_text(value: Any) -> str:
     raw = str(value or "")
-    parts = re.split(r"(<[^>]*>)", raw)
-    hidden = 0
-    output: list[str] = []
-    for part in parts:
-        if not part:
-            continue
-        if part.startswith("<"):
-            opening = re.match(r"<\s*(script|style|noscript|template)\b", part, flags=re.I)
-            closing = re.match(r"<\s*/\s*(script|style|noscript|template)\b", part, flags=re.I)
-            if opening:
-                hidden += 1
-            elif closing and hidden:
-                hidden -= 1
-            output.append(part)
-        elif hidden:
-            output.append(part)
-        else:
-            output.append(html.escape(spanish_ui_text(html.unescape(part)), quote=False))
-    return "".join(output)
+    parser = _VisibleCopy(raw)
+    parser.feed(raw)
+    parser.close()
+    return parser.result()
 
 
 def spanish_ui_copy(value: Any) -> Any:
