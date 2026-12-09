@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .context_binding import bind_context
 
-from .navigation import catalog_text, effective_robots, esc, localized_href, page_override_for, product_slug_for_route, route_for, text
+from .navigation import catalog_text, effective_robots, esc, localized_href, page_override_for, product_slug_for_route, route_for, public_route, text
 from .chrome import render_template
 def seo_page_title(value: str) -> str:
     """Return one clean brand-suffixed title for every canonical page.
@@ -254,10 +254,10 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
         if image_url:
             page["image"] = [image_url]
     graph.append(page)
-    crumbs = [{"@type": "ListItem", "position": 1, "name": text(locale, "home"), "item": _domain_state().ORIGIN + route_for(locale, "/")}]
+    crumbs = [{"@type": "ListItem", "position": 1, "name": text(locale, "home"), "item": _domain_state().ORIGIN + localized_href(locale, "/")}]
     if route != "/":
         if route.startswith("/product/"):
-            crumbs.append({"@type": "ListItem", "position": 2, "name": text(locale, "products"), "item": _domain_state().ORIGIN + route_for(locale, "/products/")})
+            crumbs.append({"@type": "ListItem", "position": 2, "name": text(locale, "products"), "item": _domain_state().ORIGIN + localized_href(locale, "/products/")})
             crumbs.append({"@type": "ListItem", "position": 3, "name": title, "item": canonical})
         else:
             crumbs.append({"@type": "ListItem", "position": 2, "name": title, "item": canonical})
@@ -267,10 +267,10 @@ def _json_ld(locale: str, title: str, description: str, route: str, canonical: s
 
 def head(locale: str, title: str, description: str, route: str) -> str:
     robots = effective_robots(route)
-    canonical = _domain_state().ORIGIN + route_for(locale, route)
-    alternates = ''.join('<link rel="alternate" hreflang="' + esc(lang["code"]) + '" href="' + esc(_domain_state().ORIGIN + route_for(lang["code"], route)) + '">' for lang in _domain_state().LOCALES)
+    canonical = _domain_state().ORIGIN + public_route(route_for(locale, route))
+    alternates = ''.join('<link rel="alternate" hreflang="' + esc(lang["code"]) + '" href="' + esc(_domain_state().ORIGIN + public_route(route_for(lang["code"], route))) + '">' for lang in _domain_state().LOCALES)
     default_locale = next((lang for lang in _domain_state().LOCALES if lang["code"] == _domain_state().CONFIG["site"].get("defaultLocale", "en")), _domain_state().LOCALES[0])
-    alternates += '<link rel="alternate" hreflang="x-default" href="' + esc(_domain_state().ORIGIN + route_for(default_locale["code"], route)) + '">'
+    alternates += '<link rel="alternate" hreflang="x-default" href="' + esc(_domain_state().ORIGIN + public_route(route_for(default_locale["code"], route))) + '">'
     image_url = _absolute_social_image(route)
     detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", str(route or ""))
     if detail and _domain_state().published_editorial_for_slug(detail.group(1)) and not _domain_state().article_visual_status({"slug": detail.group(1)})["approved"]:
