@@ -301,10 +301,14 @@ machine_es = (DIST / "es" / "Bottle-Cap-Machine" / "Bottle-Cap-Machine.html").re
 assert "nopic.gif" not in machine_en and "/assets/news/cooling-water-quality-cap-mold-performance.webp" in machine_en
 assert "How does cooling-water quality affect cap mould stability?" in machine_en
 assert "¿Cómo afecta la calidad del agua de refrigeración" in machine_es and "How does cooling-water quality" not in machine_es
-detail_es = (DIST / "es" / "Bottle-Cap-Machine" / "cap-ejection-pin-placement.html").read_text(encoding="utf-8")
+detail_es = static_route_path(DIST / "es", "/Bottle-Cap-Machine/cap-ejection-pin-placement").read_text(encoding="utf-8")
+detail_en = static_route_path(DIST, "/Bottle-Cap-Machine/cap-ejection-pin-placement").read_text(encoding="utf-8")
 assert "¿Dónde deben colocarse los pasadores de expulsión" in detail_es
 assert detail_es.count('class="blog-section"') == 7
 assert detail_es.count('class="blog-editorial__product-link"') == 3
+assert "ISO 9001 calidad-management principles" not in detail_es
+assert detail_es.count("Registre la decisión en el expediente del proyecto") <= 1
+assert detail_en.count("Record the decision in the project file") <= 1
 assert (DIST / "admin" / "index.html").is_file()
 assert "LEYA MOULD" in (DIST / "admin" / "index.html").read_text(encoding="utf-8")
 print("LEYA_MOULD_RELEASE_PASSED", len(routes), "routes x", len(LOCALES), "locales", "products", len(product_routes))
