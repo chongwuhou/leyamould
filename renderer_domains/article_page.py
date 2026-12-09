@@ -191,6 +191,9 @@ def news_detail_page(locale: str, route: str, item: dict, category_route: str, c
         + '<h1>' + _domain_state().esc(title) + '</h1><p class="news-detail-summary">' + _domain_state().esc(summary) + '</p>' + editorial_body
         + '<p><a class="text-link" href="' + _domain_state().localized_href(locale, category_route) + '">← ' + _domain_state().esc(back) + '</a></p>'
         + '</article></div></section>')
+    if locale == "es":
+        for needle, replacement in _ES_SOURCE_LABELS.items():
+            body = re.sub(re.escape(needle), replacement, body, flags=re.I)
     # The article body owns the single semantic H1; the shared banner remains
     # visual/breadcrumb-only so article pages do not publish duplicate H1s.
     return _domain_state().intro(locale, title, summary, route, include_heading=False) + body
