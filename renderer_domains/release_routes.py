@@ -158,6 +158,77 @@ def generate() -> dict:
         ):
             if final_body.count(legacy_tail) > 1:
                 final_body = final_body.replace(legacy_tail, "")
+        def _section_fragment(markup: str, class_token: str) -> str:
+            marker = re.compile(r'<section\b[^>]*class=["\'][^"\']*' + re.escape(class_token) + r'[^"\']*["\'][^>]*>', re.I)
+            match = marker.search(markup or "")
+            if not match:
+                return ""
+            tokens = re.compile(r'<section\b[^>]*>|</section\s*>', re.I)
+            depth = 1
+            for token in tokens.finditer(markup, match.end()):
+                if token.group(0).lower().startswith("<section"):
+                    depth += 1
+                else:
+                    depth -= 1
+                    if depth == 0:
+                        return markup[match.start():token.end()]
+            return ""
+
+        def _replace_section(markup: str, replacement: str, class_token: str) -> str:
+            if not replacement:
+                return markup
+            marker = re.compile(r'<section\b[^>]*class=["\'][^"\']*' + re.escape(class_token) + r'[^"\']*["\'][^>]*>', re.I)
+            match = marker.search(markup or "")
+            if not match:
+                return markup
+            tokens = re.compile(r'<section\b[^>]*>|</section\s*>', re.I)
+            depth = 1
+            for token in tokens.finditer(markup, match.end()):
+                if token.group(0).lower().startswith("<section"):
+                    depth += 1
+                else:
+                    depth -= 1
+                    if depth == 0:
+                        return markup[:match.start()] + replacement + markup[token.end():]
+            return markup
+
+        # The video gallery and catalogue trial-video section are managed
+        # components. Older D1 mainHtml rows may carry an obsolete inline
+        # script; replace only that section with the reviewed renderer output,
+        # preserving every other owner-authored fragment in the row.
+        if route == "/video/":
+            canonical_video = _section_fragment(str(body), "video-gallery-page")
+            final_body = _replace_section(final_body, canonical_video, "video-gallery-page")
+        elif route == "/products/":
+            canonical_catalog_video = _section_fragment(str(body), "catalog-video-section")
+            final_body = _replace_section(final_body, canonical_catalog_video, "catalog-video-section")
+
+        # Three reviewed Spanish articles had mechanically mixed source labels
+        # and section headings in legacy D1 HTML. Normalize only these exact
+        # phrases on their existing routes; do not rewrite other owner text.
+        if locale == "es" and detail_match:
+            spanish_detail_fixes = {
+                "bottle-cap-mould-cavity-balance-acceptance": (
+                    ("Mack, Molding Technologies para médicos Molding (cavidad-a-equilibrio de cavidades study)", "Mack, Molding Technologies for Medical Molding (referencia sobre el equilibrio entre cavidades)"),
+                    ("Universal Molding, Verifying llenado equilibrio", "Universal Molding, Verifying Fill Balance"),
+                    ("uso muestras de llenado parcial", "Use muestras de llenado parcial"),
+                ),
+                "bottle-cap-mould-remote-trial-video-evidence": (
+                    ("U.S. FDA, proceso validación: General Principles y Practices", "U.S. FDA, Process Validation: General Principles and Practices"),
+                    ("Othala Tech, Inyección molde prueba y Acceptance lista de comprobación", "Othala Tech, Injection Mold Trial Acceptance Checklist"),
+                    ("uso vídeo en directo para mostrar lo que un vídeo editado puede ocultar", "Use vídeo en directo para mostrar lo que un vídeo editado puede ocultar"),
+                    ("uso la llamada para recoger evidencia", "Use la llamada para recoger evidencia"),
+                    ("ISO standards catalogue — plastics Inyección MOLDEADO y moulded-pieza tolerancias", "Catálogo de normas ISO — plásticos, moldeo por inyección y tolerancias de piezas moldeadas"),
+                ),
+                "bottle-cap-mould-resin-colour-masterbatch-rfq": (
+                    ("Hyneu, plástico Color Masterbatch", "Hyneu, Plastic Color Masterbatch"),
+                    ("ISO 9001 calidad management estándar", "ISO 9001 — Sistemas de gestión de la calidad"),
+                    ("EU Regulation (EU) No 10/2011 — plástico materiales previsto a contacto Alimentario", "Reglamento (UE) n.º 10/2011 sobre materiales plásticos destinados a entrar en contacto con alimentos"),
+                ),
+            }.get(detail_match.group(2), ())
+            for needle, replacement in spanish_detail_fixes:
+                final_body = re.sub(re.escape(needle), replacement, final_body, flags=re.I)
+
         # News and machine archive pages are generated from the published D1
         # article rows on every release. An older xuyi_page_content snapshot
         # may contain a frozen 12-card HTML fragment; letting it win here makes

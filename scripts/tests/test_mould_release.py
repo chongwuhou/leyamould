@@ -290,6 +290,11 @@ for locale, page in catalog_pages:
     assert 'class="catalog-sample-item"' in page
     assert 'class="video-card"' in page
 if "es" in LOCALES:
+    video_es = static_route_path(DIST / "es", "/video").read_text(encoding="utf-8")
+    assert "LEYA MOULD video" not in video_es
+    assert 'aria-label="Play video"' not in video_es
+    assert "Reproducir vídeo" in video_es
+    assert video_es.count('class="video-card"') >= 1
     es_prefix = next(str(row.get("pathPrefix") or "es").strip("/") for row in locale_rows if str(row["code"]).lower() == "es")
     sample_product = product_routes[0]
     es_product = static_route_path(DIST / es_prefix, sample_product).read_text(encoding="utf-8")
@@ -307,6 +312,11 @@ assert "¿Dónde deben colocarse los pasadores de expulsión" in detail_es
 assert detail_es.count('class="blog-section"') == 7
 assert detail_es.count('class="blog-editorial__product-link"') == 3
 assert "ISO 9001 calidad-management principles" not in detail_es
+assert "Mack, Molding Technologies para médicos Molding" not in detail_es
+assert "Verifying llenado equilibrio" not in detail_es
+assert "proceso validación: General Principles y Practices" not in detail_es
+assert "uso vídeo en directo" not in detail_es
+assert "plástico materiales previsto a contacto Alimentario" not in detail_es
 assert detail_es.count("Registre la decisión en el expediente del proyecto") <= 1
 assert detail_en.count("Record the decision in the project file") <= 1
 assert (DIST / "admin" / "index.html").is_file()
