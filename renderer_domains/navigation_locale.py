@@ -3,7 +3,7 @@ from __future__ import annotations
 from contextvars import ContextVar
 import html
 import re
-from .navigation_routes import product_slug_for_route
+from .navigation_routes import product_slug_for_route, public_route
 from i18n.ui import spanish_ui_text
 
 
@@ -121,7 +121,7 @@ def route_for(locale: str, route: str) -> str:
     return route if not prefix else "/" + prefix + route
 
 def local_link(locale: str, route: str) -> str:
-    return route_for(locale, route)
+    return public_route(route_for(locale, route))
 
 def localized_href(locale: str, route: str) -> str:
     return local_link(locale, route)
