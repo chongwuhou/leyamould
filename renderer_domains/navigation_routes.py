@@ -154,6 +154,19 @@ def canonical_route_from_localized(route: str) -> str:
     return value
 
 
+def public_route(route: str) -> str:
+    """Return the single public 200 URL for a supported route.
+
+    Static release files retain their historical ``.html`` names for D1 keys
+    and compatibility, while Cloudflare Clean URLs serve the no-suffix path.
+    SEO, internal links and sitemap entries must identify that final URL.
+    """
+    value = str(route or "")
+    if value == "/404.html":
+        return value
+    return value[:-5] if value.endswith(".html") else value
+
+
 _DOMAIN_STATE: ContextVar = ContextVar("renderer_domain_state")
 
 def _domain_state():
@@ -166,5 +179,5 @@ def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
     _DOMAIN_STATE.set(bind_context(context))
 
-__all__ = ["localized_override","product_slug_for_route","page_override_for","effective_robots","sitemap_enabled","canonical_route_from_localized","bind"]
+__all__ = ["localized_override","product_slug_for_route","page_override_for","effective_robots","sitemap_enabled","canonical_route_from_localized","public_route","bind"]
 

@@ -74,6 +74,11 @@ def _localized_path(prefix: str, route: str) -> Path:
     return root / route.strip("/") / "index.html"
 
 
+def _public_route(route: str) -> str:
+    value = "/" + str(route or "").lstrip("/")
+    return value[:-5] if value.endswith(".html") else value
+
+
 def _card_slugs(document: str, prefix: str, category: str) -> list[str]:
     route_prefix = "/" + prefix.strip("/") if prefix else ""
     section = "/news/" if category == "news" else "/Bottle-Cap-Machine/"
@@ -83,8 +88,9 @@ def _card_slugs(document: str, prefix: str, category: str) -> list[str]:
         found = []
         for href in HREF_RE.findall(card):
             href = html.unescape(href)
-            if href.startswith(expected_prefix) and href.endswith(".html"):
-                slug = href[len(expected_prefix):-5]
+            if href.startswith(expected_prefix):
+                suffix = href[len(expected_prefix):]
+                slug = suffix[:-5] if suffix.endswith(".html") else suffix
                 if SLUG_RE.fullmatch(slug):
                     found.append(slug)
         unique = sorted(set(found))
@@ -122,12 +128,13 @@ def main() -> None:
                 assert detail.is_file(), (code, category, "missing detail page", detail)
                 if bool(json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf-8")).get("site", {}).get("indexingApproved")):
                     sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
-                    loc = "https://leyamould.com/" + (prefix + "/" if prefix else "") + detail_base.lstrip("/") + slug + ".html"
+                    loc = "https://leyamould.com/" + (prefix + "/" if prefix else "") + _public_route(detail_base + slug + ".html").lstrip("/")
                     assert loc in sitemap, (code, category, "published detail missing from sitemap", loc)
     print("LEYA_NEWS_AGGREGATE_PARITY_PASSED", {key: len(value) for key, value in expected.items()}, "locales", [row.get("code") for row in locales])
 
 
 if __name__ == "__main__":
     main()
+
 
 

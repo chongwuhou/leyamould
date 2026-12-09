@@ -9,6 +9,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Mapping
+import re
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,6 +27,13 @@ def _write(output: Path, path: str, content: str) -> None:
     target = output / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8")
+
+
+def _public_route(route: str) -> str:
+    value = str(route or "")
+    if value == "/404.html":
+        return value
+    return value[:-5] if value.endswith(".html") else value
 
 
 def write_release_artifacts(manifest_context: ReleaseManifestContext, routes: Mapping[str, str], route_lastmod: Mapping[str, str], redirects: list[str]) -> None:
@@ -49,7 +57,7 @@ def write_release_artifacts(manifest_context: ReleaseManifestContext, routes: Ma
         # generated routes without an explicit registry row) are listed.
         if indexing_approved and sitemap_enabled(canonical_route_from_localized(route)):
             sitemap.append(
-                "  <url><loc>" + esc(origin + route) + "</loc><lastmod>"
+                "  <url><loc>" + esc(origin + _public_route(route)) + "</loc><lastmod>"
                 + route_lastmod.get(route, "2026-11-30") + "</lastmod></url>"
             )
     sitemap.append("</urlset>")
@@ -58,7 +66,7 @@ def write_release_artifacts(manifest_context: ReleaseManifestContext, routes: Ma
     manifest = {
         "schemaVersion": 1,
         "locales": [{**row, "enabled": True, "publishReady": True} for row in locales],
-        "routes": sorted(routes),
+        "routes": sorted(_public_route(route) for route in routes),
     }
     _write(output, "locale-manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     _write(output, "_redirects", "\n".join(redirects) + "\n")

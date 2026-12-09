@@ -108,6 +108,8 @@ CANONICAL_ALIASES = {
     "/about/about_us.html", "/about/ABOUT_US.html", "/machine/Cap-Auxiliary-Machines.html",
     "/contact/contact_us.html", "/cap-samples/Sample.html", "/news/news.html",
     "/videolist/Cap-Mold-Video.html", "/about/FAQs.html",
+    # Historical aggregate routes now redirect to the single public owners.
+    "/Plastic-cap-mold.html", "/news/Bottle-cap-molds.html",
 }
 BODY_OVERRIDES = _build_body_overrides(
     STATE,
