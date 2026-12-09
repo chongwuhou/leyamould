@@ -319,6 +319,33 @@ assert "uso vídeo en directo" not in detail_es
 assert "plástico materiales previsto a contacto Alimentario" not in detail_es
 assert detail_es.count("Registre la decisión en el expediente del proyecto") <= 1
 assert detail_en.count("Record the decision in the project file") <= 1
+if "es" in LOCALES:
+    audited_es_articles = {
+        "bottle-cap-mould-cavity-balance-acceptance": (
+            "Mack, Molding Technologies para médicos Molding",
+            "Verifying llenado equilibrio",
+        ),
+        "bottle-cap-mould-remote-trial-video-evidence": (
+            "proceso validación: General Principles y Practices",
+            "Othala Tech, Inyección molde prueba Acceptance lista de comprobación",
+            "uso vídeo en directo",
+            "ISO standards catalogue — sampling y acceptance references",
+        ),
+        "bottle-cap-mould-resin-colour-masterbatch-rfq": (
+            "plástico materiales previsto a contacto Alimentario",
+            "Hyneu, plástico Color Masterbatch",
+        ),
+    }
+    for audited_slug, banned_phrases in audited_es_articles.items():
+        audited_path = static_route_path(DIST / "es", "/news/" + audited_slug)
+        # The isolated PR build has no reviewed D1 snapshot and may not emit every
+        # production-only article route; the D1-backed release run exercises them.
+        if not audited_path.is_file():
+            continue
+        audited_page = audited_path.read_text(encoding="utf-8")
+        assert 'class="blog-sources"' in audited_page
+        for banned_phrase in banned_phrases:
+            assert banned_phrase not in audited_page, (audited_slug, banned_phrase)
 assert (DIST / "admin" / "index.html").is_file()
 assert "LEYA MOULD" in (DIST / "admin" / "index.html").read_text(encoding="utf-8")
 print("LEYA_MOULD_RELEASE_PASSED", len(routes), "routes x", len(LOCALES), "locales", "products", len(product_routes))

@@ -360,6 +360,29 @@ def generate() -> dict:
             # were assembled after the earlier override check, without
             # translating URLs, attributes or embedded script payloads.
             final_body = _domain_state().spanish_html_text(final_body)
+            # Apply the reviewed source-label and heading corrections after
+            # the legacy Spanish conversion pass. This is limited to the three
+            # audited article slugs and does not rewrite owner-authored content.
+            if detail_match:
+                final_es_output_fixes = {
+                    "bottle-cap-mould-cavity-balance-acceptance": (
+                        ("Mack, Molding Technologies para médicos Molding", "Mack, Molding Technologies for Medical Molding"),
+                        ("Universal Molding, Verifying llenado equilibrio", "Universal Molding, Verifying Fill Balance"),
+                    ),
+                    "bottle-cap-mould-remote-trial-video-evidence": (
+                        ("U.S. FDA, proceso validación: General Principles y Practices", "U.S. FDA, Process Validation: General Principles and Practices"),
+                        ("Othala Tech, Inyección molde prueba Acceptance lista de comprobación", "Othala Tech, Injection Mold Trial Acceptance Checklist"),
+                        ("uso vídeo en directo para mostrar lo que un vídeo editado puede ocultar", "Utilice un vídeo en directo para mostrar lo que un vídeo editado puede ocultar"),
+                        ("uso la llamada para recoger evidencia", "Utilice la llamada para recoger evidencia"),
+                        ("ISO standards catalogue — sampling y acceptance references", "Catálogo de normas ISO — referencias de muestreo y aceptación"),
+                    ),
+                    "bottle-cap-mould-resin-colour-masterbatch-rfq": (
+                        ("Hyneu, plástico Color Masterbatch", "Hyneu, Plastic Color Masterbatch"),
+                        ("EU Regulation (EU) No 10/2011 — plástico materiales previsto a contacto Alimentario", "Reglamento (UE) n.º 10/2011 sobre materiales plásticos destinados a entrar en contacto con alimentos"),
+                    ),
+                }.get(detail_match.group(2), ())
+                for needle, replacement in final_es_output_fixes:
+                    final_body = re.sub(re.escape(needle), replacement, final_body, flags=re.I)
         if route == "/faq/" and '"@type": "FAQPage"' not in final_body and '"@type":"FAQPage"' not in final_body:
             # D1 editors may supply the FAQ markup without the historical
             # renderer's JSON-LD block. Derive the schema from the visible
