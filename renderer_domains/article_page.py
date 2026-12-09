@@ -153,6 +153,9 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
         seen_source_keys.add(url)
         source_items.append('<li><a href="' + _domain_state().esc(url) + '" rel="nofollow noopener" target="_blank">' + _domain_state().esc(label) + '</a></li>')
     source_items = ''.join(source_items)
+    if lang == "es":
+        for needle, replacement in _ES_SOURCE_LABELS.items():
+            source_items = re.sub(re.escape(needle), replacement, source_items, flags=re.I)
     sources_html = '<section id="primary-sources" class="blog-sources"><h2>' + sources_title + '</h2><ul>' + source_items + '</ul><p>' + _domain_state().esc(disclosure) + '</p><p class="blog-sources__note">' + _domain_state().esc("External links are reference material for buyer verification; they do not certify LEYA MOULD or replace the approved project record." if lang == "en" else "Los enlaces externos son material de referencia para la verificación del comprador; no certifican a LEYA MOULD ni sustituyen el registro aprobado del proyecto.") + '</p></section>'
     byline_title = "Author" if lang == "en" else "Autora"
     byline_value = "Amy Hu · LEYA MOULD engineering review" if lang == "en" else "Amy Hu · revisión de ingeniería de LEYA MOULD"
