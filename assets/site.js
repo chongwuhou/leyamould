@@ -185,9 +185,10 @@ if(cards.length){
 
 const hero=document.querySelector('[data-hero]');
 if(hero){
+ const esHero=(document.documentElement.lang||'en').toLowerCase().split('-')[0]==='es';
  let slides=[
  {title:'Your Trusted <span>Plastic Cap Mould</span> Manufacturer',description:'15+ years of expertise in high-precision cap moulds for global packaging brands.',img:'/media/page/ea0724839770332452bfed6124b26465.webp',alt:'Plastic flip-top mould reference',link:'/products/',cta:'Request a Quote →'},
- {title:'<span>60+ Countries</span> Served',description:'Trusted by packaging leaders worldwide for consistent quality and on-time delivery.',img:'/media/page/43eae960f170fb11379c5f26686874e3.webp',alt:'Mould workshop reference',link:'/contact/#inquiry',cta:'Get in Touch →'},
+ {title:esHero?'Consultas sobre <span>proyectos de moldes</span>':'<span>Mould Project</span> Enquiries',description:esHero?'Envíenos un plano, una referencia de muestra o su producción objetivo para revisar el proyecto.':'Send a drawing, a sample reference or your target output to discuss the tooling brief.',img:'/media/page/43eae960f170fb11379c5f26686874e3.webp',alt:esHero?'Taller de fabricación de moldes':'Mould workshop reference',link:esHero?'/es/contact/#inquiry':'/contact/#inquiry',cta:esHero?'Contactar →':'Get in Touch →'},
  {title:'<span>09 Cap Mould</span> Series',description:'Water, oil, food, medical, cosmetic and more — all from a single reliable partner.',img:'/media/page/7b91f1ee38c92dd8759e9e74f31b8cf5.webp',alt:'Plastic cap samples reference',link:'/samples/',cta:'Explore Categories →'}
  ];
  if(Array.isArray(runtimeUI.slides)&&runtimeUI.slides.length===slides.length){slides=slides.map((slide,i)=>({...slide,...runtimeUI.slides[i]}))}

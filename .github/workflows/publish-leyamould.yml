@@ -100,6 +100,7 @@ on:
       - "scripts/content/publish_mould_page_seo.py"
       - "scripts/tests/test_mould_production_source_boundary.py"
       - "scripts/tests/test_mould_release_authority.py"
+      - "scripts/tests/test_company_claims.py"
       - "scripts/tests/test_mould_d1_completeness.py"
       - "scripts/tests/test_mould_product_jsonld.py"
       - "scripts/tests/test_mould_translation_authority.py"
@@ -158,6 +159,7 @@ jobs:
         run: |
           python -B scripts/tests/test_release_route_lastmod.py
           python -B scripts/tests/test_release_keeps_owner_links.py
+          python -B scripts/tests/test_company_claims.py
       - name: Verify public video stays read-only
         run: node scripts/tests/test_public_video_readonly.mjs
       - name: Verify LEYA published snapshot data integrity
