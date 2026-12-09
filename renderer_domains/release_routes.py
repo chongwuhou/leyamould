@@ -13,6 +13,7 @@ import os
 import re
 from pathlib import Path
 
+from .company_claims import retire_legacy_company_cards
 from .release_helpers import add_alias_page, normalize_article_links, write
 from .release_manifest import ReleaseManifestContext, write_release_artifacts
 from . import release_helpers as _release_helpers
@@ -158,6 +159,8 @@ def generate() -> dict:
                 localized_body = ""
                 source_body = ""
         final_body = normalize_article_links(locale, str(localized_body or source_body or body))
+        if localized_body or source_body:
+            final_body = retire_legacy_company_cards(route, final_body)
         def _section_fragment(markup: str, class_token: str) -> str:
             marker = re.compile(r'<section\b[^>]*class=["\'][^"\']*' + re.escape(class_token) + r'[^"\']*["\'][^>]*>', re.I)
             match = marker.search(markup or "")

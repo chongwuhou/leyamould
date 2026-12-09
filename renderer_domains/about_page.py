@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 
+from .company_claims import company_stats
 from .context_binding import bind_context
 def about_page(locale: str) -> str:
     # The reference About page is a long, editorial company page rather than a
@@ -117,7 +118,8 @@ def about_page(locale: str) -> str:
     intro_body = _domain_state().intro(locale, title, subtitle, "/about/")
     about_stats = _domain_state().structured_page_copy(locale, "/about/").get("stats")
     if not isinstance(about_stats, list) or not about_stats:
-        about_stats = [{"label": value, "title": label} for value, label in [("15+", "Years of Experience"), ("60+", "Countries Served"), ("500+", "Moulds Delivered"), ("80+", "Skilled Team Members")]]
+        about_stats = [{"label": value, "title": label} for value, label in [("15+", "Years of Experience"), ("80+", "Skilled Team Members")]]
+    about_stats = company_stats(about_stats)
     if es:
         # D1 may contain the English baseline for a statistic row.  Keep the
         # number but always pass the visible label through the reviewed UI
