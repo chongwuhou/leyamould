@@ -445,6 +445,22 @@ def generate() -> dict:
         # Keep this after shell composition so no shared wrapper can reintroduce
         # the stale label or repeated audit tail before the file is written.
         rendered = re.sub(re.escape("ISO 9001 calidad-management principles"), "Principios de gestión de la calidad ISO 9001", rendered, flags=re.I)
+        if locale == "es":
+            # These are reviewed mixed-language fragments from three legacy
+            # article source lists. Apply the final visible-output guard after
+            # shell composition so no D1/body wrapper can reintroduce them.
+            for needle, replacement in (
+                ("Mack, Molding Technologies para médicos Molding", "Mack, Molding Technologies for Medical Molding"),
+                ("Universal Molding, Verifying llenado equilibrio", "Universal Molding, Verifying Fill Balance"),
+                ("U.S. FDA, proceso validación: General Principles y Practices", "U.S. FDA, Process Validation: General Principles and Practices"),
+                ("Othala Tech, Inyección molde prueba Acceptance lista de comprobación", "Othala Tech, Injection Mold Trial Acceptance Checklist"),
+                ("uso vídeo en directo para mostrar lo que un vídeo editado puede ocultar", "Utilice un vídeo en directo para mostrar lo que un vídeo editado puede ocultar"),
+                ("uso la llamada para recoger evidencia", "Utilice la llamada para recoger evidencia"),
+                ("ISO standards catalogue — sampling y acceptance references", "Catálogo de normas ISO — referencias de muestreo y aceptación"),
+                ("Hyneu, plástico Color Masterbatch", "Hyneu, Plastic Color Masterbatch"),
+                ("EU Regulation (EU) No 10/2011 — plástico materiales previsto a contacto Alimentario", "Reglamento (UE) n.º 10/2011 sobre materiales plásticos destinados a entrar en contacto con alimentos"),
+            ):
+                rendered = re.sub(re.escape(needle), replacement, rendered, flags=re.I)
         for legacy_tail in (
                 "Record the decision in the project file, link it to the drawing revision and name the person responsible for confirmation. If the evidence is not available yet, keep the item open and schedule it for the trial review instead of turning an assumption into a specification. This small discipline keeps a later quotation or change request auditable.",
                 "Registre la decisión en el expediente del proyecto, relaciónela con la revisión del plano e indique quién debe confirmarla. Si la evidencia aún no está disponible, mantenga el punto abierto y prográmelo para la revisión de la prueba en lugar de convertir un supuesto en una especificación. Esta disciplina sencilla mantiene auditable cualquier cotización o solicitud de cambio posterior.",
