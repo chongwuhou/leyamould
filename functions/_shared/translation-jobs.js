@@ -6,7 +6,7 @@
 import { blogCard, blogHtml } from "./blog-renderer.js";
 import { machineTranslatePayload } from "./translation-providers.js";
 import { ensureTranslationSchema } from "./translation-schema.js";
-import { applyTranslationOverride } from "./translation-approval.js";
+import { applyTranslationOverride, TranslationConflict, jobVersionWhere, jobVersionArgs } from "./translation-approval.js";
 import { clean, json, languageAndTranslationSettings, sha256 } from "./translation-core.js";
 import { TABLES } from "./table-names.js";
 
@@ -72,6 +72,30 @@ export async function queueBlogTranslationJobs(db, slug, { force = false } = {})
   }
   return { queued, sourceLocale, slug: blogSlug };
 }
+// Claim the exact version read, and return the actual stored version. A second
+// worker must not join an already-running translation or overwrite its result.
+export async function claimTranslationJob(db,job,provider) {
+  const claimed=await db.prepare(`UPDATE ${TABLES.translationJobs} SET status='translating',provider=?,error_message='',updated_at=CURRENT_TIMESTAMP
+    WHERE ${jobVersionWhere} AND status<>'translating' RETURNING *`).bind(provider,...jobVersionArgs(job)).first();
+  if(!claimed) throw new TranslationConflict("Translation job changed or is already running; retry with the current job");
+  return claimed;
+}
+export async function saveTranslationForReview(db,job,translated) {
+  const result=await db.prepare(`UPDATE ${TABLES.translationJobs} SET translated_json=?,status='review',updated_at=CURRENT_TIMESTAMP
+    WHERE ${jobVersionWhere}`).bind(JSON.stringify(translated),...jobVersionArgs(job)).run();
+  if(result.meta?.changes!==1) throw new TranslationConflict("Translation job changed during review; no overwrite was applied");
+}
+export async function recordTranslationFailure(db,job,pending,error) {
+  // If the editor replaced our job we no longer own its status. An index
+  // conflict with our claim still intact is retryable, not a provider failure.
+  if(error instanceof TranslationConflict) {
+    await db.prepare(`UPDATE ${TABLES.translationJobs} SET status=?,provider=?,error_message=?,updated_at=?
+      WHERE ${jobVersionWhere}`).bind(pending.status,pending.provider,pending.error_message,pending.updated_at,...jobVersionArgs(job)).run();
+  } else {
+    await db.prepare(`UPDATE ${TABLES.translationJobs} SET status='error',error_message=?,updated_at=CURRENT_TIMESTAMP
+      WHERE ${jobVersionWhere}`).bind(clean(error?.message || error,2000),...jobVersionArgs(job)).run();
+  }
+}
 async function processQueuedTranslationJobs(db, resourceType, resourceId, env, limit = 12) {
   await ensureTranslationSchema(db);
   const { translation } = await languageAndTranslationSettings(db);
@@ -81,24 +105,23 @@ async function processQueuedTranslationJobs(db, resourceType, resourceId, env, l
   const rows = await db.prepare(`SELECT * FROM ${TABLES.translationJobs} WHERE resource_type=? AND resource_id=? AND status='queued' ORDER BY target_locale LIMIT ?`)
     .bind(resourceType, resourceId, Math.max(1, Math.min(30, Number(limit) || 12))).all();
   let completed = 0, review = 0, errors = 0;
-  for (const job of rows.results || []) {
-    await db.prepare(`UPDATE ${TABLES.translationJobs} SET status='translating',provider=?,error_message='',updated_at=CURRENT_TIMESTAMP WHERE id=?`)
-      .bind(translation.provider, job.id).run();
+  for (const pending of rows.results || []) {
+    let job;
     try {
-      const source = JSON.parse(job.source_json || "{}");
-      const translated = await machineTranslatePayload(source, job.source_locale, job.target_locale, translation, env);
-      if (translation.requireHumanReview) {
-        await db.prepare(`UPDATE ${TABLES.translationJobs} SET translated_json=?,status='review',provider=?,updated_at=CURRENT_TIMESTAMP WHERE id=?`)
-          .bind(JSON.stringify(translated), translation.provider, job.id).run();
+      job=await claimTranslationJob(db,pending,translation.provider);
+      const source=JSON.parse(job.source_json || "{}");
+      const translated=await machineTranslatePayload(source,job.source_locale,job.target_locale,translation,env);
+      if(translation.requireHumanReview) {
+        await saveTranslationForReview(db,job,translated);
         review++;
       } else {
-        await applyTranslationOverride(db, job, translated);
+        await applyTranslationOverride(db,job,translated);
         completed++;
       }
-    } catch (error) {
+    } catch(error) {
       errors++;
-      await db.prepare(`UPDATE ${TABLES.translationJobs} SET status='error',error_message=?,updated_at=CURRENT_TIMESTAMP WHERE id=?`)
-        .bind(clean(error?.message || error, 2000), job.id).run();
+      if(job) await recordTranslationFailure(db,job,pending,error);
+      else if(!(error instanceof TranslationConflict)) throw error;
     }
   }
   return { attempted: (rows.results || []).length, completed, review, errors, skipped: false };

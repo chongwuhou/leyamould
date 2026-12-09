@@ -32,6 +32,8 @@ jobs:
         run: python scripts/tests/test_pages_functions_syntax.py
       - name: Verify atomic LEYA publication revisions
         run: node scripts/tests/test_leyamould_publish_revision_atomic.mjs
+      - name: Verify atomic LEYA translation approval
+        run: node scripts/tests/test_leyamould_translation_approval_atomic.mjs
       - name: Check mould release and shared templates
         run: |
           # This isolated regression workflow has no D1 snapshot credentials;
