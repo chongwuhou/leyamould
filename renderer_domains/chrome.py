@@ -35,13 +35,14 @@ def header(locale: str, route: str) -> str:
     cap_nav_label = "Cap mold" if locale == "en" else text(locale, "cap_mould")
     cap_menu_aria = "Abrir menú de moldes de tapas" if locale == "es" else "Open Cap Mould menu"
     news_menu_aria = "Abrir menú de noticias" if locale == "es" else "Open News menu"
-    product_menu = '<div class="nav__drop nav__drop--products"><a class="nav__link nav__link--direct" href="' + localized_href(locale, "/Plastic-cap-mold.html") + '">' + esc(cap_nav_label) + '</a><button class="nav__toggle nav__toggle--caret" data-mega-toggle type="button" aria-label="' + esc(cap_menu_aria) + '" aria-controls="menu-products" aria-expanded="false"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><div class="mini-menu" id="menu-products">' + product_links + '</div></div>'
+    product_menu = '<div class="nav__drop nav__drop--products"><a class="nav__link nav__link--direct" href="' + localized_href(locale, "/products/") + '">' + esc(cap_nav_label) + '</a><button class="nav__toggle nav__toggle--caret" data-mega-toggle type="button" aria-label="' + esc(cap_menu_aria) + '" aria-controls="menu-products" aria-expanded="false"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><div class="mini-menu" id="menu-products">' + product_links + '</div></div>'
     nav.append(about_menu)
     nav.append(product_menu)
     nav.append('<a class="nav__link" href="' + localized_href(locale, "/capabilities/") + '">' + esc(navigation_label("/capabilities/", text(locale, "machine"), locale)) + '</a>')
     sample_label = navigation_label("/samples/", "Sample" if locale == "en" else text(locale, "samples"), locale)
     nav.append('<a class="nav__link" href="' + localized_href(locale, "/samples/") + '">' + esc(sample_label) + '</a>')
-    resources_menu = '<div class="nav__drop nav__drop--resources"><a class="nav__link nav__link--direct" href="' + localized_href(locale, "/news/") + '">' + esc(navigation_label("/news/", text(locale, "news"), locale)) + '</a><button class="nav__toggle nav__toggle--caret" data-mega-toggle type="button" aria-label="' + esc(news_menu_aria) + '" aria-controls="menu-resources" aria-expanded="false"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><div class="mini-menu" id="menu-resources"><a href="' + localized_href(locale, "/news/Bottle-cap-molds.html") + '">' + esc(navigation_label("/news/Bottle-cap-molds.html", "Bottle cap molds", locale)) + '</a><a href="' + localized_href(locale, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html") + '">' + esc(navigation_label("/Bottle-Cap-Machine/Bottle-Cap-Machine.html", "Bottle Cap Machine", locale)) + '</a></div></div>'
+    news_archive_label = "News archive" if locale == "en" else "Archivo de noticias"
+    resources_menu = '<div class="nav__drop nav__drop--resources"><a class="nav__link nav__link--direct" href="' + localized_href(locale, "/news/") + '">' + esc(navigation_label("/news/", text(locale, "news"), locale)) + '</a><button class="nav__toggle nav__toggle--caret" data-mega-toggle type="button" aria-label="' + esc(news_menu_aria) + '" aria-controls="menu-resources" aria-expanded="false"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><div class="mini-menu" id="menu-resources"><a href="' + localized_href(locale, "/news/") + '">' + esc(news_archive_label) + '</a><a href="' + localized_href(locale, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html") + '">' + esc(navigation_label("/Bottle-Cap-Machine/Bottle-Cap-Machine.html", "Bottle Cap Machine", locale)) + '</a></div></div>'
     nav.append(resources_menu)
     nav.append('<a class="nav__link" href="' + localized_href(locale, "/video/") + '">' + esc(text(locale, "video")) + '</a>')
     nav.append('<a class="nav__link" href="' + localized_href(locale, "/contact/") + '">' + esc(text(locale, "contact_us")) + '</a>')
@@ -49,7 +50,7 @@ def header(locale: str, route: str) -> str:
     news_category_label = "categorías de noticias" if locale == "es" else "categories"
     bottle_news_label = "Noticias sobre moldes de tapas" if locale == "es" else "Bottle cap molds"
     bottle_machine_label = "Máquinas para tapas de botella" if locale == "es" else "Bottle Cap Machine"
-    mobile += '<details><summary>' + esc(text(locale, "cap_mould")) + '</summary>' + product_links + '</details><a href="' + localized_href(locale, "/news/") + '">' + esc(text(locale, "news")) + '</a><details><summary>' + esc(text(locale, "news")) + ' ' + news_category_label + '</summary><a href="' + localized_href(locale, "/news/Bottle-cap-molds.html") + '">' + bottle_news_label + '</a><a href="' + localized_href(locale, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html") + '">' + bottle_machine_label + '</a></details>'
+    mobile += '<details><summary>' + esc(text(locale, "cap_mould")) + '</summary>' + product_links + '</details><a href="' + localized_href(locale, "/news/") + '">' + esc(text(locale, "news")) + '</a><details><summary>' + esc(text(locale, "news")) + ' ' + news_category_label + '</summary><a href="' + localized_href(locale, "/news/") + '">' + news_archive_label + '</a><a href="' + localized_href(locale, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html") + '">' + bottle_machine_label + '</a></details>'
     options = ''.join('<option value="' + esc(route_for(lang["code"], route)) + '"' + (' selected' if lang["code"] == locale else '') + '>' + esc(lang["nativeName"]) + '</option>' for lang in _domain_state().LOCALES)
     phone_digits = re.sub(r"[^0-9+]", "", _domain_state().WHATSAPP)
     logo = '<a href="' + local_link(locale, "/") + '" class="logo" aria-label="' + esc(_domain_state().BRAND_DISPLAY) + ' home"><img class="logo__image" src="' + esc(_domain_state().LOGO_SRC) + '" alt="' + esc(_domain_state().LOGO_ALT) + '" width="260" height="51" decoding="async"></a>'
@@ -209,3 +210,4 @@ def _domain_state():
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
     _DOMAIN_STATE.set(bind_context(context))
+
