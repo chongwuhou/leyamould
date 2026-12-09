@@ -6,7 +6,7 @@ import { authorizedReviewedBlogBatchRequest } from "../../_shared/build-auth.js"
 import { ensureBlogSchema, listBlogPosts } from "../../_shared/blog-repository.js";
 import { sortLocalizedBlogIndexByD1Order } from "../../_shared/blog-renderer.js";
 import { ensureTranslationSchema } from "../../_shared/translation.js";
-import { bumpPublishRevision } from "../../_shared/settings-repository.js";
+import { check, finishReview, mouldRouteForPost, readOverride, ReviewedConflict, writeOverride } from "../../_shared/reviewed-batch.js";
 import { loadLanguageConfig, publicLanguages } from "../../_shared/language-settings.js";
 
 const reply = (body, status = 200) => Response.json(body, {
@@ -118,14 +118,6 @@ function isMouldEditorialPost(post) {
   return category === "news" || category === "machine" || category === "machines" || category === "cap-machine";
 }
 
-function mouldRouteForPost(post) {
-  const slug = String(post?.slug || "");
-  const category = String(post?.editorial?.category || post?.category || "news").toLowerCase();
-  return (category === "machine" || category === "machines" || category === "cap-machine")
-    ? "/Bottle-Cap-Machine/" + slug + ".html"
-    : "/news/" + slug + ".html";
-}
-
 async function ensureMouldRouteRegistry(db) {
   await db.prepare(`CREATE TABLE IF NOT EXISTS site_pages(
     route TEXT PRIMARY KEY,label TEXT NOT NULL,seo_title TEXT NOT NULL DEFAULT '',
@@ -179,26 +171,33 @@ async function publishMouldBatch(db, payload) {
   // preserve a changed draft instead of overwriting it.
   const promoteDrafts = payload.promoteDrafts === true;
   await ensureMouldRouteRegistry(db);
-  const newPostStatements = [];
-  const routeStatements = [];
-  const mouldTranslationStatements = [];
+  const guards=[], writes=[], draftPromotions=new Set();
+  let postsInserted=0,translationsInserted=0;
   for (const item of payload.posts) {
-    const post = item.post;
-    const content = JSON.stringify(post);
-    const existing = await db.prepare(`SELECT status,content_json FROM ${TABLES.blogPosts} WHERE slug=?`).bind(item.slug).first();
-    if (existing && existing.status === "retired") {
-      throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
+    const post=item.post, content=JSON.stringify(post), slug=item.slug, route=mouldRouteForPost(post);
+    if(!route)throw new ReviewedConflict("Mould category has no canonical route");
+    const old=await db.prepare(`SELECT status,content_json FROM ${TABLES.blogPosts} WHERE slug=?`).bind(slug).first();
+    if(!old){
+      guards.push(check(db,`NOT EXISTS(SELECT 1 FROM ${TABLES.blogPosts} WHERE slug=?)`,slug));
+      writes.push(db.prepare(`INSERT INTO ${TABLES.blogPosts}(slug,status,content_json,published_at) VALUES(?,'published',?,?)`).bind(slug,content,item.publishedAt||new Date().toISOString()));
+      postsInserted++;
+    }else{
+      guards.push(check(db,`EXISTS(SELECT 1 FROM ${TABLES.blogPosts} WHERE slug=? AND status=? AND content_json=?)`,slug,old.status,old.content_json));
+      if(old.status==="draft" && promoteDrafts){
+        draftPromotions.add(slug);
+        writes.push(db.prepare(`UPDATE ${TABLES.blogPosts} SET status='published',content_json=?,published_at=COALESCE(published_at,?),updated_at=CURRENT_TIMESTAMP WHERE slug=?`).bind(content,item.publishedAt||new Date().toISOString(),slug));
+        postsInserted++;
+      }else if(old.status!=="published"||old.content_json!==content){
+        // Publishing an existing owner's reviewed edit is a separate explicit
+        // action through the CMS; a draft-promotion flag never authorizes it.
+        throw new ReviewedConflict("Existing article differs from reviewed batch");
+      }
     }
-    const promotableExisting = Boolean(existing && existing.status !== "retired" && promoteDrafts);
-    if (!existing) newPostStatements.push(db.prepare(`INSERT INTO ${TABLES.blogPosts}(slug,status,content_json,published_at) VALUES(?,'published',?,?)`).bind(item.slug, content, item.publishedAt || new Date().toISOString()));
-    else if (existing.content_json !== content && !promotableExisting) throw Error("Existing D1 article was changed; batch preserved the owner edit: " + item.slug);
-    else if (promotableExisting) newPostStatements.push(db.prepare(`UPDATE ${TABLES.blogPosts} SET status='published',content_json=?,published_at=COALESCE(published_at,?),updated_at=CURRENT_TIMESTAMP WHERE slug=? AND status<> 'retired'`).bind(content, item.publishedAt || new Date().toISOString(), item.slug));
-    const route = mouldRouteForPost(post);
-    routeStatements.push(db.prepare(`INSERT INTO site_pages(route,label,seo_title,meta_description,robots,sitemap_enabled,updated_at)
-      VALUES(?,?,?,?,'noindex,nofollow',0,CURRENT_TIMESTAMP)
-      ON CONFLICT(route) DO UPDATE SET label=excluded.label,seo_title=excluded.seo_title,
-      meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP`)
-      .bind(route, post.title, post.title, post.summary));
+    const prior=await db.prepare("SELECT route FROM site_pages WHERE route=?").bind(route).first();
+    guards.push(check(db,"(SELECT route FROM site_pages WHERE route=?) IS ?",route,prior?.route??null));
+    if(!prior){
+      writes.push(db.prepare("INSERT INTO site_pages(route,label,seo_title,meta_description,robots,sitemap_enabled,updated_at) VALUES(?,?,?,?,'noindex,nofollow',0,CURRENT_TIMESTAMP)").bind(route,post.title,post.title,post.summary));
+    }
   }
   // Store the reviewed Spanish page body on the canonical mould route so
   // the strict production build never falls back to English or /blog/ aliases.
@@ -217,35 +216,22 @@ async function publishMouldBatch(db, payload) {
         String(item?.mainHtml || "").length < 5000) {
       throw Error("LEYA mould translation content is incomplete: " + match[1]);
     }
-    const existing = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id=? AND locale=?`).bind("page:" + canonicalRoute, locale).first();
-    if (existing && existing.translated_json !== translated && !promoteDrafts) {
-      throw Error("Existing D1 mould translation was changed; batch preserved the owner edit: page:" + canonicalRoute + "|" + locale);
-    }
-    if (!existing) {
-      mouldTranslationStatements.push(
-        db.prepare(`INSERT INTO ${TABLES.translationOverrides}(resource_id,locale,translated_json,reviewed_at) VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(resource_id,locale) DO NOTHING`)
-          .bind("page:" + canonicalRoute, locale, translated)
-      );
-    } else if (existing.translated_json !== translated && promoteDrafts) {
-      mouldTranslationStatements.push(
-        db.prepare(`UPDATE ${TABLES.translationOverrides} SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id=? AND locale=?`)
-          .bind(translated, "page:" + canonicalRoute, locale)
-      );
+    const key="page:"+canonicalRoute;
+    const existing=await readOverride(db,key,locale,guards);
+    if(existing!==translated){
+      if(existing!==null && !(draftPromotions.has(match[1]) && item.expectedTranslatedJson===existing))
+        throw new ReviewedConflict("Existing translation differs from reviewed batch");
+      writes.push(writeOverride(db,key,locale,translated));translationsInserted++;
     }
     seenMouldTranslations.add(match[1]);
   }
   if (seenMouldTranslations.size !== slugs.length) throw Error("Each LEYA mould article requires one reviewed Spanish translation");
-  const writes = [...newPostStatements, ...routeStatements, ...mouldTranslationStatements];
-  const results = writes.length ? await db.batch(writes) : [];
-  const postsInserted = results.slice(0, newPostStatements.length).reduce((sum, row) => sum + Number(row?.meta?.changes || 0), 0);
-  const translationsInserted = results.slice(newPostStatements.length + routeStatements.length).reduce((sum, row) => sum + Number(row?.meta?.changes || 0), 0);
-  const d1Order = (await listBlogPosts(db, "published")).map(post => post.slug);
-  if (!d1Order.length || new Set(d1Order).size !== d1Order.length || slugs.some(slug => !d1Order.includes(slug)))
-    throw Error("D1 published Blog order is incomplete or duplicated");
-  const revision = await bumpPublishRevision(db);
-  return { success: true, postsInserted, translationsInserted, indexCardsAdded: 0,
-    localizedIndexesReordered: 0, publishRevision: revision.revision, publishedSlugs: slugs,
-    indexOrderVerified: ["en", "es"], d1PublishedCount: d1Order.length, mouldRoutesRegistered: slugs.length };
+  const publishedCount=Number((await db.prepare(`SELECT count(*) AS n FROM ${TABLES.blogPosts} WHERE status='published'`).first()).n);
+  const d1PublishedCount=publishedCount+postsInserted;
+  guards.push(check(db,`(SELECT count(*) FROM ${TABLES.blogPosts} WHERE status='published')=?`,publishedCount));
+  const revision=await finishReview(db,guards,writes);
+  return {success:true,postsInserted,translationsInserted,indexCardsAdded:0,localizedIndexesReordered:0,publishRevision:revision.revision,publishedSlugs:slugs,indexOrderVerified:["en","es"],d1PublishedCount,mouldRoutesRegistered:slugs.length};
+
 }
 
 export async function onRequestPost(context) {
@@ -266,13 +252,15 @@ export async function onRequestPost(context) {
 
     // Preflight conflicts before any write. A rerun is idempotent only when
     // the current D1 record is byte-for-byte the same reviewed record.
-    const newPostStatements = [];
+    const guards=[], additional=[], newPostStatements = [];
     for (const item of payload.posts) {
       const content = JSON.stringify(item.post);
       const existing = await db.prepare(`SELECT status,content_json FROM ${TABLES.blogPosts} WHERE slug=?`).bind(item.slug).first();
       if (existing && existing.status !== "published") {
         return reply({ error: "Existing D1 article was changed; batch preserved the owner edit: " + item.slug }, 409);
       }
+      if(existing) guards.push(check(db,`EXISTS(SELECT 1 FROM ${TABLES.blogPosts} WHERE slug=? AND status='published' AND content_json=?)`,item.slug,content));
+      if (!existing) additional.push({slug:item.slug,stamp:item.publishedAt||now});
       if (!existing) newPostStatements.push(db.prepare(`INSERT INTO ${TABLES.blogPosts}(slug,status,content_json,published_at) VALUES(?,'published',?,?)`).bind(item.slug, content, item.publishedAt || now));
       else if (existing.content_json !== content) return reply({ error: "Existing D1 article was changed; batch preserved the owner edit: " + item.slug }, 409);
     }
@@ -281,53 +269,36 @@ export async function onRequestPost(context) {
     for (const item of payload.translations) {
       const resource = "page:" + item.route;
       const translated = contentForTranslation(item);
-      const existing = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id=? AND locale=?`).bind(resource, item.locale).first();
-      if (existing && existing.translated_json !== translated) {
-        return reply({ error: "Existing D1 translation was changed; batch preserved the owner edit: " + resource + "|" + item.locale }, 409);
-      }
-      if (!existing) newTranslationStatements.push(db.prepare(`INSERT INTO ${TABLES.translationOverrides}(resource_id,locale,translated_json,reviewed_at) VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(resource_id,locale) DO NOTHING`).bind(resource, item.locale, translated));
+      const existing=await readOverride(db,resource,item.locale,guards);
+      if(existing!==null && existing!==translated)throw new ReviewedConflict("Existing translation differs from reviewed batch");
+      if(existing===null)newTranslationStatements.push(writeOverride(db,resource,item.locale,translated));
+      if(count(item.mainHtml,'class="blog-section"')!==7)throw new ReviewedConflict("Reviewed translation is incomplete");
     }
-    const insertResults = (newPostStatements.length || newTranslationStatements.length)
-      ? await db.batch([...newPostStatements, ...newTranslationStatements]) : [];
-    const postsInserted = insertResults.slice(0, newPostStatements.length).reduce((sum, row) => sum + Number(row?.meta?.changes || 0), 0);
-    const translationsInserted = insertResults.slice(newPostStatements.length).reduce((sum, row) => sum + Number(row?.meta?.changes || 0), 0);
-
-    const d1Order = (await listBlogPosts(db, "published")).map(post => post.slug);
-    if (!d1Order.length || new Set(d1Order).size !== d1Order.length || slugs.some(slug => !d1Order.includes(slug))) {
-      return reply({ error: "D1 published Blog order is incomplete or duplicated" }, 409);
-    }
-
+    const orderSql=`SELECT slug,COALESCE(published_at,updated_at) AS stamp FROM ${TABLES.blogPosts} WHERE status='published'`;
+    const currentOrder=(await db.prepare(orderSql+" ORDER BY stamp DESC,slug").all()).results;
+    guards.push(check(db,`(SELECT json_group_array(json_array(slug,stamp)) FROM (${orderSql} ORDER BY stamp DESC,slug))=?`,JSON.stringify(currentOrder.map(r=>[r.slug,r.stamp]))));
+    const d1Order=(await db.prepare(`SELECT slug FROM (${orderSql} UNION ALL SELECT json_extract(value,'$.slug'),json_extract(value,'$.stamp') FROM json_each(?)) ORDER BY stamp DESC,slug`).bind(JSON.stringify(additional)).all()).results.map(r=>r.slug);
     const indexCards = new Map(payload.indexCards.map(item => [item.locale + "|" + item.slug, item.html]));
     const orderStatements = [];
     for (const locale of locales) {
-      const row = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id='page:/blog/' AND locale=?`).bind(locale).first();
+      const row={translated_json:await readOverride(db,"page:/blog/",locale,guards)};
       if (!row?.translated_json) return reply({ error: "Localized Blog index override missing: " + locale }, 409);
       let index; try { index = JSON.parse(row.translated_json); } catch { return reply({ error: "Localized Blog index JSON invalid: " + locale }, 409); }
       const replacements = new Map(slugs.map(slug => [slug, indexCards.get(locale + "|" + slug)]));
       if ([...replacements.values()].some(value => !value)) return reply({ error: "Localized Blog index card missing: " + locale }, 409);
-      const ordered = sortLocalizedBlogIndexByD1Order(String(index.mainHtml || ""), d1Order, replacements);
+      let ordered;
+      try{ordered=sortLocalizedBlogIndexByD1Order(String(index?.mainHtml||""),d1Order,replacements);
+        if(sortLocalizedBlogIndexByD1Order(ordered,d1Order)!==ordered)throw Error("Unexpected index order");
+      }catch{throw new ReviewedConflict("Localized Blog index has invalid structure or order");}
       if (ordered !== index.mainHtml) {
         orderStatements.push(db.prepare(`UPDATE ${TABLES.translationOverrides} SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id='page:/blog/' AND locale=? AND translated_json=?`).bind(JSON.stringify({ ...index, mainHtml: ordered }), locale, row.translated_json));
       }
     }
-    const orderResults = orderStatements.length ? await db.batch(orderStatements) : [];
-    if (orderResults.some(row => Number(row?.meta?.changes || 0) !== 1)) return reply({ error: "Localized Blog index changed during the conditional D1-order update" }, 409);
+    const revision=await finishReview(db,guards,[...newPostStatements,...newTranslationStatements,...orderStatements]);
+    return reply({success:true,postsInserted:newPostStatements.length,translationsInserted:newTranslationStatements.length,indexCardsAdded:payload.indexCards.length,localizedIndexesReordered:orderStatements.length,publishRevision:revision.revision,publishedSlugs:slugs,indexOrderVerified:locales,d1PublishedCount:d1Order.length});
 
-    for (const locale of locales) {
-      const row = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id='page:/blog/' AND locale=?`).bind(locale).first();
-      let index; try { index = JSON.parse(row?.translated_json || "{}"); } catch { return reply({ error: "Final localized Blog index JSON invalid: " + locale }, 409); }
-      if (sortLocalizedBlogIndexByD1Order(String(index.mainHtml || ""), d1Order) !== index.mainHtml) return reply({ error: "Localized Blog index does not match D1 order: " + locale }, 409);
-      for (const slug of slugs) {
-        const detail = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id=? AND locale=?`).bind("page:/blog/" + slug + "/", locale).first();
-        let detailJson; try { detailJson = JSON.parse(detail?.translated_json || "{}"); } catch { return reply({ error: "Final article translation JSON invalid: " + slug + "|" + locale }, 409); }
-        const body = String(detailJson.mainHtml || "");
-        if (body.length < 5000 || count(body, 'class="blog-section"') !== 7 || count(body, 'class="blog-editorial__product-link"') !== 3 || count(body, 'class="blog-related__item"') !== 3 || count(body, 'class="blog-buyer-matrix"') !== 1 || count(body, "<details>") !== 4) return reply({ error: "Final article translation is incomplete: " + slug + "|" + locale }, 409);
-      }
-    }
-
-    const revision = await bumpPublishRevision(db);
-    return reply({ success: true, postsInserted, translationsInserted, indexCardsAdded: payload.indexCards.length, localizedIndexesReordered: orderStatements.length, publishRevision: revision.revision, publishedSlugs: slugs, indexOrderVerified: locales, d1PublishedCount: d1Order.length });
   } catch (error) {
+    if(error instanceof ReviewedConflict)return reply({error:error.message},409);
     return reply({ error: "D1 batch operation failed: " + String(error?.message || "unknown error").slice(0, 240) }, 500);
   }
 }
