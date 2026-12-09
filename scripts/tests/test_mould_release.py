@@ -56,6 +56,20 @@ assert len(LOCALES) == len(set(LOCALES)), LOCALES
 def locale_prefix(locale: str) -> str:
     row = next(item for item in locale_rows if str(item["code"]).lower() == locale)
     return str(row.get("pathPrefix") or ("" if locale == SOURCE_LOCALE else row.get("code"))).strip("/")
+
+
+def static_route_path(root: Path, route: str) -> Path:
+    value = "/" + str(route or "").lstrip("/")
+    if value == "/":
+        return root / "index.html"
+    direct = root / value.strip("/")
+    if direct.is_file():
+        return direct
+    if direct.is_dir() and (direct / "index.html").is_file():
+        return direct / "index.html"
+    if not value.endswith(".html"):
+        return root / (value.strip("/") + ".html")
+    return direct
 assert (DIST / "build-meta.json").is_file()
 meta = json.loads((DIST / "build-meta.json").read_text(encoding="utf-8"))
 assert meta["siteOrigin"] == ORIGIN
@@ -74,17 +88,12 @@ for route in all_manifest_routes:
     if clean not in routes:
         routes.append(clean)
 assert "/" in routes and "/product/" not in routes, routes
-product_routes = sorted({route for route in routes if route.startswith("/product/") and route.endswith(".html")})
+product_routes = sorted({route for route in routes if route.startswith("/product/")})
 assert product_routes, "No product routes in locale manifest"
 for locale in LOCALES:
     prefix = locale_prefix(locale)
     for route in routes:
-        if route == "/":
-            path = DIST / prefix / "index.html"
-        elif route.endswith(".html"):
-            path = DIST / prefix / route.strip("/")
-        else:
-            path = DIST / prefix / route.strip("/") / "index.html"
+        path = static_route_path(DIST / prefix if prefix else DIST, route)
         assert path.is_file(), (locale, route, path)
         html = path.read_text(encoding="utf-8")
         assert "<main id=\"main-content\">" in html and "</html>" in html
@@ -102,7 +111,7 @@ for locale in LOCALES:
         assert 'hreflang="x-default"' in html
         assert '<meta property="og:type" content="website">' in html
         assert '<meta property="og:url" content="' in html
-        article_match = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
+        article_match = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)(?:\.html)?", route)
         blocked_visual = bool(article_match and article_match.group(1) in (VISUAL_GATE.get("blocked") or {}))
         if blocked_visual:
             assert '<meta property="og:image"' not in html
@@ -125,6 +134,8 @@ for locale in LOCALES:
             if not target or target.startswith("#"):
                 continue
             if not (DIST / target).is_file() and not (DIST / target / "index.html").is_file():
+                if not target.endswith(".html") and (DIST / (target + ".html")).is_file():
+                    continue
                 # The static site references only generated local routes/assets.
                 raise AssertionError((locale, route, "broken local ref", ref))
 
@@ -174,7 +185,7 @@ if INDEXABLE:
             expected_sitemap.add(ORIGIN + localized)
 assert sitemap_urls == expected_sitemap, (len(sitemap_urls), len(expected_sitemap), sorted(expected_sitemap - sitemap_urls)[:5])
 for route in product_routes:
-    path = DIST / route.strip("/")
+    path = static_route_path(DIST, route)
     html = path.read_text(encoding="utf-8")
     assert "mould-detail-page" in html
     assert html.count("mould-product-card") >= 3
