@@ -41,11 +41,17 @@ export function mergedEditorial(previous,body,sources){
  const date=materiallyChanged && previous.lastReviewed==="2026-11-24"?{lastReviewed:"2026-12-09"}:{};
  return {...previous,...body,...date,evidenceSources:[...existing,...additions]};
 }
+export const SEED_PROFILE="d1-seed-20261125-f2aaa0c";
+export function trustedOldProfile(current,approved){
+ if(current===approved.baseline)return "versioned-registry";
+ if(current===approved.oldProfiles?.[SEED_PROFILE])return SEED_PROFILE;
+ return null;
+}
 export async function classify(row,approved,body,sources){
  if(!approved||!validPatch(body,sources)||await digest({body,sources})!==approved.reviewed)return "unapproved";
  if(row?.status!=="published"||!bodyOf(row.editorial))return "missing-or-unpublished";
  const current=await digest(bodyOf(row.editorial));
  if(!Array.isArray(row.editorial.evidenceSources))return "owner-conflict";
  if(current===await digest(body) && (await digest(mergedEditorial(row.editorial,body,sources))===await digest(row.editorial)))return "already-applied";
- return current===approved.baseline?"ready":"owner-conflict";
+ return trustedOldProfile(current,approved)?"ready":"owner-conflict";
 }

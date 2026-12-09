@@ -1,7 +1,7 @@
 /** Fixed scope, default read-only. No raw snapshots or tokens are printed or persisted. */
 import fs from "node:fs";
 import {fileURLToPath} from "node:url";
-import {FIELDS,bodyOf,classify,digest,mergedEditorial,validPatch} from "../../functions/_shared/legacy-editorial-contract.js";
+import {SEED_PROFILE,trustedOldProfile,FIELDS,bodyOf,classify,digest,mergedEditorial,validPatch} from "../../functions/_shared/legacy-editorial-contract.js";
 const read=path=>JSON.parse(fs.readFileSync(new URL(path,import.meta.url),"utf8").replace(/^\uFEFF/,""));
 const base="../../content_batches/reviewed-legacy24/";
 const old=read("../../data/mould-news-editorial.json").items;
@@ -33,6 +33,22 @@ const mode=process.argv[2]||"plan";
 if(!["manifest","check","plan","apply"].includes(mode))throw Error("Unknown mode");
 const rows=load(), manifest={};
 for(const item of old){const {body,sources}=rows.get(item.slug);manifest[item.slug]={baseline:await digest(bodyOf(item)),reviewed:await digest({body,sources})};}
+// Rebuild the old six-field values only during local CI / manifest preparation.
+ // Immutable source: commit 360e3153f8db4febab36c63aed749586beae587c,
+ // "Publish static metadata after D1 seed"; data/mould-news-editorial.json
+ // Git blob f2aaa0cdeb409d525d34524d527343e998eaf2c9. Exactly one literal
+ // suffix was appended without a separator to every English paragraph there.
+ // Production inputs are NEVER normalized, trimmed or altered to pass comparison.
+const suffix="Record the decision in the project file, link it to the drawing revision and name the person responsible for confirmation. If the evidence is not available yet, keep the item open and schedule it for the trial review instead of turning an assumption into a specification. This small discipline keeps a later quotation or change request auditable.";
+const seedBody=item=>{
+ const body=structuredClone(bodyOf(item));
+ for(const section of body.sections.en)section.paragraph+=suffix;
+ return body;
+};
+const historical={};
+for(const item of old)historical[item.slug]=await digest(seedBody(item));
+if(await digest(historical)!=="1cf16ccb57d494488648b1bd281c7de0fc98cc9c06eb62ec464f26e4fe1f3c8a")throw Error("Historical Git blob profile mismatch");
+for(const slug of slugs)manifest[slug].oldProfiles={[SEED_PROFILE]:historical[slug]};
 const manifestPath=fileURLToPath(new URL(base+"approved-digests.json",import.meta.url));
 if(mode==="manifest"){
  // Local release preparation only, never records the live owner as a baseline.
@@ -51,6 +67,8 @@ async function api(path,body){
 }
 const snapshot=()=>api("/api/build-snapshot");
 const before=await snapshot(), payload=[],expectedRows=new Map();let blocked=0;
+if(!Number.isSafeInteger(before.publishRevision)||before.publishRevision<0)throw Error("Invalid snapshot revision");
+console.log("LEYA_LEGACY24_BEFORE_PUBLISH_REVISION",before.publishRevision);
 const published=new Map(before.blogPosts.map(v=>[v.slug,v]));
 for(const slug of slugs){
  const row=published.get(slug),{body,sources}=rows.get(slug);
@@ -61,7 +79,7 @@ for(const slug of slugs){
   for(const field of FIELDS){
    const raw=row?.editorial;
    const sha=raw && Object.hasOwn(raw,field)?await digest(raw[field]):null;
-   console.log(JSON.stringify({slug,field,sha256:sha,matchesOld:sha===await digest(original[field]),matchesNew:sha===await digest(body[field])}));
+   console.log(JSON.stringify({slug,field,sha256:sha,matchesOld:sha===await digest(original[field]),matchesSeed:sha===await digest(seedBody(original)[field]),matchesNew:sha===await digest(body[field])}));
   }
   blocked++;continue;
  }
@@ -71,8 +89,10 @@ for(const slug of slugs){
  const next=mergedEditorial(previous,body,sources);
  const oldFields=Object.fromEntries(await Promise.all(FIELDS.map(async f=>[f,await digest(previous[f])])));
  const appended=state==="ready"?next.evidenceSources.slice(previous.evidenceSources.length):[];
- console.log("LOCAL_ROLLBACK_META "+JSON.stringify({slug,state,oldFields,
-   priorRowSha256:await digest(row),oldBodyMatchesVersioned:await digest(bodyOf(previous))===await digest(bodyOf(original)),
+ const oldProfile=trustedOldProfile(await digest(bodyOf(previous)),approved[slug]);
+ if(state==="ready"&&!oldProfile)throw Error("Missing recovery profile: "+slug);
+ console.log("LOCAL_ROLLBACK_META "+JSON.stringify({slug,state,oldProfile,oldFields,
+   priorRowSha256:await digest(row),oldBodyMatchesVersioned:oldProfile!==null,
    priorSourcesSha256:await digest(previous.evidenceSources),priorSourceCount:previous.evidenceSources.length,
    appendedUrls:appended.map(v=>v.url),priorLastReviewedIsLegacy:previous.lastReviewed==="2026-11-24",
    restoreLastReviewed:state==="ready"&&next.lastReviewed!==previous.lastReviewed?"2026-11-24":null,

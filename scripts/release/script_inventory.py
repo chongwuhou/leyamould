@@ -13,6 +13,7 @@ RELEASE = {
     "preflight.py", "fetch_build_snapshot.py", "build_release.py",
     "verify_production_release.py", "r2_usage_index.py", "generate_route_adapters.py",
     "deploy-production.ps1", "script_inventory.py",
+    "review_legacy24.mjs",  # explicit manual release operator, never an automatic writer
 }
 LEGACY = {"legacy_boundary_manifest.py"}
 AUDIT_PREFIXES = ("audit_", "verify_", "preindex_", "regrade_", "ci_", "verified_")

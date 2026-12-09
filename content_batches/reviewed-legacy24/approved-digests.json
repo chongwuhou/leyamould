@@ -1,98 +1,170 @@
 {
   "case-study-cap-line-expansion-southeast-asia": {
     "baseline": "b9380b9d47d33a3c602b92acc0035b484c7d6773695c5639a36274c78dde3d6a",
-    "reviewed": "2b21939a025d27a5fd321b7766e5fb5564636d0d53f6cac1e3ce8a6d26a0f95f"
+    "reviewed": "2b21939a025d27a5fd321b7766e5fb5564636d0d53f6cac1e3ce8a6d26a0f95f",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "f9c476c46417847cf083a47b988c9fe4c1345060242a68e2e3550c6ed5069a2a"
+    }
   },
   "cap-mold-demand-growth-global-markets": {
     "baseline": "2a6f2aece9c5e54c66bacb1ad8c8baf92a79545c37ea0adca55d30473675f08f",
-    "reviewed": "a30c98b110d204fc51189f5956bbde7da7e890e45e006a15f3119bfa03d5f1e2"
+    "reviewed": "a30c98b110d204fc51189f5956bbde7da7e890e45e006a15f3119bfa03d5f1e2",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "06d3c8dd7db037c5e76d2f4a8b618b788164eb3898c86293517301c562cf542e"
+    }
   },
   "global-bottle-cap-mould-market-outlook": {
     "baseline": "0ee4bf25dc9510db37a95ac2c00c7a8fa9e226c6508d77d4245ce18caaddf902",
-    "reviewed": "4e8e1b5d68fedf5a1a60e139accebc6c8ee756baa0e3e8e8ee43265d4003475e"
+    "reviewed": "4e8e1b5d68fedf5a1a60e139accebc6c8ee756baa0e3e8e8ee43265d4003475e",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "1d3ce12f1eeef268391dd50947fde1ce16ea868ce8872fd9d90b6e2ccc56d07f"
+    }
   },
   "reducing-cap-weight-seal-performance": {
     "baseline": "056833f7182bb3f7e487d1e22ec3797844e2db6de6e5463836ae6f7855c94c70",
-    "reviewed": "c966c9aa005de7a496cebb081cd229bfa819d6e6e95a9baf3620151e735c665c"
+    "reviewed": "c966c9aa005de7a496cebb081cd229bfa819d6e6e95a9baf3620151e735c665c",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "493f1685764042bfe45c18e6e7f42cd137929c4722225d86bcad8151fb743636"
+    }
   },
   "micro-conformal-cooling-lightweight-caps": {
     "baseline": "ec7c6328ec6a7f2314e2ff4dd382b3848fdab9b6d8936426477128cf22ba82ac",
-    "reviewed": "a3b6cf894db64943764f2173b87be915447b7b07d858ee9c90767f8764a3ee3f"
+    "reviewed": "a3b6cf894db64943764f2173b87be915447b7b07d858ee9c90767f8764a3ee3f",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "0a62cc85fc229f31326caeeadb01c84d563eafa02a3285ed9fc1a59b2d0ba933"
+    }
   },
   "ultra-thin-wall-cap-molding": {
     "baseline": "2a8263d239db45ce55668ac2fafb4fa5b177224d0d2356e48dcc3699f5c5942e",
-    "reviewed": "77a05c8289c9a18b331582195fb42aa85ac93173354e9ebfd9d12455142527b8"
+    "reviewed": "77a05c8289c9a18b331582195fb42aa85ac93173354e9ebfd9d12455142527b8",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "941141a9f35f97f524d99f65bc9554ca1e4d196425970ca9a3f1dfa59f3d1422"
+    }
   },
   "cap-mold-service-life-maintenance": {
     "baseline": "e89c2e73d682e9aa0439baf464a5987b86d9bac9354a20df253c5906e6815c2c",
-    "reviewed": "96800cdbfafd6af719e263ce782cee70fab1deee2936e7a708e88cb3137d3400"
+    "reviewed": "96800cdbfafd6af719e263ce782cee70fab1deee2936e7a708e88cb3137d3400",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "e041e87f1e3662688159b52f7c8e31df9e572c94bbd1f661b024e0b0b19d10f5"
+    }
   },
   "wear-part-management-high-cavity-caps": {
     "baseline": "a63906619d7e2262a85714d5873cdc3df2bb39e6b82dd68e6ef3f303bd26d0f7",
-    "reviewed": "b61daddd368ef5881278d923055c03046011ccfed3316ccfee918157946b9c70"
+    "reviewed": "b61daddd368ef5881278d923055c03046011ccfed3316ccfee918157946b9c70",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "a265d47d735dbcfdc469e2c9d493486d4506a3cbb90e95395dd727701255e863"
+    }
   },
   "snap-in-bushing-replacement-design": {
     "baseline": "4ff04348afdc4b2312ff0f2e4e54a5021c30fb6e7bb79937797445b1b1726b67",
-    "reviewed": "d3fd5652ecf6c55942998039c1e2e7771723dbb60828d41a5f7047ac5fd0eee5"
+    "reviewed": "d3fd5652ecf6c55942998039c1e2e7771723dbb60828d41a5f7047ac5fd0eee5",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "a8a7e87050b249d3e983273d8a544e89d3805f9f661b6be13a05eb67c825b474"
+    }
   },
   "running-pcr-content-cap-molds": {
     "baseline": "0a1ac420fc2e19c3ea81d49f8ab8fd2c2bb499b9965979c0578a7295cf21892a",
-    "reviewed": "8b0960b9463016eb90b3737e2eab366effd174f039309ca227a5a7cf23d54b72"
+    "reviewed": "8b0960b9463016eb90b3737e2eab366effd174f039309ca227a5a7cf23d54b72",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "c3ddaa2e768e49d1e590363f9488087b9b05573519fd68fdabdc0a6eae8b002f"
+    }
   },
   "larger-runners-recycled-plastics": {
     "baseline": "fa5a390b023552c14973d96eff2111df0d5000022c236993e2ba0107433c3c19",
-    "reviewed": "0f06424f39f6d6db619a4123b6ce0acf3c1f9aca82bc38998cd51e1339b02903"
+    "reviewed": "0f06424f39f6d6db619a4123b6ce0acf3c1f9aca82bc38998cd51e1339b02903",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "492742d9a6335228605cd15772ca837a405de56ad3e0a0d52a9da091fa7b811d"
+    }
   },
   "processing-pcr-hdpe-pp-cap-molds": {
     "baseline": "efff066442eb5198ca18ff5efad1de79ddc456bdbfe00c9780800f40e84646a0",
-    "reviewed": "e02e777adc438c07569f826ec36a27a976c6d272ea59dff265fb633d90fb770c"
+    "reviewed": "e02e777adc438c07569f826ec36a27a976c6d272ea59dff265fb633d90fb770c",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "f1971dc9f74b4e9027bf7653de46fdc73aa25c8754f5781929c379fa5794ae10"
+    }
   },
   "cooling-water-quality-cap-mold-performance": {
     "baseline": "094d571c6f9b9a3831b450892cf23d211396db565fb2fb701e6f1643003bd2ed",
-    "reviewed": "5b47d954dbe65b1ec8eafe981f15f6acf02e31760ec9a30fcab132dcfc59f65a"
+    "reviewed": "5b47d954dbe65b1ec8eafe981f15f6acf02e31760ec9a30fcab132dcfc59f65a",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "d73c263803d78079ddac7626f018a33bb3b9452045056c30fbb990f006c53ff6"
+    }
   },
   "mold-temperature-cap-mechanical-properties": {
     "baseline": "dc1e68e449d4e64a89d3e20a41c40939186cb78a81f43cf5082db8d5ca97252b",
-    "reviewed": "946508b8df9a62bfa9461bb592af9aa87078e2ae44a4119cc0e8c9e6e89af912"
+    "reviewed": "946508b8df9a62bfa9461bb592af9aa87078e2ae44a4119cc0e8c9e6e89af912",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "15660be95f93cde1c8de7f17fa32b3603b2912de9dbbfba4dedb6fba92689190"
+    }
   },
   "controlling-cap-sink-marks": {
     "baseline": "ee96d920ed9207a1fe5bf3d34b13a0dc787169eff5da81e08616c1cfbca06213",
-    "reviewed": "3979cf4d7f2d1d8cce23a3b3cb9ac26d65794264c3caf50aca46276039c83e98"
+    "reviewed": "3979cf4d7f2d1d8cce23a3b3cb9ac26d65794264c3caf50aca46276039c83e98",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "6a287970ee10514c750318dc22334e6ff3c234de8d30dfd8c2b09b2e6a4baf41"
+    }
   },
   "injection-speed-cap-quality-cycle-time": {
     "baseline": "8937320731ae79e2de2b1f5f78528e27abc74ae58d8fc81cfe75ab6e57f55d7b",
-    "reviewed": "4c00e0bff947aff00fa6f7008a62ed3ab2e128ead821e3c2a7dde80a5ffee61b"
+    "reviewed": "4c00e0bff947aff00fa6f7008a62ed3ab2e128ead821e3c2a7dde80a5ffee61b",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "a44378211ed6f7b42a9f6a61644ff04540679fb25a9bca3f3732ff382a45a86d"
+    }
   },
   "cap-ejection-pin-placement": {
     "baseline": "96e0c918195a2a212559f61bfcb9b01d34663e3a7835b806a55d5c27a573c6cf",
-    "reviewed": "317c3334a402dad888af25886a5e909e02e70213224efa72d79aae4dfebe38c9"
+    "reviewed": "317c3334a402dad888af25886a5e909e02e70213224efa72d79aae4dfebe38c9",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "4b4aebb0a3e326525a23b68ede22d703289fb8f3e2f194023b23bf5adf45a031"
+    }
   },
   "integrated-liner-cap-solutions": {
     "baseline": "0a4e8e782157ea8b2951ca6847eaada39a84518c5ab427551d3d1bb791e7ab66",
-    "reviewed": "a2e4c6e8fc2f59b5d26f76147e771d4243d6df6c140417f899187d07f27345e0"
+    "reviewed": "a2e4c6e8fc2f59b5d26f76147e771d4243d6df6c140417f899187d07f27345e0",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "2809f14f1dca597ad0165e187f790e67d5b4a3d8b58afa08adb4e0770835811b"
+    }
   },
   "preventing-cap-short-shots": {
     "baseline": "c4854f6a11aab8215ffb86bc45ea5c76d591e8d8b3344bdd99665d3e38494c7b",
-    "reviewed": "1c28605147caed13f9094a7f2b1393058afba7bb2023467847fbb04109b3f8b5"
+    "reviewed": "1c28605147caed13f9094a7f2b1393058afba7bb2023467847fbb04109b3f8b5",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "c6b2b650d62cff3aca6cb4ffaa327c672f2f666be679b05dd50351b66d066b36"
+    }
   },
   "multi-start-thread-cap-design": {
     "baseline": "775f8615dc0ed6ea6185483149dbe18b777d7f1a9cfd2d22590f6c363ec6fdeb",
-    "reviewed": "7a9f79bdd21e853d9ce0aea5c6a7c409d0f837cebef82d11fbc9c539eb5dc065"
+    "reviewed": "7a9f79bdd21e853d9ce0aea5c6a7c409d0f837cebef82d11fbc9c539eb5dc065",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "edec8846e607c2e87e445a8c8b18e4b00e68519726139f9eec110e0dea03b666"
+    }
   },
   "linerless-vs-liner-based-sealing": {
     "baseline": "c737284b38a2561f465481fd322950d72a5c16b870ec5d230f074d58e870a943",
-    "reviewed": "c3a2ade0042b78c6bee905a4acbfa57726efdb36f373341d4b6fe2fb0f728123"
+    "reviewed": "c3a2ade0042b78c6bee905a4acbfa57726efdb36f373341d4b6fe2fb0f728123",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "90b7240a50ed07cb3826fb440453e8c5c4ba07ec20c750a68d4e56d8e1f6a130"
+    }
   },
   "zero-defect-cap-production-quality-system": {
     "baseline": "b11168d0d85cbfb60001b224be4510a03442bc4648287e993553922e0642ea46",
-    "reviewed": "7b9656ce8bdd0e41b26bb4689d87b86f766f8d51fa681a1c0811fee88ab40321"
+    "reviewed": "7b9656ce8bdd0e41b26bb4689d87b86f766f8d51fa681a1c0811fee88ab40321",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "c9e315638e39ffe790539aa22654d2feb134de52e91b20ecbd9c87b4ec4ab3b8"
+    }
   },
   "managing-cap-shrinkage": {
     "baseline": "1137a1382105f771a6c4766aaa17ca862ff677df59481b52a8c851eb359e233a",
-    "reviewed": "6c24a701c2d9decd122e0476c8dd6c04e9571be3e785339b5fa842a5763d94bb"
+    "reviewed": "6c24a701c2d9decd122e0476c8dd6c04e9571be3e785339b5fa842a5763d94bb",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "9a6417d9916fa55510a846796c49426dcc3c8a0d720ce89a32a1393d607a5c04"
+    }
   },
   "zero-defect-cap-sealing-surfaces": {
     "baseline": "4e7eea13524891e8591a1ac5e45d3fa224c8a0fbab9505d692204e8cea4357bd",
-    "reviewed": "bb427adc26ba76c5971529d001a24a5c9661f3ec1d7d14bce8b5ba92a9d9f8e1"
+    "reviewed": "bb427adc26ba76c5971529d001a24a5c9661f3ec1d7d14bce8b5ba92a9d9f8e1",
+    "oldProfiles": {
+      "d1-seed-20261125-f2aaa0c": "cdecbd90fcdd3049b509054b430b0f9656c8331e2b3e494d0627df5d5078ac41"
+    }
   }
 }

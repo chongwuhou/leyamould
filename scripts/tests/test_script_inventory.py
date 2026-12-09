@@ -17,6 +17,7 @@ assert "scripts/publish_mould_content_seed.py" not in workflow
 assert "scripts/mould-content-seed" not in workflow
 assert (ROOT / "scripts/SCRIPT_MANIFEST.md").is_file()
 classes = inventory(ROOT / "scripts")
+assert "scripts/content/review_legacy24.mjs" in classes["release"]
 assert "uncategorized" not in classes, classes.get("uncategorized")
 assert "migrations" in classes, "migration helpers must have an explicit boundary"
 assert "tests" in classes, "regression gates must have an explicit boundary"
