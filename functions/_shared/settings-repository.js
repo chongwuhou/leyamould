@@ -20,18 +20,27 @@ export async function saveSiteSetting(db, key, value, options = {}) {
     ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(key, next).run();
 }
 
-export async function bumpPublishRevision(db, options = {}) {
+// Match the snapshot reader's decimal syntax (including surrounding JS whitespace).
+const revisionText = "trim(site_state.value,char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279))";
+
+export async function bumpPublishRevision(db, { statements = [] } = {}) {
   await ensureLeyaSystemSchema(db);
-  const row = await db.prepare("SELECT value FROM site_state WHERE key='publish_revision'").first();
-  const revision = Number(row?.value || 0) + 1;
-  const now = new Date().toISOString();
-  await db.batch([
-    db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_revision',?,CURRENT_TIMESTAMP)
-      ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(String(revision)),
-    db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_requested_at',?,CURRENT_TIMESTAMP)
-      ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(now)
-  ]);
-  return { revision, requestedAt: now };
+  // Allocate inside the write, not in a prior SELECT. Only a missing row starts
+  // at 1; invalid existing data must abort the entire batch, including owner writes.
+  const revision = db.prepare(`INSERT INTO site_state(key,value,updated_at)
+    VALUES('publish_revision','1',CURRENT_TIMESTAMP)
+    ON CONFLICT(key) DO UPDATE SET value=CASE
+      WHEN ${revisionText}<>'' AND instr(site_state.value,char(0))=0
+       AND ${revisionText} NOT GLOB '*[^0-9]*'
+       AND CAST(${revisionText} AS INTEGER)<9007199254740991
+      THEN CAST(${revisionText} AS INTEGER)+1
+      ELSE NULL END, updated_at=CURRENT_TIMESTAMP
+    RETURNING value`);
+  const requested = db.prepare(`INSERT INTO site_state(key,value,updated_at)
+    VALUES('publish_requested_at',strftime('%Y-%m-%dT%H:%M:%fZ','now'),CURRENT_TIMESTAMP)
+    ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP
+    RETURNING value`);
+  const results = await db.batch([...statements, revision, requested]);
+  return { revision: Number(results[statements.length].results[0].value),
+    requestedAt: results[statements.length + 1].results[0].value };
 }
-
-

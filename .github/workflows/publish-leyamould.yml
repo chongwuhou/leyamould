@@ -162,6 +162,8 @@ jobs:
         run: node scripts/tests/test_public_video_readonly.mjs
       - name: Verify LEYA published snapshot data integrity
         run: node scripts/tests/test_leyamould_snapshot_integrity.mjs
+      - name: Verify atomic LEYA publication revisions
+        run: node scripts/tests/test_leyamould_publish_revision_atomic.mjs
       - name: Verify Spanish article fields and CMS preservation
         run: python -B scripts/tests/test_spanish_article_field_boundary.py
       - name: Verify LEYA architecture entrypoints and ownership map
