@@ -414,6 +414,33 @@ def generate() -> dict:
                 faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_pairs}
                 final_body += '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         rendered = _domain_state().shell(locale, _domain_state().seo_page_title(final_title), final_description, route, final_body)
+        # Final route-based guard for the three audited Spanish articles.
+        # The renderer may receive a route without its .html suffix, so do not
+        # rely solely on the earlier detail_match object here.
+        if locale == "es":
+            output_slug = str(route or "").strip("/").rsplit("/", 1)[-1]
+            if output_slug.endswith(".html"):
+                output_slug = output_slug[:-5]
+            final_route_fixes = {
+                "bottle-cap-mould-cavity-balance-acceptance": (
+                    ("Mack, Molding Technologies para médicos Molding", "Mack, Molding Technologies for Medical Molding"),
+                    ("Universal Molding, Verifying llenado equilibrio", "Universal Molding, Verifying Fill Balance"),
+                ),
+                "bottle-cap-mould-remote-trial-video-evidence": (
+                    ("U.S. FDA, proceso validación: General Principles y Practices", "U.S. FDA, Process Validation: General Principles and Practices"),
+                    ("Othala Tech, Inyección molde prueba Acceptance lista de comprobación", "Othala Tech, Injection Mold Trial Acceptance Checklist"),
+                    ("uso vídeo en directo para mostrar lo que un vídeo editado puede ocultar", "Utilice un vídeo en directo para mostrar lo que un vídeo editado puede ocultar"),
+                    ("uso la llamada para recoger evidencia", "Utilice la llamada para recoger evidencia"),
+                    ("ISO standards catalogue — sampling y acceptance references", "Catálogo de normas ISO — referencias de muestreo y aceptación"),
+                ),
+                "bottle-cap-mould-resin-colour-masterbatch-rfq": (
+                    ("Hyneu, plástico Color Masterbatch", "Hyneu, Plastic Color Masterbatch"),
+                    ("EU Regulation (EU) No 10/2011 — plástico materiales previsto a contacto Alimentario", "Reglamento (UE) n.º 10/2011 sobre materiales plásticos destinados a entrar en contacto con alimentos"),
+                ),
+            }.get(output_slug, ())
+            for needle, replacement in final_route_fixes:
+                final_body = re.sub(re.escape(needle), replacement, final_body, flags=re.I)
+            rendered = _domain_state().shell(locale, _domain_state().seo_page_title(final_title), final_description, route, final_body)
         # Final-output guard for the one known legacy translation fragment.
         # Keep this after shell composition so no shared wrapper can reintroduce
         # the stale label or repeated audit tail before the file is written.
