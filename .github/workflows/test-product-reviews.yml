@@ -36,6 +36,8 @@ jobs:
         run: node scripts/tests/test_leyamould_translation_approval_atomic.mjs
       - name: Verify LEYA admin publication receipts and rollback
         run: node scripts/tests/test_leyamould_admin_publish_writers.mjs
+      - name: Verify LEYA reviewed batch owner fields and rollback
+        run: node scripts/tests/test_reviewed_batch_owners.mjs
       - name: Check mould release and shared templates
         run: |
           # This isolated regression workflow has no D1 snapshot credentials;

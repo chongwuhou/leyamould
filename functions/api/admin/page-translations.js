@@ -1,8 +1,9 @@
+import {check,finishReview,mouldRouteForPost,readOverride,ReviewedConflict,writeOverride} from "../../_shared/reviewed-batch.js";
 import { TABLES } from "../../_shared/table-names.js";
 // Reviewed full-page HTML translations, stored in LEYA MOULD's translation
 // override table. Translation drafts must be reviewed before publication.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
-import { bumpPublishRevision,loadSiteSetting } from "../../_shared/settings-repository.js";
+import { loadSiteSetting } from "../../_shared/settings-repository.js";
 import { defaultLanguageConfig,normalizeLanguageConfig } from "../../_shared/language-settings.js";
 import { MOULD_ROUTES, mouldModelFromRoute } from "../../_shared/route-manifest.js";
 import {ensureProductSeo,canonicalProductSlug} from "../../_shared/product-seo.js";
@@ -21,17 +22,21 @@ async function configuredRoutes(db){
     .map(row=>String(row.route||"")).filter(Boolean)}catch{return []}
 }
 
+async function publishedSource(db,slug,guards){
+  const row=await db.prepare(`SELECT content_json FROM ${TABLES.blogPosts} WHERE slug=? AND status='published'`).bind(slug).first();
+  if(!row)throw new ReviewedConflict("Article must be published before approving a translation");
+  let post;try{post=JSON.parse(row.content_json)}catch{}
+  if(!post||typeof post!=="object"||Array.isArray(post))throw new ReviewedConflict("Published article source is invalid");
+  guards.push(check(db,`EXISTS(SELECT 1 FROM ${TABLES.blogPosts} WHERE slug=? AND status='published' AND content_json=?)`,slug,row.content_json));
+  return {...post,slug};
+}
 async function saveBlogTranslationBatch(c,items){
   if(!Array.isArray(items)||!items.length||items.length>250)return respond({error:"Bulk translation batch must contain 1-250 items"},400);
   const db=c.env.LEYA_DB;
   const languageRow=await loadSiteSetting(db,"language_config",defaultLanguageConfig());
   const languageConfig=normalizeLanguageConfig(languageRow.value);
   const allowedLocales=new Set(languageConfig.languages.filter(lang=>lang.code!==languageConfig.sourceLocale).map(lang=>lang.code));
-  let publishedRows;
-  try{publishedRows=(await db.prepare(`SELECT slug FROM ${TABLES.blogPosts} WHERE status='published' LIMIT 5000`).all()).results||[]}
-  catch{return respond({error:"Unable to read published D1 Blog source"},503)}
-  const published=new Set(publishedRows.map(row=>String(row.slug||"")));
-  const seen=new Set(),statements=[];
+  const seen=new Set(),statements=[],guards=[];
   for(const item of items){
     const route=clean(item?.route,250),locale=clean(item?.locale,12).toLowerCase();
     const title=clean(item?.title,180),description=clean(item?.description,450),html=clean(item?.mainHtml,250000);
@@ -40,22 +45,21 @@ async function saveBlogTranslationBatch(c,items){
     const key=locale+"|"+route;
     if(seen.has(key))return respond({error:"Duplicate bulk translation item",route,locale},400);
     seen.add(key);
-    if(!published.has(blogMatch[1]))return respond({error:"Blog article must be published in English before translating",route},409);
+
     if(!title||!description||html.length<120||!/<(?:section|article|div|h1)\b/i.test(html))
       return respond({error:"Full translated title, description and main HTML required",route,locale},400);
     if(/<\s*(?:script|iframe|object|embed|form|style|link|base|meta|svg|math|template)\b|\bon[a-z-]+\s*=|\bsrcdoc\s*=|(?:javascript|vbscript|data)\s*:/i.test(html))
       return respond({error:"Unsafe HTML in translated content",route,locale},400);
-    statements.push(db.prepare(`INSERT INTO ${TABLES.translationOverrides}(resource_id,locale,translated_json,reviewed_at)
-      VALUES(?,?,?,CURRENT_TIMESTAMP)
-      ON CONFLICT(resource_id,locale) DO UPDATE SET translated_json=excluded.translated_json,reviewed_at=CURRENT_TIMESTAMP`)
-      .bind("page:"+route,locale,JSON.stringify({title,description,mainHtml:html})));
+    const source=await publishedSource(db,blogMatch[1],guards);
+    const canonical=mouldRouteForPost(source);
+    const keyName="page:"+(canonical||route);
+    const old=await readOverride(db,keyName,locale,guards);
+    if(!canonical && old===null)throw new ReviewedConflict("No reviewed canonical translation resource for this article");
+    const next=JSON.stringify({title,description,mainHtml:html});
+    if(old!==null && old!==next && item.expectedTranslatedJson!==old)throw new ReviewedConflict("Existing translation requires its reviewed prior version");
+    if(old!==next)statements.push(writeOverride(db,keyName,locale,next));
   }
-  let results;
-  try{results=await db.batch(statements)}
-  catch{return respond({error:"Bulk translation write failed"},503)}
-  const failed=results.filter(result=>Number(result?.meta?.changes||0)!==1);
-  if(failed.length)return respond({error:"Bulk translation write was not confirmed",failed:failed.length},409);
-  const revision=await bumpPublishRevision(db);
+  const revision=await finishReview(db,guards,statements);
   return respond({saved:true,reviewed:true,bulk:true,count:items.length,...revision});
 }
 
@@ -67,7 +71,7 @@ export async function onRequestGet(c){
   return respond({items:rows.map(x=>({route:x.resource_id.slice(5),locale:x.locale,
     content:JSON.parse(x.translated_json),reviewedAt:x.reviewed_at}))});
 }
-export async function onRequestPost(c){
+async function saveRequest(c){
   const denied=await requireAdmin(c);if(denied)return denied;
   let p;try{p=await c.request.json()}catch{return respond({error:"Invalid JSON"},400)}
   if(p?.action==="bulk-update")return saveBlogTranslationBatch(c,p.items);
@@ -90,13 +94,11 @@ export async function onRequestPost(c){
   const configured=new Set(await configuredRoutes(db));
   const blogMatch=/^\/blog\/([a-z0-9][a-z0-9-]{1,119})\/$/.exec(route);
   const productMatch=/^\/product\/([A-Za-z0-9][A-Za-z0-9-]{1,80})\.html$/.exec(route);
+  const guards=[];
+  let sourcePost=null,canonical=null;
   if(blogMatch){
-    let blogRow;
-    try{blogRow=await db.prepare(`SELECT status FROM ${TABLES.blogPosts} WHERE slug=?`)
-      .bind(blogMatch[1]).first()}
-    catch{return respond({error:"Unable to validate D1 Blog route"},503)}
-    if(blogRow?.status!=="published")
-      return respond({error:"Blog article must be published in English before translating"},409);
+    sourcePost=await publishedSource(db,blogMatch[1],guards);
+    canonical=mouldRouteForPost(sourcePost);
   }else if(productMatch){
     // Product eligibility comes from D1. The static route manifest is only a
     // compatibility index and cannot authorize a product translation.
@@ -113,15 +115,12 @@ export async function onRequestPost(c){
     return respond({error:"Unknown LEYA MOULD route"},400);
   }
   const translatedJson=JSON.stringify({title,description,mainHtml:html});
-  let indexStatement=null;
-  const statements=[db.prepare(`INSERT INTO ${TABLES.translationOverrides}(resource_id,locale,translated_json,reviewed_at)
-     VALUES(?,?,?,CURRENT_TIMESTAMP)
-     ON CONFLICT(resource_id,locale) DO UPDATE SET translated_json=excluded.translated_json,reviewed_at=CURRENT_TIMESTAMP`)
-    .bind("page:"+route,locale,translatedJson)];
-  if(blogMatch){
-    let sourceRow;try{sourceRow=await db.prepare(`SELECT content_json FROM ${TABLES.blogPosts} WHERE slug=? AND status='published'`).bind(blogMatch[1]).first()}catch{return respond({error:"Unable to read published D1 Blog source"},503)}
-    let sourcePost;try{sourcePost=JSON.parse(sourceRow?.content_json||"")}catch{return respond({error:"Published D1 Blog source JSON is invalid"},409)}
-    const indexRow=await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id='page:/blog/' AND locale=?`).bind(locale).first();
+  const resource="page:"+(canonical||route),original=await readOverride(db,resource,locale,guards);
+  if(blogMatch&&!canonical&&original===null)throw new ReviewedConflict("No reviewed canonical translation resource for this article");
+  if(p.expectedTranslatedJson!==undefined && original!==p.expectedTranslatedJson)throw new ReviewedConflict("Translation changed since review");
+  const statements=original===translatedJson?[]:[writeOverride(db,resource,locale,translatedJson)];
+  if(blogMatch && !canonical){
+    const indexRow={translated_json:await readOverride(db,"page:/blog/",locale,guards)};
     if(!indexRow?.translated_json)return respond({error:"The target language Blog index is not initialized"},409);
     let index;try{index=JSON.parse(indexRow.translated_json)}catch{return respond({error:"Target language Blog index JSON is invalid"},409)}
     const slug=blogMatch[1],localePrefixes=new Set(languageConfig.languages.map(lang=>lang.pathPrefix).filter(Boolean));
@@ -151,8 +150,7 @@ export async function onRequestPost(c){
     }
     let ordered;try{ordered=sortLocalizedBlogIndexByD1Order(nextIndex,d1Order)}catch(error){return respond({error:"Target language Blog index failed D1 order validation: "+String(error.message||error)},409)}
     const nextIndexJson=JSON.stringify({...index,mainHtml:ordered});
-    indexStatement=db.prepare(`UPDATE ${TABLES.translationOverrides} SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id='page:/blog/' AND locale=? AND translated_json=?`).bind(nextIndexJson,locale,indexRow.translated_json);
-    statements.push(indexStatement);
+    if(nextIndexJson!==indexRow.translated_json)statements.push(writeOverride(db,"page:/blog/",locale,nextIndexJson));
   }
   if(route.startsWith("/product/")){
     await ensureProductSeo(db);
@@ -161,10 +159,11 @@ export async function onRequestPost(c){
       "ON CONFLICT(slug,locale) DO UPDATE SET seo_title=excluded.seo_title,meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP")
       .bind(slug,locale,title,description));
   }
-  const results=await db.batch(statements);
-  if(indexStatement&&Number(results[results.length-1]?.meta?.changes||0)!==1)
-    return respond({error:"Target language Blog index changed during save; no overwrite was applied"},409);
-  const revision=await bumpPublishRevision(db);
-  return respond({saved:true,reviewed:true,route,locale,...revision});
+  const revision=await finishReview(db,guards,statements);
+  return respond({saved:true,reviewed:true,route:canonical||route,locale,...revision});
 }
-
+export async function onRequestPost(c){
+  try{return await saveRequest(c)}catch(e){
+    return e instanceof ReviewedConflict?respond({error:e.message},409):respond({error:"Translation write failed"},503);
+  }
+}
