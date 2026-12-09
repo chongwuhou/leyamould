@@ -19,6 +19,11 @@ from . import release_helpers as _release_helpers
 
 
 from .context_binding import bind_context
+
+def _public_route(route: str) -> str:
+    value = str(route or "")
+    return value[:-5] if value.endswith(".html") else value
+
 def generate() -> dict:
     routes: dict[str, str] = {}
     route_lastmod: dict[str, str] = {}
@@ -305,8 +310,12 @@ def generate() -> dict:
         code = locale["code"]
         add(code, "/", _domain_state().text(code, "hero_title"), _domain_state().text(code, "hero_text"), _domain_state().home(code))
         add(code, "/products/", _domain_state().text(code, "products"), _domain_state().text(code, "categories_text"), _domain_state().products_page(code))
-        # Reference-compatible aggregate route; keep /products/ as a stable alias.
-        add(code, "/Plastic-cap-mold.html", _domain_state().text(code, "products"), _domain_state().text(code, "categories_text"), _domain_state().products_page(code))
+        # /products/ is the single catalogue owner. Keep the reference-site
+        # route as a one-hop compatibility redirect so two identical pages do
+        # not compete for canonical signals.
+        catalogue_target = _domain_state().route_for(code, "/products/")
+        catalogue_alias = _domain_state().route_for(code, "/Plastic-cap-mold.html")
+        redirects.extend([catalogue_alias + " " + catalogue_target + " 301", _public_route(catalogue_alias) + " " + catalogue_target + " 301"])
         for cap_item in _domain_state().CAP_MOULD_SERIES:
             add(code, cap_item["route"], _domain_state().catalog_text(code, cap_item, "title"), _domain_state().catalog_text(code, cap_item, "description"), _domain_state().cap_product_page(code, cap_item))
         about_body = _domain_state().about_page(code)
@@ -330,11 +339,15 @@ def generate() -> dict:
         bottle_news_category_label = "NOTICIAS SOBRE MOLDES DE TAPAS" if code == "es" else "BOTTLE CAP MOULDS"
         news_body = _domain_state().news_listing_page(code, "/news/", news_title, news_description, news_items, "/news/", news_category_label)
         add(code, "/news/", news_title, news_description, news_body)
-        add(code, "/news/Bottle-cap-molds.html", "Bottle Cap Mould News" if code == "en" else "Noticias sobre moldes de tapas", "Bottle cap mould project notes, market observations and practical production guidance." if code == "en" else "Notas de proyectos y orientación práctica sobre moldes de tapas.", _domain_state().news_listing_page(code, "/news/Bottle-cap-molds.html", "Bottle Cap Mould News" if code == "en" else "Noticias sobre moldes de tapas", "Bottle cap mould project notes, market observations and practical production guidance." if code == "en" else "Notas de proyectos y orientación práctica sobre moldes de tapas.", news_items, "/news/", bottle_news_category_label))
+        # The former bottle-cap archive duplicated the full News collection.
+        # Keep the historical route but make News the single aggregate owner.
+        news_target = _domain_state().route_for(code, "/news/")
+        news_alias = _domain_state().route_for(code, "/news/Bottle-cap-molds.html")
+        redirects.extend([news_alias + " " + news_target + " 301", _public_route(news_alias) + " " + news_target + " 301"])
         add(code, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html", "Bottle Cap Machine" if code == "en" else "Máquinas para tapas de botella", "Machine, process and quality notes for complete bottle-cap production lines." if code == "en" else "Notas de máquinas, procesos y calidad para líneas de tapas.", _domain_state().news_listing_page(code, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html", "Bottle Cap Machine" if code == "en" else "Máquinas para tapas de botella", "Machine, process and quality notes for complete bottle-cap production lines." if code == "en" else "Notas de máquinas, procesos y calidad para líneas de tapas.", machine_news_items, "/Bottle-Cap-Machine/", machine_category_label))
         for item in news_items:
             detail_route = "/news/" + item["slug"] + ".html"
-            add(code, detail_route, _domain_state().localized_item_text(item, code, "title"), _domain_state().localized_item_text(item, code, "summary"), _domain_state().news_detail_page(code, detail_route, item, "/news/Bottle-cap-molds.html", bottle_news_category_label))
+            add(code, detail_route, _domain_state().localized_item_text(item, code, "title"), _domain_state().localized_item_text(item, code, "summary"), _domain_state().news_detail_page(code, detail_route, item, "/news/", news_category_label))
         for item in machine_news_items:
             detail_route = "/Bottle-Cap-Machine/" + item["slug"] + ".html"
             add(code, detail_route, _domain_state().localized_item_text(item, code, "title"), _domain_state().localized_item_text(item, code, "summary"), _domain_state().news_detail_page(code, detail_route, item, "/Bottle-Cap-Machine/Bottle-Cap-Machine.html", machine_category_label))
