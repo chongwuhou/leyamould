@@ -6,6 +6,7 @@ are the only supported content boundaries.
 """
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -29,6 +30,34 @@ REQUIRED=(
     "data/blog-guides.json",
     "data/blog-photo-corrections.json",
 )
+def invalid_windows_path(path: str) -> bool:
+    """Validate raw Git paths, not a display-quoted listing or checked-out files."""
+    reserved = re.compile(r"^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)", re.I)
+    forbidden = set(chr(code) for code in (34, 42, 58, 60, 62, 63, 92, 124))
+    return any(
+        not name or name.endswith((" ", ".")) or reserved.match(name)
+        or any(char in forbidden or ord(char) < 32 for char in name)
+        for name in path.split("/")
+    )
+
+
+def verify_tracked_paths() -> None:
+    listing = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+    entries = sorted(set(path for path in listing.decode("utf-8", errors="surrogateescape").split("\0") if path))
+    collision = {}
+    invalid = []
+    for entry in entries:
+        if invalid_windows_path(entry):
+            invalid.append(entry)
+        previous = collision.setdefault(entry.casefold(), entry)
+        if entry != previous:
+            invalid.extend((previous, entry))
+    if invalid:
+        raise SystemExit("Windows-incompatible tracked path(s): " + ", ".join(map(ascii, sorted(set(invalid)))))
+
+
+verify_tracked_paths()
+
 paths=[p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts]
 bad=[path for path in paths if any(pattern.search(path) for pattern in FORBIDDEN)]
 missing=[path for path in REQUIRED if not (ROOT/path).is_file()]
@@ -38,5 +67,5 @@ if bad:
     sys.exit(1)
 if missing:
     raise SystemExit("missing generic entrypoint: "+", ".join(missing))
-print("XUYI_REPOSITORY_HYGIENE_PASSED",len(paths),"files")
+print("LEYA_REPOSITORY_HYGIENE_PASSED",len(paths),"files")
 

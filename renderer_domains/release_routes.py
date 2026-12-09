@@ -35,9 +35,16 @@ def generate() -> dict:
             redirects.append(_domain_state().route_for(code, source_route) + " " + _domain_state().route_for(code, target_route) + " 301")
     news_items = _domain_state().effective_news_items("news")
     machine_news_items = _domain_state().effective_news_items("machine")
-    def normalized_lastmod(value: object) -> str:
+    def normalized_lastmod(value: object, default: str = "2026-11-30") -> str:
         match = re.search(r"(20\d{2})[-/](\d{2})[-/](\d{2})", str(value or ""))
-        return "-".join(match.groups()) if match else "2026-11-30"
+        return "-".join(match.groups()) if match else default
+
+    # Use the same approved cards that are rendered, never a global build timestamp.
+    archive_dates = {
+        route: max((normalized_lastmod(row.get("date"), "") for row in rows), default="")
+        for route, rows in (("/news/", news_items),
+                            ("/Bottle-Cap-Machine/Bottle-Cap-Machine.html", machine_news_items))
+    }
 
     def lastmod_for(route: str, page_override: dict) -> str:
         detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
@@ -48,7 +55,12 @@ def generate() -> dict:
         item = _domain_state()._product_item_for_route(route)
         if item:
             return normalized_lastmod(item.get("updatedAt") or item.get("lastReviewed") or item.get("date"))
-        return normalized_lastmod(page_override.get("updatedAt") or page_override.get("updated_at") or _domain_state().STATE.get("publishRevision", {}).get("updatedAt") if isinstance(_domain_state().STATE.get("publishRevision"), dict) else "2026-11-30")
+        page_date = normalized_lastmod(page_override.get("updatedAt") or page_override.get("updated_at"), "")
+        known_date = max(page_date, archive_dates.get(route, ""))
+        if known_date:
+            return known_date
+        revision = _domain_state().STATE.get("publishRevision")
+        return normalized_lastmod(revision.get("updatedAt") if isinstance(revision, dict) else None)
 
     def add(locale: str, route: str, title: str, description: str, body: str) -> None:
         localized = _domain_state().route_for(locale, route)
@@ -472,11 +484,6 @@ def generate() -> dict:
             # owner-authored fragment must use the same Spanish visible-text
             # rules. Attributes and embedded scripts remain untouched.
             rendered = _domain_state().spanish_html_text(rendered)
-            # A legacy D1 row may place one isolated technical label in an
-            # attribute or malformed fragment where the text-node splitter
-            # cannot see it. Keep this single known label localized without
-            # touching URLs or executable payloads.
-            rendered = re.sub(r"(?i)(?<![A-Za-z])specification(?![A-Za-z])", "especificación", rendered)
             # Keep the three audited source lists natural after the final
             # shared Spanish visible-text normalization pass.
             for needle, replacement in (

@@ -154,6 +154,12 @@ jobs:
         run: python scripts/tests/test_pages_functions_syntax.py
       - name: Verify repository hygiene and generic entrypoints
         run: python scripts/tests/test_repository_hygiene.py
+      - name: Verify LEYA route dates and preserved CMS links
+        run: |
+          python -B scripts/tests/test_release_route_lastmod.py
+          python -B scripts/tests/test_release_keeps_owner_links.py
+      - name: Verify public video stays read-only
+        run: node scripts/tests/test_public_video_readonly.mjs
       - name: Verify LEYA architecture entrypoints and ownership map
         run: python scripts/tests/test_architecture_contract.py
       - name: Final architecture completion gate
