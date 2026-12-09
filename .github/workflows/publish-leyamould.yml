@@ -166,6 +166,8 @@ jobs:
         run: node scripts/tests/test_leyamould_publish_revision_atomic.mjs
       - name: Verify atomic LEYA translation approval
         run: node scripts/tests/test_leyamould_translation_approval_atomic.mjs
+      - name: Verify LEYA admin publication receipts and rollback
+        run: node scripts/tests/test_leyamould_admin_publish_writers.mjs
       - name: Verify Spanish article fields and CMS preservation
         run: python -B scripts/tests/test_spanish_article_field_boundary.py
       - name: Verify LEYA architecture entrypoints and ownership map

@@ -1,3 +1,4 @@
+import { bumpPublishRevision } from "../../_shared/settings-repository.js";
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import { MOULD_ROUTES, isMouldRoute } from "../../_shared/route-manifest.js";
 
@@ -167,17 +168,6 @@ function validateNavigation(input) {
   return rows;
 }
 
-async function queuePublish(db) {
-  const now = new Date().toISOString();
-  await db.batch([
-    db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_revision','1',CURRENT_TIMESTAMP)
-      ON CONFLICT(key) DO UPDATE SET value=CAST(site_state.value AS INTEGER)+1,updated_at=CURRENT_TIMESTAMP`),
-    db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_requested_at',?,CURRENT_TIMESTAMP)
-      ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(now)
-  ]);
-  const row = await db.prepare("SELECT value FROM site_state WHERE key='publish_revision'").first();
-  return { revision: Number(row?.value || 0), requestedAt: now };
-}
 
 async function load(db) {
   const [redirectsResult, navigationResult] = await db.batch([
@@ -227,8 +217,7 @@ export async function onRequestPost(context) {
           (source_path,target_path,status_code,enabled,updated_at) VALUES(?,?,?,1,CURRENT_TIMESTAMP)`)
           .bind(row.sourcePath, row.targetPath, row.statusCode));
       }
-      await db.batch(statements);
-      return response({ saved: true, kind: "redirects", count: rows.length, ...(await queuePublish(db)) });
+      return response({ saved: true, kind: "redirects", count: rows.length, ...(await bumpPublishRevision(db, { statements })) });
     }
     if (payload.action === "save_navigation") {
       const rows = validateNavigation(payload.navigation);
@@ -239,8 +228,7 @@ export async function onRequestPost(context) {
           VALUES(?,?,?,?,?,1,?,?,CURRENT_TIMESTAMP)`)
           .bind(row.id, row.parentId || null, row.label, row.url, row.sortOrder, row.newWindow ? 1 : 0, JSON.stringify(row.translations || {})));
       }
-      await db.batch(statements);
-      return response({ saved: true, kind: "navigation", count: rows.length, ...(await queuePublish(db)) });
+      return response({ saved: true, kind: "navigation", count: rows.length, ...(await bumpPublishRevision(db, { statements })) });
     }
     return response({ error: "Unknown action" }, 400);
   } catch (error) {
