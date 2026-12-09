@@ -1,4 +1,4 @@
-import { ensureYoutubeVideos } from "../_shared/youtube-videos.js";
+import { ensureYoutubeVideos, spanishSeedTitle } from "../_shared/youtube-videos.js";
 
 const json = (body, status = 200) => Response.json(body, {
   status,
@@ -22,9 +22,9 @@ export async function onRequestGet(context) {
       id: row.id,
       videoId: row.video_id,
       youtubeUrl: row.youtube_url,
-      title: locale === "es" ? row.title_es : row.title_en,
+      title: locale === "es" ? spanishSeedTitle(row.video_id, row.title_es) : row.title_en,
       titleEn: row.title_en || "",
-      titleEs: row.title_es || "",
+      titleEs: spanishSeedTitle(row.video_id, row.title_es),
       description: row.description || "",
       category: row.category || "mould-trial",
       thumbnailUrl: row.thumbnail_url || ("https://i.ytimg.com/vi/" + row.video_id + "/mqdefault.jpg"),
