@@ -41,7 +41,8 @@ def _source_row(value: object, lang: str) -> dict:
         return {"label": text, "url": ""}
     label = match.group(1).rstrip(" :—-").strip()
     if lang == "es":
-        label = _ES_SOURCE_LABELS.get(label.casefold(), label)
+        folded = label.casefold()
+        label = next((replacement for needle, replacement in _ES_SOURCE_LABELS.items() if needle in folded), label)
     return {"label": label, "url": match.group(2).rstrip(".,;")}
 
 
