@@ -320,6 +320,16 @@ def generate() -> dict:
                 faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_pairs}
                 final_body += '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         rendered = _domain_state().shell(locale, _domain_state().seo_page_title(final_title), final_description, route, final_body)
+        # Final-output guard for the one known legacy translation fragment.
+        # Keep this after shell composition so no shared wrapper can reintroduce
+        # the stale label or repeated audit tail before the file is written.
+        rendered = re.sub(re.escape("ISO 9001 calidad-management principles"), "Principios de gestión de la calidad ISO 9001", rendered, flags=re.I)
+        for legacy_tail in (
+                "Record the decision in the project file, link it to the drawing revision and name the person responsible for confirmation. If the evidence is not available yet, keep the item open and schedule it for the trial review instead of turning an assumption into a specification. This small discipline keeps a later quotation or change request auditable.",
+                "Registre la decisión en el expediente del proyecto, relaciónela con la revisión del plano e indique quién debe confirmarla. Si la evidencia aún no está disponible, mantenga el punto abierto y prográmelo para la revisión de la prueba en lugar de convertir un supuesto en una especificación. Esta disciplina sencilla mantiene auditable cualquier cotización o solicitud de cambio posterior.",
+        ):
+            if rendered.count(legacy_tail) > 1:
+                rendered = rendered.replace(legacy_tail, "")
         if locale == "es":
             # Final shell boundary: shared header/footer, title text and any
             # owner-authored fragment must use the same Spanish visible-text
