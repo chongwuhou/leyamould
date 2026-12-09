@@ -146,6 +146,18 @@ def generate() -> dict:
                 localized_body = ""
                 source_body = ""
         final_body = normalize_article_links(locale, str(localized_body or source_body or body))
+        # Final cleanup for the known legacy D1 article fragment. This is
+        # intentionally narrow: it only normalizes the mixed Spanish source
+        # label and removes repeated decision-record boilerplate that was
+        # copied into every section by the first translation seed.
+        if locale == "es":
+            final_body = re.sub(re.escape("ISO 9001 calidad-management principles"), "Principios de gestión de la calidad ISO 9001", final_body, flags=re.I)
+        for legacy_tail in (
+                "Record the decision in the project file, link it to the drawing revision and name the person responsible for confirmation. If the evidence is not available yet, keep the item open and schedule it for the trial review instead of turning an assumption into a specification. This small discipline keeps a later quotation or change request auditable.",
+                "Registre la decisión en el expediente del proyecto, relaciónela con la revisión del plano e indique quién debe confirmarla. Si la evidencia aún no está disponible, mantenga el punto abierto y prográmelo para la revisión de la prueba en lugar de convertir un supuesto en una especificación. Esta disciplina sencilla mantiene auditable cualquier cotización o solicitud de cambio posterior.",
+        ):
+            if final_body.count(legacy_tail) > 1:
+                final_body = final_body.replace(legacy_tail, "")
         # News and machine archive pages are generated from the published D1
         # article rows on every release. An older xuyi_page_content snapshot
         # may contain a frozen 12-card HTML fragment; letting it win here makes
