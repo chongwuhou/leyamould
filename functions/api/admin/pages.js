@@ -1,3 +1,4 @@
+import { bumpPublishRevision } from "../../_shared/settings-repository.js";
 import { TABLES } from "../../_shared/table-names.js";
 // LEYA MOULD page/SEO registry. The public renderer owns the visual shell;
 // this module owns reviewed route metadata and publish revisions.
@@ -23,11 +24,6 @@ const SCHEMA = [
 const response = (data, status = 200) => Response.json(data, { status, headers: { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow, noarchive" } });
 async function requireAdmin(context) { if (!clean(context.env.ADMIN_TOKEN)) return response({ error: "ADMIN_TOKEN is not configured" }, 503); if (!(await authorizedBuildRequest(context.request, context.env))) return response({ error: "Unauthorized" }, 401); if (!context.env.LEYA_DB) return response({ error: "LEYA_DB binding missing" }, 503); return null; }
 async function ensureSchema(db) { for (const sql of SCHEMA) await db.prepare(sql).run(); }
-async function queuePublish(db) {
-  const now = new Date().toISOString();
-  await db.batch([db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_revision','1',CURRENT_TIMESTAMP) ON CONFLICT(key) DO UPDATE SET value=CAST(site_state.value AS INTEGER)+1,updated_at=CURRENT_TIMESTAMP`), db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_requested_at',?,CURRENT_TIMESTAMP) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(now)]);
-  const row = await db.prepare("SELECT value FROM site_state WHERE key='publish_revision'").first(); return { revision: Number(row?.value || 0), requestedAt: now };
-}
 function validatePages(input, knownRoutes = KNOWN_ROUTES) {
   if (!Array.isArray(input) || !input.length) throw new Error("Page list must contain at least one configured page");
   const seen = new Set();
@@ -64,7 +60,7 @@ export async function onRequestPost(context) {
         statements.push(db.prepare(`INSERT INTO ${TABLES.productSeo}(slug,locale,seo_title,meta_description,updated_at) VALUES(?,'en',?,?,CURRENT_TIMESTAMP) ON CONFLICT(slug,locale) DO UPDATE SET seo_title=excluded.seo_title,meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP`).bind(slug, page.seoTitle, page.metaDescription));
       }
     }
-    await db.batch(statements); return response({ saved: true, count: pages.length, ...(await queuePublish(db)) });
+    return response({ saved: true, count: pages.length, ...(await bumpPublishRevision(db, { statements })) });
   } catch (error) { return response({ error: clean(error?.message || error) }, 400); }
 }
 
