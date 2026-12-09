@@ -130,6 +130,21 @@ def generate() -> dict:
             detail_sections = detail_editorial.get("sections") if isinstance(detail_editorial, dict) else None
             if isinstance(detail_sections, dict) and isinstance(detail_sections.get("es"), list) and len(detail_sections["es"]) >= 7:
                 localized_body = ""
+        # Older D1 article HTML can override the structured reviewed body with
+        # repeated audit boilerplate or mixed-language source labels. For detail
+        # routes only, discard that stale override so the structured article
+        # renderer remains the single content owner without changing the D1 row.
+        detail_match = re.fullmatch(r"/(news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
+        if detail_match:
+            override_text = re.sub(r"<[^>]+>", " ", str(localized_body or source_body or ""))
+            stale_tail_en = "Record the decision in the project file"
+            stale_tail_es = "Registre la decisión en el expediente del proyecto"
+            stale_source_es = "ISO 9001 calidad-management principles"
+            if (override_text.count(stale_tail_en) > 1
+                    or override_text.count(stale_tail_es) > 1
+                    or stale_source_es in override_text):
+                localized_body = ""
+                source_body = ""
         final_body = normalize_article_links(locale, str(localized_body or source_body or body))
         # News and machine archive pages are generated from the published D1
         # article rows on every release. An older xuyi_page_content snapshot
