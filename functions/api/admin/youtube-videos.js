@@ -1,5 +1,5 @@
 import { authorizeAdminRequest } from "../../_shared/admin-security.js";
-import { ensureYoutubeVideos, normalizeYoutubeUrl } from "../../_shared/youtube-videos.js";
+import { ensureYoutubeVideos, normalizeYoutubeUrl, spanishSeedTitle } from "../../_shared/youtube-videos.js";
 import { bumpPublishRevision } from "../../_shared/settings-repository.js";
 
 const json = (body, status = 200) => Response.json(body, {
@@ -22,7 +22,7 @@ async function list(db) {
 
 function mapRow(row) {
   return { id: row.id, videoId: row.video_id, youtubeUrl: row.youtube_url, title: row.title,
-    titleEn: row.title_en || row.title, titleEs: row.title_es || "",
+    titleEn: row.title_en || row.title, titleEs: spanishSeedTitle(row.video_id, row.title_es),
     description: row.description, category: row.category || "mould-trial", thumbnailUrl: row.thumbnail_url || "", source: row.source || "youtube", status: row.status || "published", publishedAt: row.published_at, sortOrder: row.sort_order,
     createdAt: row.created_at, updatedAt: row.updated_at };
 }
