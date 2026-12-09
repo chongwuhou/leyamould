@@ -166,6 +166,11 @@ jobs:
         run: node scripts/tests/test_leyamould_snapshot_integrity.mjs
       - name: Verify atomic LEYA publication revisions
         run: node scripts/tests/test_leyamould_publish_revision_atomic.mjs
+      - name: Verify reviewed legacy articles without production writes
+        run: |
+          node scripts/tests/test_reviewed_legacy24.mjs
+          node scripts/content/review_legacy24.mjs check
+          python scripts/tests/test_reviewed_legacy24_render.py
       - name: Verify atomic LEYA translation approval
         run: node scripts/tests/test_leyamould_translation_approval_atomic.mjs
       - name: Verify LEYA admin publication receipts and rollback

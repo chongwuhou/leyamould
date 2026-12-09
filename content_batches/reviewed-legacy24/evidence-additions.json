@@ -1,0 +1,501 @@
+{
+  "case-study-cap-line-expansion-southeast-asia": [
+    {
+      "url": "https://www.cetie.org/en/neck-finish-drawing_125.html",
+      "label": {
+        "en": "Cetie neck-finish drawings",
+        "es": "Planos de acabados de cuello de Cetie"
+      },
+      "boundary": {
+        "en": "Use the drawing for the specified finish and revision; it cannot show that another finish, cap or line is compatible.",
+        "es": "Use el plano del acabado y la revisi\u00f3n especificados; no demuestra la compatibilidad de otro cuello, tap\u00f3n o l\u00ednea."
+      }
+    },
+    {
+      "url": "https://www.iso.org/standard/68000.html",
+      "label": {
+        "en": "ISO 20430:2020, injection moulding machine safety",
+        "es": "ISO 20430:2020, seguridad de m\u00e1quinas de moldeo por inyecci\u00f3n"
+      },
+      "boundary": {
+        "en": "Machine safety reference only; it does not specify the interface, output or acceptance limits of this mould.",
+        "es": "Referencia de seguridad de la m\u00e1quina; no fija la interfaz, la producci\u00f3n ni los l\u00edmites de aceptaci\u00f3n de este molde."
+      }
+    }
+  ],
+  "cap-mold-demand-growth-global-markets": [
+    {
+      "url": "https://www.cetie.org/en/neck-finish-drawing_125.html",
+      "label": {
+        "en": "Cetie neck-finish drawings",
+        "es": "Planos de acabados de cuello de Cetie"
+      },
+      "boundary": {
+        "en": "Use the drawing for the specified finish and revision; it cannot show that another finish, cap or line is compatible.",
+        "es": "Use el plano del acabado y la revisi\u00f3n especificados; no demuestra la compatibilidad de otro cuello, tap\u00f3n o l\u00ednea."
+      }
+    }
+  ],
+  "global-bottle-cap-mould-market-outlook": [
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2021/ENU/MoldflowInsight-CLC-Analyses/files/analysis-sequences/MoldflowInsight_CLC_Analyses_analysis_sequences_Runner_Balance_analysis_html.html",
+      "label": {
+        "en": "Autodesk Moldflow, runner balance analysis",
+        "es": "Autodesk Moldflow, an\u00e1lisis del equilibrado de canales"
+      },
+      "boundary": {
+        "en": "This is a modelling method. Cavity samples and process data must confirm the effect of a runner change.",
+        "es": "Es un m\u00e9todo de simulaci\u00f3n. Las muestras por cavidad y los datos de proceso deben confirmar el efecto de cambiar los canales."
+      }
+    },
+    {
+      "url": "https://www.iso.org/standard/20457",
+      "label": {
+        "en": "ISO 20457:2026, dimensional tolerances for moulded parts",
+        "es": "ISO 20457:2026, tolerancias dimensionales de piezas moldeadas"
+      },
+      "boundary": {
+        "en": "A dimensional tolerance framework, not the product drawing, a sealing specification or a limit for surface defects.",
+        "es": "Marco de tolerancias dimensionales, no sustituye al plano de la pieza ni fija el sellado o los l\u00edmites de defectos superficiales."
+      }
+    }
+  ],
+  "reducing-cap-weight-seal-performance": [
+    {
+      "url": "https://store.astm.org/d2063_d2063m-24.html",
+      "label": {
+        "en": "ASTM D2063/D2063M-24, torque retention",
+        "es": "ASTM D2063/D2063M-24, retenci\u00f3n del par"
+      },
+      "boundary": {
+        "en": "Scope: manual torque retention for continuous-thread closures. Do not treat it as a leak test or as a target torque for a specific cap.",
+        "es": "Alcance: medici\u00f3n manual de la retenci\u00f3n del par en cierres de rosca continua. No sustituye el ensayo de fugas ni fija el par de un tap\u00f3n concreto."
+      }
+    },
+    {
+      "url": "https://www.iso.org/standard/20457",
+      "label": {
+        "en": "ISO 20457:2026, dimensional tolerances for moulded parts",
+        "es": "ISO 20457:2026, tolerancias dimensionales de piezas moldeadas"
+      },
+      "boundary": {
+        "en": "A dimensional tolerance framework, not the product drawing, a sealing specification or a limit for surface defects.",
+        "es": "Marco de tolerancias dimensionales, no sustituye al plano de la pieza ni fija el sellado o los l\u00edmites de defectos superficiales."
+      }
+    }
+  ],
+  "micro-conformal-cooling-lightweight-caps": [
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2024/ENU/MoldflowInsight-CLC-Modelprep/files/Cooling-system/MoldflowInsight_CLC_Modelprep_Cooling_system_Cooling_circuits_html.html",
+      "label": {
+        "en": "Autodesk Moldflow, cooling circuits",
+        "es": "Autodesk Moldflow, circuitos de refrigeraci\u00f3n"
+      },
+      "boundary": {
+        "en": "This describes cooling analysis, not the water chemistry, circuit settings or measured flow for your mould.",
+        "es": "Describe el an\u00e1lisis de refrigeraci\u00f3n, no la composici\u00f3n del agua, los ajustes de circuito ni el caudal medido de su molde."
+      }
+    }
+  ],
+  "ultra-thin-wall-cap-molding": [
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2015/ENU/MoldflowInsight/files/GUID-2A308AE3-4803-4318-B74D-18D215F64AC7.htm",
+      "label": {
+        "en": "Autodesk Moldflow, filling thin sections",
+        "es": "Autodesk Moldflow, llenado de secciones delgadas"
+      },
+      "boundary": {
+        "en": "Use as background for fill and shrinkage risks; actual results require the project resin, geometry and trial.",
+        "es": "Referencia sobre llenado y contracci\u00f3n; los resultados reales requieren la resina, la geometr\u00eda y las pruebas del proyecto."
+      }
+    },
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2021/ENU/MoldflowInsight-CLC-Troubleshoot/files/Troubleshooting-molding-problems/MoldflowInsight_CLC_Troubleshoot_Troubleshooting_molding_problems_Troubleshooting_short_shot_html.html",
+      "label": {
+        "en": "Autodesk Moldflow, troubleshooting short shots",
+        "es": "Autodesk Moldflow, diagn\u00f3stico del llenado incompleto"
+      },
+      "boundary": {
+        "en": "Use the possible causes to organize trial evidence; it does not establish the cause in a particular cavity.",
+        "es": "Sirve para ordenar las posibles causas y las pruebas; no establece la causa en una cavidad concreta."
+      }
+    }
+  ],
+  "cap-mold-service-life-maintenance": [
+    {
+      "url": "https://www.meusburger.com/en-gb/mould-making/components/guiding/guiding-of-the-ejector-set",
+      "label": {
+        "en": "Meusburger, ejector-set guide components",
+        "es": "Meusburger, componentes de guiado del conjunto expulsor"
+      },
+      "boundary": {
+        "en": "This component catalogue helps identify guide parts. It is not a compatibility, life or replacement-interval claim for LEYA tooling.",
+        "es": "El cat\u00e1logo ayuda a identificar elementos de guiado. No acredita su compatibilidad, vida \u00fatil ni intervalo de sustituci\u00f3n en un molde LEYA."
+      }
+    },
+    {
+      "url": "https://www.iso.org/insights/iso-9001-explained",
+      "label": {
+        "en": "ISO 9001 quality management overview",
+        "es": "Descripci\u00f3n de la gesti\u00f3n de la calidad ISO 9001"
+      },
+      "boundary": {
+        "en": "Management-system reference only; the article makes no certification claim for LEYA, the mould or the cap.",
+        "es": "Solo es una referencia de gesti\u00f3n; no se afirma que LEYA, el molde o el tap\u00f3n est\u00e9n certificados."
+      }
+    }
+  ],
+  "wear-part-management-high-cavity-caps": [
+    {
+      "url": "https://www.meusburger.com/en-gb/mould-making/components/guiding/guiding-of-the-ejector-set",
+      "label": {
+        "en": "Meusburger, ejector-set guide components",
+        "es": "Meusburger, componentes de guiado del conjunto expulsor"
+      },
+      "boundary": {
+        "en": "This component catalogue helps identify guide parts. It is not a compatibility, life or replacement-interval claim for LEYA tooling.",
+        "es": "El cat\u00e1logo ayuda a identificar elementos de guiado. No acredita su compatibilidad, vida \u00fatil ni intervalo de sustituci\u00f3n en un molde LEYA."
+      }
+    }
+  ],
+  "snap-in-bushing-replacement-design": [
+    {
+      "url": "https://www.meusburger.com/en-gb/mould-making/components/guiding/guiding-of-the-ejector-set",
+      "label": {
+        "en": "Meusburger, ejector-set guide components",
+        "es": "Meusburger, componentes de guiado del conjunto expulsor"
+      },
+      "boundary": {
+        "en": "This component catalogue helps identify guide parts. It is not a compatibility, life or replacement-interval claim for LEYA tooling.",
+        "es": "El cat\u00e1logo ayuda a identificar elementos de guiado. No acredita su compatibilidad, vida \u00fatil ni intervalo de sustituci\u00f3n en un molde LEYA."
+      }
+    }
+  ],
+  "running-pcr-content-cap-molds": [
+    {
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/1616/oj",
+      "label": {
+        "en": "EU Regulation 2022/1616, recycled plastics for food contact",
+        "es": "Reglamento (UE) 2022/1616, pl\u00e1stico reciclado en contacto con alimentos"
+      },
+      "boundary": {
+        "en": "EU food-contact scope only. Check the applicable consolidated text and material documentation; a good mould trial does not establish regulatory compliance.",
+        "es": "Alcance: contacto con alimentos en la UE. Compruebe el texto consolidado aplicable y la documentaci\u00f3n del material; una buena prueba de molde no acredita conformidad."
+      }
+    },
+    {
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-use-recycled-plastics-food-packaging-chemistry-considerations",
+      "label": {
+        "en": "FDA guidance, recycled plastics in food packaging",
+        "es": "Gu\u00eda de la FDA sobre pl\u00e1sticos reciclados en envases alimentarios"
+      },
+      "boundary": {
+        "en": "Provides guidance on chemistry considerations for U.S. food-contact uses; it does not approve a resin batch, cap or mould.",
+        "es": "Orienta sobre cuestiones qu\u00edmicas en usos alimentarios en EE. UU.; no aprueba un lote, un tap\u00f3n ni un molde."
+      }
+    }
+  ],
+  "larger-runners-recycled-plastics": [
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2021/ENU/MoldflowInsight-CLC-Analyses/files/analysis-sequences/MoldflowInsight_CLC_Analyses_analysis_sequences_Runner_Balance_analysis_html.html",
+      "label": {
+        "en": "Autodesk Moldflow, runner balance analysis",
+        "es": "Autodesk Moldflow, an\u00e1lisis del equilibrado de canales"
+      },
+      "boundary": {
+        "en": "This is a modelling method. Cavity samples and process data must confirm the effect of a runner change.",
+        "es": "Es un m\u00e9todo de simulaci\u00f3n. Las muestras por cavidad y los datos de proceso deben confirmar el efecto de cambiar los canales."
+      }
+    },
+    {
+      "url": "https://www.iso.org/standard/83905.html",
+      "label": {
+        "en": "ISO 1133-1:2022, MFR and MVR test method",
+        "es": "ISO 1133-1:2022, medici\u00f3n de MFR y MVR"
+      },
+      "boundary": {
+        "en": "The method helps compare melt flow measured under stated test conditions. It is not a resin substitution or finished-cap acceptance criterion.",
+        "es": "El m\u00e9todo permite comparar la fluidez medida en las mismas condiciones. No autoriza sustituir la resina ni aceptar el tap\u00f3n terminado."
+      }
+    }
+  ],
+  "processing-pcr-hdpe-pp-cap-molds": [
+    {
+      "url": "https://www.iso.org/standard/83905.html",
+      "label": {
+        "en": "ISO 1133-1:2022, MFR and MVR test method",
+        "es": "ISO 1133-1:2022, medici\u00f3n de MFR y MVR"
+      },
+      "boundary": {
+        "en": "The method helps compare melt flow measured under stated test conditions. It is not a resin substitution or finished-cap acceptance criterion.",
+        "es": "El m\u00e9todo permite comparar la fluidez medida en las mismas condiciones. No autoriza sustituir la resina ni aceptar el tap\u00f3n terminado."
+      }
+    },
+    {
+      "url": "https://www.iso.org/standard/70413.html",
+      "label": {
+        "en": "ISO 294-4:2018, shrinkage of injection-moulded test specimens",
+        "es": "ISO 294-4:2018, contracci\u00f3n de probetas moldeadas por inyecci\u00f3n"
+      },
+      "boundary": {
+        "en": "This test-specimen method does not directly set a steel correction or acceptance tolerance for the production cap.",
+        "es": "El m\u00e9todo se aplica a probetas; no fija directamente una correcci\u00f3n del acero ni una tolerancia de aceptaci\u00f3n del tap\u00f3n."
+      }
+    }
+  ],
+  "cooling-water-quality-cap-mold-performance": [
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2024/ENU/MoldflowInsight-CLC-Modelprep/files/Cooling-system/MoldflowInsight_CLC_Modelprep_Cooling_system_Cooling_circuits_html.html",
+      "label": {
+        "en": "Autodesk Moldflow, cooling circuits",
+        "es": "Autodesk Moldflow, circuitos de refrigeraci\u00f3n"
+      },
+      "boundary": {
+        "en": "This describes cooling analysis, not the water chemistry, circuit settings or measured flow for your mould.",
+        "es": "Describe el an\u00e1lisis de refrigeraci\u00f3n, no la composici\u00f3n del agua, los ajustes de circuito ni el caudal medido de su molde."
+      }
+    }
+  ],
+  "mold-temperature-cap-mechanical-properties": [
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2024/ENU/MoldflowInsight-CLC-Modelprep/files/Cooling-system/MoldflowInsight_CLC_Modelprep_Cooling_system_Cooling_circuits_html.html",
+      "label": {
+        "en": "Autodesk Moldflow, cooling circuits",
+        "es": "Autodesk Moldflow, circuitos de refrigeraci\u00f3n"
+      },
+      "boundary": {
+        "en": "This describes cooling analysis, not the water chemistry, circuit settings or measured flow for your mould.",
+        "es": "Describe el an\u00e1lisis de refrigeraci\u00f3n, no la composici\u00f3n del agua, los ajustes de circuito ni el caudal medido de su molde."
+      }
+    },
+    {
+      "url": "https://www.iso.org/standard/20457",
+      "label": {
+        "en": "ISO 20457:2026, dimensional tolerances for moulded parts",
+        "es": "ISO 20457:2026, tolerancias dimensionales de piezas moldeadas"
+      },
+      "boundary": {
+        "en": "A dimensional tolerance framework, not the product drawing, a sealing specification or a limit for surface defects.",
+        "es": "Marco de tolerancias dimensionales, no sustituye al plano de la pieza ni fija el sellado o los l\u00edmites de defectos superficiales."
+      }
+    }
+  ],
+  "controlling-cap-sink-marks": [
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2023/ENU/MoldflowComm-CLC-Troubleshoot/files/Troubleshooting-molding-problems/LM_SINK_MARKS_AND_VOIDS.html",
+      "label": {
+        "en": "Autodesk Moldflow, sink marks and voids",
+        "es": "Autodesk Moldflow, rechupes y huecos"
+      },
+      "boundary": {
+        "en": "A diagnostic reference; agree acceptable visual limits with physical samples and an explicit inspection method.",
+        "es": "Referencia de diagn\u00f3stico; acuerde los l\u00edmites visuales con muestras f\u00edsicas y un m\u00e9todo de inspecci\u00f3n expreso."
+      }
+    }
+  ],
+  "injection-speed-cap-quality-cycle-time": [
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2024/ENU/MoldflowComm-CLC-Troubleshoot/files/Troubleshooting-molding-problems/LM_WELD_AND_MELD_LINES.html",
+      "label": {
+        "en": "Autodesk Moldflow, weld and meld lines",
+        "es": "Autodesk Moldflow, l\u00edneas de soldadura y uni\u00f3n"
+      },
+      "boundary": {
+        "en": "Explains potential flow-front effects, not a line-specific injection-speed setting or a production rate.",
+        "es": "Explica posibles efectos de los frentes de flujo, no fija la velocidad de inyecci\u00f3n ni la producci\u00f3n de una l\u00ednea."
+      }
+    },
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2021/ENU/MoldflowInsight-CLC-Troubleshoot/files/Troubleshooting-molding-problems/MoldflowInsight_CLC_Troubleshoot_Troubleshooting_molding_problems_Troubleshooting_short_shot_html.html",
+      "label": {
+        "en": "Autodesk Moldflow, troubleshooting short shots",
+        "es": "Autodesk Moldflow, diagn\u00f3stico del llenado incompleto"
+      },
+      "boundary": {
+        "en": "Use the possible causes to organize trial evidence; it does not establish the cause in a particular cavity.",
+        "es": "Sirve para ordenar las posibles causas y las pruebas; no establece la causa en una cavidad concreta."
+      }
+    }
+  ],
+  "cap-ejection-pin-placement": [
+    {
+      "url": "https://www.meusburger.com/en-gb/mould-making/components/guiding/guiding-of-the-ejector-set",
+      "label": {
+        "en": "Meusburger, ejector-set guide components",
+        "es": "Meusburger, componentes de guiado del conjunto expulsor"
+      },
+      "boundary": {
+        "en": "This component catalogue helps identify guide parts. It is not a compatibility, life or replacement-interval claim for LEYA tooling.",
+        "es": "El cat\u00e1logo ayuda a identificar elementos de guiado. No acredita su compatibilidad, vida \u00fatil ni intervalo de sustituci\u00f3n en un molde LEYA."
+      }
+    },
+    {
+      "url": "https://www.iso.org/standard/20457",
+      "label": {
+        "en": "ISO 20457:2026, dimensional tolerances for moulded parts",
+        "es": "ISO 20457:2026, tolerancias dimensionales de piezas moldeadas"
+      },
+      "boundary": {
+        "en": "A dimensional tolerance framework, not the product drawing, a sealing specification or a limit for surface defects.",
+        "es": "Marco de tolerancias dimensionales, no sustituye al plano de la pieza ni fija el sellado o los l\u00edmites de defectos superficiales."
+      }
+    }
+  ],
+  "integrated-liner-cap-solutions": [
+    {
+      "url": "https://www.cetie.org/en/general-data-sheets-dt_123.html",
+      "label": {
+        "en": "Cetie technical sheets, sealing and closure terminology",
+        "es": "Fichas t\u00e9cnicas de Cetie sobre sellado y terminolog\u00eda de cierres"
+      },
+      "boundary": {
+        "en": "Select the sheet for the actual neck and sealing system. These references do not approve a liner or prescribe a leakage limit.",
+        "es": "Seleccione la ficha correspondiente al cuello y sistema de sellado reales. No aprueba una junta ni fija el l\u00edmite de fugas."
+      }
+    },
+    {
+      "url": "https://store.astm.org/d2063_d2063m-24.html",
+      "label": {
+        "en": "ASTM D2063/D2063M-24, torque retention",
+        "es": "ASTM D2063/D2063M-24, retenci\u00f3n del par"
+      },
+      "boundary": {
+        "en": "Scope: manual torque retention for continuous-thread closures. Do not treat it as a leak test or as a target torque for a specific cap.",
+        "es": "Alcance: medici\u00f3n manual de la retenci\u00f3n del par en cierres de rosca continua. No sustituye el ensayo de fugas ni fija el par de un tap\u00f3n concreto."
+      }
+    }
+  ],
+  "preventing-cap-short-shots": [
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2021/ENU/MoldflowInsight-CLC-Troubleshoot/files/Troubleshooting-molding-problems/MoldflowInsight_CLC_Troubleshoot_Troubleshooting_molding_problems_Troubleshooting_short_shot_html.html",
+      "label": {
+        "en": "Autodesk Moldflow, troubleshooting short shots",
+        "es": "Autodesk Moldflow, diagn\u00f3stico del llenado incompleto"
+      },
+      "boundary": {
+        "en": "Use the possible causes to organize trial evidence; it does not establish the cause in a particular cavity.",
+        "es": "Sirve para ordenar las posibles causas y las pruebas; no establece la causa en una cavidad concreta."
+      }
+    }
+  ],
+  "multi-start-thread-cap-design": [
+    {
+      "url": "https://www.cetie.org/en/neck-finish-drawing_125.html",
+      "label": {
+        "en": "Cetie neck-finish drawings",
+        "es": "Planos de acabados de cuello de Cetie"
+      },
+      "boundary": {
+        "en": "Use the drawing for the specified finish and revision; it cannot show that another finish, cap or line is compatible.",
+        "es": "Use el plano del acabado y la revisi\u00f3n especificados; no demuestra la compatibilidad de otro cuello, tap\u00f3n o l\u00ednea."
+      }
+    },
+    {
+      "url": "https://store.astm.org/d2063_d2063m-24.html",
+      "label": {
+        "en": "ASTM D2063/D2063M-24, torque retention",
+        "es": "ASTM D2063/D2063M-24, retenci\u00f3n del par"
+      },
+      "boundary": {
+        "en": "Scope: manual torque retention for continuous-thread closures. Do not treat it as a leak test or as a target torque for a specific cap.",
+        "es": "Alcance: medici\u00f3n manual de la retenci\u00f3n del par en cierres de rosca continua. No sustituye el ensayo de fugas ni fija el par de un tap\u00f3n concreto."
+      }
+    }
+  ],
+  "linerless-vs-liner-based-sealing": [
+    {
+      "url": "https://www.cetie.org/en/general-data-sheets-dt_123.html",
+      "label": {
+        "en": "Cetie technical sheets, sealing and closure terminology",
+        "es": "Fichas t\u00e9cnicas de Cetie sobre sellado y terminolog\u00eda de cierres"
+      },
+      "boundary": {
+        "en": "Select the sheet for the actual neck and sealing system. These references do not approve a liner or prescribe a leakage limit.",
+        "es": "Seleccione la ficha correspondiente al cuello y sistema de sellado reales. No aprueba una junta ni fija el l\u00edmite de fugas."
+      }
+    },
+    {
+      "url": "https://store.astm.org/d2063_d2063m-24.html",
+      "label": {
+        "en": "ASTM D2063/D2063M-24, torque retention",
+        "es": "ASTM D2063/D2063M-24, retenci\u00f3n del par"
+      },
+      "boundary": {
+        "en": "Scope: manual torque retention for continuous-thread closures. Do not treat it as a leak test or as a target torque for a specific cap.",
+        "es": "Alcance: medici\u00f3n manual de la retenci\u00f3n del par en cierres de rosca continua. No sustituye el ensayo de fugas ni fija el par de un tap\u00f3n concreto."
+      }
+    }
+  ],
+  "zero-defect-cap-production-quality-system": [
+    {
+      "url": "https://www.iso.org/standard/2859-1",
+      "label": {
+        "en": "ISO 2859-1:2026, lot-by-lot attribute sampling",
+        "es": "ISO 2859-1:2026, muestreo por atributos lote a lote"
+      },
+      "boundary": {
+        "en": "A statistical lot-sampling framework, not proof of zero defects. Agree defect classes and the inspection plan with the buyer.",
+        "es": "Marco estad\u00edstico de muestreo de lotes, no prueba de cero defectos. Acuerde con el comprador las clases de defecto y el plan de inspecci\u00f3n."
+      }
+    },
+    {
+      "url": "https://www.iso.org/insights/iso-9001-explained",
+      "label": {
+        "en": "ISO 9001 quality management overview",
+        "es": "Descripci\u00f3n de la gesti\u00f3n de la calidad ISO 9001"
+      },
+      "boundary": {
+        "en": "Management-system reference only; the article makes no certification claim for LEYA, the mould or the cap.",
+        "es": "Solo es una referencia de gesti\u00f3n; no se afirma que LEYA, el molde o el tap\u00f3n est\u00e9n certificados."
+      }
+    }
+  ],
+  "managing-cap-shrinkage": [
+    {
+      "url": "https://www.iso.org/standard/70413.html",
+      "label": {
+        "en": "ISO 294-4:2018, shrinkage of injection-moulded test specimens",
+        "es": "ISO 294-4:2018, contracci\u00f3n de probetas moldeadas por inyecci\u00f3n"
+      },
+      "boundary": {
+        "en": "This test-specimen method does not directly set a steel correction or acceptance tolerance for the production cap.",
+        "es": "El m\u00e9todo se aplica a probetas; no fija directamente una correcci\u00f3n del acero ni una tolerancia de aceptaci\u00f3n del tap\u00f3n."
+      }
+    },
+    {
+      "url": "https://www.iso.org/standard/20457",
+      "label": {
+        "en": "ISO 20457:2026, dimensional tolerances for moulded parts",
+        "es": "ISO 20457:2026, tolerancias dimensionales de piezas moldeadas"
+      },
+      "boundary": {
+        "en": "A dimensional tolerance framework, not the product drawing, a sealing specification or a limit for surface defects.",
+        "es": "Marco de tolerancias dimensionales, no sustituye al plano de la pieza ni fija el sellado o los l\u00edmites de defectos superficiales."
+      }
+    }
+  ],
+  "zero-defect-cap-sealing-surfaces": [
+    {
+      "url": "https://www.cetie.org/en/general-data-sheets-dt_123.html",
+      "label": {
+        "en": "Cetie technical sheets, sealing and closure terminology",
+        "es": "Fichas t\u00e9cnicas de Cetie sobre sellado y terminolog\u00eda de cierres"
+      },
+      "boundary": {
+        "en": "Select the sheet for the actual neck and sealing system. These references do not approve a liner or prescribe a leakage limit.",
+        "es": "Seleccione la ficha correspondiente al cuello y sistema de sellado reales. No aprueba una junta ni fija el l\u00edmite de fugas."
+      }
+    },
+    {
+      "url": "https://store.astm.org/d2063_d2063m-24.html",
+      "label": {
+        "en": "ASTM D2063/D2063M-24, torque retention",
+        "es": "ASTM D2063/D2063M-24, retenci\u00f3n del par"
+      },
+      "boundary": {
+        "en": "Scope: manual torque retention for continuous-thread closures. Do not treat it as a leak test or as a target torque for a specific cap.",
+        "es": "Alcance: medici\u00f3n manual de la retenci\u00f3n del par en cierres de rosca continua. No sustituye el ensayo de fugas ni fija el par de un tap\u00f3n concreto."
+      }
+    }
+  ]
+}

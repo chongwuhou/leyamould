@@ -1,0 +1,1506 @@
+{
+  "cap-ejection-pin-placement": {
+    "intro": {
+      "en": "A neat pin pattern on a drawing is not an acceptance test. Before buying the tool, ask for an overlay of the proposed ejectors on the inside and outside faces of the cap. Mark the thread, seal and customer-visible areas on the same revision. This makes a seemingly minor relocation a reviewable design change.",
+      "es": "Un reparto simétrico de expulsores en el plano no demuestra que la tapa salga sin deformarse. Pida una superposición de los expulsores sobre ambas caras de la pieza. Señale en la misma revisión la rosca, la zona de cierre y las superficies visibles: así se puede valorar el efecto de desplazar un punto de apoyo."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Trace the load into supported plastic",
+          "paragraph": "Have the toolmaker show where the cap is supported when release begins, which features still grip the core and how the ejector stroke clears them. A pin on an unsupported wall can leave a witness or distort the part. A larger pin is not automatically a remedy if its footprint crosses the seal."
+        },
+        {
+          "heading": "Read the mark against its function",
+          "paragraph": "Ask for cavity-labelled parts and photographs of both faces under the viewing conditions agreed with the buyer. Compare a mark on a decorative panel with the approved appearance sample; assess a mark near a sealing land with the specified mating neck and functional test. The two findings need not have the same disposition."
+        },
+        {
+          "heading": "Prove the revised layout releases cleanly",
+          "paragraph": "If the supplier moves a pin after trial, retain the original samples and record the new layout revision. Have quality compare release damage, cap dimensions and closing behaviour on affected cavities before accepting the change. A video showing parts falling free cannot establish that a witness mark stays within the drawing."
+        },
+        {
+          "heading": "Distinguish a raised witness from a depression",
+          "paragraph": "Have the inspector describe which side of the surrounding surface the mark sits on. Use the drawing reference rather than a photograph's shadow when deciding if there is clearance to the mating neck."
+        },
+        {
+          "heading": "Check the cap after it has settled",
+          "paragraph": "Record the agreed interval between ejection and dimensional inspection. Keep the comparison method consistent so a warm panel measured immediately is not compared with a conditioned acceptance part."
+        },
+        {
+          "heading": "Define the permitted release stroke",
+          "paragraph": "Review the sequence with the toolmaker against undercuts, guides and handling equipment. Check the available movement on the proposed machine; a satisfactory still image cannot show clearance throughout the stroke."
+        },
+        {
+          "heading": "Preserve the change for the tool room",
+          "paragraph": "Record the final ejector identity, orientation and replacement reference with the cavity map. Maintenance must be able to restore the approved support arrangement without treating a similar-looking spare as interchangeable."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Siga el esfuerzo hasta la zona de apoyo",
+          "paragraph": "Pida al moldista que muestre dónde se apoya la tapa al iniciar la expulsión, qué detalles siguen sujetos al macho y cómo se liberan durante la carrera. Una pared sin respaldo puede deformarse o quedar marcada. Aumentar el diámetro del expulsor no resuelve el problema si se invade la superficie de cierre."
+        },
+        {
+          "heading": "Juzgue la huella según la función",
+          "paragraph": "Solicite piezas identificadas por cavidad y fotos de ambas caras en las condiciones de observación acordadas. Compare una huella decorativa con la muestra límite de aspecto. Si está junto a la superficie de cierre, ensaye la tapa con el cuello y el método previstos. No tienen por qué recibir la misma decisión."
+        },
+        {
+          "heading": "Compruebe la nueva posición antes de aceptarla",
+          "paragraph": "Si se mueve un expulsor después de la prueba, conserve muestras originales y asigne una revisión al nuevo plano. Calidad debe comparar daños de expulsión, cotas y funcionamiento del cierre en las cavidades afectadas. Un vídeo de caída libre no demuestra que la huella cumpla el plano."
+        },
+        {
+          "heading": "Distinga relieve de depresión",
+          "paragraph": "Pida que se indique si la marca sobresale de la superficie o queda hundida. Use la referencia del plano, no la sombra de una foto, para valorar la holgura con el cuello."
+        },
+        {
+          "heading": "Mida la tapa en condiciones comparables",
+          "paragraph": "Registre el intervalo acordado entre expulsión e inspección dimensional. No compare un panel caliente recién expulsado con una pieza de aceptación ya acondicionada."
+        },
+        {
+          "heading": "Revise el recorrido de expulsión",
+          "paragraph": "Compruebe con el moldista la secuencia respecto a contrasalidas, guías y manipulación. Verifique el recorrido disponible en la máquina propuesta: una imagen fija no demuestra holgura durante toda la carrera."
+        },
+        {
+          "heading": "Documente el cambio para mantenimiento",
+          "paragraph": "Registre identificación final, orientación y referencia del repuesto junto al mapa de cavidades. Mantenimiento debe poder restablecer el apoyo aprobado sin suponer intercambiables dos piezas de aspecto similar."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Mark no-contact and appearance-controlled areas separately.",
+        "Pair each close-up with its cavity ID and drawing orientation.",
+        "Record who may approve a visible witness and who releases a seal change.",
+        "Identify the supported wall beneath each proposed contact.",
+        "Mark any undercut affecting release.",
+        "Confirm available machine stroke.",
+        "Distinguish protrusion from indentation.",
+        "Set the measurement interval after ejection.",
+        "Compare the approved appearance reference.",
+        "Link the final ejector spare reference to the cavity."
+      ],
+      "es": [
+        "Distinga las zonas sin contacto de las sometidas a control visual.",
+        "Asocie cada foto al número de cavidad y a la orientación del plano.",
+        "Indique quién acepta una huella visible y quién aprueba un cambio en el cierre.",
+        "Identifique la pared apoyada bajo cada contacto.",
+        "Marque las contrasalidas que afecten al desmoldeo.",
+        "Confirme el recorrido disponible de la máquina.",
+        "Distinga saliente y hendidura.",
+        "Fije el intervalo de medida tras la expulsión.",
+        "Compare con la referencia visual aprobada.",
+        "Vincule la referencia final del repuesto a la cavidad."
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Pin proposal",
+          "What to request",
+          "What stops approval"
+        ],
+        "es": [
+          "Propuesta de expulsión",
+          "Qué pedir",
+          "Cuándo detener la aprobación"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Near the sealing land",
+            "Dimensioned footprint against the seal drawing",
+            "Contact inside an unapproved area"
+          ],
+          "es": [
+            "Cerca del cierre",
+            "Huella acotada sobre el plano de la zona de cierre",
+            "Contacto en una zona no autorizada"
+          ]
+        },
+        {
+          "en": [
+            "Across a thin panel",
+            "Support section and trial comparison",
+            "Distortion after release"
+          ],
+          "es": [
+            "En un panel delgado",
+            "Sección de apoyo y muestras comparables",
+            "Deformación tras la expulsión"
+          ]
+        },
+        {
+          "en": [
+            "Revised after trial",
+            "New layout and marked cavity samples",
+            "Changed position without traceability"
+          ],
+          "es": [
+            "Cambio tras la prueba",
+            "Nuevo plano y muestras identificadas",
+            "Posición modificada sin trazabilidad"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Can we accept the supplier's standard pin coordinates?",
+          "answer": "Only after checking them against this cap's geometry, parting arrangement and protected surfaces. Ask for the overlay, not just a prior tool drawing."
+        },
+        {
+          "question": "Is a visible mark always a reject?",
+          "answer": "No. Use the agreed appearance limit for that surface and check separately whether the mark affects fit or sealing."
+        },
+        {
+          "question": "What if only one cavity shows whitening?",
+          "answer": "Keep its samples separate, compare its release support and stop approval for that cavity until the cause and disposition are recorded."
+        },
+        {
+          "question": "Should the pin mark be polished out on the trial part?",
+          "answer": "Keep the original part for inspection. A polished sample removes evidence and is not representative of the moulded finish."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Bastan las coordenadas habituales del proveedor?",
+          "answer": "Solo después de cotejarlas con esta geometría, la partición y las superficies protegidas. Solicite el plano superpuesto, no el de otro molde."
+        },
+        {
+          "question": "¿Se rechaza siempre una marca visible?",
+          "answer": "No. Aplique el límite visual de esa cara y verifique por separado si la marca afecta al ajuste o al sellado."
+        },
+        {
+          "question": "¿Y si solo blanquea una cavidad?",
+          "answer": "Separe sus muestras, compare los apoyos durante la expulsión y deje esa cavidad pendiente hasta documentar la causa y la decisión."
+        },
+        {
+          "question": "¿Se debe pulir la marca en la muestra de prueba?",
+          "answer": "Conserve la muestra original. Pulirla elimina evidencia y deja de representar el acabado de moldeo."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Send the marked cap drawing and a cavity-labelled sample to review the proposed ejector layout.",
+      "es": "Envíe el plano con las zonas marcadas y una muestra identificada por cavidad para revisar la expulsión."
+    }
+  },
+  "integrated-liner-cap-solutions": {
+    "intro": {
+      "en": "Buying a lined cap means buying an interface, not just a moulded shell. Define which party supplies the liner, which locates or inserts it, and which tests the assembled cap on the intended neck. A quotation covering only the plastic part does not settle those responsibilities.",
+      "es": "Comprar una tapa con junta significa comprar una unión funcional, no solo una pieza inyectada. Aclare quién suministra la junta, quién la coloca y quién ensaya el conjunto con el cuello previsto. Una oferta que cubre únicamente la tapa de plástico no resuelve esas responsabilidades."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Specify the seating and contact faces",
+          "paragraph": "Request a section through the assembled closure identifying the liner's orientation, its seat, the neck contact surface and the features retaining it before capping. Keep material designation and thickness revision attached to the drawing. A liner that fits an empty shell may shift while the closure is conveyed or applied."
+        },
+        {
+          "heading": "Separate insertion faults from sealing faults",
+          "paragraph": "Inspect the cap before assembly for missing, folded or tilted liners, then test correctly assembled specimens on identified neck samples. Keep rejected assemblies intact for comparison. If an insertion defect is mixed into the leak results, it becomes difficult to decide whether to change the seat, the liner or the assembly process."
+        },
+        {
+          "heading": "Tie release to the intended assembly route",
+          "paragraph": "Trial the actual liner grade and the proposed handling and application method. Agree how torque, contact and leaks are checked and who controls cleanliness between insertion and packing. If the assembly station is outside the toolmaker's scope, put its validation on the buyer's or integrator's acceptance list rather than treating it as passed."
+        },
+        {
+          "heading": "Use the proposed mating neck",
+          "paragraph": "Record the neck finish revision and contact band against the assembled liner. A test performed on the supplier's convenient bottle is not automatically representative of the buyer's specified pack."
+        },
+        {
+          "heading": "Observe the liner after transport to the capper",
+          "paragraph": "Inspect specimens before and after the agreed transfer or feeding sequence. A correct liner position at installation does not establish retention at the application station."
+        },
+        {
+          "heading": "Keep compression evidence interpretable",
+          "paragraph": "Ask the supplier to show how contact was assessed on the assembled pack. Keep loads, conditioning and application method attached to the record rather than adopting a universal compression percentage."
+        },
+        {
+          "heading": "Control substitution and restart",
+          "paragraph": "Identify who may approve a liner supplier or thickness change and what happens to stock already assembled. Repeat affected seating and seal checks before combining material lots under one release."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Defina el asiento y las caras de contacto",
+          "paragraph": "Solicite una sección del conjunto que indique orientación, asiento, contacto con el cuello y retención antes del taponado. Vincule al plano la designación del material y la revisión del espesor. Una junta que encaja en una tapa suelta puede desplazarse durante el transporte o la aplicación."
+        },
+        {
+          "heading": "Separe un fallo de colocación de un fallo de sellado",
+          "paragraph": "Antes de cerrar el envase, busque juntas ausentes, dobladas o inclinadas. Ensaye después conjuntos correctamente montados con cuellos identificados. Conserve intactos los conjuntos rechazados. Mezclar un fallo de inserción con los resultados de fugas impide saber si conviene modificar el asiento, la junta o el montaje."
+        },
+        {
+          "heading": "Apruebe la ruta de montaje que realmente se utilizará",
+          "paragraph": "Pruebe la calidad de junta prevista y el sistema propuesto para manipular y aplicar la tapa. Acuerden cómo revisar par, contacto y fugas, y quién controla la limpieza hasta el embalaje. Si el puesto de montaje no forma parte del molde, asigne su validación al comprador o al integrador; no la dé por superada."
+        },
+        {
+          "heading": "Utilice el cuello previsto",
+          "paragraph": "Registre la revisión del cuello y su banda de contacto con la junta montada. Un ensayo con una botella disponible del proveedor no representa automáticamente el envase especificado."
+        },
+        {
+          "heading": "Observe la junta tras alimentar la taponadora",
+          "paragraph": "Inspeccione muestras antes y después del traslado o alimentación acordados. Una junta bien colocada al insertarla no demuestra que siga retenida al llegar a la aplicación."
+        },
+        {
+          "heading": "Documente la compresión sin suponer porcentajes",
+          "paragraph": "Pida al proveedor el método empleado para valorar el contacto en el envase montado. Adjunte carga, acondicionamiento y aplicación al registro, sin imponer un porcentaje universal."
+        },
+        {
+          "heading": "Controle sustituciones y rearranques",
+          "paragraph": "Defina quién aprueba cambios de proveedor o espesor y qué ocurre con las tapas ya montadas. Repita los controles de asiento y sellado afectados antes de liberar juntos distintos lotes."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Identify the cap, liner lot and neck used in each seal test.",
+        "Specify how a missing or doubled liner is detected.",
+        "Agree on custody of the assembled retention samples.",
+        "Mark liner orientation on the section.",
+        "Specify which party buys the liner.",
+        "Identify the retaining feature.",
+        "Trace neck finish revision.",
+        "Inspect the liner after feeding.",
+        "Assign cleanliness checks before packing.",
+        "Define the release route for a substitute material."
+      ],
+      "es": [
+        "Identifique tapa, lote de juntas y cuello de cada ensayo.",
+        "Aclare cómo se detecta la ausencia o la duplicación de una junta.",
+        "Acuerde quién conserva las muestras montadas de referencia.",
+        "Marque la orientación de la junta en sección.",
+        "Indique quién compra la junta.",
+        "Identifique el elemento de retención.",
+        "Registre la revisión del acabado del cuello.",
+        "Inspeccione la junta tras la alimentación.",
+        "Asigne los controles de limpieza antes de embalar.",
+        "Defina cómo aprobar un material alternativo."
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Interface",
+          "Owner's evidence",
+          "Hold when"
+        ],
+        "es": [
+          "Interfaz",
+          "Evidencia del responsable",
+          "Dejar pendiente si"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Liner to shell",
+            "Seat section and insertion check",
+            "The liner tips or folds"
+          ],
+          "es": [
+            "Junta y tapa",
+            "Sección del asiento y control de inserción",
+            "La junta se inclina o se dobla"
+          ]
+        },
+        {
+          "en": [
+            "Shell to neck",
+            "Matched components and agreed application record",
+            "Neck revision is unidentified"
+          ],
+          "es": [
+            "Tapa y cuello",
+            "Componentes emparejados y registro de aplicación",
+            "Se desconoce la revisión del cuello"
+          ]
+        },
+        {
+          "en": [
+            "Assembly to packing",
+            "Handling route and contamination review",
+            "Responsibility is unassigned"
+          ],
+          "es": [
+            "Del montaje al embalaje",
+            "Recorrido y revisión de la limpieza",
+            "No hay un responsable asignado"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Does integration mean the liner is moulded in place?",
+          "answer": "Not necessarily. Ask the supplier to describe the actual construction and sequence; an inserted liner and an overmoulded feature need different evidence."
+        },
+        {
+          "question": "Can a substitute liner be approved by diameter alone?",
+          "answer": "No. Seat retention, material behaviour and sealing contact also matter. Repeat affected checks using the proposed substitute."
+        },
+        {
+          "question": "Who decides whether the package is suitable for its contents?",
+          "answer": "The buyer's product and quality owners confirm the intended use with the relevant material and package evidence; a mould trial alone is insufficient."
+        },
+        {
+          "question": "If the capper is not supplied with the mould, can its checks be omitted?",
+          "answer": "No. List them as a separate integration responsibility and do not report assembled-package acceptance until they are completed."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Integrada significa sobremoldeada?",
+          "answer": "No necesariamente. Pida la construcción y la secuencia reales. Una junta insertada y un elemento sobremoldeado requieren pruebas diferentes."
+        },
+        {
+          "question": "¿Basta el diámetro para aceptar otra junta?",
+          "answer": "No. También cuentan la retención, el comportamiento del material y el contacto de cierre. Repita los controles afectados con la alternativa propuesta."
+        },
+        {
+          "question": "¿Quién decide si el envase sirve para su contenido?",
+          "answer": "Los responsables de producto y calidad del comprador, con la documentación del material y del envase. La prueba del molde por sí sola no basta."
+        },
+        {
+          "question": "¿Se omiten los controles de la taponadora si no se incluye con el molde?",
+          "answer": "No. Asígnelos como responsabilidad de integración independiente y no declare aprobado el envase montado hasta completarlos."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Request a joint review with the liner supplier, mould maker and assembly integrator using one marked closure section.",
+      "es": "Reúna a proveedor de juntas, moldista e integrador con una sola sección anotada del cierre."
+    }
+  },
+  "preventing-cap-short-shots": {
+    "intro": {
+      "en": "When an unfinished rim or thread appears, ask for the cavity and the shot sequence before discussing a tool change. A cap that is always incomplete at one extremity tells a different story from several cavities that intermittently run short together. Preserve the parts in shot order rather than sending only the worst photograph.",
+      "es": "Ante un borde o una rosca incompletos, pida cavidad y secuencia de ciclos antes de hablar de retocar el molde. No es lo mismo que falte siempre el mismo extremo que varios llenados incompletos intermitentes en distintas cavidades. Conserve las piezas por ciclo, no solo la peor fotografía."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Map the last area to fill",
+          "paragraph": "Mark the missing material on a part drawing and compare samples from the same shot across cavities. Have the processor identify the gate, farthest fill region and any vent witness. The resulting map tells the team where to inspect; it is not proof by itself that a vent should be enlarged."
+        },
+        {
+          "heading": "Ask for a comparable pair of runs",
+          "paragraph": "Obtain an acceptable part and a short part, their material lot and condition, the recorded pressure traces and the actual trial settings. Check whether the process or resin changed between them. A pressure signal at the machine is not necessarily a measurement at the cavity; label the signal source before interpreting the difference."
+        },
+        {
+          "heading": "Release a correction, not a single good shot",
+          "paragraph": "Have the supplier state the suspected restriction, proposed correction and comparison conditions. Review subsequent samples for complete threads, seal edges and new flash or cosmetic damage. If the acceptable part can be produced only outside the agreed material or machine window, leave production approval open and request a revised trial plan."
+        },
+        {
+          "heading": "Separate short fill from a torn feature",
+          "paragraph": "Inspect the incomplete edge and the ejection history. If material was present and broke away during release, a filling adjustment addresses the wrong mechanism. Retain both the damaged part and any fragment."
+        },
+        {
+          "heading": "Check the material feeding history",
+          "paragraph": "Record the approved resin designation, lot and handling route for the affected run. Ask whether interruptions or material changes coincide with short shots before blaming the cavity geometry."
+        },
+        {
+          "heading": "Use a vent observation, not a guess",
+          "paragraph": "If air trapping is suspected, ask for a marked location, condition before cleaning and a comparable trial afterwards. A burn witness or short edge alone is not an instruction to alter vent steel."
+        },
+        {
+          "heading": "Decide what stock needs sorting",
+          "paragraph": "Use cavity and lot traceability to bound suspect goods. If the defect cannot be traced to an identifiable cavity group, get quality's wider containment decision before shipment."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Sitúe la última zona de llenado",
+          "paragraph": "Marque la falta de material en el plano y compare las cavidades de una misma inyección. Pida al técnico que señale entrada, extremo de llenado y señales en la salida de aire. El mapa orienta la inspección; por sí solo no justifica ampliar un venteo."
+        },
+        {
+          "heading": "Compare dos corridas que permitan sacar conclusiones",
+          "paragraph": "Pida una pieza completa y otra incompleta, lote y estado de la resina, curvas de presión y condiciones de prueba. Averigüe qué cambió entre ambas. La presión de la máquina no equivale necesariamente a una medición en cavidad: identifique el origen de la señal antes de interpretarla."
+        },
+        {
+          "heading": "Apruebe una corrección, no una sola pieza buena",
+          "paragraph": "Pida al proveedor la restricción sospechada, la medida propuesta y las condiciones de comparación. Revise roscas y bordes de cierre en muestras posteriores, además de posibles rebabas o daños nuevos. Si solo se llena fuera del intervalo acordado para resina o máquina, mantenga la aprobación pendiente y solicite otra prueba."
+        },
+        {
+          "heading": "Distinga llenado incompleto de rotura",
+          "paragraph": "Examine el borde y la secuencia de expulsión. Si el material estaba presente y se rompió al desmoldear, ajustar el llenado no resuelve el mecanismo. Conserve la pieza y el fragmento."
+        },
+        {
+          "heading": "Revise la alimentación del material",
+          "paragraph": "Registre designación aprobada, lote y manipulación de la resina en la corrida afectada. Compruebe si las faltas coinciden con interrupciones o cambios de material antes de culpar a la geometría."
+        },
+        {
+          "heading": "Documente el venteo antes de modificarlo",
+          "paragraph": "Si se sospecha aire atrapado, pida ubicación marcada, estado antes de limpiar y prueba posterior comparable. Una marca de quemadura o un borde incompleto no justifican por sí solos retocar el acero."
+        },
+        {
+          "heading": "Determine qué existencias deben clasificarse",
+          "paragraph": "Use cavidad y lote para acotar el material sospechoso. Si no puede aislarlo en un grupo identificable, solicite a calidad una decisión de contención más amplia antes del envío."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Keep a labelled complete specimen beside each incomplete example.",
+        "Record whether the fill loss follows one cavity or a whole shot.",
+        "Identify which setting or tool feature changed between comparison runs.",
+        "Document the missing feature on a drawing.",
+        "Check for evidence of breakage at ejection.",
+        "Identify the pressure signal source.",
+        "Retain the resin lot identity.",
+        "Record the condition of the suspected vent.",
+        "Inspect for new flash after a correction.",
+        "Set stock containment with quality before shipping."
+      ],
+      "es": [
+        "Guarde una muestra completa identificada junto a cada ejemplo incompleto.",
+        "Anote si la falta sigue a una cavidad o afecta al ciclo entero.",
+        "Identifique qué ajuste o detalle del molde cambió entre pruebas.",
+        "Marque en plano el detalle incompleto.",
+        "Busque indicios de rotura al expulsar.",
+        "Identifique el origen de la señal de presión.",
+        "Conserve la identificación del lote de resina.",
+        "Registre el estado del venteo sospechoso.",
+        "Revise si hay rebaba tras la corrección.",
+        "Acuerde la contención con calidad antes del envío."
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Observed pattern",
+          "Evidence to compare",
+          "Decision to withhold"
+        ],
+        "es": [
+          "Patrón observado",
+          "Qué comparar",
+          "Decisión que se pospone"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "One cavity repeatedly short",
+            "Gate and vent condition against a good cavity",
+            "Changing the entire tool"
+          ],
+          "es": [
+            "Siempre la misma cavidad incompleta",
+            "Estado de entrada y venteo frente a otra cavidad",
+            "Modificar todo el molde"
+          ]
+        },
+        {
+          "en": [
+            "Several cavities intermittent",
+            "Shot history, resin lot and fill signals",
+            "Cutting steel on one suspect cavity"
+          ],
+          "es": [
+            "Varias cavidades de forma intermitente",
+            "Historial de ciclos, lote y señales de llenado",
+            "Retocar una única cavidad sospechosa"
+          ]
+        },
+        {
+          "en": [
+            "Filled but now flashing",
+            "Before-and-after samples at the same locations",
+            "Accepting a cosmetic trade-off without review"
+          ],
+          "es": [
+            "Llena, pero aparece rebaba",
+            "Muestras de los mismos puntos antes y después",
+            "Aceptar el defecto nuevo sin revisión"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Should we simply request a higher injection pressure?",
+          "answer": "No. First establish the fill pattern and recorded conditions; extra pressure can conceal the cause or create another defect."
+        },
+        {
+          "question": "Does an incomplete thread count if the cap still screws on?",
+          "answer": "Check it against the approved thread drawing and agreed engagement test. A single successful fit does not override a missing feature."
+        },
+        {
+          "question": "Can photographs close an intermittent issue?",
+          "answer": "They locate the defect, but release needs traceable trial samples and repeatability evidence under the agreed conditions."
+        },
+        {
+          "question": "What if flash appears after the short shot disappears?",
+          "answer": "Treat the flash as a new trial finding. Compare both defects against acceptance limits before releasing the change."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Conviene pedir más presión directamente?",
+          "answer": "No. Primero identifique el patrón y las condiciones. Subir la presión puede ocultar la causa o crear otro defecto."
+        },
+        {
+          "question": "¿Importa una rosca incompleta si la tapa enrosca?",
+          "answer": "Compárela con el plano y el ensayo de acoplamiento acordado. Que una muestra enrosque no sustituye un detalle ausente."
+        },
+        {
+          "question": "¿Cierran el problema unas fotografías?",
+          "answer": "Sirven para localizarlo; la aprobación requiere muestras identificadas y evidencia de repetibilidad en las condiciones acordadas."
+        },
+        {
+          "question": "¿Y si desaparece la falta pero aparece rebaba?",
+          "answer": "Registre la rebaba como nuevo hallazgo. Compare ambos defectos con los límites de aceptación antes de liberar el cambio."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Send the cavity map, paired samples and trial history before asking for a short-shot corrective quotation.",
+      "es": "Envíe el mapa de cavidades, las muestras comparables y el historial de prueba antes de cotizar la corrección."
+    }
+  },
+  "multi-start-thread-cap-design": {
+    "intro": {
+      "en": "Count the thread starts on the cap and neck together. Two closures can look similar yet engage at a different height or stop at a different orientation. For a quotation, provide the controlled neck finish and matching cap section as a pair, not a photograph of the thread profile alone.",
+      "es": "Cuente las entradas de rosca en la tapa y en el cuello como un conjunto. Dos cierres de aspecto similar pueden enganchar a distinta altura o parar en otra posición. Para cotizar, entregue el plano vigente del cuello y la sección de tapa correspondiente; una foto del perfil no basta."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Distinguish the lead from the pitch",
+          "paragraph": "Ask the drawing owner to identify the axial travel per revolution, spacing of adjacent threads, number of starts and direction. Mark each entry and the seating datum on a section or developed view. If the quotation uses a different convention for lead and pitch, resolve the labels before approving the cavity design."
+        },
+        {
+          "heading": "Check engagement from each entry",
+          "paragraph": "Use identified matching necks to compare starting, run-down and final seating from the available entries. Where a dispensing feature must face a particular direction, record that orientation separately from closing torque. A cap can reach the required torque before reaching the intended seating position; the torque number alone would miss that fault."
+        },
+        {
+          "heading": "Review how the mould releases the thread",
+          "paragraph": "Ask the toolmaker to show the proposed unscrewing or ejection sequence against the cap material and thread geometry. Inspect trial threads for damage and pair the dimensional or go/no-go inspection with a functional assembly test. If the drawing, gauge and mating neck use different revisions, stop the comparison until their identities match."
+        },
+        {
+          "heading": "Map the first contact with the neck",
+          "paragraph": "Identify the lead-in geometry and the available clearance at engagement. Ask the supplier to demonstrate how a user or capping head finds the start without forcing the cap into position."
+        },
+        {
+          "heading": "Separate orientation from closing height",
+          "paragraph": "If a spout or graphic must line up, define its angular reference independently of axial seating. Ask quality to record both observations on the same cap and neck assembly."
+        },
+        {
+          "heading": "Compare starts across cavities",
+          "paragraph": "Label trial caps by cavity and record which entry was used on each assembly. A recurring fault on one start can be missed if every trial cap is applied from the easiest entry."
+        },
+        {
+          "heading": "Keep gauge revisions with the tool",
+          "paragraph": "Identify which gauge checks thread form and which checks assembled seating. Store the references alongside the final thread drawing so a future tool repair is not accepted on an obsolete gauge."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Distinga el avance del paso",
+          "paragraph": "Pida al responsable del plano que identifique el desplazamiento axial por vuelta, la separación entre filetes adyacentes, el número de entradas y el sentido. Marque las entradas y la referencia de asiento en una sección o desarrollo. Si la oferta usa otra convención para avance y paso, aclárenla antes de aprobar la cavidad."
+        },
+        {
+          "heading": "Pruebe el acoplamiento por cada entrada",
+          "paragraph": "Use cuellos identificados para comparar el inicio, el recorrido y el asiento desde las entradas disponibles. Si un dosificador debe mirar en una dirección concreta, regístrela aparte del par de cierre. La tapa puede alcanzar el par previsto antes de quedar asentada: ese valor por sí solo no revela el fallo."
+        },
+        {
+          "heading": "Revise cómo se desmoldea la rosca",
+          "paragraph": "Pida al moldista que explique el desenroscado o la expulsión previstos en relación con la geometría y el material. Busque daños en las roscas de prueba y complemente el control dimensional o con calibre pasa/no pasa con un montaje funcional. Si plano, calibre y cuello corresponden a revisiones distintas, detenga la comparación."
+        },
+        {
+          "heading": "Localice el primer contacto con el cuello",
+          "paragraph": "Identifique la geometría de entrada y su holgura. Pida una demostración de cómo el usuario o el cabezal encuentra la entrada sin forzar la tapa."
+        },
+        {
+          "heading": "Separe orientación y altura de cierre",
+          "paragraph": "Si una boquilla o gráfico debe quedar alineado, defina su referencia angular independientemente del asiento axial. Pida a calidad ambas observaciones en el mismo conjunto."
+        },
+        {
+          "heading": "Compare entradas por cavidad",
+          "paragraph": "Identifique las tapas por cavidad y registre qué entrada se usó en cada montaje. Un fallo repetido en una entrada puede pasar inadvertido si todas las tapas se prueban desde la más fácil."
+        },
+        {
+          "heading": "Conserve las revisiones de los calibres con el molde",
+          "paragraph": "Identifique qué calibre comprueba el perfil y cuál comprueba el asiento montado. Archive las referencias con el plano final para no aceptar una reparación con un calibre obsoleto."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Identify each entry and its angular relationship to the closure feature.",
+        "Specify which neck revision the acceptance gauge represents.",
+        "Record seating and opening behaviour separately for trial assemblies.",
+        "State thread direction.",
+        "Label pitch and lead explicitly.",
+        "Mark the axial seating datum.",
+        "Inspect lead-in damage after demoulding.",
+        "Identify which entry each trial used.",
+        "Check spout orientation if specified.",
+        "Retain matched cap and neck assemblies."
+      ],
+      "es": [
+        "Identifique cada entrada y su relación angular con el detalle funcional de la tapa.",
+        "Indique la revisión del cuello representada por el calibre de aceptación.",
+        "Registre por separado el asiento y la apertura de los conjuntos de prueba.",
+        "Indique el sentido de la rosca.",
+        "Identifique paso y avance sin ambigüedad.",
+        "Marque la referencia axial de asiento.",
+        "Revise daños en la entrada tras desmoldear.",
+        "Identifique la entrada usada en cada prueba.",
+        "Compruebe la orientación de la boquilla si se especifica.",
+        "Conserve conjuntos emparejados de tapa y cuello."
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Drawing feature",
+          "Trial observation",
+          "Reason for a hold"
+        ],
+        "es": [
+          "Detalle del plano",
+          "Observación en prueba",
+          "Motivo para no aprobar"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Start timing",
+            "Entry engages consistently from the intended position",
+            "Cross-threading on one entry"
+          ],
+          "es": [
+            "Posición de las entradas",
+            "Enganche repetible desde la posición prevista",
+            "Una entrada cruza la rosca"
+          ]
+        },
+        {
+          "en": [
+            "Lead and seat",
+            "Cap reaches the designated seating datum",
+            "Torque reached before seating"
+          ],
+          "es": [
+            "Avance y asiento",
+            "La tapa alcanza la referencia de asiento",
+            "Se alcanza el par sin llegar al asiento"
+          ]
+        },
+        {
+          "en": [
+            "Release route",
+            "Threads retain their form after ejection",
+            "Damaged flank on identified cavities"
+          ],
+          "es": [
+            "Desmoldeo",
+            "Los filetes conservan la forma tras la expulsión",
+            "Flanco dañado en cavidades identificadas"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Can more starts be substituted without a new neck review?",
+          "answer": "No. The cap and neck form a pair; changes to entry geometry or lead may alter engagement and seating."
+        },
+        {
+          "question": "Does a passing gauge prove the closure seals?",
+          "answer": "No. It addresses the features the gauge represents. Check sealing on the agreed package with the specified application method."
+        },
+        {
+          "question": "Who sets the torque limit?",
+          "answer": "The closure and package owners agree it for the intended use and documented test. Do not derive it from the number of thread starts."
+        },
+        {
+          "question": "Is opening torque enough to prove start orientation?",
+          "answer": "No. Opening torque and orientation describe different characteristics; inspect the specified angular reference on the seated assembly."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Se pueden añadir entradas sin revisar el cuello?",
+          "answer": "No. Tapa y cuello forman pareja; cambiar la entrada o el avance puede alterar el acoplamiento y el asiento."
+        },
+        {
+          "question": "¿Pasar el calibre demuestra estanquidad?",
+          "answer": "No. El calibre verifica los detalles que representa. Compruebe el sello en el envase acordado y con el método de aplicación previsto."
+        },
+        {
+          "question": "¿Quién fija el límite de par?",
+          "answer": "Los responsables del cierre y del envase lo acuerdan para el uso y el ensayo definidos. No se deduce del número de entradas."
+        },
+        {
+          "question": "¿Basta el par de apertura para demostrar la orientación?",
+          "answer": "No. Par de apertura y orientación describen características distintas; inspeccione la referencia angular especificada con el conjunto asentado."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Request a marked-up cap and neck drawing showing start timing, seating and the proposed thread-release sequence.",
+      "es": "Solicite planos de tapa y cuello anotados con la posición de las entradas, el asiento y la secuencia de desmoldeo."
+    }
+  },
+  "linerless-vs-liner-based-sealing": {
+    "intro": {
+      "en": "Compare two complete packages, not the component price of a liner against zero. The fair comparison uses the proposed cap, the intended neck, the actual contents and the same agreed handling scenario. If any of these differs, note the difference before comparing test results.",
+      "es": "Compare dos envases completos, no el precio de una junta frente a cero. Una comparación útil exige la tapa propuesta, el cuello previsto, el contenido real y el mismo escenario de manipulación acordado. Si algo difiere, anótelo antes de comparar los resultados."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Sketch where each closure seals",
+          "paragraph": "Mark the contact on a section: plug, rim or liner against the mating neck. Ask which surface needs inspection when an assembled cap leaks."
+        },
+        {
+          "heading": "Test neck variation on both options",
+          "paragraph": "Select neck samples representing the agreed drawing variation. Do not compare one design on a convenient nominal neck with the other on production samples."
+        },
+        {
+          "heading": "Include liner handling in the offer",
+          "paragraph": "For the lined option, assign purchasing, storage, insertion and inspection of the liner. State who manages a lot change or an inserted component found missing."
+        },
+        {
+          "heading": "Identify the linerless control dimensions",
+          "paragraph": "For a moulded seal, identify the dimensions and surface condition that create contact. Ask how cavity-specific drift will be noticed before it affects assembled packages."
+        },
+        {
+          "heading": "Use one agreed application method",
+          "paragraph": "Record how the cap is applied, when it is opened and how leakage is assessed. If test methods differ, request comparable trials rather than ranking unlike leak reports."
+        },
+        {
+          "heading": "Do not assume material suitability",
+          "paragraph": "Have the product owner review the intended contents against the actual contact materials. A generic resin or liner description does not establish suitability for this packaged product."
+        },
+        {
+          "heading": "Cost the change after handover",
+          "paragraph": "Compare additional components and assembly checks against tooling inspection and seal maintenance. Ask who owns revalidation if the neck supplier, liner grade or cap resin changes."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Dibuje dónde sella cada cierre",
+          "paragraph": "Marque en sección el contacto del obturador, del labio o de la junta con el cuello. Identifique qué superficie se inspeccionará si el conjunto pierde."
+        },
+        {
+          "heading": "Use la misma variación de cuello",
+          "paragraph": "Seleccione cuellos que representen la variación acordada en el plano. No compare un diseño con un cuello nominal y el otro con muestras de producción."
+        },
+        {
+          "heading": "Incluya la gestión de la junta en la oferta",
+          "paragraph": "Para la opción con junta, asigne compra, almacenamiento, inserción e inspección. Indique quién gestiona un cambio de lote o una pieza sin junta."
+        },
+        {
+          "heading": "Identifique las cotas del cierre sin junta",
+          "paragraph": "Determine qué cotas y qué estado superficial generan el contacto en el sello moldeado. Pregunte cómo se detectará una deriva por cavidad antes de que afecte al conjunto."
+        },
+        {
+          "heading": "Aplique un único método acordado",
+          "paragraph": "Registre cómo se coloca la tapa, cuándo se abre y cómo se evalúan las fugas. Si los métodos difieren, pida ensayos comparables en lugar de ordenar resultados incompatibles."
+        },
+        {
+          "heading": "No presuponga compatibilidad",
+          "paragraph": "El responsable del producto debe revisar el contenido previsto y los materiales de contacto reales. Una designación genérica de resina o junta no demuestra que sirva para ese producto."
+        },
+        {
+          "heading": "Valore los cambios posteriores a la entrega",
+          "paragraph": "Compare componentes y controles de montaje con inspección y mantenimiento del sello moldeado. Aclare quién revalida el conjunto si cambia el cuello, la junta o la resina."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Identify mating neck revision.",
+        "Mark the actual sealing contact.",
+        "Document contents and handling conditions.",
+        "List liner supplier and grade.",
+        "Assign insertion inspection.",
+        "Identify moulded-seal gauges.",
+        "Match test neck samples.",
+        "Record application and opening method.",
+        "Define leakage acceptance with quality.",
+        "Confirm local end-of-life route before making environmental claims."
+      ],
+      "es": [
+        "Identifique la revisión del cuello.",
+        "Marque el contacto de cierre real.",
+        "Documente contenido y manipulación.",
+        "Anote proveedor y calidad de junta.",
+        "Asigne el control de inserción.",
+        "Identifique los calibres del sello moldeado.",
+        "Empareje los cuellos de prueba.",
+        "Registre colocación y apertura.",
+        "Acuerde con calidad el criterio de fugas.",
+        "Confirme la gestión local del residuo antes de hacer afirmaciones ambientales."
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Option",
+          "Evidence to compare",
+          "Reason to pause"
+        ],
+        "es": [
+          "Opción",
+          "Qué comparar",
+          "Motivo de pausa"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Lined closure",
+            "Seated liner and identified material lot",
+            "Insertion or sourcing remains unassigned"
+          ],
+          "es": [
+            "Con junta",
+            "Junta asentada y lote identificado",
+            "No hay responsable de inserción o suministro"
+          ]
+        },
+        {
+          "en": [
+            "Moulded seal",
+            "Matched neck and cavity-specific seal dimensions",
+            "Contact surface is not controlled"
+          ],
+          "es": [
+            "Sello moldeado",
+            "Cuello emparejado y cotas por cavidad",
+            "Superficie de contacto sin control"
+          ]
+        },
+        {
+          "en": [
+            "Either architecture",
+            "Same filled-package protocol",
+            "Different test methods conceal the comparison"
+          ],
+          "es": [
+            "Ambas arquitecturas",
+            "Mismo protocolo en envase lleno",
+            "Los métodos distintos ocultan la comparación"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Is linerless always cheaper?",
+          "answer": "Not necessarily. Compare tooling, components, assembly checks and change risk at the buyer's expected volumes."
+        },
+        {
+          "question": "Can one closure use the other's torque result?",
+          "answer": "Only if the package owner has established a comparable method and validated that result for both assemblies."
+        },
+        {
+          "question": "Does removing a liner prove recyclability?",
+          "answer": "No. Check the complete pack and local collection and recycling route before making a claim."
+        },
+        {
+          "question": "Which option should proceed if neither passes?",
+          "answer": "Neither is released. Record the failing condition for each and agree the next discriminating trial."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Es siempre más barato prescindir de la junta?",
+          "answer": "No necesariamente. Compare molde, componentes, controles y riesgo de cambio para el volumen previsto."
+        },
+        {
+          "question": "¿Sirve el resultado de par de un cierre para el otro?",
+          "answer": "Solo si se ha establecido un método comparable y se ha validado ese resultado en ambos conjuntos."
+        },
+        {
+          "question": "¿Quitar la junta demuestra reciclabilidad?",
+          "answer": "No. Revise el envase completo y el sistema local de recogida y reciclaje antes de afirmarlo."
+        },
+        {
+          "question": "¿Qué opción se aprueba si ninguna supera la prueba?",
+          "answer": "Ninguna. Registre el fallo de cada una y acuerde la siguiente prueba que permita diferenciarlas."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Ask for two quotations tied to the same neck, use case and acceptance protocol.",
+      "es": "Pida dos ofertas ligadas al mismo cuello, al mismo uso y al mismo protocolo de aceptación."
+    }
+  },
+  "zero-defect-cap-production-quality-system": {
+    "intro": {
+      "en": "Treat “zero defects” as a quality objective, not a promise or a sampling plan. The useful purchasing question is what happens when one cavity starts producing bad caps: which goods are held, who can release them, and what evidence demonstrates recovery?",
+      "es": "Trate «cero defectos» como un objetivo de calidad, no como una garantía ni un plan de muestreo. La pregunta útil es qué ocurre cuando una cavidad empieza a producir tapas defectuosas: qué producto se retiene, quién puede liberarlo y cómo se demuestra la recuperación."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Translate defects into decisions",
+          "paragraph": "For each critical characteristic, identify the drawing requirement or approved limit sample and its inspection method. Separate safety or functional issues from appearance deviations requiring buyer judgement."
+        },
+        {
+          "heading": "Make the cavity map usable on shift",
+          "paragraph": "Ask an operator to trace one sample to its cavity and production lot using the proposed labels. If a part cannot be traced individually, document the larger containment unit."
+        },
+        {
+          "heading": "Specify who controls each gauge",
+          "paragraph": "Record gauge identification, inspection method and verification status. Compare operators on the same reference parts before treating small differences as tool wear."
+        },
+        {
+          "heading": "Agree on sampling around interruptions",
+          "paragraph": "Define checks at startup, changeover, maintenance and stable running with the buyer's quality team. The chosen frequency must follow the actual risk and available controls."
+        },
+        {
+          "heading": "Rehearse one failed sample",
+          "paragraph": "Use a labelled example to walk through isolation, last accepted check and affected stock. Require a named decision maker before suspect material returns to normal flow."
+        },
+        {
+          "heading": "Separate correction from release",
+          "paragraph": "Document what was changed and its scope. Release needs new evidence from affected cavities and a check that the correction did not move the problem elsewhere."
+        },
+        {
+          "heading": "Hand over a record someone can retrieve",
+          "paragraph": "Review one completed example with drawing revision, lot, cavity, finding, disposition and release signature. A blank form alone does not show that containment works."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Convierta defectos en decisiones",
+          "paragraph": "Para cada característica crítica, identifique el requisito del plano o la muestra límite y su inspección. Distinga fallos funcionales de desviaciones de aspecto que deba valorar el comprador."
+        },
+        {
+          "heading": "Pruebe el mapa de cavidades en el turno",
+          "paragraph": "Pida al operario que relacione una muestra con su cavidad y lote mediante las etiquetas previstas. Si no puede rastrearse individualmente, documente la unidad de contención más amplia."
+        },
+        {
+          "heading": "Asigne un responsable a cada calibre",
+          "paragraph": "Registre identificación, método y estado de verificación del calibre. Compare a los operarios con las mismas referencias antes de atribuir pequeñas diferencias al desgaste."
+        },
+        {
+          "heading": "Acuerde el muestreo tras interrupciones",
+          "paragraph": "Defina con calidad los controles al arranque, tras cambios, después del mantenimiento y en régimen estable. La frecuencia depende del riesgo y los controles reales."
+        },
+        {
+          "heading": "Simule la detección de una muestra defectuosa",
+          "paragraph": "Use un ejemplo identificado para recorrer aislamiento, último control conforme y existencias afectadas. Designe quién debe autorizar la vuelta al flujo habitual."
+        },
+        {
+          "heading": "Separe corrección y liberación",
+          "paragraph": "Documente qué se cambió y su alcance. Para liberar, pida nueva evidencia de las cavidades afectadas y compruebe que el problema no se trasladó a otro punto."
+        },
+        {
+          "heading": "Entregue un registro recuperable",
+          "paragraph": "Revise un ejemplo cumplimentado con revisión del plano, lote, cavidad, hallazgo, decisión y firma de liberación. Un impreso vacío no demuestra que funcione la contención."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "List controlled drawing revisions.",
+        "Name critical features.",
+        "Approve appearance limit samples.",
+        "Label reference gauges.",
+        "Link resin lot to production lot.",
+        "Verify cavity identification.",
+        "Set sampling triggers.",
+        "Define the quarantine boundary.",
+        "Name release authority.",
+        "Keep restart evidence with the corrective record."
+      ],
+      "es": [
+        "Enumere las revisiones vigentes.",
+        "Identifique los detalles críticos.",
+        "Apruebe las muestras límite de aspecto.",
+        "Identifique los calibres de referencia.",
+        "Vincule lote de resina y producción.",
+        "Compruebe la identificación por cavidad.",
+        "Establezca cuándo muestrear.",
+        "Delimite la cuarentena.",
+        "Designe la autoridad de liberación.",
+        "Archive la prueba de rearranque con el registro correctivo."
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Event",
+          "Evidence",
+          "Disposition"
+        ],
+        "es": [
+          "Suceso",
+          "Evidencia",
+          "Decisión"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Gauge status uncertain",
+            "Reference check and last verified use",
+            "Hold affected measurements"
+          ],
+          "es": [
+            "Calibre dudoso",
+            "Referencia y último uso verificado",
+            "Retener las mediciones afectadas"
+          ]
+        },
+        {
+          "en": [
+            "One cavity outside limit",
+            "Cavity map and lot boundary",
+            "Contain the identifiable stock"
+          ],
+          "es": [
+            "Cavidad fuera de límite",
+            "Mapa y alcance del lote",
+            "Aislar existencias identificables"
+          ]
+        },
+        {
+          "en": [
+            "Corrective action complete",
+            "Restart samples and signed review",
+            "Release only the agreed scope"
+          ],
+          "es": [
+            "Corrección terminada",
+            "Muestras de rearranque y revisión firmada",
+            "Liberar solo el alcance acordado"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Does a defect-free sample prove the lot is perfect?",
+          "answer": "No. It shows the result for the inspected sample under the agreed scheme."
+        },
+        {
+          "question": "Must every buyer use the same sampling rate?",
+          "answer": "No. Agree risk, intended use and process controls with the responsible quality owner."
+        },
+        {
+          "question": "Can a shift supervisor approve a visual deviation?",
+          "answer": "Only if the agreed authority allows it. Otherwise hold the affected goods for buyer disposition."
+        },
+        {
+          "question": "What makes the system auditable?",
+          "answer": "A retrievable trail from a labelled finding through containment, correction, verification and release."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Una muestra conforme demuestra que todo el lote es perfecto?",
+          "answer": "No. Demuestra el resultado de la muestra inspeccionada con el plan acordado."
+        },
+        {
+          "question": "¿Deben usar todos la misma frecuencia?",
+          "answer": "No. Acuerde el riesgo, el uso y los controles con el responsable de calidad."
+        },
+        {
+          "question": "¿Puede el jefe de turno aceptar una desviación visual?",
+          "answer": "Solo si tiene esa autorización acordada. En caso contrario retenga las piezas para decisión del comprador."
+        },
+        {
+          "question": "¿Qué hace auditable el sistema?",
+          "answer": "Una cadena recuperable desde el hallazgo identificado hasta contención, corrección, verificación y liberación."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Ask the supplier to demonstrate one cavity-specific containment exercise before accepting the quality plan.",
+      "es": "Pida una demostración de contención por cavidad antes de aceptar el plan de calidad."
+    }
+  },
+  "managing-cap-shrinkage": {
+    "intro": {
+      "en": "When caps measure small after a trial, do not authorize a steel correction from one hot part. Establish how the part was moulded, when it was measured and which datum was used. Only then can the team decide whether a repeated dimensional shift belongs to the tool, material or process.",
+      "es": "Si las tapas salen pequeñas en una prueba, no autorice retocar el acero por una sola pieza todavía caliente. Establezca cómo se moldeó, cuándo se midió y qué referencia se utilizó. Solo entonces podrá distinguirse una desviación repetida del molde, del material o del proceso."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Choose the dimensions that drive fit",
+          "paragraph": "Mark the seal, thread and mating datums on the approved drawing. A changing outside diameter is not interchangeable with a changing plug diameter; each affects a different interface."
+        },
+        {
+          "heading": "Fix a measurement clock",
+          "paragraph": "Agree the interval and conditions between ejection and measurement. Keep early readings if useful, but label them separately from the readings used for formal acceptance."
+        },
+        {
+          "heading": "Keep lot and cavity identities together",
+          "paragraph": "Compare the same cavity across shots and lots, then examine the spread between cavities. A mixed bag of samples cannot distinguish a local cavity difference from a shift affecting the whole run."
+        },
+        {
+          "heading": "Check the measurement setup first",
+          "paragraph": "Verify the gauge and how the cap sits against its datum. If clamping or orientation changes the reading, resolve the method with quality before changing the cavity."
+        },
+        {
+          "heading": "Match the process and cooling record",
+          "paragraph": "Attach material designation, batch, relevant process settings and cooling conditions to each comparison. A new resin lot paired with a new cooling condition is not an isolated material trial."
+        },
+        {
+          "heading": "Set a gate for cutting steel",
+          "paragraph": "Require repeatable conditioned measurements, a verified gauge and a review of the affected interfaces. Ask the drawing owner to approve the correction direction and revision before irreversible work."
+        },
+        {
+          "heading": "Repeat the mating check after correction",
+          "paragraph": "Keep before-and-after parts from matching cavities. Confirm the corrected dimension and the assembled function; an improved nominal reading does not automatically restore seal or engagement."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Elija las cotas que gobiernan el ajuste",
+          "paragraph": "Marque en el plano aprobado el cierre, la rosca y las referencias de montaje. Una variación del diámetro exterior no equivale a otra del obturador: afectan a interfaces distintas."
+        },
+        {
+          "heading": "Fije el momento de medida",
+          "paragraph": "Acuerde el intervalo y las condiciones entre expulsión y medición. Conserve las lecturas tempranas si son útiles, pero sepárelas de las usadas para la aceptación formal."
+        },
+        {
+          "heading": "Conserve juntos lote y cavidad",
+          "paragraph": "Compare la misma cavidad entre ciclos y lotes y después la dispersión entre cavidades. Una bolsa de piezas mezcladas no distingue una diferencia local de un desplazamiento general."
+        },
+        {
+          "heading": "Compruebe primero el montaje de medida",
+          "paragraph": "Verifique el instrumento y el apoyo de la tapa contra su referencia. Si la sujeción u orientación cambia la lectura, resuelva el método con calidad antes de modificar la cavidad."
+        },
+        {
+          "heading": "Asocie proceso y refrigeración",
+          "paragraph": "Adjunte material, lote, ajustes relevantes y refrigeración a cada comparación. Cambiar simultáneamente lote y refrigeración no constituye una prueba aislada del material."
+        },
+        {
+          "heading": "Defina cuándo retocar el acero",
+          "paragraph": "Exija medidas repetibles en piezas acondicionadas, calibre verificado y revisión de las interfaces afectadas. Antes del retoque irreversible, el responsable del plano debe aprobar sentido y revisión."
+        },
+        {
+          "heading": "Repita el montaje tras la corrección",
+          "paragraph": "Guarde piezas de las mismas cavidades antes y después. Confirme cota y función montada: acercarse al valor nominal no garantiza por sí solo el sellado ni el acoplamiento."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Identify resin grade and lot.",
+        "Mark the controlled dimension.",
+        "Record the drawing datum.",
+        "Label cavity and shot.",
+        "Set conditioning time.",
+        "Record conditioning environment.",
+        "Verify the measuring fixture.",
+        "Record cooling conditions.",
+        "Compare mating necks of the same revision.",
+        "Archive the signed steel-change decision."
+      ],
+      "es": [
+        "Identifique calidad y lote de resina.",
+        "Marque la cota controlada.",
+        "Registre la referencia del plano.",
+        "Identifique cavidad y ciclo.",
+        "Fije el tiempo de acondicionamiento.",
+        "Registre el ambiente de acondicionamiento.",
+        "Verifique el útil de medida.",
+        "Anote las condiciones de refrigeración.",
+        "Compare cuellos de una misma revisión.",
+        "Archive la decisión firmada de retocar el acero."
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Observed shift",
+          "Comparison to request",
+          "Hold point"
+        ],
+        "es": [
+          "Desviación observada",
+          "Comparación solicitada",
+          "Punto de espera"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Early versus later reading",
+            "Same cavity and conditioning record",
+            "Do not mix measurement ages"
+          ],
+          "es": [
+            "Lectura temprana frente a tardía",
+            "Misma cavidad y registro de acondicionamiento",
+            "No mezclar tiempos de medida"
+          ]
+        },
+        {
+          "en": [
+            "One cavity different",
+            "Matched shots and gauge setup",
+            "Check the local condition first"
+          ],
+          "es": [
+            "Una cavidad diferente",
+            "Ciclos comparables y mismo montaje de medida",
+            "Revisar primero la condición local"
+          ]
+        },
+        {
+          "en": [
+            "All cavities shift with a lot change",
+            "Controlled material comparison",
+            "Do not assume steel error"
+          ],
+          "es": [
+            "Todas cambian con el lote",
+            "Comparación controlada de materiales",
+            "No suponer un fallo del acero"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Can a resin data-sheet shrinkage value set the final cavity size?",
+          "answer": "It informs design, but the actual geometry, process and agreed measurement conditions still need trial evidence."
+        },
+        {
+          "question": "Should hot measurements be discarded?",
+          "answer": "No. They can describe a trend if labelled, but they do not replace the agreed conditioned measurement."
+        },
+        {
+          "question": "What if dimensions pass but mating fails?",
+          "answer": "Inspect the relevant interface and functional test. Do not release on an unrelated passing dimension."
+        },
+        {
+          "question": "Who approves an irreversible cavity correction?",
+          "answer": "The responsible drawing and tooling owners, using a traceable trial comparison and an agreed revision."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿El dato de contracción de la ficha fija la cavidad definitiva?",
+          "answer": "Orienta el diseño, pero geometría, proceso y condiciones de medida requieren evidencia de prueba."
+        },
+        {
+          "question": "¿Deben desecharse las medidas en caliente?",
+          "answer": "No. Bien identificadas muestran tendencias, pero no sustituyen la medición acondicionada acordada."
+        },
+        {
+          "question": "¿Y si las cotas cumplen pero el montaje falla?",
+          "answer": "Revise la interfaz afectada y su ensayo funcional. No libere por una cota conforme que no resuelve el fallo."
+        },
+        {
+          "question": "¿Quién aprueba una corrección irreversible?",
+          "answer": "Los responsables de plano y molde, con comparación de prueba trazable y revisión acordada."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Send the cavity-by-cavity readings with resin lot, conditioning time and gauge method for a steel-change review.",
+      "es": "Envíe las lecturas por cavidad con lote, tiempo de acondicionamiento y método de medida para revisar el retoque."
+    }
+  },
+  "zero-defect-cap-sealing-surfaces": {
+    "intro": {
+      "en": "A clean-looking cap can still leak; a visible mark may be harmless if it lies outside the functional contact. Define the sealing band on the approved section before sorting parts. Inspection becomes useful when each observation is tied to a cavity, a mating neck and a decision about the assembled package.",
+      "es": "Una tapa de buen aspecto puede perder, y una marca visible puede ser inocua fuera del contacto funcional. Defina la banda de sellado en la sección aprobada antes de clasificar piezas. La inspección sirve cuando cada hallazgo se vincula a cavidad, cuello y decisión sobre el conjunto."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Mark what actually contacts the neck",
+          "paragraph": "Identify the sealing land or plug and its mating surface. Mark permitted parting or witness locations separately. A mould parting line on the cap is not automatically the seal line."
+        },
+        {
+          "heading": "Use visual limits a second inspector can repeat",
+          "paragraph": "Agree lighting, orientation and reference samples for scratches, flash or discontinuities. Record the location relative to the contact band, not just a judgement such as “minor mark.”"
+        },
+        {
+          "heading": "Match each gauge to its feature",
+          "paragraph": "Record the method for the plug or critical land and any thread gauge used. Passing a thread check says nothing by itself about continuity of the sealing surface."
+        },
+        {
+          "heading": "Keep torque and leakage distinguishable",
+          "paragraph": "Identify the mating neck and application method, then record the agreed torque and leak observations separately. Passing one test must not erase a failure in the other."
+        },
+        {
+          "heading": "Use cavity identity to bound a defect",
+          "paragraph": "Keep failed assemblies together and identify their cavity and lot. Compare the same location on other cavities before classifying the issue as isolated or common to the tool."
+        },
+        {
+          "heading": "Escalate a borderline witness correctly",
+          "paragraph": "Send quality the marked image, physical sample and functional result. If the drawing does not classify that location, request a written decision rather than inventing a visual tolerance."
+        },
+        {
+          "heading": "Release only the tested configuration",
+          "paragraph": "Retain the accepted neck, cap material and trial references. If the neck finish or application condition changes, identify which checks need repeating before extending the approval."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Marque el contacto real con el cuello",
+          "paragraph": "Identifique la banda u obturador y la superficie correspondiente del cuello. Marque aparte las zonas permitidas de partición o huella. La línea de partición no es necesariamente la de sellado."
+        },
+        {
+          "heading": "Use límites visuales reproducibles",
+          "paragraph": "Acuerde iluminación, orientación y muestras de referencia para rayas, rebabas o discontinuidades. Anote la posición respecto a la banda de contacto; «marca menor» no identifica el defecto."
+        },
+        {
+          "heading": "Asocie cada calibre a su detalle",
+          "paragraph": "Registre el método para el obturador o la banda crítica y el calibre de rosca utilizado. Que la rosca cumpla no demuestra continuidad de la superficie de cierre."
+        },
+        {
+          "heading": "Distinga par y fugas",
+          "paragraph": "Identifique cuello y método de aplicación y registre por separado el par y el resultado del ensayo de fugas. Superar una prueba no anula el fallo de la otra."
+        },
+        {
+          "heading": "Acote el defecto por cavidad",
+          "paragraph": "Conserve juntos los conjuntos fallidos e identifique cavidad y lote. Compare el mismo punto en otras cavidades antes de declarar el fallo local o común."
+        },
+        {
+          "heading": "Escale una huella dudosa",
+          "paragraph": "Entregue a calidad imagen anotada, muestra física y resultado funcional. Si el plano no clasifica esa posición, pida decisión escrita en lugar de inventar una tolerancia visual."
+        },
+        {
+          "heading": "Libere solo la configuración ensayada",
+          "paragraph": "Conserve las referencias de cuello, material y prueba aprobados. Si cambia el acabado del cuello o la aplicación, determine qué controles repetir antes de extender la aprobación."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Mark the critical seal band.",
+        "Identify the mating neck lot.",
+        "Tag cavity IDs on samples.",
+        "Record cap resin lot.",
+        "Set visual viewing conditions.",
+        "Approve a borderline reference sample.",
+        "Identify the plug measurement method.",
+        "Record the applied torque method.",
+        "Define the leak-test disposition.",
+        "Retain failed assemblies for investigation."
+      ],
+      "es": [
+        "Marque la banda crítica.",
+        "Identifique el lote del cuello.",
+        "Etiquete las muestras por cavidad.",
+        "Anote el lote de resina.",
+        "Fije las condiciones visuales.",
+        "Apruebe una muestra límite.",
+        "Identifique el método de medir el obturador.",
+        "Registre el método de aplicación del par.",
+        "Defina la decisión tras el ensayo de fugas.",
+        "Conserve conjuntos fallidos para investigar."
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Finding",
+          "Cross-check",
+          "Disposition"
+        ],
+        "es": [
+          "Hallazgo",
+          "Comprobación",
+          "Decisión"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Mark outside sealing band",
+            "Appearance reference and drawing",
+            "Use the agreed visual limit"
+          ],
+          "es": [
+            "Marca fuera de la banda",
+            "Referencia visual y plano",
+            "Aplicar el límite visual acordado"
+          ]
+        },
+        {
+          "en": [
+            "Break in contact band",
+            "Mating-neck and leak evidence",
+            "Hold affected cavity samples"
+          ],
+          "es": [
+            "Discontinuidad en la banda",
+            "Cuello emparejado y ensayo de fugas",
+            "Retener muestras de la cavidad afectada"
+          ]
+        },
+        {
+          "en": [
+            "Passing thread gauge but leak present",
+            "Plug geometry and mating interface",
+            "Do not release on thread result alone"
+          ],
+          "es": [
+            "Rosca conforme con fuga",
+            "Geometría del obturador e interfaz",
+            "No liberar solo por el resultado de rosca"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Does zero defects mean no leakage can ever occur?",
+          "answer": "No. It is an improvement objective; acceptance applies to the defined sample, method and conditions."
+        },
+        {
+          "question": "Can photographs replace leak tests?",
+          "answer": "No. They document surface condition but do not demonstrate the functional seal on the mating package."
+        },
+        {
+          "question": "Is a new neck supplier covered by the original approval?",
+          "answer": "Check the actual neck revision and variation. Quality must decide which interface checks to repeat."
+        },
+        {
+          "question": "What should a buyer keep from a failed seal trial?",
+          "answer": "Retain the cap and neck as a pair, their identities and the application and test record."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Cero defectos significa que nunca habrá fugas?",
+          "answer": "No. Es un objetivo de mejora. La aceptación corresponde a muestras, método y condiciones definidos."
+        },
+        {
+          "question": "¿Sustituyen las fotos la prueba de fugas?",
+          "answer": "No. Documentan el estado superficial, pero no demuestran el sellado funcional del conjunto."
+        },
+        {
+          "question": "¿Está cubierto un nuevo proveedor de cuellos?",
+          "answer": "Compruebe la revisión y la variación reales. Calidad debe determinar qué controles de interfaz repetir."
+        },
+        {
+          "question": "¿Qué conservar de una prueba fallida?",
+          "answer": "Tapa y cuello emparejados, sus identificaciones y el registro de aplicación y ensayo."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Request a cavity-labelled sealing review using your approved neck drawing and an agreed leak-test method.",
+      "es": "Solicite una revisión del sellado por cavidad con su plano de cuello aprobado y el ensayo de fugas acordado."
+    }
+  }
+}

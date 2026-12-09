@@ -304,6 +304,7 @@ def generate() -> dict:
                 article_title = _domain_state().localized_item_text(detail_item, locale, "title")
                 article_summary = _domain_state().localized_item_text(detail_item, locale, "summary")
                 detail_editorial = detail_item.get("editorial") if isinstance(detail_item.get("editorial"), dict) else {}
+                from .article_page import has_localized_citation_boundary, visible_citations
                 article_schema = {
                     "@context": "https://schema.org",
                     "@type": "Article",
@@ -314,7 +315,7 @@ def generate() -> dict:
                     "inLanguage": "es" if locale == "es" else "en",
                     "mainEntityOfPage": _domain_state().ORIGIN + _domain_state().localized_href(locale, route),
                     "author": {"@type": "Person", "name": "Amy Hu", "worksFor": {"@type": "Organization", "name": "LEYA MOULD Co.,Ltd", "url": _domain_state().ORIGIN + "/about/"}},
-                    "citation": [value["url"] for value in _domain_state().article_source_links(detail_item)],
+                    "citation": visible_citations(final_body) if has_localized_citation_boundary(detail_editorial) else [value["url"] for value in _domain_state().article_source_links(detail_item)],
                 }
                 if _domain_state().article_visual_status(detail_item)["approved"]:
                     article_schema["image"] = [_domain_state().ORIGIN + str(detail_item.get("image") or "")]
