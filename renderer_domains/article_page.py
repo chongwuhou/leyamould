@@ -35,15 +35,20 @@ def _clean_section_paragraph(value: object) -> str:
 
 
 def _source_row(value: object, lang: str) -> dict:
-    text = str(value or "").strip()
-    match = re.match(r"^(.*?)\s*(https?://\S+)$", text)
-    if not match:
-        return {"label": text, "url": ""}
-    label = match.group(1).rstrip(" :—-").strip()
+    if isinstance(value, dict):
+        label = str(value.get("label") or "").strip()
+        url = str(value.get("url") or "").strip().rstrip(".,;")
+    else:
+        text = str(value or "").strip()
+        match = re.match(r"^(.*?)\s*(https?://\S+)$", text)
+        if not match:
+            return {"label": text, "url": ""}
+        label = match.group(1).rstrip(" :—-").strip()
+        url = match.group(2).rstrip(".,;")
     if lang == "es":
         folded = label.casefold()
         label = next((replacement for needle, replacement in _ES_SOURCE_LABELS.items() if needle in folded), label)
-    return {"label": label, "url": match.group(2).rstrip(".,;")}
+    return {"label": label, "url": url}
 
 
 def rich_news_body(locale: str, item: dict, category_label: str) -> str:
