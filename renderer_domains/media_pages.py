@@ -63,7 +63,11 @@ def video_page(locale: str) -> str:
     if not videos:
         videos = _domain_state().VIDEO_SEED
     if locale == "es":
-        videos = [dict(item, titleEs=_domain_state().spanish_ui_text(item.get("titleEs") or item.get("titleEn") or item.get("title") or "LEYA MOULD video"), descriptionEs=_domain_state().spanish_ui_text(item.get("descriptionEs") or item.get("description") or "")) for item in videos]
+        videos = [
+            dict(item, titleEs=_domain_state().spanish_ui_text(item.get("titleEs") or ""), descriptionEs=_domain_state().spanish_ui_text(item.get("descriptionEs") or item.get("description") or ""))
+            for item in videos
+            if str(item.get("titleEs") or "").strip().casefold() not in {"", "回退英文", "english fallback", "fallback to english"}
+        ]
     cards = ''.join(video_card(item, locale) for item in videos)
     empty = "No videos found yet." if locale == "en" else "Todavía no hay vídeos."
     labels = {"close": "Close video" if locale == "en" else "Cerrar vídeo", "play": "Play video" if locale == "en" else "Reproducir vídeo"}

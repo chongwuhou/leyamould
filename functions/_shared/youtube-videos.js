@@ -4,6 +4,19 @@ import VIDEO_SEED_DATA from "../../data/leya-youtube-seed.json";
 
 export const VIDEO_SEED = Array.isArray(VIDEO_SEED_DATA) ? VIDEO_SEED_DATA : [];
 
+const LEGACY_ES_FALLBACK_TITLES = new Set(["回退英文", "english fallback", "fallback to english"]);
+
+export function isLegacySpanishFallback(value) {
+  return LEGACY_ES_FALLBACK_TITLES.has(String(value || "").trim().toLowerCase());
+}
+
+export function spanishSeedTitle(videoId, value = "") {
+  const current = String(value || "").trim();
+  if (!isLegacySpanishFallback(current)) return current;
+  const seed = VIDEO_SEED.find(item => String(item.videoId || "") === String(videoId || ""));
+  return String(seed?.titleEs || "").trim();
+}
+
 export const YOUTUBE_TABLE_SQL = `CREATE TABLE IF NOT EXISTS leya_youtube_videos (
   id TEXT PRIMARY KEY,
   video_id TEXT NOT NULL UNIQUE,
@@ -37,7 +50,7 @@ export async function ensureYoutubeVideos(db) {
   await db.prepare("UPDATE leya_youtube_videos SET source='youtube' WHERE source='' OR source IS NULL").run();
   await db.prepare("UPDATE leya_youtube_videos SET status='published' WHERE status='' OR status IS NULL").run();
   for (const item of VIDEO_SEED) {
-    await db.prepare("UPDATE leya_youtube_videos SET title_en=?,title_es=? WHERE video_id=? AND (title_es='' OR title_es IS NULL)")
+    await db.prepare("UPDATE leya_youtube_videos SET title_en=?,title_es=? WHERE video_id=? AND (title_es='' OR title_es IS NULL OR LOWER(TRIM(title_es)) IN ('回退英文','english fallback','fallback to english'))")
       .bind(item.titleEn, item.titleEs || "", item.videoId).run();
   }
   await db.prepare("CREATE INDEX IF NOT EXISTS idx_leya_youtube_videos_order ON leya_youtube_videos(sort_order,created_at DESC)").run();
