@@ -15,7 +15,7 @@ from .navigation_locale import (
 )
 from .navigation_routes import (
     localized_override, product_slug_for_route, page_override_for,
-    effective_robots, sitemap_enabled, canonical_route_from_localized,
+    effective_robots, sitemap_enabled, canonical_route_from_localized, public_route,
 )
 from .navigation_banners import effective_banners
 
@@ -29,7 +29,7 @@ def bind(context) -> None:
 __all__ = [
     "navigation_label", "product_navigation_items", "localized_override",
     "product_slug_for_route", "page_override_for", "effective_robots",
-    "sitemap_enabled", "canonical_route_from_localized", "effective_banners",
+    "sitemap_enabled", "canonical_route_from_localized", "public_route", "effective_banners",
     "esc", "text", "data", "route_for", "local_link", "localized_href",
     "catalog_text", "image", "bind",
 ]
