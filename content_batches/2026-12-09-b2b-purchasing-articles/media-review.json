@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-09",
+  "visualStatus": "photorealistic_generated",
+  "source": "Owner-approved generated, independently visually reviewed editorial illustrations. No factory, trial or customer evidence.",
+  "items": [
+    {
+      "slug": "tamper-evident-cap-mould-first-opening-sample-review",
+      "sourceFile": "leya_ring.webp",
+      "review": "photorealistic_generated",
+      "path": "/media/blog/tamper-evident-cap-mould-first-opening-sample-review.webp",
+      "alt": {
+        "en": "Closure samples beside a bottle neck for a first-opening comparison",
+        "es": "Muestras de cierres junto a un cuello de botella para comparar la primera apertura"
+      },
+      "sourceBoundary": {
+        "en": "AI-generated editorial photograph for illustration; not a LEYA factory, customer or trial record.",
+        "es": "Imagen editorial generada por IA con fines ilustrativos; no documenta una fábrica de LEYA, un cliente ni un ensayo."
+      },
+      "dimensions": [
+        1200,
+        800
+      ],
+      "contentType": "image/webp",
+      "bytes": 68758,
+      "sha256": "8832920beb1a4bb82262244c62d0c0a41e468c895dde7120c3ae89b3c16ed057"
+    },
+    {
+      "slug": "flip-top-cap-mould-living-hinge-sample-approval",
+      "sourceFile": "leya_hinge.webp",
+      "review": "photorealistic_generated",
+      "path": "/media/blog/flip-top-cap-mould-living-hinge-sample-approval.webp",
+      "alt": {
+        "en": "Open and closed flip-top caps showing the flexible hinge",
+        "es": "Tapas abatibles abierta y cerrada con la bisagra visible"
+      },
+      "sourceBoundary": {
+        "en": "AI-generated editorial photograph for illustration; not a LEYA factory, customer or trial record.",
+        "es": "Imagen editorial generada por IA con fines ilustrativos; no documenta una fábrica de LEYA, un cliente ni un ensayo."
+      },
+      "dimensions": [
+        1200,
+        800
+      ],
+      "contentType": "image/webp",
+      "bytes": 72808,
+      "sha256": "0ca92c9fd42d73e668a8ebcaa627e6afda8faf68c80847df0305e83c864822f3"
+    },
+    {
+      "slug": "multi-cavity-cap-mould-readable-cavity-id-proof",
+      "sourceFile": "leya_trace.webp",
+      "review": "photorealistic_generated",
+      "path": "/media/blog/multi-cavity-cap-mould-readable-cavity-id-proof.webp",
+      "alt": {
+        "en": "Moulded caps arranged in a cavity sample tray",
+        "es": "Tapas moldeadas en una bandeja de muestras por cavidad"
+      },
+      "sourceBoundary": {
+        "en": "AI-generated editorial photograph for illustration; not a LEYA factory, customer or trial record.",
+        "es": "Imagen editorial generada por IA con fines ilustrativos; no documenta una fábrica de LEYA, un cliente ni un ensayo."
+      },
+      "dimensions": [
+        1200,
+        800
+      ],
+      "contentType": "image/webp",
+      "bytes": 75398,
+      "sha256": "548013f3a2d8df62d259d1ebba477acb06544fe9d45b30f4cf316f1d0833a70f"
+    }
+  ]
+}
