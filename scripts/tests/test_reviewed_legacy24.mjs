@@ -56,4 +56,27 @@ for(const mode of ["owner-change","late-failure","rogue-source","unapproved-body
  assert.equal(f.get("topic-0").content_json,old);assert.equal(f.revision(),mode==="late-failure"?"bad":"55");
  if(mode.endsWith("edit")||mode==="owner-change")assert.equal(f.get("topic-23").content_json,'{"owner":"edited"}');
 }
+// New approval branch is digest-only. Each existing slug must match all six
+// fields of one explicitly pinned source; mutated owner copy is never normalized.
+{
+ const {readFileSync}=await import("node:fs");
+ const {classify,SEED_PROFILE,trustedOldProfile}=await import("../../functions/_shared/legacy-editorial-contract.js");
+ const read=name=>JSON.parse(readFileSync(new URL("../../"+name,import.meta.url),"utf8").replace(/^\uFEFF/,""));
+ const base="content_batches/reviewed-legacy24/", approved=read(base+"approved-digests.json");
+ const edits=Object.assign({},...["01-08","09-16","17-24"].map(g=>read(base+"articles-"+g+".json")));
+ const refs=read(base+"evidence-additions.json");
+ const tail="Record the decision in the project file, link it to the drawing revision and name the person responsible for confirmation. If the evidence is not available yet, keep the item open and schedule it for the trial review instead of turning an assumption into a specification. This small discipline keeps a later quotation or change request auditable.";
+ const pinned={};
+ for(const item of read("data/mould-news-editorial.json").items){
+  const seed=structuredClone(item), slug=item.slug;
+  for(const row of seed.sections.en)row.paragraph+=tail;
+  const source={status:"published",editorial:seed};
+  pinned[slug]=await digest(bodyOf(seed));
+  assert.equal(trustedOldProfile(pinned[slug],approved[slug]),SEED_PROFILE);
+  assert.equal(await classify(source,approved[slug],edits[slug],refs[slug]),"ready");
+  seed.sections.es[0].paragraph+=" ";
+  assert.equal(await classify(source,approved[slug],edits[slug],refs[slug]),"owner-conflict");
+ }
+ assert.equal(await digest(pinned),"1cf16ccb57d494488648b1bd281c7de0fc98cc9c06eb62ec464f26e4fe1f3c8a");
+}
 console.log("LEYA_LEGACY24_ATOMIC_SOURCE_CONTRACT_OK");
