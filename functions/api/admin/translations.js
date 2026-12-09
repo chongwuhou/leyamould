@@ -9,6 +9,7 @@ import {
   queueBlogTranslationJobs,
   queueModelTranslationJobs
 } from "../../_shared/translation.js";
+import { claimTranslationJob, saveTranslationForReview, recordTranslationFailure } from "../../_shared/translation-jobs.js";
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 
 const clean = (value, max = 12000) => String(value ?? "").replace(/\0/g, "").trim().slice(0, max);
@@ -83,24 +84,21 @@ export async function onRequestPost(context) {
       return response({ saved: true, id: job.id, status: "review" });
     }
     if (action === "run_job") {
-      const job = await loadJob(db, clean(payload.id, 100));
-      if (!job) return response({ error: "Translation job not found" }, 404);
+      const pending = await loadJob(db, clean(payload.id, 100));
+      if (!pending) return response({ error: "Translation job not found" }, 404);
       const { translation } = await languageAndTranslationSettings(db);
-      await db.prepare(`UPDATE ${TABLES.translationJobs} SET status='translating',provider=?,error_message='',updated_at=CURRENT_TIMESTAMP WHERE id=?`)
-        .bind(translation.provider, job.id).run();
+      const job = await claimTranslationJob(db,pending,translation.provider);
       try {
         const source = JSON.parse(job.source_json || "{}");
         const translated = await machineTranslatePayload(source, job.source_locale, job.target_locale, translation, context.env);
         if (translation.requireHumanReview) {
-          await db.prepare(`UPDATE ${TABLES.translationJobs} SET translated_json=?,status='review',provider=?,updated_at=CURRENT_TIMESTAMP WHERE id=?`)
-            .bind(JSON.stringify(translated), translation.provider, job.id).run();
+          await saveTranslationForReview(db,job,translated);
           return response({ translated: true, id: job.id, status: "review", payload: translated });
         }
-        const revision = await applyTranslationOverride(db, { ...job, provider: translation.provider }, translated);
+        const revision = await applyTranslationOverride(db, job, translated);
         return response({ translated: true, approved: true, id: job.id, ...revision });
       } catch (error) {
-        await db.prepare(`UPDATE ${TABLES.translationJobs} SET status='error',error_message=?,updated_at=CURRENT_TIMESTAMP WHERE id=?`)
-          .bind(clean(error?.message || error, 2000), job.id).run();
+        await recordTranslationFailure(db,job,pending,error);
         throw error;
       }
     }

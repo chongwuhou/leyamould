@@ -9,6 +9,20 @@ import { bumpPublishRevision } from "./settings-repository.js";
 import { ensureTranslationSchema } from "./translation-schema.js";
 import { TABLES } from "./table-names.js";
 
+// A failed conditional UPDATE normally commits its batch. These guarded writes
+// instead fail the existing NOT NULL constraint on the target row, so D1 rolls
+// back every statement (including the publication watermark) on a stale read.
+export class TranslationConflict extends Error {}
+export const jobVersionWhere = "id=? AND resource_id=? AND target_locale=? AND status=? AND source_hash=? AND translated_json=? AND updated_at=? AND provider=? AND error_message=? AND reviewed_at IS ?";
+export const jobVersionArgs = job => [job.id, job.resource_id, job.target_locale, job.status, job.source_hash, job.translated_json, job.updated_at, job.provider, job.error_message, job.reviewed_at];
+
+function notNullFailed(error, column) {
+  // D1 can wrap the SQLite cause; don't classify other D1 failures as conflicts.
+  return [error?.message, error?.cause?.message].some(message =>
+    String(message || "").split("NOT NULL constraint failed: ").slice(1)
+      .some(tail => tail.split(/[:\s]/, 1)[0] === column));
+}
+
 export async function applyTranslationOverride(db, job, translatedPayload) {
   await ensureTranslationSchema(db);
   const payload = translatedPayload && typeof translatedPayload === "object" ? translatedPayload : {};
@@ -58,18 +72,34 @@ export async function applyTranslationOverride(db, job, translatedPayload) {
     throw new Error("Approved XUYI translation requires localization.name");
   }
   const reviewedAt = new Date().toISOString();
-  let blogIndexStatementIndex=-1;
-  const statements=[db.prepare(`INSERT INTO ${TABLES.translationOverrides}(resource_id,locale,translated_json,reviewed_at) VALUES (?,?,?,?) ON CONFLICT(resource_id,locale) DO UPDATE SET translated_json=excluded.translated_json,reviewed_at=excluded.reviewed_at`).bind(job.resource_id,job.target_locale,JSON.stringify(payload),reviewedAt)];
+  const overrides=TABLES.translationOverrides, jobs=TABLES.translationJobs;
+  const encoded=JSON.stringify(payload);
+  const statements=[];
   if(blogIndexJson){
-    statements.push(db.prepare(`UPDATE ${TABLES.translationOverrides} SET translated_json=?,reviewed_at=? WHERE resource_id='page:/blog/' AND locale=? AND translated_json=?`).bind(blogIndexJson,reviewedAt,job.target_locale,blogIndexOriginalJson));
-    blogIndexStatementIndex=statements.length-1;
+    // Do not create a missing index. A matching old row supplies the non-null new
+    // JSON; a deleted or changed index supplies NULL and aborts the transaction.
+    statements.push(db.prepare(`INSERT INTO ${overrides}(resource_id,locale,translated_json,reviewed_at)
+      VALUES ('page:/blog/',?,(SELECT ? FROM ${overrides}
+        WHERE resource_id='page:/blog/' AND locale=? AND translated_json=?),?)
+      ON CONFLICT(resource_id,locale) DO UPDATE SET translated_json=excluded.translated_json,reviewed_at=excluded.reviewed_at`)
+      .bind(job.target_locale,blogIndexJson,job.target_locale,blogIndexOriginalJson,reviewedAt));
   }
-  statements.push(db.prepare(`UPDATE ${TABLES.translationJobs} SET translated_json=?,status='approved',reviewed_at=?,updated_at=CURRENT_TIMESTAMP,error_message='' WHERE id=?`).bind(JSON.stringify(payload),reviewedAt,job.id));
-  const results=await db.batch(statements);
-  if(blogIndexStatementIndex>=0&&Number(results[blogIndexStatementIndex]?.meta?.changes||0)!==1)
-    throw new Error("Target language Blog index changed during translation approval; no overwrite was applied");
-  return bumpPublishRevision(db);
+  statements.push(db.prepare(`INSERT INTO ${overrides}(resource_id,locale,translated_json,reviewed_at)
+    VALUES (?,?,?,?) ON CONFLICT(resource_id,locale) DO UPDATE SET translated_json=excluded.translated_json,reviewed_at=excluded.reviewed_at`)
+    .bind(job.resource_id,job.target_locale,encoded,reviewedAt));
+  // The SELECT can only produce 'approved' for the exact version reviewed.
+  // On success the row already exists, so this UPSERT cannot create a new job.
+  statements.push(db.prepare(`INSERT INTO ${jobs}(id,resource_type,resource_id,source_locale,target_locale,source_hash,
+    translated_json,status,reviewed_at) VALUES(?,?,?,?,?,?,?,(SELECT 'approved' FROM ${jobs} WHERE ${jobVersionWhere}),?)
+    ON CONFLICT(id) DO UPDATE SET translated_json=excluded.translated_json,status=excluded.status,
+      reviewed_at=excluded.reviewed_at,updated_at=CURRENT_TIMESTAMP,error_message=''`)
+    .bind(job.id,job.resource_type,job.resource_id,job.source_locale,job.target_locale,job.source_hash,encoded,...jobVersionArgs(job),reviewedAt));
+  try { return await bumpPublishRevision(db,{statements}); }
+  catch(error) {
+    if(blogIndexJson && notNullFailed(error,overrides+".translated_json"))
+      throw new TranslationConflict("Target language Blog index changed during translation approval; no overwrite was applied");
+    if(notNullFailed(error,jobs+".status"))
+      throw new TranslationConflict("Translation job changed during approval; no overwrite was applied");
+    throw error;
+  }
 }
-
-
-
