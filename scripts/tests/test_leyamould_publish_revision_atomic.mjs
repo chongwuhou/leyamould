@@ -49,10 +49,18 @@ try {
   const success=await brandResult.json();assert.equal(success.revision,57);assert.equal(success.requestedAt,read("publish_requested_at"));
   const originalBrand=read("brand_config");assert.equal(JSON.parse(originalBrand).identity.legalName,"Reviewed Brand");
   for(const invalid of [""," ","n/a","1.5","-1","5e1","55x","55\u0000x","9007199254740991","9007199254740992"]) {
-    put("publish_revision",invalid);put("publish_requested_at","owner-original-time");
+    if (invalid.includes("\0")) {
+      // Node 22 can truncate NUL-bearing TEXT on retrieval. Seed and compare
+      // SQLite bytes directly so the fixture means the same on Node 22 and 24.
+      sql.exec("UPDATE site_state SET value=CAST(X'35350078' AS TEXT) WHERE key='publish_revision'");
+    } else put("publish_revision",invalid);
+    const rawRevision = () => sql.prepare("SELECT hex(value) AS bytes FROM site_state WHERE key='publish_revision'").get().bytes;
+    const expectedBytes = Buffer.from(invalid).toString("hex").toUpperCase();
+    assert.equal(rawRevision(),expectedBytes);
+    put("publish_requested_at","owner-original-time");
     await assert.rejects(()=>bumpPublishRevision(db));
     assert.notEqual((await brand(db,"Uncommitted Brand")).status,200,JSON.stringify(invalid));
-    assert.equal(read("publish_revision"),invalid);assert.equal(read("publish_requested_at"),"owner-original-time");
+    assert.equal(rawRevision(),expectedBytes);assert.equal(read("publish_requested_at"),"owner-original-time");
     assert.equal(read("brand_config"),originalBrand,"brand must roll back with the revision");
   }
   put("publish_revision","9007199254740990");
