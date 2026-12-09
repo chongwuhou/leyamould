@@ -5,6 +5,7 @@ sitemap/manifest output remain in their dedicated modules; the thin
 ``release_renderer`` facade keeps historical imports stable.
 """
 from __future__ import annotations
+from i18n.reviewed_editorial import native_words
 from contextvars import ContextVar
 
 import html
@@ -64,6 +65,8 @@ def generate() -> dict:
         return normalized_lastmod(revision.get("updatedAt") if isinstance(revision, dict) else None)
 
     def add(locale: str, route: str, title: str, description: str, body: str) -> None:
+        article = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html",route)
+        native = native_words(article.group(1)) if locale == "es" and article else None
         localized = _domain_state().route_for(locale, route)
         if localized == "/":
             file_path = "index.html"
@@ -102,7 +105,7 @@ def generate() -> dict:
             # only their visible text nodes so stale English fragments cannot
             # bypass the structured renderer, while URLs, media attributes and
             # embedded scripts remain byte-for-byte intact.
-            localized_body = _domain_state().spanish_html_text(localized_body)
+            localized_body = _domain_state().spanish_html_text(localized_body, native)
         if locale == "es" and localized_body:
             # The first D1 translation seed stored the English reference HTML
             # in several Spanish overrides. Keep a genuinely Spanish owner
@@ -337,7 +340,7 @@ def generate() -> dict:
             # This covers legacy D1 fragments and source-rendered sections that
             # were assembled after the earlier override check, without
             # translating URLs, attributes or embedded script payloads.
-            final_body = _domain_state().spanish_html_text(final_body)
+            final_body = _domain_state().spanish_html_text(final_body, native)
         if route == "/faq/" and '"@type": "FAQPage"' not in final_body and '"@type":"FAQPage"' not in final_body:
             # D1 editors may supply the FAQ markup without the historical
             # renderer's JSON-LD block. Derive the schema from the visible
@@ -373,7 +376,7 @@ def generate() -> dict:
             # Final shell boundary: shared header/footer, title text and any
             # owner-authored fragment must use the same Spanish visible-text
             # rules. Attributes and embedded scripts remain untouched.
-            rendered = _domain_state().spanish_html_text(rendered)
+            rendered = _domain_state().spanish_html_text(rendered, native)
         write(file_path, rendered)
         routes[localized] = title
         route_lastmod[localized] = lastmod_for(route, page_override)

@@ -5,6 +5,7 @@ import copy
 import html
 from html.parser import HTMLParser
 from i18n.article_fields import section_heading, source_label
+from i18n.reviewed_editorial import CLASSES
 import re
 from typing import Any
 
@@ -40,9 +41,11 @@ _VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "me
 
 class _VisibleCopy(HTMLParser):
     """Splice only visible text ranges; never reserialize HTML or its attributes."""
-    def __init__(self, raw: str):
+    def __init__(self, raw: str, native=None):
         super().__init__(convert_charrefs=False)
         self.raw = raw
+        self.native = native or {}
+        self.native_scope = []
         self.lines = [0] + [m.end() for m in re.finditer("\n", raw)]
         self.stack = []
         self.edits = []
@@ -57,6 +60,12 @@ class _VisibleCopy(HTMLParser):
         _, hidden, sources, section, protected, _, _ = self.stack[-1] if self.stack else ("", False, False, False, False, "", 0)
         attrs = dict(attrs)
         classes = (attrs.get("class") or "").split()
+        scope = self.native_scope[-1] if self.native_scope else None
+        if tag == "article" and "blog-editorial__body" in classes:
+            scope = ""  # Only the D1 article body, never the page shell.
+        if scope is not None:
+            scope = next((CLASSES[c] for c in classes if c in CLASSES),scope)
+        self.native_scope.append(scope)
         sources = sources or attrs.get("id") == "primary-sources" or "blog-sources" in classes
         section = section or "blog-section" in classes
         field = "source" if sources and tag == "a" else "heading" if section and tag == "h2" else ""
@@ -74,6 +83,8 @@ class _VisibleCopy(HTMLParser):
             if self.stack[i][0] != tag:
                 continue
             _, hidden, _, _, _, field, start = self.stack[i]
+            native_field = self.native_scope[i]
+            del self.native_scope[i:]
             del self.stack[i:]
             if field and not hidden:
                 end = self.raw_offset()
@@ -81,6 +92,8 @@ class _VisibleCopy(HTMLParser):
                 # Never edit a nested owner label, trailing notes, numbering spans or inline markup.
                 if "<" not in raw:
                     value = html.unescape(raw)
+                    if value in self.native.get(native_field, ()):
+                        return
                     fixed = source_label(value) if field == "source" else section_heading(value)
                     if fixed != value:
                         self.edits.append((start, end, html.escape(fixed, quote=False)))
@@ -89,6 +102,16 @@ class _VisibleCopy(HTMLParser):
     def handle_data(self, data):
         if not data.strip() or (self.stack and (self.stack[-1][1] or self.stack[-1][4])):
             return
+        approved = self.native.get(self.native_scope[-1], ()) if self.native_scope else ()
+        if approved:
+            # Compare one complete text node including decoded entities, not a
+            # substring or a case-folded token. Attribute bytes stay untouched.
+            pos = self.raw_offset()
+            start = self.raw.rfind(">", 0, pos) + 1
+            end = self.raw.find("<", pos)
+            text = html.unescape(self.raw[start:end if end != -1 else len(self.raw)])
+            if text in approved or (self.native_scope[-1] == "cta" and text.removesuffix(" \u2192") in approved):
+                return
         value = spanish_ui_text(data)
         if value != data:
             start = self.raw_offset()
@@ -102,9 +125,9 @@ class _VisibleCopy(HTMLParser):
         return "".join(pieces) + self.raw[prev:]
 
 
-def spanish_html_text(value: Any) -> str:
+def spanish_html_text(value: Any, native=None) -> str:
     raw = str(value or "")
-    parser = _VisibleCopy(raw)
+    parser = _VisibleCopy(raw,native)
     parser.feed(raw)
     parser.close()
     return parser.result()
