@@ -27,6 +27,16 @@ def build_catalog(*, catalog: dict, state: dict, content_policy: Any,
     strict = bool(getattr(content_policy, "strict_d1", False))
     rows = [] if strict else json.loads(json.dumps(catalog.get("categories", [])))
     by_slug = {str(item.get("slug")): item for item in rows}
+    # D1 owns the published category record, but an empty image field must not
+    # erase an already-reviewed LEYA family image.  This map is limited to the
+    # checked-in approved catalogue media paths; it never invents or borrows a
+    # SKU photograph.
+    approved_images = {
+        str(item.get("slug") or "").strip().lower(): str(item.get("image") or "").strip()
+        for item in catalog.get("categories", [])
+        if isinstance(item, dict) and str(item.get("slug") or "").strip()
+        and str(item.get("image") or "").strip().startswith(("/media/", "/assets/"))
+    }
     for row in state.get("products", []):
         if not isinstance(row, dict):
             continue
@@ -62,6 +72,10 @@ def build_catalog(*, catalog: dict, state: dict, content_policy: Any,
                 item[field] = content[field]
         if isinstance(content.get("checks"), list):
             item["checks"] = [str(value).strip() for value in content["checks"] if str(value).strip()][:12]
+        if strict and not str(item.get("image") or "").strip():
+            approved = approved_images.get(str(item.get("slug") or model).strip().lower(), "")
+            if approved:
+                item["image"] = approved
         structured = content.get("structured") if isinstance(content.get("structured"), dict) else content.get("category")
         if isinstance(structured, dict):
             item["categoryCopy"] = structured
