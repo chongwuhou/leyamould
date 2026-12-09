@@ -168,7 +168,11 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
         article_schema["image"] = [_domain_state().ORIGIN + str(item.get("image") or "")]
     schema = {"@context": "https://schema.org", "@graph": [article_schema, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": faq.get("question"), "acceptedAnswer": {"@type": "Answer", "text": faq.get("answer")}} for faq in faqs]}]}
     schema_html = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace("</", "<\\/") + '</script>'
-    return ('<article class="blog-editorial__body" data-editorial-source="mould-registry">' + byline_html + '<p class="blog-editorial__intro">' + _domain_state().esc(editorial.get("intro", {}).get(lang) or summary) + '</p>' + ''.join(section_html) + checklist_html + matrix_html + faq_html + product_html + related_html + sources_html + boundary_html + '<p class="blog-editorial__cta"><a class="button" href="' + _domain_state().localized_href(locale, "/contact/#inquiry") + '">' + _domain_state().esc(cta) + ' →</a></p>' + schema_html + '</article>')
+    rendered = ('<article class="blog-editorial__body" data-editorial-source="mould-registry">' + byline_html + '<p class="blog-editorial__intro">' + _domain_state().esc(editorial.get("intro", {}).get(lang) or summary) + '</p>' + ''.join(section_html) + checklist_html + matrix_html + faq_html + product_html + related_html + sources_html + boundary_html + '<p class="blog-editorial__cta"><a class="button" href="' + _domain_state().localized_href(locale, "/contact/#inquiry") + '">' + _domain_state().esc(cta) + ' →</a></p>' + schema_html + '</article>')
+    if lang == "es":
+        for needle, replacement in _ES_SOURCE_LABELS.items():
+            rendered = re.sub(re.escape(needle), replacement, rendered, flags=re.I)
+    return rendered
 
 def news_detail_page(locale: str, route: str, item: dict, category_route: str, category_label: str) -> str:
     back = "Back to News" if locale == "en" else "Volver a noticias"
