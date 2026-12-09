@@ -3,6 +3,7 @@ from __future__ import annotations
 from contextvars import ContextVar
 import json
 import re
+from urllib.parse import urlsplit
 from .news_listing import localized_item_text, published_editorial_for_slug, _editorial_route
 
 
@@ -27,9 +28,57 @@ def _clean_section_paragraph(value: object) -> str:
     return text
 
 
+def _source_href(value):
+    url = str(value or "").strip()
+    try:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or parsed.port not in (None, 443):
+            return ""
+    except ValueError:
+        return ""
+    return "" if any(ch.isspace() or ord(ch) < 32 for ch in url) else url
+
+
+def has_localized_citation_boundary(editorial):
+    return any(isinstance(row, dict) and isinstance(row.get("label"), dict)
+               and isinstance(row.get("boundary"), dict) for row in editorial.get("evidenceSources") or [])
+
+
+def visible_citations(markup):
+    """Only cite HTTPS anchors a reader can actually open in the evidence section."""
+    from html.parser import HTMLParser
+
+    class Links(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.depth = 0
+            self.urls = []
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if tag == "section" and (self.depth or attrs.get("id") == "primary-sources"):
+                self.depth += 1
+            if self.depth and tag == "a":
+                url = _source_href(attrs.get("href"))
+                if url and url not in self.urls:
+                    self.urls.append(url)
+
+        def handle_endtag(self, tag):
+            if tag == "section" and self.depth:
+                self.depth -= 1
+
+    parser = Links()
+    parser.feed(markup)
+    return parser.urls
+
+
 def _source_row(value: object, lang: str) -> dict:
     if isinstance(value, dict):
-        label = str(value.get("label") or "").strip()
+        stored_label = value.get("label")
+        if isinstance(stored_label, dict):
+            boundary = value.get("boundary") or {}
+            return {"label": str(stored_label.get(lang) or "").strip(), "url": _source_href(value.get("url")), "boundary": str(boundary.get(lang) or "").strip() if isinstance(boundary, dict) else ""}
+        label = str(stored_label or "").strip()
         url = str(value.get("url") or "").strip()
     else:
         text = str(value or "").strip()
@@ -40,7 +89,7 @@ def _source_row(value: object, lang: str) -> dict:
         url = match.group(2)
     if lang == "es":
         label = source_label(label)
-    return {"label": label, "url": url}
+    return {"label": label, "url": _source_href(url)}
 
 
 def rich_news_body(locale: str, item: dict, category_label: str) -> str:
@@ -127,6 +176,7 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     external_sources = _domain_state().article_source_links(item)
     source_items = []
     seen_source_keys = set()
+    citation_urls = []
     for value in sources:
         row = _source_row(value, lang)
         key = row["url"] or "text:" + row["label"]
@@ -134,7 +184,9 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
             continue
         seen_source_keys.add(key)
         if row["url"]:
-            source_items.append('<li><a href="' + _domain_state().esc(row["url"]) + '" rel="nofollow noopener" target="_blank">' + _domain_state().esc(row["label"]) + '</a></li>')
+            citation_urls.append(row["url"])
+            boundary_note = " " + _domain_state().esc(row["boundary"]) if row.get("boundary") else ""
+            source_items.append('<li><a href="' + _domain_state().esc(row["url"]) + '" rel="nofollow noopener" target="_blank">' + _domain_state().esc(row["label"]) + '</a>' + boundary_note + '</li>')
         else:
             source_items.append('<li>' + _domain_state().esc(row["label"]) + '</li>')
     for value in external_sources:
@@ -143,6 +195,7 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
         if not url or not label or url in seen_source_keys:
             continue
         seen_source_keys.add(url)
+        citation_urls.append(url)
         source_items.append('<li><a href="' + _domain_state().esc(url) + '" rel="nofollow noopener" target="_blank">' + _domain_state().esc(label) + '</a></li>')
     source_items = ''.join(source_items)
     sources_html = '<section id="primary-sources" class="blog-sources"><h2>' + sources_title + '</h2><ul>' + source_items + '</ul><p>' + _domain_state().esc(disclosure) + '</p><p class="blog-sources__note">' + _domain_state().esc("External links are reference material for buyer verification; they do not certify LEYA MOULD or replace the approved project record." if lang == "en" else "Los enlaces externos son material de referencia para la verificación del comprador; no certifican a LEYA MOULD ni sustituyen el registro aprobado del proyecto.") + '</p></section>'
@@ -152,7 +205,7 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     boundary = "The final outcome is subject to the approved drawing, mould trial and project confirmation records." if lang == "en" else "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
     boundary_html = '<p class="blog-editorial__boundary">' + _domain_state().esc(boundary) + '</p>'
     cta = (editorial.get("cta") or {}).get(lang) or ("Send your project brief" if lang == "en" else "Envíe su brief de proyecto")
-    article_schema = {"@type": "Article", "headline": title, "description": summary, "datePublished": item.get("date", "").replace("/", "-"), "dateModified": editorial.get("lastReviewed"), "inLanguage": lang, "mainEntityOfPage": _domain_state().ORIGIN + _domain_state().localized_href(locale, ("/news/" if editorial.get("category") == "news" else "/Bottle-Cap-Machine/") + str(item.get("slug")) + ".html"), "author": {"@type": "Person", "name": "Amy Hu", "worksFor": {"@type": "Organization", "name": "LEYA MOULD Co.,Ltd", "url": _domain_state().ORIGIN + "/about/"}}, "citation": [value["url"] for value in external_sources]}
+    article_schema = {"@type": "Article", "headline": title, "description": summary, "datePublished": item.get("date", "").replace("/", "-"), "dateModified": editorial.get("lastReviewed"), "inLanguage": lang, "mainEntityOfPage": _domain_state().ORIGIN + _domain_state().localized_href(locale, ("/news/" if editorial.get("category") == "news" else "/Bottle-Cap-Machine/") + str(item.get("slug")) + ".html"), "author": {"@type": "Person", "name": "Amy Hu", "worksFor": {"@type": "Organization", "name": "LEYA MOULD Co.,Ltd", "url": _domain_state().ORIGIN + "/about/"}}, "citation": citation_urls if has_localized_citation_boundary(editorial) else [value["url"] for value in external_sources]}
     if _domain_state().article_visual_status(item)["approved"]:
         article_schema["image"] = [_domain_state().ORIGIN + str(item.get("image") or "")]
     schema = {"@context": "https://schema.org", "@graph": [article_schema, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": faq.get("question"), "acceptedAnswer": {"@type": "Answer", "text": faq.get("answer")}} for faq in faqs]}]}

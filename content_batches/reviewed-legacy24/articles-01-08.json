@@ -1,0 +1,1506 @@
+{
+  "case-study-cap-line-expansion-southeast-asia": {
+    "intro": {
+      "en": "Adding a mould to an existing beverage line is not the same as duplicating the old tool. The useful starting point is one closure that already runs on that line, with its bottle and capper settings identified. This is a planning example, not a report of a particular customer's results.",
+      "es": "Ampliar una línea de bebidas no consiste en copiar el molde anterior. Conviene empezar con un tapón que ya funcione, su botella y la identificación de la taponadora. Este ejemplo orienta la compra; no documenta los resultados de un cliente."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Follow a cap past the press",
+          "paragraph": "Trace one approved cap from moulding through sorting, feeding and application. Note which checks took place on loose caps and which required a filled or conditioned bottle. A mould trial alone cannot confirm every downstream operation."
+        },
+        {
+          "heading": "Identify the neck used on site",
+          "paragraph": "Ask the local filling team for the neck drawing revision and bottle lot, not just the nominal closure diameter. Keep the mating sample beside the cap drawing when suppliers quote."
+        },
+        {
+          "heading": "Separate local resin from reference resin",
+          "paragraph": "List the grade actually available at the expansion site. If the trial uses a different grade, mark the substitution on the trial sheet and leave transfer to the local grade open."
+        },
+        {
+          "heading": "Match both presses on paper",
+          "paragraph": "Give bidders the destination press interface and identify the trial press separately. Ask for a list of adapters or connections that would change at installation, including who supplies each one."
+        },
+        {
+          "heading": "Quote the expansion in usable units",
+          "paragraph": "Request alternatives by cavity count, with the assumptions behind estimated output. State whether the line needs more accepted closures per shift or enough stock to cover changeovers; these are different purchasing problems."
+        },
+        {
+          "heading": "Give the filling team trial samples",
+          "paragraph": "Retain cavity-marked samples from the agreed run. Send the filling team a labelled set and ask for feed, application and seal observations against its existing release criteria."
+        },
+        {
+          "heading": "Split tooling and line acceptance",
+          "paragraph": "Name who can sign off the mould and who can release the destination line. If only tooling checks are complete, record that milestone without describing the line as production-ready."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Siga el tapón hasta la botella",
+          "paragraph": "Siga una pieza aprobada por la prensa, el orientador, la alimentación y el taponado. Distinga las pruebas realizadas con tapones sueltos de las que exigieron botellas llenas o acondicionadas."
+        },
+        {
+          "heading": "Identifique el cuello que usa la planta",
+          "paragraph": "Pida al equipo de envasado la revisión del plano del cuello y el lote de botellas, no solo el diámetro nominal. Entregue la muestra de acoplamiento junto con el plano del tapón."
+        },
+        {
+          "heading": "Distinga la resina local de la de referencia",
+          "paragraph": "Anote el grado disponible en la planta de destino. Si la prueba utiliza otro, regístrelo en el acta y deje pendiente la comprobación con la resina local."
+        },
+        {
+          "heading": "Compare la prensa de prueba con la de destino",
+          "paragraph": "Facilite los datos de montaje de ambas prensas por separado. Pida que la oferta identifique conexiones o adaptadores distintos en destino e indique quién debe suministrarlos."
+        },
+        {
+          "heading": "Pida ofertas en unidades útiles",
+          "paragraph": "Compare alternativas por número de cavidades y supuestos de producción. Aclare si faltan tapones aceptados por turno o existencias para cubrir cambios de formato: no son el mismo problema."
+        },
+        {
+          "heading": "Reserve muestras para envasado",
+          "paragraph": "Separe piezas identificadas por cavidad de la tirada acordada. Envíelas a envasado para revisar alimentación, aplicación y sellado según sus propios criterios de liberación."
+        },
+        {
+          "heading": "Separe la aceptación del molde y la de la línea",
+          "paragraph": "Identifique quién acepta el molde y quién libera la línea de destino. Si solo concluyeron las pruebas de utillaje, firme esa etapa sin dar por autorizada la producción."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Reference cap and lot",
+        "Mating bottle revision",
+        "Site resin grade",
+        "Trial resin identity",
+        "Destination press sheet",
+        "Adapter responsibility",
+        "Cavity alternative",
+        "Sample allocation",
+        "Capper observations",
+        "Named line-release owner"
+      ],
+      "es": [
+        "Tapón y lote de referencia",
+        "Revisión de la botella",
+        "Resina disponible en planta",
+        "Grado usado en prueba",
+        "Ficha de la prensa de destino",
+        "Responsable de adaptadores",
+        "Alternativa de cavidades",
+        "Reparto de muestras",
+        "Observaciones de taponado",
+        "Responsable de liberar la línea"
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Handover point",
+          "What can transfer",
+          "What remains to prove"
+        ],
+        "es": [
+          "Etapa",
+          "Qué puede transferirse",
+          "Qué falta demostrar"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Existing line",
+            "Approved cap and bottle pair",
+            "Drawing revision matches both samples"
+          ],
+          "es": [
+            "Línea existente",
+            "Pareja de botella y tapón aprobada",
+            "Coincidencia con ambos planos"
+          ]
+        },
+        {
+          "en": [
+            "Tool trial",
+            "Cavity-labelled parts",
+            "Fit and seal against identified bottles"
+          ],
+          "es": [
+            "Prueba de molde",
+            "Piezas por cavidad",
+            "Ajuste y cierre en botellas identificadas"
+          ]
+        },
+        {
+          "en": [
+            "Destination line",
+            "Trial report plus settings",
+            "Feeding and application on local equipment"
+          ],
+          "es": [
+            "Línea de destino",
+            "Acta y ajustes de prueba",
+            "Alimentación y aplicación en el equipo local"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Can an old cap replace a neck drawing?",
+          "answer": "It can reveal fit issues but not the dimensional acceptance limits. Ask the bottle owner for the applicable revision."
+        },
+        {
+          "question": "What if local resin arrives after the trial?",
+          "answer": "Keep the trial resin identified and book a separate local-grade check; do not silently transfer approval."
+        },
+        {
+          "question": "Does more tooling guarantee more filled bottles?",
+          "answer": "No. The line owner must check filling and capping capacity before using mould output as a line forecast."
+        },
+        {
+          "question": "Is the cover evidence of a Southeast Asian installation?",
+          "answer": "No. It illustrates tooling and does not establish a customer, site or achieved output."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Un tapón existente sustituye al plano del cuello?",
+          "answer": "Ayuda a detectar problemas de ajuste, pero no fija tolerancias. Pida la revisión vigente al responsable de la botella."
+        },
+        {
+          "question": "¿Y si la resina local llega después?",
+          "answer": "Identifique la resina ensayada y programe una comprobación independiente con el grado local; la aprobación no se transfiere sola."
+        },
+        {
+          "question": "¿Más utillaje garantiza más botellas envasadas?",
+          "answer": "No. Envasado debe comprobar el rendimiento de llenadora y taponadora antes de proyectar la producción de la línea."
+        },
+        {
+          "question": "¿La portada demuestra una instalación en el Sudeste Asiático?",
+          "answer": "No. Ilustra el utillaje; no acredita cliente, planta ni producción alcanzada."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Send the reference closure and destination press sheet; flag any filling-line trial that must take place after delivery.",
+      "es": "Envíe el tapón de referencia y la ficha de la prensa de destino; señale las pruebas de envasado que solo puedan hacerse tras la entrega."
+    }
+  },
+  "cap-mold-demand-growth-global-markets": {
+    "intro": {
+      "en": "One cap drawing can support several markets only if the local bottles, materials and release requirements agree. Before ordering common tooling, ask each receiving plant to complete the same compatibility table. A missing answer is a regional exception to resolve, not evidence that demand will grow.",
+      "es": "Un plano de tapón solo sirve para varios mercados si encajan las botellas, los materiales y los requisitos locales. Antes de comprar un molde común, pida a cada planta la misma tabla de compatibilidad. Una casilla vacía es una excepción pendiente, no un pronóstico comercial."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Map bottle families by destination",
+          "paragraph": "Put a named bottle or neck specification beside every destination. Group two plants together only when the drawing owners confirm the mating finish, not merely because both lists say beverage cap."
+        },
+        {
+          "heading": "Check what local purchasing can reorder",
+          "paragraph": "For each region, obtain a grade designation and supplier data for the intended resin. If a substitute is likely, quote a separate validation route instead of promising that either grade will behave identically."
+        },
+        {
+          "heading": "Decide what colour changes mean",
+          "paragraph": "A common cap shape does not settle colour acceptance. Ask local buyers who approves the colour reference and whether material changed during colour changeovers must be segregated."
+        },
+        {
+          "heading": "Choose common steel or a local change part",
+          "paragraph": "Have the toolmaker mark which features are common and which require a dedicated insert or another tool. Ask for part identification and change verification; do not assume the whole mould can be shared."
+        },
+        {
+          "heading": "Unify the measurement, not the tolerance",
+          "paragraph": "If two plants report different pass rates, check gauges, sample conditioning and bottle references before changing the mould. One inspection method helps compare results but does not erase different local limits."
+        },
+        {
+          "heading": "Cost the spares route to each plant",
+          "paragraph": "Compare where critical inserts are stocked, who orders them and whether the plant can verify fit on arrival. A central spare with no local identification can delay the first replacement."
+        },
+        {
+          "heading": "Ask for exceptions beside the price",
+          "paragraph": "Require a base quotation plus separate exceptions by market. Leave any destination without an approved neck, material or release contact out of the common-tool acceptance until its owner replies."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Agrupe por familia de botella",
+          "paragraph": "Asigne a cada destino una botella o una especificación de cuello concreta. Agrupe plantas solo si los responsables confirman el mismo acabado, no porque ambas listas digan tapón para bebidas."
+        },
+        {
+          "heading": "Compruebe qué material puede recomprarse",
+          "paragraph": "Solicite la designación del grado y su ficha en cada región. Si es probable una sustitución, presupueste su validación por separado en vez de prometer un comportamiento idéntico."
+        },
+        {
+          "heading": "Acuerde cómo se aceptará el color",
+          "paragraph": "Compartir geometría no resuelve la aceptación del color. Pregunte quién aprueba la muestra patrón y si debe separarse el material producido durante los cambios."
+        },
+        {
+          "heading": "Diferencie acero común e insertos locales",
+          "paragraph": "Pida al moldista que marque qué rasgos comparten acero y cuáles requieren un inserto u otro molde. Solicite identificación y comprobación tras el cambio antes de aceptar la solución común."
+        },
+        {
+          "heading": "Unifique la medición, no las tolerancias",
+          "paragraph": "Si difieren las tasas de aceptación, compare instrumentos, acondicionamiento y botellas patrón antes de tocar el molde. Un método común facilita el contraste sin borrar límites locales distintos."
+        },
+        {
+          "heading": "Trace el recorrido de los repuestos",
+          "paragraph": "Compare dónde se almacenan los insertos críticos, quién los pide y cómo se verifica el ajuste al recibirlos. Un repuesto común sin identificación local puede retrasar el cambio."
+        },
+        {
+          "heading": "Exija excepciones junto al precio",
+          "paragraph": "Pida una oferta base y excepciones por mercado. No incluya en la aceptación común ningún destino sin cuello, material o responsable de liberación confirmados."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Destination plant",
+        "Neck drawing owner",
+        "Local bottle sample",
+        "Available resin grade",
+        "Colour reference",
+        "Common insert list",
+        "Local change part",
+        "Inspection method",
+        "Spare delivery route",
+        "Exception approver"
+      ],
+      "es": [
+        "Planta de destino",
+        "Responsable del plano de cuello",
+        "Muestra local de botella",
+        "Grado de resina disponible",
+        "Patrón de color",
+        "Lista de insertos comunes",
+        "Pieza de cambio local",
+        "Método de inspección",
+        "Ruta de repuestos",
+        "Responsable de excepciones"
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Regional difference",
+          "Purchasing choice",
+          "Evidence to close it"
+        ],
+        "es": [
+          "Diferencia regional",
+          "Decisión de compra",
+          "Evidencia de cierre"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Different neck",
+            "Separate variant quotation",
+            "Approved fitted sample per neck"
+          ],
+          "es": [
+            "Distinto cuello",
+            "Oferta de variante separada",
+            "Muestra aprobada para cada cuello"
+          ]
+        },
+        {
+          "en": [
+            "Alternate resin",
+            "Budget a material trial",
+            "Identified lot and functional result"
+          ],
+          "es": [
+            "Resina alternativa",
+            "Presupuestar ensayo",
+            "Lote identificado y resultado funcional"
+          ]
+        },
+        {
+          "en": [
+            "Different gauges",
+            "Compare methods first",
+            "Matched samples checked by both plants"
+          ],
+          "es": [
+            "Distintos instrumentos",
+            "Comparar métodos primero",
+            "Mismas muestras medidas por ambas plantas"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Is nominal diameter enough to share an insert?",
+          "answer": "No. Check thread and sealing geometry against each actual neck drawing."
+        },
+        {
+          "question": "Who decides whether a regional rule applies?",
+          "answer": "The buyer's designated local compliance owner. Record the market and product use rather than copying another plant's sign-off."
+        },
+        {
+          "question": "Should all regional costs go into the base price?",
+          "answer": "Ask for the common tooling price and the cost of each exception separately so bidders remain comparable."
+        },
+        {
+          "question": "Does a regional request prove market growth?",
+          "answer": "No. It supports a quotation for that destination, not a market-size estimate."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Basta el diámetro nominal para compartir un inserto?",
+          "answer": "No. Contraste la rosca y la geometría de sellado con cada plano de cuello."
+        },
+        {
+          "question": "¿Quién decide qué requisito local aplica?",
+          "answer": "El responsable de cumplimiento de ese destino. Anote el mercado y el uso, no una aprobación copiada de otra planta."
+        },
+        {
+          "question": "¿Deben sumarse todos los costes al precio base?",
+          "answer": "Separe utillaje común y excepciones para que las ofertas sean comparables."
+        },
+        {
+          "question": "¿Una consulta regional demuestra crecimiento?",
+          "answer": "No. Justifica cotizar ese destino, no estimar el tamaño del mercado."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Share the plant-by-plant neck and resin table, with unresolved destinations marked rather than averaged away.",
+      "es": "Comparta la tabla de cuellos y resinas por planta; marque los destinos pendientes sin diluirlos en un promedio."
+    }
+  },
+  "global-bottle-cap-mould-market-outlook": {
+    "intro": {
+      "en": "For a 2026–2032 tooling plan, ask what decision must be made now and what can wait for better evidence. A supplier's estimate, a signed purchase order and an untested lightweight design do not carry equal weight. Compare several scenarios without presenting them as a market forecast.",
+      "es": "Para planificar utillaje entre 2026 y 2032, distinga lo que debe decidirse hoy de lo que admite esperar. Una estimación, un pedido firmado y un diseño aligerado sin probar no tienen el mismo peso. Compare escenarios sin convertirlos en una previsión del mercado."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Start with a committed closure",
+          "paragraph": "Name the bottle, closure drawing and first buying programme. Separate signed quantities from possible follow-on business. Ask for the tooling required by the committed programme before adding capacity for an uncertain one."
+        },
+        {
+          "heading": "Make cavity assumptions visible",
+          "paragraph": "Compare a smaller first tool with a higher-cavity alternative. For each, record assumed run hours, acceptable parts and time reserved for changes. Do not convert a nominal cycle time directly into saleable output."
+        },
+        {
+          "heading": "Keep press changes on a timeline",
+          "paragraph": "Record the press available today and the evidence for any planned replacement. Ask which investments transfer to the new press and which require interface changes or a new trial."
+        },
+        {
+          "heading": "Price an option before committing steel",
+          "paragraph": "If lightweighting or recycled resin is only proposed, ask for a development option tied to an identified sample and trial. Keep that amount separate from the proven closure's production-tool price."
+        },
+        {
+          "heading": "Define the next investment trigger",
+          "paragraph": "Use a trigger the buyer can observe: an approved second variant, a signed order or a constrained press schedule. Set a review date without treating the date itself as authority to buy."
+        },
+        {
+          "heading": "Plan service beyond the first run",
+          "paragraph": "Ask which drawings, wear-part identifiers and maintenance notes will reach the tool room. For each candidate design, identify who can supply or inspect a replacement after the initial order."
+        },
+        {
+          "heading": "Present a recommendation that can change",
+          "paragraph": "Show management a base case and one deferred option. State the missing evidence that would reverse the recommendation; a useful plan can change without pretending that the original scenario was a promise."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Empiece por el cierre comprometido",
+          "paragraph": "Identifique botella, plano y primer programa de compra. Separe pedidos firmes de posibles ampliaciones. Cotice lo necesario para el primero antes de añadir capacidad para el segundo."
+        },
+        {
+          "heading": "Exponga los supuestos sobre cavidades",
+          "paragraph": "Compare un primer molde pequeño con otro de más cavidades. Anote horas previstas, piezas aceptadas y tiempo para cambios. Un ciclo nominal no equivale a producción vendible."
+        },
+        {
+          "heading": "Ponga las prensas en el calendario",
+          "paragraph": "Registre la prensa disponible y la evidencia de una futura sustitución. Aclare qué inversión podrá reutilizarse y qué exigirá adaptar conexiones o repetir pruebas."
+        },
+        {
+          "heading": "Cotice opciones antes de cortar acero",
+          "paragraph": "Si el aligeramiento o la resina reciclada aún son propuestas, cotice su desarrollo con muestra y ensayo definidos. Separe ese coste del molde para la pieza ya aprobada."
+        },
+        {
+          "heading": "Defina qué activa la siguiente inversión",
+          "paragraph": "Use una señal verificable: segunda variante aprobada, pedido firme o saturación demostrada de la prensa. Fije una fecha de revisión sin confundirla con autorización de compra."
+        },
+        {
+          "heading": "Prevea el servicio tras la primera serie",
+          "paragraph": "Aclare qué planos, referencias de desgaste e instrucciones recibirá el taller. Para cada diseño identifique quién puede suministrar o comprobar un recambio después del pedido inicial."
+        },
+        {
+          "heading": "Presente una recomendación revisable",
+          "paragraph": "Muestre a dirección un escenario base y una opción aplazada. Indique qué evidencia cambiaría la recomendación: revisar un escenario no equivale a incumplir una promesa."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Committed order",
+        "Unconfirmed demand",
+        "Named closure drawing",
+        "Current press",
+        "Future press status",
+        "Cavity alternatives",
+        "Accepted-output assumption",
+        "Development option price",
+        "Replacement support",
+        "Next decision trigger"
+      ],
+      "es": [
+        "Pedido firme",
+        "Demanda sin confirmar",
+        "Plano concreto del cierre",
+        "Prensa actual",
+        "Estado de la futura prensa",
+        "Alternativas de cavidades",
+        "Supuesto de piezas aceptadas",
+        "Precio de desarrollo opcional",
+        "Soporte de recambios",
+        "Condición de nueva decisión"
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Investment route",
+          "Why consider it",
+          "What would change the decision"
+        ],
+        "es": [
+          "Ruta de inversión",
+          "Motivo para estudiarla",
+          "Qué cambiaría la decisión"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Base tool",
+            "Confirmed first programme",
+            "Firm additional volume exceeds available time"
+          ],
+          "es": [
+            "Molde base",
+            "Primer programa confirmado",
+            "El volumen adicional firme supera el tiempo disponible"
+          ]
+        },
+        {
+          "en": [
+            "Higher cavity count",
+            "Fewer production slots available",
+            "Press interface or economics remains unproven"
+          ],
+          "es": [
+            "Más cavidades",
+            "Pocas franjas de producción",
+            "Interfaz o rentabilidad pendientes"
+          ]
+        },
+        {
+          "en": [
+            "Development trial",
+            "New resin or geometry proposed",
+            "Approved samples meet agreed functional checks"
+          ],
+          "es": [
+            "Ensayo de desarrollo",
+            "Nueva geometría o resina propuesta",
+            "Las muestras superan los controles acordados"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Can I use a headline market growth rate to size my tool?",
+          "answer": "Not by itself. Use confirmed programmes and the specific press schedule in the capacity calculation."
+        },
+        {
+          "question": "Should a future material be in the signed specification?",
+          "answer": "Only if the grade, test route and acceptance responsibility are agreed; otherwise list it as an option."
+        },
+        {
+          "question": "What if the next press has not been selected?",
+          "answer": "Request conditional interface pricing and defer final compatibility approval."
+        },
+        {
+          "question": "Is 2032 a delivery or service commitment?",
+          "answer": "No. It is the planning horizon. Contractual dates and service terms belong in the signed order."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Puedo dimensionar el molde con una previsión de mercado?",
+          "answer": "No por sí sola. Calcule con programas confirmados y la disponibilidad de la prensa concreta."
+        },
+        {
+          "question": "¿Incluyo una futura resina en la especificación firmada?",
+          "answer": "Solo con grado, ensayo y responsable acordados; de lo contrario, déjela como opción."
+        },
+        {
+          "question": "¿Y si aún no se eligió la nueva prensa?",
+          "answer": "Solicite un precio condicionado a la interfaz y aplace la aprobación de compatibilidad."
+        },
+        {
+          "question": "¿2032 es un compromiso de entrega o servicio?",
+          "answer": "No. Es el horizonte del plan. Los plazos y servicios contractuales figuran en el pedido firmado."
+        }
+      ]
+    },
+    "cta": {
+      "en": "For a staged quotation, identify the first approved closure and the single future change most likely to affect the tool.",
+      "es": "Para cotizar por etapas, indique el primer cierre aprobado y el cambio futuro que más podría afectar al molde."
+    }
+  },
+  "reducing-cap-weight-seal-performance": {
+    "intro": {
+      "en": "A lighter closure is not an improvement if the buyer can no longer demonstrate the seal on its bottle. Use an approved cap–bottle pair as the control, then take mass and functional readings from the same labelled trial pieces. A target weight is a design input, not an acceptance result.",
+      "es": "Un cierre más ligero no mejora el producto si ya no puede demostrarse su estanqueidad en la botella prevista. Reserve una pareja aprobada como referencia y vincule masa y ensayos funcionales a las mismas piezas identificadas. El peso objetivo no es un resultado de aceptación."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Mark the sealing path before removing material",
+          "paragraph": "On a drawing overlay, locate the feature that contacts the bottle and the features that load it when tightened. Ask the designer to distinguish the sealing surface from ribs or skirt areas proposed for thinning."
+        },
+        {
+          "heading": "Weigh a traceable baseline",
+          "paragraph": "Identify the resin lot, cavity and drawing revision of the control caps. Weighing an unlabeled mixture hides where variation started and makes an apparent saving difficult to reproduce."
+        },
+        {
+          "heading": "Keep the bottle constant for comparison",
+          "paragraph": "Run control and candidate on identified bottles of the agreed finish. If a different bottle lot is introduced, record it rather than attributing every change in removal torque or leakage to the cap."
+        },
+        {
+          "heading": "Look beyond a scale reading",
+          "paragraph": "Ask for a wall map around the modified area and cavity-marked samples. Compare seal contact and opening behaviour under the buyer's agreed conditioning; a lighter average cannot rescue a failing cavity."
+        },
+        {
+          "heading": "Agree the torque and leak sequence",
+          "paragraph": "Specify which test precedes opening, which sample may be reused and who records the result. Opening and retightening a cap can invalidate a comparison intended to represent the first application."
+        },
+        {
+          "heading": "Stop for unexplained loss of seal",
+          "paragraph": "If the lighter sample misses a functional criterion, isolate its cavity and compare with the control before authorising more steel removal. Ask whether geometry, resin or trial conditions changed at the same time."
+        },
+        {
+          "heading": "Release the drawing, not just the mass",
+          "paragraph": "Record the accepted drawing revision and supporting measurements together. Purchasing should quote against this revision; a target mass alone leaves the supplier free to change the wrong feature."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Marque el recorrido de sellado",
+          "paragraph": "Sobre el plano, sitúe la zona en contacto con la botella y las que transmiten carga al cerrar. Pida distinguir la superficie de sellado de nervios o zonas de falda que se pretende adelgazar."
+        },
+        {
+          "heading": "Pese una referencia trazable",
+          "paragraph": "Identifique lote de resina, cavidad y revisión del plano. Pesar una mezcla sin identificar oculta el origen de la variación y dificulta reproducir un aparente ahorro."
+        },
+        {
+          "heading": "Mantenga la botella identificada",
+          "paragraph": "Compare la referencia y el candidato en botellas del acabado acordado. Si cambia el lote, regístrelo: una variación de par de apertura o una fuga no se atribuye automáticamente al tapón."
+        },
+        {
+          "heading": "Mire más allá de la balanza",
+          "paragraph": "Pida un mapa de espesores en la zona modificada y muestras por cavidad. Compare contacto de sellado y apertura con el acondicionamiento acordado; una media más ligera no compensa una cavidad defectuosa."
+        },
+        {
+          "heading": "Acuerde el orden de las pruebas",
+          "paragraph": "Defina qué prueba precede a la apertura, qué muestras pueden reutilizarse y quién registra el resultado. Abrir y volver a cerrar puede invalidar una comparación de primera aplicación."
+        },
+        {
+          "heading": "Detenga la modificación si falla el sello",
+          "paragraph": "Aísle la cavidad que incumple un criterio funcional y compare con la referencia antes de retirar más acero. Compruebe si también cambiaron geometría, resina o condiciones de ensayo."
+        },
+        {
+          "heading": "Libere el plano además de la masa",
+          "paragraph": "Vincule la revisión aceptada a las mediciones que la respaldan. Compras debe cotizar esa revisión: indicar solo una masa deja abierta la posibilidad de modificar el rasgo equivocado."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Control closure lot",
+        "Control bottle finish",
+        "Sealing contact marked",
+        "Thread geometry revision",
+        "Candidate wall map",
+        "Cavity identifier",
+        "Resin lot",
+        "Conditioning method",
+        "First-opening sequence",
+        "Release signature"
+      ],
+      "es": [
+        "Lote del tapón patrón",
+        "Acabado de botella patrón",
+        "Contacto de sellado marcado",
+        "Revisión de la rosca",
+        "Mapa de espesores propuesto",
+        "Identificación de cavidad",
+        "Lote de resina",
+        "Condiciones de acondicionamiento de la muestra",
+        "Secuencia de primera apertura",
+        "Firma de liberación"
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Observation",
+          "Do not conclude",
+          "Next comparison"
+        ],
+        "es": [
+          "Observación",
+          "Conclusión que debe evitarse",
+          "Siguiente comparación"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Lower mass only",
+            "Seal is unchanged",
+            "Test the candidate on the reference bottle"
+          ],
+          "es": [
+            "Solo baja la masa",
+            "Que el sellado no cambió",
+            "Ensayar con la botella patrón"
+          ]
+        },
+        {
+          "en": [
+            "One leaking cavity",
+            "Every cavity needs steel work",
+            "Retain failed and control pieces by cavity"
+          ],
+          "es": [
+            "Fuga en una cavidad",
+            "Que todas necesitan rectificado",
+            "Conservar piezas fallidas y patrón por cavidad"
+          ]
+        },
+        {
+          "en": [
+            "Torque shift after opening",
+            "First application failed",
+            "Repeat on untouched labelled samples"
+          ],
+          "es": [
+            "Par distinto tras abrir",
+            "Que falló el primer cierre",
+            "Repetir con muestras intactas identificadas"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "What percentage can we remove safely?",
+          "answer": "No percentage follows from the model name. Establish the permitted change against the actual sealing geometry and trial evidence."
+        },
+        {
+          "question": "Does removal torque alone prove leak tightness?",
+          "answer": "No. Torque and leakage answer different questions; specify both methods where the closure requires both."
+        },
+        {
+          "question": "Can I compare caps made from different resins?",
+          "answer": "Yes as a separate material investigation, not as a clean comparison of the wall change alone."
+        },
+        {
+          "question": "What should the purchasing file keep?",
+          "answer": "The released drawing and paired test records, including retained examples of any rejected variant."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Qué porcentaje puede eliminarse sin riesgo?",
+          "answer": "El nombre del modelo no lo indica. Evalúe el cambio sobre la geometría de sellado real y las pruebas."
+        },
+        {
+          "question": "¿El par de apertura demuestra estanqueidad?",
+          "answer": "No. Par y fuga responden a preguntas distintas; defina ambos métodos cuando corresponda."
+        },
+        {
+          "question": "¿Puedo comparar tapones de distintas resinas?",
+          "answer": "Sí, como estudio separado del material, no para aislar únicamente el cambio de espesor."
+        },
+        {
+          "question": "¿Qué debe conservar compras?",
+          "answer": "El plano liberado y los ensayos comparativos, incluidas muestras retenidas de variantes rechazadas."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Send an overlay of proposed wall changes and mark the seal features that must remain within the approved drawing.",
+      "es": "Envíe el plano superpuesto de los espesores propuestos y marque las zonas de sellado sujetas al plano aprobado."
+    }
+  },
+  "micro-conformal-cooling-lightweight-caps": {
+    "intro": {
+      "en": "Ask for a conformal-cooling option when a repeatable hot area on a lightweight closure is tied to a measurable problem. Start by asking whether the present circuit is working as intended. A complex insert should compete with a serviced conventional circuit, not with a blocked one.",
+      "es": "Considere refrigeración conformal si una zona caliente repetible coincide con un problema medible del cierre ligero. Primero averigüe si el circuito actual funciona como se diseñó. Un inserto complejo debe compararse con un circuito convencional en buen estado, no con uno obstruido."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Pin the symptom to a feature",
+          "paragraph": "Mark the affected wall or sealing feature on the drawing and the corresponding cavity on the cooling layout. A photograph of a distorted cap without either reference cannot locate the circuit to investigate."
+        },
+        {
+          "heading": "Audit the conventional circuit first",
+          "paragraph": "Check flow direction, circuit identification and available inlet and outlet records. Ask maintenance whether fouling, a connection error or an inaccessible passage has already been ruled out."
+        },
+        {
+          "heading": "Read a cooling proposal as a service drawing",
+          "paragraph": "Ask the supplier to show the proposed insert boundary, cleaning access and how a damaged insert would be replaced. A colour temperature plot does not answer whether the tool room can service the part."
+        },
+        {
+          "heading": "Separate a simulation from a measurement",
+          "paragraph": "Request the assumptions behind the predicted temperature distribution. Label simulated points separately from sensor or part measurements so the purchase decision does not turn a prediction into a witnessed result."
+        },
+        {
+          "heading": "Design a fair trial comparison",
+          "paragraph": "Agree the resin, closure revision, measurement timing and cavity sampling before testing the insert. If run conditions must differ, record the difference and explain which comparison remains valid."
+        },
+        {
+          "heading": "Count the recovery cost",
+          "paragraph": "Ask how downtime, a spare insert, cleaning equipment and any new inspection enter the quotation. A shorter nominal cooling phase is not a saving if availability and accepted-part output are unknown."
+        },
+        {
+          "heading": "Retain the simpler option if evidence is inconclusive",
+          "paragraph": "Keep the conventional option open until the agreed defect or dimensional drift improves on acceptable samples. If the result cannot distinguish the two options, request better measurements rather than promising a cycle reduction."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Localice el síntoma en la pieza",
+          "paragraph": "Marque en el plano la pared o zona de sellado afectada y en el esquema su cavidad. Una foto de un tapón deformado, sin referencias, no identifica qué circuito investigar."
+        },
+        {
+          "heading": "Revise primero el circuito convencional",
+          "paragraph": "Compruebe sentido del flujo, identificación y registros de entrada y salida. Pregunte a mantenimiento si ya descartó depósitos, conexiones equivocadas o un paso inaccesible."
+        },
+        {
+          "heading": "Lea la propuesta como plano de mantenimiento",
+          "paragraph": "Pida el límite del inserto, los accesos de limpieza y cómo se sustituiría una pieza dañada. Un mapa térmico en color no demuestra que el taller pueda mantenerla."
+        },
+        {
+          "heading": "Separe simulación y medición",
+          "paragraph": "Solicite los supuestos del cálculo térmico. Distinga los puntos simulados de las lecturas de sensores o piezas para no confundir una predicción con un resultado observado."
+        },
+        {
+          "heading": "Diseñe una comparación útil",
+          "paragraph": "Acuerde resina, revisión del cierre, momento de medición y muestreo por cavidad. Si deben cambiar las condiciones, anote la diferencia y qué comparación sigue siendo válida."
+        },
+        {
+          "heading": "Incluya el coste de recuperación",
+          "paragraph": "Aclare cómo entran en la oferta las paradas, el repuesto, la limpieza y nuevas inspecciones. Una fase de enfriamiento nominalmente menor no demuestra ahorro sin conocer disponibilidad y piezas aceptadas."
+        },
+        {
+          "heading": "Conserve la opción sencilla si faltan pruebas",
+          "paragraph": "Mantenga la alternativa convencional hasta demostrar mejora en el defecto o deriva acordados. Si las mediciones no distinguen las opciones, mejórelas antes de prometer un ciclo menor."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Marked hot feature",
+        "Cavity-to-circuit map",
+        "Flow direction",
+        "Inlet and outlet records",
+        "Maintenance history",
+        "Insert service access",
+        "Simulation assumptions",
+        "Measurement timing",
+        "Costed spare",
+        "Trial comparison owner"
+      ],
+      "es": [
+        "Rasgo caliente marcado",
+        "Mapa de cavidades y circuitos",
+        "Sentido del flujo",
+        "Registros de entrada y salida",
+        "Historial de mantenimiento",
+        "Acceso al inserto",
+        "Supuestos de simulación",
+        "Momento de medición",
+        "Repuesto presupuestado",
+        "Responsable de comparar pruebas"
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Evidence",
+          "Reasonable action",
+          "Hold point"
+        ],
+        "es": [
+          "Evidencia",
+          "Acción razonable",
+          "Punto de espera"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Blocked original circuit",
+            "Restore it and remeasure",
+            "No redesign justification yet"
+          ],
+          "es": [
+            "Circuito original obstruido",
+            "Restablecerlo y medir",
+            "Rediseño aún no justificado"
+          ]
+        },
+        {
+          "en": [
+            "Local hot spot persists",
+            "Review alternative insert design",
+            "Check access and replaceability"
+          ],
+          "es": [
+            "Persiste zona caliente",
+            "Revisar diseño alternativo",
+            "Comprobar acceso y sustitución"
+          ]
+        },
+        {
+          "en": [
+            "Trial improves one cavity",
+            "Check other representative cavities",
+            "Confirm accepted-part measurements"
+          ],
+          "es": [
+            "Mejora en una cavidad",
+            "Comprobar otras representativas",
+            "Confirmar mediciones de piezas aceptadas"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Is a thermal image enough to buy the insert?",
+          "answer": "No. Identify what was measured, under which conditions, and which closure dimension or function is affected."
+        },
+        {
+          "question": "Do we need a new insert for every cavity?",
+          "answer": "Not automatically. First establish whether the symptom is local or repeated across comparable cavities."
+        },
+        {
+          "question": "Can the supplier guarantee a cycle reduction from a plot?",
+          "answer": "A simulation alone cannot demonstrate production output. Tie any acceptance target to a defined trial."
+        },
+        {
+          "question": "Who approves the maintenance route?",
+          "answer": "The receiving tool room should confirm it has the access, method and spare identification needed after handover."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Basta una imagen térmica para comprar el inserto?",
+          "answer": "No. Identifique qué se midió, en qué condiciones y qué dimensión o función del cierre se ve afectada."
+        },
+        {
+          "question": "¿Hace falta un inserto nuevo por cavidad?",
+          "answer": "No necesariamente. Determine primero si el síntoma es local o se repite en cavidades comparables."
+        },
+        {
+          "question": "¿Un gráfico garantiza reducir el ciclo?",
+          "answer": "Una simulación no demuestra la producción real. Vincule cualquier objetivo de aceptación a un ensayo definido."
+        },
+        {
+          "question": "¿Quién aprueba el mantenimiento?",
+          "answer": "El taller receptor debe confirmar accesos, método e identificación de repuestos tras la entrega."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Provide the marked cavity layout and the defect measurements taken after servicing the existing circuit.",
+      "es": "Facilite el esquema de cavidades marcado y las mediciones del defecto después de revisar el circuito existente."
+    }
+  },
+  "ultra-thin-wall-cap-molding": {
+    "intro": {
+      "en": "Before cutting steel for a thin-wall cap, trace one route from the gate to the last area expected to fill, then trace how that area will be supported at ejection. The buyer needs a drawing review that can identify a bad part, not merely a quotation describing the cap as ultra-thin.",
+      "es": "Antes de cortar acero, siga el recorrido desde la entrada hasta la última zona prevista de llenado y examine cómo se sostendrá al expulsar. El comprador necesita un plano que permita detectar una pieza defectuosa, no solo una oferta que diga pared ultrafina."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Separate the thin wall from the working surfaces",
+          "paragraph": "Mark minimum-wall regions alongside the thread, sealing land and any tear feature. Ask which dimensions affect closure function and which describe appearance, so a cosmetic improvement cannot override a fit failure."
+        },
+        {
+          "heading": "Review where flow fronts meet",
+          "paragraph": "Ask the mould maker to mark expected filling direction, transitions and the last-to-fill areas. Use the sketch to agree where trial samples need close inspection rather than treating a simulation as final evidence."
+        },
+        {
+          "heading": "Tie venting to an accessible surface",
+          "paragraph": "Ask how the proposed vent can be inspected and cleaned at the identified fill end. Leave the final vent specification to the approved tool design and resin; do not borrow a numerical depth from an unrelated cap."
+        },
+        {
+          "heading": "Check support as the part leaves the tool",
+          "paragraph": "Identify the surfaces that transmit ejection force and the thin areas nearby. Request labelled samples after ejection and after conditioning so deformation that appears later is not missed."
+        },
+        {
+          "heading": "Verify that the gauge can see the defect",
+          "paragraph": "Agree measurement points and how the part will be held without flattening it. Ask the inspection team to demonstrate its method on a representative geometry before making that reading a contractual limit."
+        },
+        {
+          "heading": "Price unresolved features separately",
+          "paragraph": "List trial inserts, sampling and possible geometry iterations outside the fixed production scope if they are not yet settled. Require written approval before a change affects the sealing path or the mating neck."
+        },
+        {
+          "heading": "Use a steel-release meeting with named decisions",
+          "paragraph": "At review, assign each unresolved wall, gate, vent or ejection point to a drawing owner. Hold the affected steel detail open when no one can explain how its function will be tested."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Distinga pared fina y superficies funcionales",
+          "paragraph": "Marque el espesor mínimo junto con rosca, zona de sellado y elementos de rotura. Separe las cotas funcionales de las estéticas para que una mejora visual no oculte un mal ajuste."
+        },
+        {
+          "heading": "Revise dónde convergen los frentes de flujo",
+          "paragraph": "Pida un esquema del sentido de llenado, transiciones y últimas zonas en llenarse. Úselo para elegir puntos de inspección; una simulación no sustituye la evidencia de las piezas."
+        },
+        {
+          "heading": "Relacione la ventilación con el acceso",
+          "paragraph": "Pregunte cómo se inspeccionará y limpiará la salida de aire al final del recorrido. La especificación debe corresponder al molde y resina aprobados, no a una profundidad copiada de otro tapón."
+        },
+        {
+          "heading": "Compruebe el apoyo durante la expulsión",
+          "paragraph": "Identifique dónde se transmite la fuerza y qué paredes finas quedan cerca. Pida muestras identificadas al expulsar y tras acondicionar: algunas deformaciones solo se observan después."
+        },
+        {
+          "heading": "Verifique que el instrumento detecta el defecto",
+          "paragraph": "Acuerde puntos y sujeción sin aplastar la pieza. Pida a inspección demostrar el método en una geometría representativa antes de convertir la lectura en límite contractual."
+        },
+        {
+          "heading": "Separe los rasgos sin resolver en la oferta",
+          "paragraph": "Si faltan decisiones, separe insertos de prueba, muestreo e iteraciones del precio fijo de producción. Exija aprobación escrita antes de alterar el sellado o el cuello compatible."
+        },
+        {
+          "heading": "Libere el acero con decisiones asignadas",
+          "paragraph": "Asigne cada duda de pared, entrada, ventilación o expulsión a un responsable del plano. No libere el detalle afectado si nadie puede explicar cómo se probará su función."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Minimum-wall map",
+        "Functional surface overlay",
+        "Gate concept",
+        "Last-to-fill region",
+        "Vent access",
+        "Ejection support face",
+        "Sample conditioning",
+        "Gauge holding method",
+        "Trial insert scope",
+        "Steel-release signatory"
+      ],
+      "es": [
+        "Mapa de espesores mínimos",
+        "Superficies funcionales superpuestas",
+        "Concepto de entrada",
+        "Última zona de llenado",
+        "Acceso a ventilación",
+        "Superficie de apoyo al expulsar",
+        "Tiempo y condiciones de estabilización de las muestras",
+        "Sujeción de medición",
+        "Alcance del inserto de prueba",
+        "Firmante de liberación"
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Drawing concern",
+          "Question before steel",
+          "Trial evidence"
+        ],
+        "es": [
+          "Duda de diseño",
+          "Pregunta antes del acero",
+          "Evidencia de ensayo"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Thin end of flow",
+            "Can air leave the filling path?",
+            "Inspect complete formation by cavity"
+          ],
+          "es": [
+            "Extremo de pared fina",
+            "¿Tiene salida el aire?",
+            "Comprobar formación completa por cavidad"
+          ]
+        },
+        {
+          "en": [
+            "Unsupported ejection edge",
+            "Where is force carried?",
+            "Compare shape after ejection and conditioning"
+          ],
+          "es": [
+            "Borde sin apoyo al expulsar",
+            "¿Dónde se transmite la fuerza?",
+            "Comparar forma al expulsar y tras acondicionar"
+          ]
+        },
+        {
+          "en": [
+            "Flexible gauging surface",
+            "Does the fixture distort the cap?",
+            "Repeat the measurement with the documented setup"
+          ],
+          "es": [
+            "Superficie flexible de medición",
+            "¿La sujeción deforma el tapón?",
+            "Repetir con el montaje documentado"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Is the smallest wall dimension the only purchasing limit?",
+          "answer": "No. Sealing, thread fit, complete filling and ejection damage can matter even when the measured wall meets the drawing."
+        },
+        {
+          "question": "Should we require a universal injection speed?",
+          "answer": "No. Have the process owner establish an acceptable window on the identified machine and resin."
+        },
+        {
+          "question": "What if the inspection fixture bends the cap?",
+          "answer": "Revise the support or method and repeat the comparison before reading the apparent deviation as a tool defect."
+        },
+        {
+          "question": "Can a successful fill release steel changes permanently?",
+          "answer": "Not alone. Confirm the functional checks on conditioned parts and record which drawing revision was tested."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿El espesor mínimo es el único límite de compra?",
+          "answer": "No. Sellado, ajuste de rosca, llenado y daños de expulsión importan aunque el espesor cumpla."
+        },
+        {
+          "question": "¿Conviene exigir una velocidad universal?",
+          "answer": "No. El responsable de proceso debe definir la ventana admisible en la máquina y resina identificadas."
+        },
+        {
+          "question": "¿Y si el útil de medición dobla el tapón?",
+          "answer": "Revise apoyo o método y repita antes de atribuir la desviación al molde."
+        },
+        {
+          "question": "¿Un llenado correcto permite aprobar el cambio definitivo?",
+          "answer": "No por sí solo. Compruebe las funciones en piezas acondicionadas y registre la revisión ensayada."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Send a marked wall map and the proposed inspection method; identify the feature that would cause the lot to be rejected.",
+      "es": "Envíe el mapa de espesores y el método de inspección propuesto; indique qué rasgo motivaría el rechazo del lote."
+    }
+  },
+  "cap-mold-service-life-maintenance": {
+    "intro": {
+      "en": "A high-cavity mould's service life cannot be accepted as a shot count without knowing what was maintained, where wear was found and how the mould returned to service. Buy a maintainable tool and a usable maintenance record; negotiate any contractual life claim separately against defined conditions.",
+      "es": "La vida de un molde multicavidad no se acredita solo por el número de ciclos. Importa qué se mantuvo, dónde apareció desgaste y cómo volvió a producir. Compre un molde mantenible y un historial útil; negocie cualquier compromiso de duración con condiciones definidas."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Establish the handover condition",
+          "paragraph": "Create a reference record for each service area when the tool arrives. Include cavity position, relevant drawing revision and photographs or readings accepted at handover. Later observations then have a comparison point."
+        },
+        {
+          "heading": "Map wear to the parts it affects",
+          "paragraph": "Link guides, sliding contacts, sealing features and other agreed inspection locations to the cavities they can affect. If one cavity starts producing a different mark, the maintenance team can narrow the search before dismantling the entire tool."
+        },
+        {
+          "heading": "Define cleaning limits, not just frequency",
+          "paragraph": "Ask for a compatible cleaning method and the surfaces or passages it must not damage. Agree where lubricant is permitted and how residues are controlled; leave products and intervals to the documented tool requirements."
+        },
+        {
+          "heading": "Escalate wear using actual observations",
+          "paragraph": "An inspection sheet needs an action column. Distinguish clean and observe, measure against the drawing, and stop the affected cavity for engineering review. Do not adopt another tool's wear threshold without justification."
+        },
+        {
+          "heading": "Log what changed during reassembly",
+          "paragraph": "Record the removed component, replacement identity and original cavity position. Before restarting, check that connections and moving parts have been restored according to the mould owner's procedure."
+        },
+        {
+          "heading": "Treat restart samples as release evidence",
+          "paragraph": "Collect restart samples by affected cavity and compare the agreed functional features with the handover reference. Maintenance completion and product release require separate sign-offs when the buyer assigns those decisions to different teams."
+        },
+        {
+          "heading": "Read any life guarantee with its exclusions",
+          "paragraph": "Ask what counts as a cycle, how refurbishment is recorded, who inspects the damage and what remedy is actually offered. Without those terms, comparisons of advertised service life are not like for like."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Registre el estado de entrega",
+          "paragraph": "Abra una ficha por zona de servicio al recibir el molde. Incluya posición de cavidad, revisión y fotos o mediciones aceptadas. Así las observaciones posteriores tendrán una referencia real."
+        },
+        {
+          "heading": "Vincule desgaste y piezas afectadas",
+          "paragraph": "Relacione guías, contactos deslizantes, rasgos de sellado y otros puntos acordados con sus cavidades. Una marca distinta en una cavidad permite acotar la revisión antes de desmontar todo el molde."
+        },
+        {
+          "heading": "Defina los límites de limpieza",
+          "paragraph": "Solicite un método compatible y las superficies o pasos que debe proteger. Aclare dónde se permite lubricar y cómo se controlan residuos; productos e intervalos deben corresponder al utillaje documentado."
+        },
+        {
+          "heading": "Decida qué hacer con el desgaste observado",
+          "paragraph": "Incluya una columna de actuación: limpiar y vigilar, medir contra plano o detener la cavidad para revisión técnica. No copie el umbral de desgaste de otro molde sin justificarlo."
+        },
+        {
+          "heading": "Anote qué cambió en el montaje",
+          "paragraph": "Registre pieza retirada, referencia instalada y posición original. Antes de arrancar, compruebe conexiones y elementos móviles según el procedimiento del responsable del molde."
+        },
+        {
+          "heading": "Use muestras de reinicio para liberar producto",
+          "paragraph": "Recoja muestras por cavidad intervenida y compare las funciones acordadas con la referencia de entrega. Si las responsabilidades están separadas, cerrar mantenimiento no sustituye la liberación de calidad."
+        },
+        {
+          "heading": "Lea las exclusiones de una garantía de vida",
+          "paragraph": "Aclare cómo se cuentan ciclos, cómo se registran reacondicionamientos, quién evalúa daños y qué solución se ofrece. Sin esas condiciones, las cifras anunciadas no son comparables."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Handover condition",
+        "Cavity location map",
+        "Wear observation points",
+        "Approved cleaning method",
+        "Lubrication boundary",
+        "Action thresholds",
+        "Part change record",
+        "Reassembly checks",
+        "Restart samples",
+        "Warranty exclusions"
+      ],
+      "es": [
+        "Estado de entrega",
+        "Mapa de cavidades",
+        "Puntos de observación",
+        "Método de limpieza aprobado",
+        "Límite de lubricación",
+        "Criterios de actuación",
+        "Registro de sustituciones",
+        "Comprobaciones de montaje",
+        "Muestras de reinicio",
+        "Exclusiones de garantía"
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Maintenance finding",
+          "Responsible decision",
+          "Release record"
+        ],
+        "es": [
+          "Hallazgo",
+          "Decisión responsable",
+          "Registro de liberación"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Residue without measured damage",
+            "Clean by approved method",
+            "Before/after observation"
+          ],
+          "es": [
+            "Residuo sin daño medido",
+            "Limpiar con el método aprobado",
+            "Observación antes y después"
+          ]
+        },
+        {
+          "en": [
+            "Change at a wear surface",
+            "Tool room measures against drawing",
+            "Reading and disposition by cavity"
+          ],
+          "es": [
+            "Cambio en superficie de desgaste",
+            "Medir respecto al plano",
+            "Lectura y decisión por cavidad"
+          ]
+        },
+        {
+          "en": [
+            "Part replaced",
+            "Quality checks restart samples",
+            "Authorised return to production"
+          ],
+          "es": [
+            "Pieza sustituida",
+            "Calidad revisa muestras de reinicio",
+            "Autorización para producir"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "How often should a high-cavity mould be serviced?",
+          "answer": "Set an initial interval with the toolmaker, then review the records for the actual resin, operation and observed wear."
+        },
+        {
+          "question": "Is a maintenance invoice proof of tool condition?",
+          "answer": "No. Request the location, finding, action and release evidence for the work performed."
+        },
+        {
+          "question": "Who can reopen a stopped cavity?",
+          "answer": "Name the authorised maintenance and quality signatories in the restart procedure before the first intervention."
+        },
+        {
+          "question": "Does a refurbished insert reset tool life?",
+          "answer": "Only the signed terms can answer that. Keep insert replacement and whole-tool operating history as separate records."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Cada cuánto se revisa un molde multicavidad?",
+          "answer": "Fije un intervalo inicial con el moldista y revíselo según resina, operación y desgaste observados."
+        },
+        {
+          "question": "¿Una factura demuestra el estado del molde?",
+          "answer": "No. Pida ubicación, hallazgo, intervención y evidencia de liberación."
+        },
+        {
+          "question": "¿Quién puede reactivar una cavidad parada?",
+          "answer": "Defina en el procedimiento los responsables autorizados de mantenimiento y calidad antes de intervenir."
+        },
+        {
+          "question": "¿Un inserto reacondicionado reinicia la vida del molde?",
+          "answer": "Depende del acuerdo firmado. Registre por separado el recambio y el historial del molde completo."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Ask for a sample maintenance sheet completed for one mould location, including the restart decision, before accepting the handover package.",
+      "es": "Antes de aceptar el expediente, pida un ejemplo de ficha completada para una posición real del molde, con la decisión de reinicio."
+    }
+  },
+  "wear-part-management-high-cavity-caps": {
+    "intro": {
+      "en": "A spare sitting on a shelf is useful only if the tool room can identify where it fits and prove the mould is ready after installation. Build the wear-parts schedule around the cavity map and the approved part revision. Do not buy a universal spare quantity just because two inserts look alike.",
+      "es": "Un recambio en el almacén solo sirve si el taller sabe dónde encaja y cómo liberar el molde tras instalarlo. Organice la lista por cavidad y revisión aprobada. No compre una cantidad universal de repuestos porque dos insertos parezcan iguales."
+    },
+    "sections": {
+      "en": [
+        {
+          "heading": "Give each spare an address in the mould",
+          "paragraph": "Link the orderable part number to its drawing revision, mould assembly and permitted cavity positions. For matched or position-specific parts, label the permitted pairing on the container as well as in the register."
+        },
+        {
+          "heading": "Ask what interchangeable actually means",
+          "paragraph": "Two components may share a nominal size yet need a fit check or selective pairing. Ask the toolmaker which features establish interchangeability and which inspection record accompanies a replacement."
+        },
+        {
+          "heading": "Separate stock policy from wear limits",
+          "paragraph": "Use delivery lead time, available alternatives and the consequence of a stopped cavity to decide what to stock. Use the approved drawing and observed wear to decide when to change it. Those are different decisions."
+        },
+        {
+          "heading": "Quarantine removed and doubtful parts",
+          "paragraph": "Label the removed component with its cavity, date and reason for withdrawal. Keep an unverified spare out of the available-stock count until the tool room has checked its identity and condition."
+        },
+        {
+          "heading": "Plan the first installation as a traceability test",
+          "paragraph": "Pick one representative location and show how a technician finds the spare, checks fit and records the installed identity. If the paperwork cannot follow that route, repair the register before ordering the full kit."
+        },
+        {
+          "heading": "Release the affected cavity, not the carton",
+          "paragraph": "After fitting, inspect samples from the changed position and compare them with an unaffected reference where appropriate. An accepted delivery note proves receipt of a spare, not that the mould can resume saleable production."
+        },
+        {
+          "heading": "Keep the reorder route alive",
+          "paragraph": "Ask for an agreed contact, the identifiers needed to reorder and how superseded revisions will be handled. Update the stock card when a replacement design is approved so obsolete pieces are not silently issued."
+        }
+      ],
+      "es": [
+        {
+          "heading": "Dé a cada repuesto una ubicación",
+          "paragraph": "Relacione referencia de compra, revisión, conjunto y cavidades permitidas. En piezas emparejadas o específicas de posición, marque el emparejamiento tanto en el envase como en el registro."
+        },
+        {
+          "heading": "Aclare qué significa intercambiable",
+          "paragraph": "Dos componentes del mismo tamaño nominal pueden necesitar comprobación de ajuste o emparejamiento. Pregunte qué rasgos justifican la intercambiabilidad y qué registro de inspección acompaña al recambio."
+        },
+        {
+          "heading": "Separe existencias y límites de desgaste",
+          "paragraph": "Decida qué almacenar según plazo, alternativas y consecuencias de una cavidad parada. Decida cuándo sustituir según plano y desgaste observado. Son decisiones distintas."
+        },
+        {
+          "heading": "Separe piezas retiradas y dudosas",
+          "paragraph": "Etiquete el componente retirado con cavidad, fecha y motivo. Excluya del stock disponible cualquier repuesto dudoso hasta verificar identidad y estado en el taller."
+        },
+        {
+          "heading": "Ensaye la trazabilidad en el primer montaje",
+          "paragraph": "Elija una posición y compruebe cómo el técnico localiza la pieza, verifica el ajuste y registra la referencia instalada. Si el registro no permite seguir ese recorrido, corríjalo antes de pedir el juego completo."
+        },
+        {
+          "heading": "Libere la cavidad, no la caja recibida",
+          "paragraph": "Tras montar, inspeccione muestras de la posición intervenida y compárelas, si procede, con una de referencia. El albarán acredita recepción del recambio, no producción vendible."
+        },
+        {
+          "heading": "Mantenga vigente la reposición",
+          "paragraph": "Aclare contacto, referencias necesarias y tratamiento de revisiones sustituidas. Actualice la ficha al aprobar un nuevo diseño para no entregar piezas obsoletas sin advertirlo."
+        }
+      ]
+    },
+    "checklist": {
+      "en": [
+        "Orderable identifier",
+        "Drawing revision",
+        "Permitted cavities",
+        "Matched-part rule",
+        "Fit inspection",
+        "Lead time evidence",
+        "Downtime consequence",
+        "Quarantine label",
+        "Installed-part record",
+        "Restart approval"
+      ],
+      "es": [
+        "Referencia de compra",
+        "Revisión del plano",
+        "Cavidades admitidas",
+        "Regla de emparejamiento",
+        "Control de ajuste",
+        "Plazo documentado",
+        "Consecuencia de la parada",
+        "Etiqueta de cuarentena",
+        "Registro de pieza instalada",
+        "Aprobación de reinicio"
+      ]
+    },
+    "matrix": {
+      "headers": {
+        "en": [
+          "Spare status",
+          "Inventory treatment",
+          "Evidence to release"
+        ],
+        "es": [
+          "Estado del repuesto",
+          "Tratamiento en almacén",
+          "Evidencia de liberación"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Correct revision, unused",
+            "Available for stated cavities",
+            "Identity and incoming check"
+          ],
+          "es": [
+            "Revisión correcta, sin uso",
+            "Disponible para cavidades indicadas",
+            "Identidad y control de recepción"
+          ]
+        },
+        {
+          "en": [
+            "Uncertain mating pair",
+            "Quarantine, not free stock",
+            "Toolmaker confirms pairing or fit"
+          ],
+          "es": [
+            "Emparejamiento dudoso",
+            "Cuarentena, no stock libre",
+            "El moldista confirma pareja o ajuste"
+          ]
+        },
+        {
+          "en": [
+            "Fitted at one position",
+            "Deduct and log location",
+            "Accepted samples from that cavity"
+          ],
+          "es": [
+            "Instalado en una posición",
+            "Descontar y registrar ubicación",
+            "Muestras aceptadas de esa cavidad"
+          ]
+        }
+      ]
+    },
+    "faqs": {
+      "en": [
+        {
+          "question": "Should every cavity have a complete spare set?",
+          "answer": "Not by default. Compare supply time and downtime exposure with stock cost, then agree coverage by component."
+        },
+        {
+          "question": "Can a similar-looking insert be issued urgently?",
+          "answer": "Only with confirmed revision, fit and permitted location. Appearance is not an interchangeability record."
+        },
+        {
+          "question": "What if the original part number is discontinued?",
+          "answer": "Request a documented cross-reference and any new inspection or pairing requirements before substitution."
+        },
+        {
+          "question": "What evidence closes a spare replacement?",
+          "answer": "A linked withdrawal record, installed identity, affected cavity and accepted restart sample, not just a purchase receipt."
+        }
+      ],
+      "es": [
+        {
+          "question": "¿Cada cavidad necesita un juego completo?",
+          "answer": "No por defecto. Compare plazo de suministro y exposición a parada con coste de stock; acuerde cobertura por componente."
+        },
+        {
+          "question": "¿Puede entregarse de urgencia un inserto parecido?",
+          "answer": "Solo con revisión, ajuste y posición confirmados. El aspecto no acredita intercambiabilidad."
+        },
+        {
+          "question": "¿Y si se descataloga la referencia?",
+          "answer": "Pida una equivalencia documentada y las nuevas condiciones de inspección o emparejamiento antes de sustituir."
+        },
+        {
+          "question": "¿Qué evidencia cierra una sustitución?",
+          "answer": "La retirada, la identidad instalada, la cavidad afectada y una muestra de reinicio aceptada; no basta la factura."
+        }
+      ]
+    },
+    "cta": {
+      "en": "Request a priced spares list mapped to cavity positions and ask the tool room to trace one replacement from shelf to accepted sample.",
+      "es": "Solicite una lista valorada por posiciones y pida al taller que siga un repuesto desde el almacén hasta la muestra aceptada."
+    }
+  }
+}

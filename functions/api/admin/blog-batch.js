@@ -1,3 +1,5 @@
+import legacyApproval from "../../../content_batches/reviewed-legacy24/approved-digests.json";
+import {applyReviewedLegacy} from "../../_shared/reviewed-legacy-editorial.js";
 import { TABLES } from "../../_shared/table-names.js";
 // Single reviewed Blog batch writer. D1 remains the only content authority.
 // The endpoint is generic and follows the configured publish-ready locales.
@@ -242,6 +244,7 @@ export async function onRequestPost(context) {
   try { payload = await context.request.json(); } catch { return reply({ error: "Invalid JSON" }, 400); }
 
   try {
+    if(payload?.mode==="reviewed-legacy24-v1")return reply(await applyReviewedLegacy(db,payload.items,legacyApproval));
     await ensureBlogSchema(db);
     await ensureTranslationSchema(db);
     if (payload?.mode === "leya-mould") return reply(await publishMouldBatch(db, payload));

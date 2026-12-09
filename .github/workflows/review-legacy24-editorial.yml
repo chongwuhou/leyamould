@@ -1,0 +1,36 @@
+name: Review historical LEYA editorial content
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Preview only unless apply is explicitly selected
+        type: choice
+        options: [plan, apply]
+        default: plan
+      plan_hash:
+        description: Exact digest printed by the previous read-only plan (apply only)
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: leya-reviewed-legacy24
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate frozen inputs before contacting CMS
+        run: node scripts/content/review_legacy24.mjs check
+      - name: Read-only preview or explicitly approved atomic apply and readback
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          REVIEWED_PLAN_SHA256: ${{ inputs.plan_hash }}
+          MODE: ${{ inputs.mode }}
+        run: node scripts/content/review_legacy24.mjs "$MODE"
