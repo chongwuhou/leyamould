@@ -1,0 +1,35 @@
+{
+  "reviewedAt": "2026-12-11",
+  "ownerApprovedReferenceSite": "https://www.cap-molds.com/",
+  "policy": "Unique owner-approved reference photographs, cropped and compressed to 1200x800 WebP; illustrative only and not customer or acceptance evidence.",
+  "items": [
+    {
+      "path": "/media/blog/bottle-cap-mould-payment-milestones-evidence.webp",
+      "source": "https://www.cap-molds.com/upload/Home/steel-quality.jpg",
+      "sourceUse": "owner-approved reference-site photograph",
+      "dimensions": "1200x800",
+      "contentType": "image/webp",
+      "bytes": 161714,
+      "reusedWithinBatch": false
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-import-documents-before-dispatch.webp",
+      "source": "https://www.cap-molds.com/upload/Home/precision-machining.jpg",
+      "sourceUse": "owner-approved reference-site photograph",
+      "dimensions": "1200x800",
+      "contentType": "image/webp",
+      "bytes": 140714,
+      "reusedWithinBatch": false
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-quote-spares-maintenance-assumptions.webp",
+      "source": "https://www.cap-molds.com/upload/Medical-Cap/child-resistant-cap-mould.png",
+      "sourceUse": "owner-approved reference-site photograph",
+      "dimensions": "1200x800",
+      "contentType": "image/webp",
+      "bytes": 109274,
+      "reusedWithinBatch": false
+    }
+  ]
+}
+
