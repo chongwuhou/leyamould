@@ -1,0 +1,34 @@
+{
+  "reviewedAt": "2026-12-12",
+  "ownerApprovedReferenceSite": "https://www.cap-molds.com/",
+  "policy": "Unique owner-approved reference photographs, cropped and compressed to 1200x800 WebP; illustrative only and not customer or acceptance evidence.",
+  "items": [
+    {
+      "path": "/media/blog/bottle-cap-mould-first-article-inspection-buyer-signoff.webp",
+      "source": "https://www.cap-molds.com/Upload/20260617/202606171039475377.jpg",
+      "sourceUse": "owner-approved reference-site photograph",
+      "dimensions": "1200x800",
+      "contentType": "image/webp",
+      "bytes": 187030,
+      "reusedWithinBatch": false
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-warranty-po-scope.webp",
+      "source": "https://www.cap-molds.com/images/samples/tamper-evident-cap.jpg",
+      "sourceUse": "owner-approved reference-site photograph",
+      "dimensions": "1200x800",
+      "contentType": "image/webp",
+      "bytes": 37494,
+      "reusedWithinBatch": false
+    },
+    {
+      "path": "/media/blog/cap-mould-cooling-flow-test-rfq.webp",
+      "source": "https://www.cap-molds.com/images/Shuanghao-Mould-manufacturing-facility.jpg",
+      "sourceUse": "owner-approved reference-site photograph",
+      "dimensions": "1200x800",
+      "contentType": "image/webp",
+      "bytes": 90476,
+      "reusedWithinBatch": false
+    }
+  ]
+}
