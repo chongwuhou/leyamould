@@ -39,7 +39,7 @@ def normalize_article_links(locale: str, html: str) -> str:
         alias_pattern = re.compile(r'(?P<quote>["\'])/(?:[a-z]{2}/)?' + re.escape(alias) + r'(?P=quote)', re.I)
         html = alias_pattern.sub(lambda match: match.group("quote") + _domain_state().localized_href(locale, owner) + match.group("quote"), html)
 
-    pattern = re.compile(r'(?P<quote>["\'])/(?:es/)?(?:news|Bottle-Cap-Machine)/(?P<slug>[a-z0-9-]+)\.html(?P=quote)')
+    pattern = re.compile(r'(?P<quote>["\\'])/(?:es/)?(?:news|Bottle-Cap-Machine)/(?P<slug>[a-z0-9-]+)(?P<suffix>\\.html)?(?P=quote)')
     known_slugs = {
         str(item.get("slug") or "").strip()
         for category in ("news", "machine")
