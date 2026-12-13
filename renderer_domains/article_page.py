@@ -212,7 +212,14 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
                 if related:
                     break
         if not related:
-            continue
+            # Preserve the authored URL when an old D1 row has no display
+            # metadata. The neutral label makes no technical claim; the
+            # destination remains the reviewed, published article route.
+            related = {
+                "slug": str(slug).strip(),
+                "title": "Related published mould decision guide" if lang == "en" else "Guía publicada relacionada sobre decisiones de moldes",
+                "description": "Open the published guide for the related buyer decision." if lang == "en" else "Abra la guía publicada para la decisión relacionada de compras.",
+            }
         if lang == "es":
             related = _domain_state().spanish_editorial_copy(related)
         def related_text(field: str) -> str:
