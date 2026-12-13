@@ -51,6 +51,7 @@ def normalize_article_links(locale: str, html: str) -> str:
         slug = match.group("slug")
         slug = {
             "cap-mould-change-order-approval-checklist": "bottle-cap-mould-change-order-approval-checklist",
+            "cap-mould-gate-location-weld-line-review": "bottle-cap-mould-gate-location-weld-line-review",
         }.get(slug, slug)
         if slug not in known_slugs:
             return match.group(0)
