@@ -155,6 +155,14 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     related_cards = []
     for slug in related_slugs[:3]:
         related = published_editorial_for_slug(str(slug))
+        # A normalized row can exist but still lack the localized title or
+        # excerpt needed for a card. Treat that as incomplete and resolve the
+        # same published D1 row below rather than silently dropping the link.
+        if related:
+            probe_title = related.get("title")
+            probe_excerpt = related.get("description") or related.get("summary")
+            if not probe_title or not probe_excerpt:
+                related = {}
         if not related:
             # Keep the D1 row usable when an older published article is not
             # present in the normalized index (for example during a route
