@@ -191,6 +191,27 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
                         related[field] = candidate[field]
                 break
         if not related:
+            # A legacy article may be registered as a published page even
+            # when its older Blog row is not in the normalized editorial map.
+            # Reuse the D1 page registry's title/description as card metadata;
+            # this remains a read-only production source, not a static seed.
+            route_candidates = (
+                "/news/" + str(slug).strip() + ".html",
+                "/news/" + str(slug).strip() + "/",
+                "/news/" + str(slug).strip(),
+            )
+            for registry_key in ("pageRegistry", "pageFields"):
+                for page in (_domain_state().STATE.get(registry_key) or []):
+                    if not isinstance(page, dict) or str(page.get("route") or "").strip() not in route_candidates:
+                        continue
+                    title_value = page.get("seo_title") or page.get("label") or ""
+                    summary_value = page.get("meta_description") or ""
+                    if title_value and summary_value:
+                        related = {"slug": str(slug).strip(), "title": title_value, "description": summary_value}
+                        break
+                if related:
+                    break
+        if not related:
             continue
         if lang == "es":
             related = _domain_state().spanish_editorial_copy(related)
