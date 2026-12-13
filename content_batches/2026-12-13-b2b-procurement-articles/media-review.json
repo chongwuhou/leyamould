@@ -1,0 +1,29 @@
+{
+  "batch": "2026-12-13-b2b-procurement-articles",
+  "media": [
+    {
+      "path": "/media/blog/bottle-cap-mould-sample-quantity-rfq.webp",
+      "source": "https://leyamould.com/assets/news/zero-defect-cap-production-quality-system.webp",
+      "sourceUse": "owner-approved first-party LEYA asset",
+      "dimensions": "1200x800",
+      "bytes": 38146,
+      "disclosure": "Illustrative subject only; not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/cap-mould-surface-finish-limit-sample-approval.webp",
+      "source": "https://leyamould.com/assets/news/controlling-cap-sink-marks.webp",
+      "sourceUse": "owner-approved first-party LEYA asset",
+      "dimensions": "1200x800",
+      "bytes": 49930,
+      "disclosure": "Illustrative subject only; not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-ownership-record-index.webp",
+      "source": "https://leyamould.com/assets/news/cooling-water-quality-cap-mold-performance.webp",
+      "sourceUse": "owner-approved first-party LEYA asset",
+      "dimensions": "1200x800",
+      "bytes": 38930,
+      "disclosure": "Illustrative subject only; not customer evidence or a quantified factory result."
+    }
+  ]
+}
