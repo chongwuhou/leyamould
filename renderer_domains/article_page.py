@@ -159,8 +159,18 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
             continue
         if lang == "es":
             related = _domain_state().spanish_editorial_copy(related)
-        rtitle = (related.get("title") or {}).get(lang) or ("" if lang == "es" else (related.get("title") or {}).get("en"))
-        rsummary = (related.get("description") or {}).get(lang) or ("" if lang == "es" else (related.get("description") or {}).get("en"))
+        def related_text(field: str) -> str:
+            value = related.get(field)
+            if isinstance(value, dict):
+                return str(value.get(lang) or ("" if lang == "es" else value.get("en") or "")).strip()
+            return str(value or "").strip()
+        rtitle = related_text("title")
+        # Older published editorials may carry a localized summary but no
+        # description object. Use that already-published summary as the
+        # card excerpt instead of silently dropping an otherwise valid link.
+        rsummary = related_text("description") or related_text("summary")
+        if lang == "es" and not rsummary:
+            rsummary = related_text("summaryEs")
         if not rtitle or not rsummary:
             continue
         related_visual = _domain_state().article_visual_status({"slug": str(slug)})
