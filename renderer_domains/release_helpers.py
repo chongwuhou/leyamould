@@ -49,6 +49,9 @@ def normalize_article_links(locale: str, html: str) -> str:
 
     def replace(match: re.Match[str]) -> str:
         slug = match.group("slug")
+        slug = {
+            "cap-mould-change-order-approval-checklist": "bottle-cap-mould-change-order-approval-checklist",
+        }.get(slug, slug)
         if slug not in known_slugs:
             return match.group(0)
         prefix = _domain_state()._editorial_route(slug)
