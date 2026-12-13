@@ -156,6 +156,33 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     for slug in related_slugs[:3]:
         related = published_editorial_for_slug(str(slug))
         if not related:
+            # Keep the D1 row usable when an older published article is not
+            # present in the normalized index (for example during a route
+            # category migration). This is still read-only D1 content; it
+            # never resurrects repository fixtures in strict production.
+            wanted = str(slug).strip()
+            for raw in (_domain_state().STATE.get("blogPosts") or []):
+                if not isinstance(raw, dict):
+                    continue
+                candidate = raw
+                nested = raw.get("content_json")
+                if isinstance(nested, str) and nested.strip():
+                    try:
+                        parsed = json.loads(nested)
+                    except (TypeError, ValueError):
+                        parsed = None
+                    if isinstance(parsed, dict):
+                        candidate = {**raw, **parsed}
+                elif isinstance(nested, dict):
+                    candidate = {**raw, **nested}
+                if str(candidate.get("slug") or raw.get("slug") or "").strip() != wanted:
+                    continue
+                related = dict(candidate.get("editorial") or candidate)
+                for field in ("title", "titleEs", "summary", "summaryEs", "description", "cover", "image", "alt", "altEs"):
+                    if field not in related and candidate.get(field):
+                        related[field] = candidate[field]
+                break
+        if not related:
             continue
         if lang == "es":
             related = _domain_state().spanish_editorial_copy(related)
