@@ -1,0 +1,33 @@
+{
+  "batch": "2026-12-14-b2b-procurement-articles",
+  "media": [
+    {
+      "path": "/media/blog/bottle-cap-mould-seal-leak-test-acceptance.webp",
+      "source": "https://leyamould.com/assets/news/zero-defect-cap-sealing-surfaces.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 51114,
+      "sha256": "ce5c831b294650de0c94a17353c81000c3e29395cdeb38ba579924d3b28a4b33",
+      "disclosure": "Illustrative subject only; not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-remote-fat-site-acceptance.webp",
+      "source": "https://leyamould.com/assets/news/injection-speed-cap-quality-cycle-time.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 45090,
+      "sha256": "8476f5240c696ee4d3e56abe9156a22460bb710dfcf45d7b44eacac3b681d570",
+      "disclosure": "Illustrative subject only; not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-trial-sample-retention.webp",
+      "source": "https://leyamould.com/assets/news/cap-ejection-pin-placement.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 152348,
+      "sha256": "f9768489d9da012a0f7e447bc2001fa0d5b729b807e60950e2bdb7ef03b6328c",
+      "disclosure": "Illustrative subject only; not customer evidence or a quantified factory result."
+    }
+  ]
+}
+
