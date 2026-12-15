@@ -254,6 +254,15 @@ jobs:
           mkdir -p .pages-functions
           npx --yes wrangler@4.148.0 pages functions build functions --outdir .pages-functions --build-output-directory dist --output-routes-path dist/_routes.json
           cp .pages-functions/index.js dist/_worker.js
+      - name: Diagnose mould route gate failure
+        run: |
+          python - <<'PY'
+          import runpy
+          try:
+              runpy.run_path("scripts/tests/test_mould_release.py", run_name="__main__")
+          except Exception as exc:
+              print(f"::error title=LEYA route gate::{type(exc).__name__}: {exc}")
+              raise
       - name: Validate mould routes, configured locales and contacts
         run: python scripts/tests/test_mould_release.py
       - name: Validate cap-molds floating contact rail parity
