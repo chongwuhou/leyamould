@@ -4,7 +4,7 @@ from contextvars import ContextVar
 import json
 import re
 from urllib.parse import urlsplit
-from .news_listing import localized_item_text, published_editorial_for_slug, _editorial_route
+from .news_listing import effective_news_items, localized_item_text, published_editorial_for_slug, _editorial_route
 
 
 from .context_binding import bind_context
@@ -112,6 +112,39 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
     matrix = editorial.get("matrix") or {}
     products = editorial.get("products") or item.get("products") or []
     related_slugs = editorial.get("related") or []
+    # Related links must be drawn from the same strict-D1 collections that
+    # release_routes.py emits.  Older editorial rows can retain a related slug
+    # from a retired route; rendering that slug as a generic card creates a
+    # link which passes through the page template but has no generated target.
+    # Resolve such entries to the next published article instead of emitting
+    # a broken link.  This is a read-only projection: the reviewed D1 row is
+    # unchanged, and the authored order is preserved whenever its target is
+    # still a published route.
+    emitted_related = {}
+    for related_category in ("news", "machine"):
+        for candidate in effective_news_items(related_category):
+            candidate_slug = str(candidate.get("slug") or "").strip()
+            if candidate_slug and candidate_slug != str(item.get("slug") or "").strip() and candidate_slug not in emitted_related:
+                emitted_related[candidate_slug] = candidate
+    normalized_related = []
+    used_related = {str(item.get("slug") or "").strip()}
+    for raw_slug in related_slugs:
+        candidate_slug = str(raw_slug or "").strip()
+        if candidate_slug not in emitted_related or candidate_slug in used_related:
+            continue
+        normalized_related.append(candidate_slug)
+        used_related.add(candidate_slug)
+        if len(normalized_related) == 3:
+            break
+    if len(normalized_related) < 3:
+        for candidate_slug in emitted_related:
+            if candidate_slug in used_related:
+                continue
+            normalized_related.append(candidate_slug)
+            used_related.add(candidate_slug)
+            if len(normalized_related) == 3:
+                break
+    related_slugs = normalized_related
     if not sections:
         boundary = "The final outcome is subject to the approved drawing, mould trial and project confirmation records." if lang == "en" else "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
         return '<p class="blog-editorial__byline"><strong>' + _domain_state().esc("Author" if lang == "en" else "Autora") + ':</strong> ' + _domain_state().esc("Amy Hu · LEYA MOULD engineering review" if lang == "en" else "Amy Hu · revisión de ingeniería de LEYA MOULD") + '</p><p>' + _domain_state().esc(summary) + '</p><p class="blog-editorial__boundary">' + _domain_state().esc(boundary) + '</p>'
@@ -163,6 +196,16 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
             probe_excerpt = related.get("description") or related.get("summary")
             if not probe_title or not probe_excerpt:
                 related = {}
+        if not related:
+            # A normalized published item is a safer source than a legacy
+            # registry row when this article was selected as a replacement for
+            # a retired related slug.
+            candidate = emitted_related.get(str(slug).strip())
+            if candidate:
+                related = dict(candidate.get("editorial") or candidate)
+                for field in ("title", "titleEs", "summary", "summaryEs", "description", "cover", "image", "alt", "altEs"):
+                    if field not in related and candidate.get(field):
+                        related[field] = candidate[field]
         if not related:
             # Keep the D1 row usable when an older published article is not
             # present in the normalized index (for example during a route
@@ -321,3 +364,4 @@ def _domain_state():
 def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
     _DOMAIN_STATE.set(bind_context(context))
+
