@@ -193,10 +193,13 @@ def _editorial_route(slug: str) -> str:
     # the machine collection; consulting the rendered collections first keeps
     # related links aligned with the routes that actually exist in this build.
     wanted = str(slug or "").strip()
-    for item in _domain_state().MACHINE_NEWS_ITEMS if isinstance(_domain_state().MACHINE_NEWS_ITEMS, list) else []:
+    # Resolve against the same strict-D1 collections that release_routes.py
+    # emits.  Static compatibility lists can contain legacy category labels
+    # that have no corresponding public route in this build.
+    for item in effective_news_items("machine"):
         if str(item.get("slug") or "").strip() == wanted:
             return "/Bottle-Cap-Machine/"
-    for item in _domain_state().NEWS_ITEMS if isinstance(_domain_state().NEWS_ITEMS, list) else []:
+    for item in effective_news_items("news"):
         if str(item.get("slug") or "").strip() == wanted:
             return "/news/"
     row = published_editorial_for_slug(slug)
