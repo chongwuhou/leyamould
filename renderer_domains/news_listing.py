@@ -196,12 +196,14 @@ def _editorial_route(slug: str) -> str:
     # Resolve against the same strict-D1 collections that release_routes.py
     # emits.  Static compatibility lists can contain legacy category labels
     # that have no corresponding public route in this build.
-    for item in effective_news_items("machine"):
-        if str(item.get("slug") or "").strip() == wanted:
-            return "/Bottle-Cap-Machine/"
+    # Prefer the News aggregate when a legacy row appears in both
+    # compatibility collections; the public News route is the canonical owner.
     for item in effective_news_items("news"):
         if str(item.get("slug") or "").strip() == wanted:
             return "/news/"
+    for item in effective_news_items("machine"):
+        if str(item.get("slug") or "").strip() == wanted:
+            return "/Bottle-Cap-Machine/"
     row = published_editorial_for_slug(slug)
     if not row:
         for candidate in _domain_state().STATE.get("blogPosts", []) if isinstance(_domain_state().STATE.get("blogPosts"), list) else []:
