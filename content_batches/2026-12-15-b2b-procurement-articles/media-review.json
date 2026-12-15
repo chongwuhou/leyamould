@@ -1,0 +1,46 @@
+{
+  "reviewedAt": "2026-12-15",
+  "standard": "Project Bible media rule: first-party, natural reference image, no promotional text, 1200x800 WebP, compressed before upload; illustrative disclosure is retained in the post.",
+  "items": [
+    {
+      "path": "/media/blog/bottle-cap-mould-commissioning-checklist-new-plant.webp",
+      "sourcePath": "assets/news/mold-temperature-cap-mechanical-properties.webp",
+      "contentType": "image/webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 86800,
+      "sha256": "163149FA0BDF65ECDBDDD99B919E7243B6AFE74C24449DC39E860B7D86EB332D",
+      "altEn": "Injection mould and temperature-control setup used as an illustrative reference for plant commissioning",
+      "altEs": "Molde de inyección y control de temperatura como referencia ilustrativa para una puesta en marcha",
+      "disclosureEn": "Owner-approved first-party photograph, compressed to 1200×800 WebP; illustrative subject only, not customer evidence or a quantified factory result.",
+      "disclosureEs": "Fotografía de primera parte autorizada, comprimida a WebP 1200×800; solo ilustra el tema, no es evidencia de cliente ni resultado cuantificado de fábrica."
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-spares-bom-before-po.webp",
+      "sourcePath": "assets/news/multi-start-thread-cap-design.webp",
+      "contentType": "image/webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 82882,
+      "sha256": "5C21BECB4989E76F83E7164478C85B8BCB77D2DDCBEB5D14900D8FD43C49D81A",
+      "altEn": "Close-up cap thread and mould reference used for a spare-parts BOM review",
+      "altEs": "Rosca de tapa y referencia de molde para revisar una BOM de repuestos",
+      "disclosureEn": "Owner-approved first-party photograph, compressed to 1200×800 WebP; illustrative subject only, not customer evidence or a quantified factory result.",
+      "disclosureEs": "Fotografía de primera parte autorizada, comprimida a WebP 1200×800; solo ilustra el tema, no es evidencia de cliente ni resultado cuantificado de fábrica."
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-closure-torque-window-rfq.webp",
+      "sourcePath": "assets/news/managing-cap-shrinkage.webp",
+      "contentType": "image/webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 65154,
+      "sha256": "95A1B39B5F3BD7CEA9102FB7A29340ADDF3D8D7A3DE1FF1F9F92BE2B77153ED3",
+      "altEn": "Bottle cap dimensions and process reference for defining a closure torque test window",
+      "altEs": "Dimensiones de tapa y referencia de proceso para definir una ventana de prueba de par",
+      "disclosureEn": "Owner-approved first-party photograph, compressed to 1200×800 WebP; illustrative subject only, not customer evidence or a quantified factory result.",
+      "disclosureEs": "Fotografía de primera parte autorizada, comprimida a WebP 1200×800; solo ilustra el tema, no es evidencia de cliente ni resultado cuantificado de fábrica."
+    }
+  ]
+}
+
