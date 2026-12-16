@@ -1,0 +1,32 @@
+{
+  "batch": "2026-12-16-b2b-procurement-articles",
+  "media": [
+    {
+      "path": "/media/blog/bottle-cap-mould-colour-change-validation-rfq.webp",
+      "source": "https://leyamould.com/assets/news/controlling-cap-sink-marks.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 38984,
+      "sha256": "610d1f583edd268d4bf6e429e2ed36b95fc7756ae163338535af34214f82389d",
+      "disclosure": "Owner-approved first-party photograph, compressed to 1200×800 WebP; illustrative subject only, not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-toolroom-handover-before-shipment.webp",
+      "source": "https://leyamould.com/assets/news/snap-in-bushing-replacement-design.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 47828,
+      "sha256": "7d5f54b9ea7e95d4119f724927361e2fb23fca1cfb42242c9b97c6128c3c1c56",
+      "disclosure": "Owner-approved first-party photograph, compressed to 1200×800 WebP; illustrative subject only, not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-repeat-order-comparison-checklist.webp",
+      "source": "https://leyamould.com/assets/news/ultra-thin-wall-cap-molding.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 118164,
+      "sha256": "2a5c72ff971641fd8762cbf2860c5fddb1aa5048df73e68bea8c8ddc3e6a7651",
+      "disclosure": "Owner-approved first-party photograph, compressed to 1200×800 WebP; illustrative subject only, not customer evidence or a quantified factory result."
+    }
+  ]
+}
