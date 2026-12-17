@@ -1,1 +1,0 @@
-Reviewed batch trigger: 2026-12-17 B2B procurement articles. Remove after successful publish and restore workflow_dispatch-only workflow.
