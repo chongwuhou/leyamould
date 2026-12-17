@@ -1,0 +1,32 @@
+{
+  "batch": "2026-12-17-b2b-procurement-articles",
+  "media": [
+    {
+      "path": "/media/blog/pet-preform-mould-rfq-neck-finish-cavity-count.webp",
+      "source": "https://leyamould.com/assets/news/micro-conformal-cooling-lightweight-caps.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 43442,
+      "sha256": "039815b5b85bc2f8d3c83d47edb76d516a6825986a4f60ed5396a23c1e8e1079",
+      "disclosure": "Owner-approved first-party photograph, compressed to 1200×800 WebP; illustrative subject only, not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/five-gallon-water-cap-mould-rfq-handle-tamper.webp",
+      "source": "https://leyamould.com/assets/news/cap-mold-demand-growth-global-markets.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 126468,
+      "sha256": "6d705cecf9a7ea6eabd4efbfbd73ff9810913376b4ecd0b19abd7d049afff56f",
+      "disclosure": "Owner-approved first-party photograph, compressed to 1200×800 WebP; illustrative subject only, not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/edible-oil-cap-mould-sealing-tamper-evidence-rfq.webp",
+      "source": "https://leyamould.com/assets/news/integrated-liner-cap-solutions.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 33618,
+      "sha256": "5c49030b473c79d42f181c2fcc5a069b6f40a1c64bc4c71c4f36e44ccc322d7f",
+      "disclosure": "Owner-approved first-party photograph, compressed to 1200×800 WebP; illustrative subject only, not customer evidence or a quantified factory result."
+    }
+  ]
+}
