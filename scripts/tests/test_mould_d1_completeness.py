@@ -191,12 +191,17 @@ for product in products:
 if product_fields_missing:
     raise SystemExit("D1 product structured fields are incomplete: " + ", ".join(product_fields_missing[:40]))
 
+def public_product_route(route):
+    """Compare product links by their public clean URL, not static .html storage key."""
+    value = clean_text(route)
+    return value[:-5] if value.endswith(".html") else value
+
 product_routes = set()
 for product in products:
     content = product.get("content") if isinstance(product.get("content"), dict) else {}
     route = str(content.get("route") or "").strip()
     if route:
-        product_routes.add(route)
+        product_routes.add(public_product_route(route))
 
 def localized_value(value, locale):
     if isinstance(value, dict):
@@ -229,7 +234,7 @@ for post in state.get("blogPosts", []):
             raise SystemExit(f"D1 Blog requires 2-5 product links: {slug}:{locale}")
         for item in products_in_post:
             route = str(item.get("route") if isinstance(item, dict) else item).strip()
-            if route and product_routes and route not in product_routes:
+            if route and product_routes and public_product_route(route) not in product_routes:
                 raise SystemExit(f"D1 Blog product link is not a published product route: {slug}:{locale}:{route}")
         if not isinstance(related, list) or not 2 <= len(related) <= 3 or len(set(str(item) for item in related)) != len(related):
             raise SystemExit(f"D1 Blog requires 2-3 unique related articles: {slug}")
