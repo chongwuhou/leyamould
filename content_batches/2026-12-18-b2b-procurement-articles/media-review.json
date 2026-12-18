@@ -1,0 +1,35 @@
+{
+  "batch": "2026-12-18-b2b-procurement-articles",
+  "media": [
+    {
+      "path": "/media/blog/tethered-cap-mould-rfq-retained-cap-line-trial.webp",
+      "source": "https://leyamould.com/assets/lo/lo-001-02.webp",
+      "sourcePath": "C:/Users/Administrator/.codex/worktrees/leyamould-articles/leyamould/assets/lo/lo-001-02.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 38764,
+      "sha256": "3f9b7591b6d81d2d73b366882f8a3915c690992ac24c3abf3149c135ed83ccd2",
+      "disclosure": "Owner-approved first-party mould/product photograph, cropped and compressed to 1200×800 WebP; illustrative only, not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/cap-mould-vision-inspection-interface-rfq.webp",
+      "source": "https://leyamould.com/assets/lo/lo-004-01.webp",
+      "sourcePath": "C:/Users/Administrator/.codex/worktrees/leyamould-articles/leyamould/assets/lo/lo-004-01.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 123538,
+      "sha256": "8713420ab011546618f157bd65d6147d55f09f87f2a387ed3aa5c7ddb216ebf0",
+      "disclosure": "Owner-approved first-party mould/product photograph, cropped and compressed to 1200×800 WebP; illustrative only, not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/cap-compression-vs-injection-mould-rfq.webp",
+      "source": "https://leyamould.com/assets/lo/lo-007-01.webp",
+      "sourcePath": "C:/Users/Administrator/.codex/worktrees/leyamould-articles/leyamould/assets/lo/lo-007-01.webp",
+      "sourceUse": "owner-approved first-party LEYA asset; unique cover for this article",
+      "dimensions": "1200x800",
+      "bytes": 92402,
+      "sha256": "2880d04589dfba6831eb706a83010d3932745f793bbad704330880142328c7e8",
+      "disclosure": "Owner-approved first-party mould/product photograph, cropped and compressed to 1200×800 WebP; illustrative only, not customer evidence or a quantified factory result."
+    }
+  ]
+}
