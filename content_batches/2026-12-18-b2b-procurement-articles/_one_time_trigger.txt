@@ -1,2 +1,0 @@
-Reviewed 2026-12-18 B2B procurement article batch. This marker exists only to invoke the existing reviewed-batch workflow once; remove it with the temporary push trigger after the run is verified.
-
