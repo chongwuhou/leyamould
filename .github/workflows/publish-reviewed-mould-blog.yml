@@ -1,11 +1,5 @@
 name: Publish reviewed LEYA mould Blog batch
 on:
-  # TEMPORARY REVIEWED-BATCH MARKER: remove after this single run.
-  push:
-    branches: [main]
-    paths:
-      - 'content_batches/2026-12-19-b2b-procurement-articles/**'
-      - '.github/workflows/publish-reviewed-mould-blog.yml'
   workflow_dispatch:
     inputs:
       batch_path:
@@ -23,8 +17,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       LEYA_SITE_ORIGIN: https://leyamould.com
-      # TEMPORARY REVIEWED-BATCH MARKER: fixed only for 2026-12-19 batch.
-      BATCH_PATH: ${{ inputs.batch_path || 'content_batches/2026-12-19-b2b-procurement-articles/payload.json' }}
+      BATCH_PATH: ${{ inputs.batch_path }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
