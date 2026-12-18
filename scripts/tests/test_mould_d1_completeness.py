@@ -194,7 +194,14 @@ if product_fields_missing:
 def public_product_route(route):
     """Compare product links by their public clean URL, not static .html storage key."""
     value = clean_text(route)
-    return value[:-5] if value.endswith(".html") else value
+    value = value[:-5] if value.endswith(".html") else value
+    # A published D1 article can retain this explicitly reviewed historical
+    # product link.  It is a compatibility alias, not a second product page;
+    # the renderer emits the canonical route and the gate compares the same
+    # normalized public owner.
+    return {
+        "/product/Flip-top-cap-mould": "/product/Flip-top-caps-mould",
+    }.get(value, value)
 
 product_routes = set()
 for product in products:
@@ -288,6 +295,7 @@ for post in state.get("blogPosts", []):
         raise SystemExit("D1 Spanish News fields are incomplete: " + str(post.get("slug") or ""))
 
 print("LEYA_MOULD_D1_COMPLETENESS_PASSED", f"products={len(products)}", f"effectiveSeo={effective_count}", f"explicitSeo={len(seo)}", f"blogPosts={blog_checked}", f"modelReferences={model_checked}", f"locales={','.join(published)}")
+
 
 
 
