@@ -32,6 +32,31 @@ def normalize_article_links(locale: str, html: str) -> str:
     collections, so normalize only local article links and leave all text and
     external URLs untouched.
     """
+    # Product aliases are compatibility routes only.  A reviewed article may
+    # still carry an older product slug from before the canonical route was
+    # registered.  Normalize the href at render time so the D1-owned body is
+    # not rewritten, while the published page never exposes a dead product
+    # link.  Keep this list deliberately explicit; it is not a fuzzy slug
+    # rewrite.
+    product_aliases = {
+        "/product/Flip-top-cap-mould.html": "/product/Flip-top-caps-mould.html",
+        "/product/Flip-top-cap-mould": "/product/Flip-top-caps-mould.html",
+    }
+    product_pattern = re.compile(
+        r'(?P<quote>["\'])/(?:(?:en|es)/)?product/(?P<slug>[A-Za-z0-9_-]+)'
+        r'(?P<suffix>\.html)?(?P=quote)',
+        re.I,
+    )
+
+    def replace_product(match: re.Match[str]) -> str:
+        raw = "/product/" + match.group("slug") + (match.group("suffix") or "")
+        canonical = product_aliases.get(raw)
+        if not canonical:
+            return match.group(0)
+        return match.group("quote") + _domain_state().localized_href(locale, canonical) + match.group("quote")
+
+    html = product_pattern.sub(replace_product, html)
+
     # Aggregate aliases are compatibility routes only.  Owner-authored body
     # fragments can still contain their historical links, so normalize them
     # to the single public owners before the page is written.
@@ -73,6 +98,7 @@ def bind(context) -> None:
     _DOMAIN_STATE.set(bind_context(context))
 
 __all__ = ["write", "add_alias_page", "normalize_article_links", "bind"]
+
 
 
 
