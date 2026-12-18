@@ -1,0 +1,37 @@
+{
+  "batch": "2026-12-19-b2b-procurement-articles",
+  "reviewedAt": "2026-12-19",
+  "rule": "External real photos only; illustrative disclosure; WebP 1200x800; no LEYA/customer/factory claim.",
+  "media": [
+    {
+      "path": "/media/blog/bottle-cap-mould-ejection-rfq-stripper-air-assist.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Injection_moulding_machine.jpeg",
+      "license": "CC BY-SA 3.0",
+      "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Injection%20moulding%20machine.jpeg?width=1600",
+      "width": 1200,
+      "height": 800,
+      "sha256": "c8da48c004f58c56345c77f03b74913dabdc4d65059523e51189f02afa7cb78b",
+      "disclosure": "External industrial photograph; not LEYA/customer/trial evidence."
+    },
+    {
+      "path": "/media/blog/cap-mould-flow-analysis-before-steel-cut.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plastic_pellets.jpg",
+      "license": "CC BY 2.0",
+      "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Plastic%20pellets.jpg?width=1600",
+      "width": 1200,
+      "height": 800,
+      "sha256": "07970b8f928c1a8515f9696a5a74ff5b041a2c92dea07a4f92800cf9747060aa",
+      "disclosure": "External material photograph; not a LEYA resin certificate or trial result."
+    },
+    {
+      "path": "/media/blog/plastic-cap-mould-tolerance-acceptance.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caliper_detail_view.jpeg",
+      "license": "CC BY-SA 3.0",
+      "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Caliper_detail_view.jpeg?width=1600",
+      "width": 1200,
+      "height": 800,
+      "sha256": "f696cc93d061adff57f07d7d6e293cb9d4d205e3a5d1eae4be6014da893c1c7c",
+      "disclosure": "External measurement-tool photograph; not a LEYA inspection result."
+    }
+  ]
+}
