@@ -1,0 +1,37 @@
+{
+  "reviewed": "2026-12-20",
+  "articles": [
+    "medical-cap-mould-rfq-quality-responsibility",
+    "plastic-handle-mould-rfq-assembly-load",
+    "wine-cap-mould-bottle-finish-rfq"
+  ],
+  "media": [
+    {
+      "file": "medical-cap-mould-rfq-evidence.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Plastik_enjeksiyon_makinesi.JPG",
+      "license": "CC BY-SA/GFDL as stated on source",
+      "size": "1200x800",
+      "sha256": "0aa02e8874df04753315f4188e392bf0cde20f83b6afbbb584bc0509109caabb",
+      "alt_en": "Natural photograph of an injection moulding machine used to illustrate a medical cap mould RFQ discussion",
+      "alt_es": "Fotografía natural de una máquina de inyección usada para ilustrar una RFQ de moldes para tapas médicas"
+    },
+    {
+      "file": "plastic-handle-mould-rfq-assembly.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Standard_two_plate_injection_molding_tool.jpg",
+      "license": "CC BY-SA/GFDL as stated on source",
+      "size": "1200x800",
+      "sha256": "e60e852c91907e4948a8771ad5e4f5641901f2f697fe00b3836d1412bdca794a",
+      "alt_en": "Natural photograph of a two-plate injection mould used to illustrate a plastic handle mould RFQ",
+      "alt_es": "Fotografía natural de un molde de inyección de dos placas para ilustrar una RFQ de mangos plásticos"
+    },
+    {
+      "file": "wine-cap-mould-bottle-finish-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Wine_bottle_screwcap.JPG",
+      "license": "CC BY-SA 3.0",
+      "size": "1200x800",
+      "sha256": "6b7f272933245d709dcb0d9e0c187d3015ef25522b72d532ca3ac123aa75ca01",
+      "alt_en": "Natural photograph of a wine bottle screw cap used to illustrate bottle-finish and closure-interface procurement",
+      "alt_es": "Fotografía natural de una tapa de rosca de vino para ilustrar la compra del interface cuello-cierre"
+    }
+  ]
+}
