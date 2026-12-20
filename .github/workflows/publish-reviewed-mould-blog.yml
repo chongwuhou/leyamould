@@ -1,18 +1,18 @@
 name: Publish reviewed LEYA mould Blog batch
 on:
   workflow_dispatch:
-  # TEMPORARY REVIEWED-BATCH MARKER: remove after this single run.
-push:
-  branches: [main]
-  paths:
-    - 'content_batches/2026-12-20-b2b-procurement-articles/**'
-    - '.github/workflows/publish-reviewed-mould-blog.yml'
     inputs:
       batch_path:
         description: "Reviewed payload path under content_batches/"
         required: true
         default: "content_batches/2026-12-01-b2b-mould-articles/payload.json"
         type: string
+  # TEMPORARY REVIEWED-BATCH MARKER: remove after this single run.
+  push:
+    branches: [main]
+    paths:
+      - 'content_batches/2026-12-20-b2b-procurement-articles/**'
+      - '.github/workflows/publish-reviewed-mould-blog.yml'
 permissions:
   contents: read
   actions: write
