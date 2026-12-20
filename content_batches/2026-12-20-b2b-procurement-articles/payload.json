@@ -2249,17 +2249,17 @@
   "indexCards": [],
   "media": [
     {
-      "path": "site-blog/medical-cap-mould-rfq-evidence.webp",
+      "path": "/media/blog/medical-cap-mould-rfq-evidence.webp",
       "contentType": "image/webp",
       "sourcePath": "medical-cap-mould-rfq-evidence.webp"
     },
     {
-      "path": "site-blog/plastic-handle-mould-rfq-assembly.webp",
+      "path": "/media/blog/plastic-handle-mould-rfq-assembly.webp",
       "contentType": "image/webp",
       "sourcePath": "plastic-handle-mould-rfq-assembly.webp"
     },
     {
-      "path": "site-blog/wine-cap-mould-bottle-finish-rfq.webp",
+      "path": "/media/blog/wine-cap-mould-bottle-finish-rfq.webp",
       "contentType": "image/webp",
       "sourcePath": "wine-cap-mould-bottle-finish-rfq.webp"
     }
