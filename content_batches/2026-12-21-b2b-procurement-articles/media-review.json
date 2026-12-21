@@ -1,0 +1,37 @@
+{
+  "reviewed": "2026-12-21",
+  "articles": [
+    "cap-mould-cavity-pressure-monitoring-rfq",
+    "plastic-cap-mould-draft-angle-ejection-rfq",
+    "cap-mould-process-window-validation-rfq"
+  ],
+  "media": [
+    {
+      "file": "cap-mould-cavity-pressure-monitoring-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Injection_Molding_Machine_with_a_robot_arm.jpg",
+      "license": "CC BY-SA 4.0 as shown on source",
+      "size": "1200x800",
+      "sha256": "60ac45de66afba4a0d9b4b494e213fee8f77fca2c45d88f7f61d0d4d1e9315e7",
+      "alt_en": "Natural photograph of an injection moulding cell with a robot handling molded parts, used to illustrate cavity-pressure monitoring scope",
+      "alt_es": "Fotografía natural de una célula de inyección con robot manipulando piezas, usada para ilustrar el alcance del monitoreo de presión en cavidad"
+    },
+    {
+      "file": "plastic-cap-mould-draft-angle-ejection-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Plastic_Injection_Molding.jpg",
+      "license": "CC BY 4.0 as shown on source",
+      "size": "1200x800",
+      "sha256": "e6508dff42fecaa8d1b5220a5286418cbc7d152a8fe728905c8c711ca5a5784a",
+      "alt_en": "Natural photograph of an injection mould open around a formed plastic part, used to illustrate draft and ejection review",
+      "alt_es": "Fotografía natural de un molde de inyección abierto alrededor de una pieza plástica, usada para ilustrar revisión de desmoldeo y expulsión"
+    },
+    {
+      "file": "cap-mould-process-window-validation-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Injection_moulding_machine.jpeg",
+      "license": "CC BY-SA 3.0 as shown on source",
+      "size": "1200x800",
+      "sha256": "d9829fb5657a30a6f1e77cc5524a65daafe8e7e78b7e1fa5bdb23504bc0de9a9",
+      "alt_en": "Natural photograph of an injection moulding machine with an open mould, used to illustrate a T1 process-window review",
+      "alt_es": "Fotografía natural de una máquina de inyección con el molde abierto, usada para ilustrar una revisión de ventana T1"
+    }
+  ]
+}
