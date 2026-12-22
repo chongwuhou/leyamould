@@ -1,0 +1,37 @@
+{
+  "reviewed": "2026-12-22",
+  "articles": [
+    "functional-cap-mould-snap-fit-dispensing-rfq",
+    "blow-bottle-mould-wall-thickness-leak-test-rfq",
+    "engine-oil-cap-mould-fluid-exposure-rfq"
+  ],
+  "media": [
+    {
+      "file": "functional-cap-mould-snap-fit-dispensing-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pulloon_kiinnitetty_pullonkorkki_2.JPG",
+      "license": "Public domain as shown on source page",
+      "size": "1200x800",
+      "sha256": "56d8e412ff49139fd5e45eb551445d2ce6813fe9c73b01628e4df7003708859b",
+      "alt_en": "Natural photograph of a black closure fitted to a bottle, used to illustrate a snap-fit packaging interface",
+      "alt_es": "Fotografía natural de un cierre negro colocado en una botella, usada para ilustrar un interface de envase con encaje"
+    },
+    {
+      "file": "blow-bottle-mould-wall-thickness-leak-test-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Plastic_drum_blow_molding_machine.jpg",
+      "license": "CC BY-SA 4.0 as shown on source page",
+      "size": "1200x800",
+      "sha256": "38acebe1c25d92ec712af19b9320c9154102968fec366e5189339acf3d1cca02",
+      "alt_en": "Natural photograph of a blow moulding machine in a factory, used to illustrate bottle mould and process scope",
+      "alt_es": "Fotografía natural de una máquina de moldeo por soplado en una fábrica, usada para ilustrar el alcance del molde y proceso"
+    },
+    {
+      "file": "engine-oil-cap-mould-fluid-exposure-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Motor_oil_bottles_variousbrands.jpg",
+      "license": "CC BY 2.0 as shown on source page",
+      "size": "1200x800",
+      "sha256": "ebef1838729ac8f0da966e353c37d10f60daa6f8eefb3c509d6222c586b42cdf",
+      "alt_en": "Natural photograph of motor-oil bottles on a retail shelf, used to illustrate the buyer's fluid and package context",
+      "alt_es": "Fotografía natural de botellas de aceite de motor en una estantería, usada para ilustrar el contexto de fluido y envase"
+    }
+  ]
+}
