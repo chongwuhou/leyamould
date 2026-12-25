@@ -1,0 +1,37 @@
+{
+  "reviewed": "2026-12-23",
+  "articles": [
+    "personal-care-cap-mould-cosmetic-surface-seal-rfq",
+    "five-gallon-water-cap-mould-reuse-cleaning-rfq",
+    "pet-preform-mould-weight-neck-finish-rfq"
+  ],
+  "media": [
+    {
+      "file": "personal-care-cap-mould-cosmetic-surface-seal-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bottle_cap_texture.jpg",
+      "license": "CC BY-SA 3.0",
+      "size": "1200x800",
+      "sha256": "2fae40ca9efc0c40cc485add15a8425a581fef51783c01d416be7dd4455bf723",
+      "alt_en": "Natural photograph of bottle caps on a real bar counter, used only to illustrate cosmetic closure surface review",
+      "alt_es": "Fotografía natural de tapas de botella sobre una barra real, usada solo para ilustrar la revisión de superficies de cierres"
+    },
+    {
+      "file": "five-gallon-water-cap-mould-reuse-cleaning-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Refilling_18L_water_jug_bottled_water_5219.JPG",
+      "license": "Public domain",
+      "size": "1200x800",
+      "sha256": "62c2b1bd9802197569cf7886d52f682e3738147c4371da1449561437946eb9ac",
+      "alt_en": "Natural photograph of a reusable water jug being refilled, used to illustrate return and cleaning conditions",
+      "alt_es": "Fotografía natural de un garrafón reutilizable durante el llenado, usada para ilustrar condiciones de retorno y limpieza"
+    },
+    {
+      "file": "pet-preform-mould-weight-neck-finish-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:PETling.jpg",
+      "license": "License as shown on source page",
+      "size": "1200x800",
+      "sha256": "1edc98860a8dfe143bc8fa77456d55c8fd36deea3a449efd942aa6aa20a351f1",
+      "alt_en": "Natural photograph of PET preforms on a work surface, used to illustrate preform weight and neck-finish review",
+      "alt_es": "Fotografía natural de preformas PET sobre una superficie de trabajo, usada para ilustrar la revisión de peso y cuello"
+    }
+  ]
+}
