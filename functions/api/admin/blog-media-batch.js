@@ -1,4 +1,6 @@
 import { authorizedExplicitPublishRequest } from "../../_shared/build-auth.js";
+import {guardReviewedMediaReplacement} from "../../_shared/reviewed-media-fields.js";
+import {ReviewedConflict} from "../../_shared/reviewed-batch.js";
 
 const reply = (body, status = 200) => Response.json(body, {
   status,
@@ -41,18 +43,26 @@ export async function onRequestPost(context) {
     const uploaded = [];
     const replaced = [];
     const kept = [];
-    for (const item of items) {
-      const existing = await context.env.LEYA_ASSETS.head(item.key);
+    // Preflight every actual write before this bounded batch changes any R2 key.
+    const staging=[];
+    for(const item of items){
+      const existing=await context.env.LEYA_ASSETS.head(item.key);
+      if(!existing||replaceExisting)await guardReviewedMediaReplacement(context.env.LEYA_DB,item.path,item.bytes);
+      staging.push({item,existing});
+    }
+    for (const {item,existing} of staging) {
       if (existing && !replaceExisting) {
         if (existing.httpMetadata?.contentType && existing.httpMetadata.contentType !== item.contentType) throw Error("Existing Blog cover has a different content type: " + item.path);
         kept.push(item.path);
         continue;
       }
+      await guardReviewedMediaReplacement(context.env.LEYA_DB,item.path,item.bytes);
       await context.env.LEYA_ASSETS.put(item.key, item.bytes, { httpMetadata: { contentType: item.contentType }, customMetadata: { source: "leya-reviewed-blog-batch" } });
       (existing ? replaced : uploaded).push(item.key);
     }
     return reply({ success: true, uploaded, replaced, kept, count: items.length });
   } catch (error) {
+    if(error instanceof ReviewedConflict)return reply({error:error.message},409);
     return reply({ error: "R2 Blog media batch failed: " + String(error?.message || "unknown error").slice(0, 240) }, 500);
   }
 }

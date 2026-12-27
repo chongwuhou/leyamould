@@ -50,3 +50,56 @@ assert "configured locales" in workflow
 print("LEYA_MOULD_MEDIA_PUBLISH_CONTRACT_PASSED")
 
 
+
+# The existing reviewed actor must default to a read-only preview. Only the
+# precise prior approval receipt can turn this same packet into an apply.
+import base64
+import copy
+import importlib.util
+import json
+import sys
+from unittest.mock import patch
+
+actor_file = ROOT / "scripts/content/publish_mould_api_batch.py"
+spec = importlib.util.spec_from_file_location("reviewed_media_actor", actor_file)
+actor = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(actor)
+plan_file = ROOT / "content_batches/reviewed-media-20261227/plan.json"
+plan = json.loads(plan_file.read_text(encoding="utf-8"))
+posts, media = [], []
+for item in plan["items"]:
+    payload_path = next(p for p in (ROOT / "content_batches").glob("*/payload.json")
+                        if (p.parent / (item["slug"] + ".webp.b64")).is_file())
+    payload = json.loads(payload_path.read_text(encoding="utf-8"))
+    post = next(p for p in payload["posts"] if p["slug"] == item["slug"])
+    raw = base64.b64decode((payload_path.parent / (item["slug"] + ".webp.b64")).read_text(encoding="utf-8"))
+    assert actor._review_webp(raw)
+    if item["credit"]["fit"] == "approved":
+        assert actor._review_credit(item["credit"])
+        posts.append({**post, "mediaReview": item})
+        media.append({"path": item["current"]["path"], "contentType": "image/webp", "contentBase64": base64.b64encode(raw).decode("ascii")})
+assert len(posts) == 5 and actor.validate_new_news_media({"posts": posts}, media)
+assert actor.validate_new_news_media({"posts": [{k:v for k,v in p.items() if k!="mediaReview"} for p in posts]}, media) is False
+for mutate in (
+    lambda p: p[0]["mediaReview"]["credit"].update(fit="pending"),
+    lambda p: p[0]["mediaReview"]["credit"].update(sourceUrl="https://user@localhost/source"),
+    lambda p: p[0]["mediaReview"]["credit"].update(licenseUrl="https://example.org/fake"),
+    lambda p: p[0]["mediaReview"]["current"].update(sha256="0"*64),
+):
+    altered = copy.deepcopy(posts);mutate(altered)
+    try: actor.validate_new_news_media({"posts": altered}, media)
+    except SystemExit: pass
+    else: raise AssertionError("unreviewed media reached the existing R2 uploader")
+preview = {"plan":{"revision":"72","rows":[]},"planDigest":"test-receipt"}
+for operation in ("plan","apply"):
+    env = {"CLOUDFLARE_API_TOKEN":"offline-test"}
+    if operation=="apply": env["LEYA_REVIEWED_MEDIA_APPROVAL"]=json.dumps(preview)
+    with patch.dict(actor.os.environ, env, clear=True), patch.object(sys,"argv",[str(actor_file),str(plan_file)]), \
+         patch.object(actor,"request_json",return_value={"success":True,"action":operation,"verified":True,"changed":6 if operation=="apply" else 0}) as request, \
+         patch.object(actor,"report_build") as report:
+        actor.main()
+        path, _, sent = request.call_args.args
+        assert request.call_count==1 and path=="/api/admin/blog-batch" and sent["action"]==operation
+        assert sent.get("approval")== (preview if operation=="apply" else None)
+        report.assert_called_once_with(operation=="apply")
+print("LEYA_REVIEWED_MEDIA_ACTOR_OK 5 reviewed actual uploads; previous unreviewed rerun read/compare only; preview and explicit apply use one existing endpoint; no test network")

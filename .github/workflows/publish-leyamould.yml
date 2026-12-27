@@ -115,6 +115,8 @@ on:
       - "scripts/tests/test_legacy_media_migration.py"
       - "scripts/content/prepare_model_reference_import.py"
       - "scripts/release/verify_production_release.py"
+      - "scripts/release/reviewed_media_gate.py"
+      - "scripts/tests/test_reviewed_media_fields.mjs"
       - "functions/**"
       - "admin/**"
       - "scripts/tests/test_admin_module_manifest.py"
@@ -176,7 +178,9 @@ jobs:
       - name: Verify LEYA admin publication receipts and rollback
         run: node scripts/tests/test_leyamould_admin_publish_writers.mjs
       - name: Verify LEYA reviewed batch owner fields and rollback
-        run: node scripts/tests/test_reviewed_batch_owners.mjs
+        run: |
+          node scripts/tests/test_reviewed_batch_owners.mjs
+          node scripts/tests/test_reviewed_media_fields.mjs
       - name: Verify Spanish article fields and CMS preservation
         run: python -B scripts/tests/test_spanish_article_field_boundary.py
       - name: Verify LEYA architecture entrypoints and ownership map
@@ -278,8 +282,11 @@ jobs:
         run: |
           python scripts/release/build_release.py
           python scripts/tests/test_mould_release.py
+          python scripts/tests/test_phase2_blog_seo.py
           python scripts/release/r2_usage_index.py
           python scripts/tests/test_r2_usage_index.py
+      - name: Verify reviewed media snapshot is still current
+        run: python scripts/release/reviewed_media_gate.py --predeploy
       - name: Deploy Leyamould production
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx --yes wrangler@4.148.0 pages deploy dist --project-name leyamould --branch main

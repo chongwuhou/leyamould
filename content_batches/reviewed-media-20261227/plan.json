@@ -1,0 +1,192 @@
+{
+  "mode": "reviewed-media-fields-v1",
+  "action": "plan",
+  "items": [
+    {
+      "slug": "personal-care-cap-mould-cosmetic-surface-seal-rfq",
+      "current": {
+        "path": "/media/blog/personal-care-cap-mould-cosmetic-surface-seal-rfq.webp",
+        "sha256": "2fae40ca9efc0c40cc485add15a8425a581fef51783c01d416be7dd4455bf723"
+      },
+      "expectedDisclosure": {
+        "en": "External Wikimedia Commons photograph, Bottle cap texture, CC BY-SA 3.0 as shown on the source page; cropped and compressed to 1200×800 WebP. The caps are not LEYA products and the image is not a cosmetic test.",
+        "es": "Fotografía externa de Wikimedia Commons, Bottle cap texture, CC BY-SA 3.0 según la página de origen; recortada y comprimida a WebP 1200×800. Las tapas no son productos LEYA ni la imagen es una prueba cosmética."
+      },
+      "credit": {
+        "title": "Bottle cap texture.jpg",
+        "author": "Tiia Monto",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bottle_cap_texture.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": {
+          "en": "Cropped and compressed to 1200 × 800 WebP. The adapted photograph is available under CC BY-SA 3.0.",
+          "es": "Recortada y comprimida a WebP de 1200 × 800. La fotografía adaptada se ofrece con la licencia CC BY-SA 3.0."
+        },
+        "boundary": {
+          "en": "Illustrative photograph of metal crown caps; not LEYA product or test evidence.",
+          "es": "Fotografía ilustrativa de chapas metálicas tipo corona; no es evidencia de productos ni ensayos de LEYA."
+        },
+        "visualReview": {
+          "en": "This photograph shows metal crown bottle caps in a brewery window, not personal-care plastic closures or cosmetic-surface testing.",
+          "es": "La fotografía muestra chapas metálicas tipo corona en el escaparate de una cervecería, no cierres plásticos de cuidado personal ni ensayos de acabado cosmético."
+        },
+        "fit": "pending"
+      }
+    },
+    {
+      "slug": "five-gallon-water-cap-mould-reuse-cleaning-rfq",
+      "current": {
+        "path": "/media/blog/five-gallon-water-cap-mould-reuse-cleaning-rfq.webp",
+        "sha256": "62c2b1bd9802197569cf7886d52f682e3738147c4371da1449561437946eb9ac"
+      },
+      "expectedDisclosure": {
+        "en": "External Wikimedia Commons photograph, Refilling 18L water jug bottled water 5219, public-domain source as shown on the source page; cropped and compressed to 1200×800 WebP. It is context only and not a LEYA product or cycle test.",
+        "es": "Fotografía externa de Wikimedia Commons, Refilling 18L water jug bottled water 5219, fuente de dominio público según la página de origen; recortada y comprimida a WebP 1200×800. Es solo contexto y no un producto ni prueba de ciclos de LEYA."
+      },
+      "credit": {
+        "title": "Refilling 18L water jug bottled water 5219.JPG",
+        "author": "Myke Waddy (Myke2020)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Refilling_18L_water_jug_bottled_water_5219.JPG",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "changes": {
+          "en": "Cropped and compressed to 1200 × 800 WebP. Public-domain status is documented on the original source page.",
+          "es": "Recortada y comprimida a WebP de 1200 × 800. La condición de dominio público consta en la página de origen."
+        },
+        "boundary": {
+          "en": "This photograph illustrates refill and handling context only; it does not verify LEYA cleaning, reuse or cycle-test results.",
+          "es": "La fotografía solo ilustra el contexto de llenado y manejo; no acredita resultados de limpieza, reutilización ni ensayos de ciclos de LEYA."
+        },
+        "visualReview": {
+          "en": "This photograph illustrates refill and handling context only; it does not verify LEYA cleaning, reuse or cycle-test results.",
+          "es": "La fotografía solo ilustra el contexto de llenado y manejo; no acredita resultados de limpieza, reutilización ni ensayos de ciclos de LEYA."
+        },
+        "fit": "approved"
+      }
+    },
+    {
+      "slug": "pet-preform-mould-weight-neck-finish-rfq",
+      "current": {
+        "path": "/media/blog/pet-preform-mould-weight-neck-finish-rfq.webp",
+        "sha256": "1edc98860a8dfe143bc8fa77456d55c8fd36deea3a449efd942aa6aa20a351f1"
+      },
+      "expectedDisclosure": {
+        "en": "External Wikimedia Commons photograph, PETling, own-work source under the license shown on the source page; cropped and compressed to 1200×800 WebP. It is contextual and not a LEYA product or dimensional report.",
+        "es": "Fotografía externa de Wikimedia Commons, PETling, fuente de trabajo propio bajo la licencia indicada en la página; recortada y comprimida a WebP 1200×800. Es contextual y no es producto ni informe dimensional de LEYA."
+      },
+      "credit": {
+        "title": "PETling.jpg",
+        "author": "Frank Murmann",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PETling.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "changes": {
+          "en": "Cropped and compressed to 1200 × 800 WebP.",
+          "es": "Recortada y comprimida a WebP de 1200 × 800."
+        },
+        "boundary": {
+          "en": "This photograph illustrates preform context only; it is not a LEYA product or a dimensional report.",
+          "es": "La fotografía solo ilustra el contexto de las preformas; no es un producto LEYA ni un informe dimensional."
+        },
+        "visualReview": {
+          "en": "This photograph illustrates preform context only; it is not a LEYA product or a dimensional report.",
+          "es": "La fotografía solo ilustra el contexto de las preformas; no es un producto LEYA ni un informe dimensional."
+        },
+        "fit": "approved"
+      }
+    },
+    {
+      "slug": "bottle-cap-mould-thread-gauge-fit-approval",
+      "current": {
+        "path": "/media/blog/bottle-cap-mould-thread-gauge-fit-approval.webp",
+        "sha256": "342a9389259975d549b58941600830ccd9b1979f43b40e476998e7dd589e37e5"
+      },
+      "expectedDisclosure": {
+        "en": "External Wikimedia Commons photograph, Screw cap juice bottle.jpg, CC BY-SA/GFDL terms shown on the source page; cropped and compressed to 1200×800 WebP. It is not LEYA product evidence.",
+        "es": "Fotografía externa de Wikimedia Commons, Screw cap juice bottle.jpg, con licencia CC BY-SA/GFDL indicada en la fuente; recortada y comprimida a WebP 1200×800. No es evidencia de producto de LEYA."
+      },
+      "credit": {
+        "title": "Screw cap juice bottle.jpg",
+        "author": "Markus Kirschner (Symposiarch)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Screw_cap_juice_bottle.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": {
+          "en": "Cropped and compressed to 1200 × 800 WebP. The adapted photograph is available under CC BY-SA 3.0.",
+          "es": "Recortada y comprimida a WebP de 1200 × 800. La fotografía adaptada se ofrece con la licencia CC BY-SA 3.0."
+        },
+        "boundary": {
+          "en": "This is an illustrative screw-cap bottle photograph, not a LEYA product or evidence of thread-gauge acceptance.",
+          "es": "Es una fotografía ilustrativa de una botella con tapa roscada, no un producto LEYA ni evidencia de aceptación mediante galgas de rosca."
+        },
+        "visualReview": {
+          "en": "This is an illustrative screw-cap bottle photograph, not a LEYA product or evidence of thread-gauge acceptance.",
+          "es": "Es una fotografía ilustrativa de una botella con tapa roscada, no un producto LEYA ni evidencia de aceptación mediante galgas de rosca."
+        },
+        "fit": "approved"
+      }
+    },
+    {
+      "slug": "pet-preform-mould-gate-vestige-acceptance-rfq",
+      "current": {
+        "path": "/media/blog/pet-preform-mould-gate-vestige-acceptance-rfq.webp",
+        "sha256": "968fd61054b99f864ca4176a46e0d12c1a10a3df1a6658f007b3ca5fdd2ff25b"
+      },
+      "expectedDisclosure": {
+        "en": "External Wikimedia Commons photograph, 20220807 PET preform 4.jpg, CC0 1.0 as shown on the source page; cropped and compressed to 1200×800 WebP. It is not LEYA production evidence.",
+        "es": "Fotografía externa de Wikimedia Commons, 20220807 PET preform 4.jpg, CC0 1.0 según la fuente; recortada y comprimida a WebP 1200×800. No es evidencia de producción de LEYA."
+      },
+      "credit": {
+        "title": "20220807 PET preform 4.jpg",
+        "author": "01x07x2022000",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20220807_PET_preform_4.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": {
+          "en": "Cropped and compressed to 1200 × 800 WebP.",
+          "es": "Recortada y comprimida a WebP de 1200 × 800."
+        },
+        "boundary": {
+          "en": "This photograph illustrates preform context only; it is not LEYA production evidence or an approved gate-vestige result.",
+          "es": "La fotografía solo ilustra el contexto de las preformas; no es evidencia de producción LEYA ni un resultado aprobado de vestigio de compuerta."
+        },
+        "visualReview": {
+          "en": "This photograph illustrates preform context only; it is not LEYA production evidence or an approved gate-vestige result.",
+          "es": "La fotografía solo ilustra el contexto de las preformas; no es evidencia de producción LEYA ni un resultado aprobado de vestigio de compuerta."
+        },
+        "fit": "approved"
+      }
+    },
+    {
+      "slug": "blow-bottle-mould-preform-machine-interface-rfq",
+      "current": {
+        "path": "/media/blog/blow-bottle-mould-preform-machine-interface-rfq.webp",
+        "sha256": "9770f21780a8134f2366544f2996442ba0b398fe645370d38d003d9599108c9b"
+      },
+      "expectedDisclosure": {
+        "en": "External Wikimedia Commons photograph, Plastic bottle.jpg, CC BY 3.0 as shown on the source page; cropped and compressed to 1200×800 WebP. It is not LEYA production evidence.",
+        "es": "Fotografía externa de Wikimedia Commons, Plastic bottle.jpg, CC BY 3.0 según la fuente; recortada y comprimida a WebP 1200×800. No es evidencia de producción de LEYA."
+      },
+      "credit": {
+        "title": "Plastic bottle.jpg",
+        "author": "Nicole Gordine",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plastic_bottle.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "changes": {
+          "en": "Cropped and compressed to 1200 × 800 WebP.",
+          "es": "Recortada y comprimida a WebP de 1200 × 800."
+        },
+        "boundary": {
+          "en": "This bottle photograph is contextual only; it does not verify a LEYA machine interface or production result.",
+          "es": "La fotografía de una botella es solo contextual; no verifica una interfaz de máquina ni resultados de producción LEYA."
+        },
+        "visualReview": {
+          "en": "This bottle photograph is contextual only; it does not verify a LEYA machine interface or production result.",
+          "es": "La fotografía de una botella es solo contextual; no verifica una interfaz de máquina ni resultados de producción LEYA."
+        },
+        "fit": "approved"
+      }
+    }
+  ]
+}

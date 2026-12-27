@@ -5,6 +5,8 @@ import {checkedImage} from "../../_shared/media-image.js";
 import {KINDS,imageKey} from "../../_shared/r2-usage.js";
 import {imageDimensions,mimeOfName} from "../../_shared/image-dimensions.js";
 import {bumpPublishRevision} from "../../_shared/settings-repository.js";
+import {guardReviewedMediaReplacement} from "../../_shared/reviewed-media-fields.js";
+import {ReviewedConflict} from "../../_shared/reviewed-batch.js";
 const MAX=6*1024*1024;
 const HISTORY_ROOT="site-image-versions/";
 const response=(obj,status=200)=>Response.json(obj,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
@@ -105,6 +107,7 @@ export async function onRequestPut(c){
   catch{return response({error:"Cannot verify original dimensions; replacement blocked"},409)}
   if(dimensions.width<oldSize.width||dimensions.height<oldSize.height)
    return response({error:"New image resolution is lower than original",oldSize,dimensions},409);
+  await guardReviewedMediaReplacement(c.env.LEYA_DB,x.path,file.buffer);
   await quota(bucket,x,file.buffer.byteLength,original.size);
   // Record the media revision before touching the live object. If the R2 write
   // later fails, the harmless extra revision still makes the next build/index
@@ -112,6 +115,7 @@ export async function onRequestPut(c){
   const revision=await bumpPublishRevision(c.env.LEYA_DB);
   // Backup and HEAD verification precede any modification to live path.
   const backup=await previous(bucket,x,original,originalBytes);
+  await guardReviewedMediaReplacement(c.env.LEYA_DB,x.path,file.buffer);
   await bucket.put(x.key,file.buffer,{httpMetadata:{contentType:file.type},customMetadata:{
     source:"leya-admin-replace",backupVersion:backup.version,
     newPixelSize:dimensions.width+"x"+dimensions.height}});
@@ -122,7 +126,7 @@ export async function onRequestPut(c){
     backupVersion:backup.version,oldBytes:original.size,newBytes:written.size,
     ...revision,
     cacheNote:"Unversioned image URLs may remain cached for up to one hour."});
- }catch(error){return response({error:"Replacement failed: "+String(error.message||error)},503)}
+ }catch(error){if(error instanceof ReviewedConflict)return response({error:error.message},409);return response({error:"Replacement failed: "+String(error.message||error)},503)}
 }
 export async function onRequestPost(c){
  const denied=await guard(c);if(denied)return denied;
@@ -143,15 +147,17 @@ export async function onRequestPost(c){
   const buffer=await backup.arrayBuffer();
   try{imageDimensions(buffer,mimeOfName(x.filename))}
   catch{return response({error:"Backup image invalid; restoration blocked"},409)}
+  await guardReviewedMediaReplacement(c.env.LEYA_DB,x.path,buffer);
   await quota(bucket,x,buffer.byteLength,current.size);
   const revision=await bumpPublishRevision(c.env.LEYA_DB);
   // Save the current image as a new version before restoring an older one.
   const undo=await previous(bucket,x,current);
+  await guardReviewedMediaReplacement(c.env.LEYA_DB,x.path,buffer);
   await bucket.put(x.key,buffer,{httpMetadata:{contentType:mimeOfName(x.filename)},
     customMetadata:{source:"leya-admin-restore",restoredFrom:data.version}});
   return response({restored:true,path:x.path,undoVersion:undo.version,
     ...revision,cacheNote:"Current viewers may see a cached version for up to one hour."});
- }catch(error){return response({error:"Restore failed: "+String(error.message||error)},503)}
+ }catch(error){if(error instanceof ReviewedConflict)return response({error:error.message},409);return response({error:"Restore failed: "+String(error.message||error)},503)}
 }
 
 

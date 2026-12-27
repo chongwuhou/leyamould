@@ -4,6 +4,7 @@ import {registerHooks} from "node:module";
 registerHooks({resolve(s,c,n){const r=n(s,c);return s.endsWith(".json")?{...r,importAttributes:{type:"json"}}:r;}});
 const {onRequestPost:publish}=await import("../../functions/api/admin/blog-batch.js");
 const {onRequestPost:approve}=await import("../../functions/api/admin/page-translations.js");
+const {onRequestGet:snapshotGet}=await import("../../functions/api/build-snapshot.js");
 const {ensureBlogSchema}=await import("../../functions/_shared/blog-repository.js");
 const {ensureTranslationSchema}=await import("../../functions/_shared/translation-schema.js");
 const {TABLES:T}=await import("../../functions/_shared/table-names.js");
@@ -24,7 +25,7 @@ async function fixture(){
  const over=k=>sql.prepare("SELECT translated_json FROM "+T.translationOverrides+" WHERE resource_id=?").get(k)?.translated_json;
  const rev=()=>sql.prepare("SELECT value FROM site_state WHERE key='publish_revision'").get().value;
  async function call(fn,req){const path=fn===publish?"blog-batch":"page-translations";const r=await fn({env:{LEYA_DB:db,ADMIN_TOKEN:"offline"},request:new Request("https://test.invalid/api/admin/"+path,{method:"POST",headers:{authorization:"Bearer offline"},body:JSON.stringify(req)})});return {status:r.status,body:await r.json()};}
- return {sql,seed,get,over,rev,call,opts};}
+ return {sql,db,seed,get,over,rev,call,opts};}
 {
  const f=await fixture(); f.seed("published",'{"owner":"reviewed"}');const r=await f.call(publish,payload);
  assert.equal(r.status,409,JSON.stringify(r));assert.equal(f.get().content_json,'{"owner":"reviewed"}');assert.equal(f.rev(),"10");
@@ -32,6 +33,9 @@ async function fixture(){
 {
  const f=await fixture();f.seed("draft",'{"old":true}');assert.equal((await f.call(publish,payload)).status,200);
  assert.equal(f.get().status,"published");assert.ok(f.over(key));assert.equal(f.rev(),"11");
+ const snapshot=await snapshotGet({env:{LEYA_DB:f.db,ADMIN_TOKEN:"offline"},request:new Request("https://test.invalid/api/build-snapshot",{headers:{authorization:"Bearer offline"}})});
+ assert.equal(snapshot.status,200);const routes=(await snapshot.json()).pageFields.filter(x=>x.fields?.slug===slug).map(x=>x.route);
+ assert.deepEqual(routes,["/Bottle-Cap-Machine/"+slug+".html"]);
  assert.equal((await f.call(publish,payload)).status,200);assert.equal(f.rev(),"11");
 }
 {
@@ -59,13 +63,62 @@ for(const category of ["news","machine"]){
  const f=await fixture();f.seed("draft","old");f.opts.before=()=>f.sql.exec("UPDATE "+T.blogPosts+" SET status='published',content_json='owner edit'");
  assert.equal((await f.call(publish,payload)).status,409);assert.equal(f.over(key),undefined);assert.equal(f.get().content_json,"owner edit");assert.equal(f.rev(),"10");
 }
-const legacyPost={slug,title,description:summary,intro:"x".repeat(60),cover:"/media/blog/fixture.webp",sections:post.editorial.sections.en,checklist:Array(10).fill("x"),faqs:Array(4).fill("x"),related:Array(3).fill("x"),product_notes:Array(3).fill("x")};
+const legacyPost={slug,category:"machine",title,description:summary,intro:"x".repeat(60),cover:"/media/blog/fixture.webp",sections:post.editorial.sections.en,checklist:Array(10).fill("x"),faqs:Array(4).fill("x"),related:Array(3).fill("x"),product_notes:Array(3).fill("x")};
 const {blogCard}=await import("../../functions/_shared/blog-cards.js");
 const legacyBody='<section class="page-intro"><h1>Headline</h1></section><section class="section blog-editorial">'+
   ["blog-detail__cover","blog-editorial__body","blog-meta","blog-editorial__cta","blog-buyer-matrix"].map(c=>'<div class="'+c+'"></div>').join("")+
   '<div id="primary-sources"></div>'+'<div class="blog-section"></div>'.repeat(7)+'<div class="blog-editorial__product-link"></div>'.repeat(3)+'<div class="blog-related__item"></div>'.repeat(3)+'<details></details>'.repeat(4)+body+'</section>';
 const generic={posts:[{slug,post:legacyPost}],translations:[{...item,mainHtml:legacyBody}],indexCards:[{slug,locale:"es",html:blogCard(legacyPost)}]};
 const grid=JSON.stringify({mainHtml:'<section><div><div class="blog-listing__grid">'+blogCard({...legacyPost,slug:"existing-article"})+'</div></div></section>'});
+const noncanonical=[" machine ","machine "," MACHINE ","MACHINE","Machine","machines","cap-machine","bottle-cap-machine","capabilities"," news ","NEWS","",null];
+function validGenericIndex(f){
+ f.sql.prepare("INSERT INTO "+T.blogPosts+"(slug,status,content_json) VALUES(?,?,?)").run("existing-article","published","{}");
+ f.sql.prepare("INSERT INTO site_state(key,value) VALUES('language_config',?)").run(JSON.stringify({sourceLocale:"en",defaultLocale:"en",languages:[{code:"en",enabled:true,publishReady:true,pathPrefix:""},{code:"es",enabled:true,publishReady:true,pathPrefix:"es"}]}));
+ f.sql.prepare("INSERT INTO "+T.translationOverrides+"(resource_id,locale,translated_json) VALUES('page:/blog/','es',?)").run(grid);
+}
+const variants=[
+ ["missing-category",p=>delete p.category],["explicit-news",p=>{p.category="news"}],
+ ["unknown-category",p=>{p.category="Buyer Resources"}],["category-mismatch",p=>{p.category="machine";p.editorial={category:"news"}}],
+ ...noncanonical.map(v=>["top:"+JSON.stringify(v),p=>{p.category=v}]),
+ ...noncanonical.map(v=>["editorial:"+JSON.stringify(v),p=>{p.editorial={category:v}}]),
+ ["legacy-post-object",p=>{p.post={category:"news"}}],
+ ["legacy-content-object",p=>{p.content={category:"news"}}],
+ ["legacy-content-json-object",p=>{p.content_json={category:"news"}}],
+ ["legacy-content-json-string",p=>{p.content_json=JSON.stringify({category:"news"})}],
+ ["legacy-content-json-nested-post",p=>{p.content_json=JSON.stringify({post:{category:"news"}})}]
+];
+for(const [variant,change] of variants){
+ const f=await fixture(),p=structuredClone(generic);change(p.posts[0].post);
+ // A real valid existing owner index is essential: without it the old
+ // permissive writer could fail for unrelated index validation, hiding this bypass.
+ validGenericIndex(f);
+ const r=await f.call(publish,p);assert.equal(r.status,409,variant+JSON.stringify(r));
+ assert.equal(f.get(),undefined);assert.equal(f.rev(),"10");assert.equal(f.over("page:"+item.route),undefined);assert.equal(f.over("page:/blog/"),grid);
+}
+console.log("LEYA_CANONICAL_GENERIC_CATEGORY_NEGATIVES_PASS",variants.length,"actual endpoint cases with valid existing owner index");
+
+{
+ for(const historical of [undefined," machine ","machines","MACHINE","legacy-wrapper"]){
+ const f=await fixture(),p=structuredClone(generic);
+ if(historical===undefined)delete p.posts[0].post.category;
+ else if(historical==="legacy-wrapper")p.posts[0].post.content={category:"news"};
+ else p.posts[0].post.category=historical;
+ const raw=JSON.stringify(p.posts[0].post);f.seed("published",raw);
+ f.sql.prepare("INSERT INTO "+T.blogPosts+"(slug,status,content_json) VALUES(?,?,?)").run("existing-article","published","{}");
+ f.sql.prepare("INSERT INTO site_state(key,value) VALUES('language_config',?)").run(JSON.stringify({sourceLocale:"en",defaultLocale:"en",languages:[{code:"en",enabled:true,publishReady:true,pathPrefix:""},{code:"es",enabled:true,publishReady:true,pathPrefix:"es"}]}));
+ f.sql.prepare("INSERT INTO "+T.translationOverrides+"(resource_id,locale,translated_json) VALUES('page:/blog/','es',?)").run(grid);
+ const r=await f.call(publish,p);assert.equal(r.status,200,JSON.stringify(r));assert.equal(f.get().content_json,raw);
+ const revision=f.rev();assert.equal((await f.call(publish,p)).status,200);assert.equal(f.rev(),revision);assert.equal(f.get().content_json,raw);
+ }
+}
+{
+ const f=await fixture(),p=structuredClone(generic);p.posts[0].post.content="A plain scalar legacy-compatible field, not a routing wrapper.";
+ validGenericIndex(f);
+ assert.equal((await f.call(publish,p)).status,200);assert.equal(f.rev(),"11");
+ const snapshot=await snapshotGet({env:{LEYA_DB:f.db,ADMIN_TOKEN:"offline"},request:new Request("https://test.invalid/api/build-snapshot",{headers:{authorization:"Bearer offline"}})});
+ assert.equal(snapshot.status,200);
+ assert.deepEqual((await snapshot.json()).pageFields.filter(x=>x.fields?.slug===slug).map(x=>x.route),["/Bottle-Cap-Machine/"+slug+".html"]);
+}
 for(const state of ["missing","malformed","bad-grid","index-race","valid"]){
  const f=await fixture();
  f.sql.prepare("INSERT INTO "+T.blogPosts+"(slug,status,content_json) VALUES(?,?,?)").run("existing-article","published","{}");
@@ -73,7 +126,12 @@ for(const state of ["missing","malformed","bad-grid","index-race","valid"]){
  if(state!=="missing")f.sql.prepare("INSERT INTO "+T.translationOverrides+"(resource_id,locale,translated_json) VALUES('page:/blog/','es',?)").run(state==="malformed"?"bad":state==="bad-grid"?"{}":grid);
  if(state==="index-race")f.opts.before=()=>f.sql.exec("UPDATE "+T.translationOverrides+" SET translated_json='owner index' WHERE resource_id='page:/blog/'");
  const r=await f.call(publish,generic);
- if(state==="valid"){assert.equal(r.status,200,JSON.stringify(r));assert.equal(f.rev(),"11");assert.equal(f.get().status,"published");assert.ok(f.over("page:"+item.route));}
+ if(state==="valid"){
+  assert.equal(r.status,200,JSON.stringify(r));assert.equal(f.rev(),"11");assert.equal(f.get().status,"published");assert.ok(f.over("page:"+item.route));
+  const snapshot=await snapshotGet({env:{LEYA_DB:f.db,ADMIN_TOKEN:"offline"},request:new Request("https://test.invalid/api/build-snapshot",{headers:{authorization:"Bearer offline"}})});
+  assert.equal(snapshot.status,200);const routes=(await snapshot.json()).pageFields.filter(x=>x.fields?.slug===slug).map(x=>x.route);
+  assert.deepEqual(routes,["/Bottle-Cap-Machine/"+slug+".html"]);
+ }
  else{assert.equal(r.status,409,JSON.stringify(r));assert.equal(f.get(),undefined);assert.equal(f.over("page:"+item.route),undefined);assert.equal(f.rev(),"10");if(state==="index-race")assert.equal(f.over("page:/blog/"),"owner index");}
 }
 {

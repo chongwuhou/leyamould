@@ -10,15 +10,38 @@ from pathlib import Path
 import urllib.request
 import urllib.error
 import time
+from urllib.parse import urlencode
+from reviewed_media_gate import checked_audit_scope
 
 ROOT=Path(__file__).resolve().parents[2]
 OUTPUT=ROOT/"_local_ops"/"build-snapshot.json"
 
+def live_media_baseline():
+    # The prior actual production build, not the newest historical review.
+    # This small read is separate from the authenticated D1 snapshot; if it
+    # is unavailable a reviewed-media release fails closed.
+    try:
+        request=urllib.request.Request("https://leyamould.com/build-meta.json?release_audit="+str(time.time_ns()),
+            headers={"Cache-Control":"no-store","User-Agent":"LEYA-CI-Build/1.0"})
+        with urllib.request.urlopen(request,timeout=30) as response:
+            if response.status!=200: return None
+            meta=json.load(response)
+        if not isinstance(meta,dict):return None
+        revision=meta.get("publishRevision")
+        if meta.get("siteOrigin")=="https://leyamould.com" and meta.get("pagesProject")=="leyamould" and type(revision) is int and 0<=revision<=9007199254740991:
+            return revision
+    except (OSError,ValueError,TypeError):
+        pass
+    return None
+
+
 def main():
     token=os.environ.get("CLOUDFLARE_API_TOKEN","")
     if not token:raise SystemExit("LEYA build token unavailable")
+    baseline=live_media_baseline()
+    audit_query=("?"+urlencode({"reviewedMediaSince":baseline})) if baseline is not None else ""
     request=urllib.request.Request(
-        "https://leyamould.com/api/build-snapshot",
+        "https://leyamould.com/api/build-snapshot"+audit_query,
         headers={"Authorization":"Bearer "+token,"Cache-Control":"no-store",
                  "User-Agent":"LEYA-CI-Build/1.0"})
     # Transient Cloudflare D1/Pages 429/5xx can occur while publishing.
@@ -91,6 +114,11 @@ def main():
         categories=sorted({issue for row in audit["publishedIssues"] for issue in (row.get("issues") or [])})
         print("LEYA_MODEL_REFERENCE_GATE_BLOCKED", "total", audit.get("total",0), "published", audit.get("published",0), "issues", len(audit["publishedIssues"]), "categories", ",".join(categories), flush=True)
         raise RuntimeError("Published D1 model references failed the review gate")
+    # The response owns the raw R2 digest and its D1 revision. Never inject a
+    # fake proof or assume an old backend checked bytes when it did not.
+    payload["reviewedMediaBaseline"]=baseline
+    scope=checked_audit_scope(payload)
+    print("LEYA_REVIEWED_MEDIA_PREDEPLOY_AUDIT",len(scope),"actual new R2 objects",flush=True)
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     OUTPUT.write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print("LEYA_BUILD_INPUT_READY",

@@ -6,6 +6,7 @@ import { authorizedBuildRequest } from "../_shared/build-auth.js";
 import { defaultLanguageConfig, normalizeLanguageConfig, publicLanguages } from "../_shared/language-settings.js";
 import { MOULD_MODELS, MOULD_ROUTES, isMouldModel, isMouldProductRoute, isMouldRoute, mouldModelFromRoute } from "../_shared/route-manifest.js";
 import { spanishSeedTitle } from "../_shared/youtube-videos.js";
+import {verifyNewReviewedMedia,readMediaRevision} from "../_shared/reviewed-media-fields.js";
 
 const BLOG_DETAIL_ROUTE_RE=/^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 const NEWS_DETAIL_ROUTE_RE=/^\/news\/[A-Za-z0-9][A-Za-z0-9_-]*\.html$/;
@@ -222,10 +223,19 @@ export async function onRequestGet(context){
         if(!/^\/media\/[a-z]+\/[a-zA-Z0-9._-]+\.(?:png|jpg|jpeg|webp)$/i.test(String(row.image_path||"")))issues.push("r2_image");
         return issues.length?{slug:row.slug,issues}:null;
       }).filter(Boolean)};
+    const publishRevision=requiredRevision(config.publish_revision);
+    const requested=new URL(context.request.url).searchParams.getAll("reviewedMediaSince");
+    let reviewedMediaAudit;
+    if(requested.length){
+      if(requested.length!==1||!/^\d+$/.test(requested[0]))return json({error:"Invalid reviewed media revision boundary"},400);
+      reviewedMediaAudit=await verifyNewReviewedMedia(onlyBlogPosts,context.env.LEYA_ASSETS,Number(requested[0]),publishRevision);
+      if(Number(await readMediaRevision(db))!==publishRevision)return json({error:"Approved snapshot revision changed during media verification"},409);
+    }
     return json({
       site:"leyamould",schemaVersion:1,
       adminPath,
-      publishRevision:requiredRevision(config.publish_revision),
+      publishRevision,
+      ...(reviewedMediaAudit?{reviewedMediaAudit}:{}),
        brand:parseJson(config.brand_config,null),
        contacts:parseJson(config.contact_config,null),
        languages:languageConfig,

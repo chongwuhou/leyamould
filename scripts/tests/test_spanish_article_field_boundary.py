@@ -9,6 +9,7 @@ import sys
 import html
 import hashlib
 import copy
+import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -93,6 +94,11 @@ def main():
     assert len(new_paths) == 2 and len(new_rows) == 6
     assert len({row["slug"] for row in new_rows}) == 6
     assert not ({row["slug"] for row in new_rows} & set(all_items))
+    # Use the same actual reviewed media-merger output as the native endpoint.
+    native_media=json.loads(subprocess.check_output(["node",str(ROOT / "scripts/tests/test_reviewed_media_fields.mjs"),"--render-fixture"],text=True,cwd=ROOT))
+    merged_rows=native_media["rows"]
+    assert len(merged_rows)==len(new_rows) and {row["slug"] for row in merged_rows}=={row["slug"] for row in new_rows}
+    new_rows=merged_rows
 
     # Immutable historical source proof: the fixed actual revision belongs
     # exclusively to the exact reviewed bilingual six-field body, not a
@@ -132,7 +138,7 @@ def main():
         + '<li><a href="https://www.iso.org/standards.html">' + custom + '</a></li></ul></section>'
         + '<section class="blog-section"><h2>Use notas del propietario, sin cambios</h2></section></section>'
     )
-    snapshot = {"site": "leyamould", "publishRevision": 55, "blogPosts": rows + new_rows,
+    snapshot = {"site": "leyamould", "publishRevision": 73, "reviewedMediaBaseline":72, "reviewedMediaAudit":native_media["reviewedMediaAudit"], "blogPosts": rows + new_rows,
                 "translations": [{"resourceId": "page:/about/", "locale": "es", "content": {"mainHtml": owner}}]}
     with TemporaryDirectory() as out, patch.object(loader, "OUTPUT", Path(out)), \
             patch.object(loader, "STATE", snapshot), patch.object(loader, "CONTENT_POLICY", ContentSourcePolicy(False)):
@@ -191,6 +197,61 @@ def main():
                     assert source["url"] in source_links and source["url"] in article["citation"]
                 if slug == "pet-preform-mould-weight-neck-finish-rfq":
                     assert not any("section-177.1520" in url for url in source_links), (locale, "unjustified olefin citation")
+        sys.path.insert(0,str(ROOT / "scripts/release"))
+        from reviewed_media_gate import check_build, check_page, check_latest_public, reviewed_records, checked_audit_scope, check_predeploy_revision
+        origin="https://leyamould.com"
+        assert check_build(snapshot,Path(out),origin)==6
+        marked=reviewed_records(snapshot)
+        row, media=marked[0]
+        page=(Path(out)/"news"/(row["slug"]+".html")).read_text(encoding="utf-8")
+        for changed in (page.replace(media["credit"]["author"],"Wrong author"), page.replace(media["credit"]["sourceUrl"],"https://wrong.example.org/source"), page.replace(media["path"],"/media/blog/wrong-example-cover.webp"),page.replace("datePublished","wrongDate")):
+            try:check_page(changed,row,media,"en",origin)
+            except (AssertionError,KeyError):pass
+            else:raise AssertionError("Reviewed public media gate accepted a corrupted field")
+        # Independent public-verifier path exactly reads two language pages and
+        # actual media bytes for the latest review group, without any test network.
+        import base64
+        from urllib.parse import urlsplit
+        calls=[]
+        class Reply:
+            status=200
+            def __init__(self,data,mime): self.data=data; self.mime=mime; self.headers=self
+            def get_content_type(self):return self.mime
+            def read(self,n):return self.data[:n]
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+        def public(request,timeout):
+            path=urlsplit(request.full_url).path;calls.append(path)
+            if path.startswith("/media/blog/"):
+                filename=path.rsplit("/",1)[1]+".b64"
+                source=next((ROOT/"content_batches").glob("*/"+filename))
+                return Reply(base64.b64decode(source.read_text(encoding="utf-8")),"image/webp")
+            return Reply((Path(out)/(path.lstrip("/")+".html")).read_bytes(),"text/html")
+        with patch("reviewed_media_gate.urllib.request.build_opener",return_value=type("Offline",(),{"open":staticmethod(public)})()):
+            assert check_latest_public(snapshot,origin)==6
+        assert len(calls)==18 and len(set(calls))==18
+        unchanged=copy.deepcopy(snapshot);unchanged["reviewedMediaBaseline"]=73
+        unchanged["reviewedMediaAudit"]={"since":73,"publishRevision":73,"rows":[]}
+        with patch("reviewed_media_gate.urllib.request.build_opener",side_effect=AssertionError("Unchanged historical review must not use network")):
+            assert check_latest_public(unchanged,origin)==0
+        for bad in ("missing-baseline","wrong-raw-sha","wrong-scope","missing-proof","bad-audit-revision"):
+            broken=copy.deepcopy(snapshot)
+            if bad=="missing-baseline":broken["reviewedMediaBaseline"]=None
+            if bad=="wrong-raw-sha":broken["reviewedMediaAudit"]["rows"][0]["sha256"]="0"*64
+            if bad=="wrong-scope":broken["reviewedMediaAudit"]["rows"][0]["slug"]="wrong"
+            if bad=="missing-proof":broken["reviewedMediaAudit"]["rows"].pop()
+            if bad=="bad-audit-revision":broken["reviewedMediaAudit"]["publishRevision"]-=1
+            try:checked_audit_scope(broken)
+            except AssertionError:pass
+            else:raise AssertionError("Pre-deploy authenticated media audit accepted "+bad)
+        assert check_predeploy_revision(snapshot,lambda:73)==6
+        try:check_predeploy_revision(snapshot,lambda:74)
+        except AssertionError:pass
+        else:raise AssertionError("Stale approved D1 revision would have been deployed")
+        def prohibited():
+            raise AssertionError("Old unchanged review must not make a new revision request")
+        assert check_predeploy_revision(unchanged,prohibited)==0
+        print("LEYA_REVIEWED_MEDIA_V2_PREDEPLOY_SCOPE_PASS 6 actual scoped proof records, 5 negative cases, unchanged 0 HTTP; final current revision / stale denial")
     print("LEYA_ARTICLE_FIELD_AUTHORITY_OK 45 articles / 90 language pages + 6 actual procurement releases / 12 pages; "
           "3 audited historical EN/ES pairs, 30 source placements, 42 headings, owner HTML unchanged; "
           "12 unique Article/date/disclosure/citation/FAQ contracts")

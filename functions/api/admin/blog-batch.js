@@ -10,6 +10,7 @@ import { sortLocalizedBlogIndexByD1Order } from "../../_shared/blog-renderer.js"
 import { ensureTranslationSchema } from "../../_shared/translation.js";
 import { check, finishReview, mouldRouteForPost, readOverride, ReviewedConflict, writeOverride } from "../../_shared/reviewed-batch.js";
 import { loadLanguageConfig, publicLanguages } from "../../_shared/language-settings.js";
+import { reviewedMediaFields, mergeReviewedMedia, readReviewedMedia, readMediaRevision, guardMediaRevision } from "../../_shared/reviewed-media-fields.js";
 
 const reply = (body, status = 200) => Response.json(body, {
   status,
@@ -120,6 +121,33 @@ function isMouldEditorialPost(post) {
   return category === "news" || category === "machine" || category === "machines" || category === "cap-machine";
 }
 
+// The LEYA renderer sends unspecified/legacy categories to News. They cannot
+// enter the old generic insert path and bypass a fresh media review. Existing
+// exact published reruns remain unchanged, including their historical labels.
+function categoryOf(value){
+ // New writer inputs must use the exact shared canonical spelling. Legacy
+ // aliases, case-folding and trimming disagree across the stored route and
+ // renderer projections, so only old byte-identical reruns retain them.
+ return value==="news"||value==="machine"?value:null;
+}
+function requireNewMouldCategories(post){
+ // Only the flat canonical row is valid for new automatic publication.
+ // The old renderer deliberately merges historical object wrappers, which
+ // can override this exact category (and cover/source) after D1 routing.
+ const legacyObject=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
+ let encoded=post?.content_json;
+ if(typeof encoded==="string"){try{encoded=JSON.parse(encoded)}catch{encoded=null}}
+ if(legacyObject(post?.post)||legacyObject(post?.content)||legacyObject(encoded))
+   throw new ReviewedConflict("New mould article must use the canonical flat source, not a legacy wrapper");
+ const top=categoryOf(post?.category), editorial=categoryOf(post?.editorial?.category);
+ const hasTop=Object.hasOwn(post,"category"), hasEditorial=post?.editorial!=null&&Object.hasOwn(post.editorial,"category");
+ if((hasTop&&!top)||(hasEditorial&&!editorial)||(top&&editorial&&top!==editorial))
+   throw new ReviewedConflict("New mould article categories must be exact canonical values and agree");
+ const effective=top||editorial;
+ if(!effective||effective==="news"&&(post.category!=="news"||post.editorial?.category!=="news"))
+   throw new ReviewedConflict("New mould News requires the reviewed bilingual News category");
+ return effective;
+}
 async function ensureMouldRouteRegistry(db) {
   await db.prepare(`CREATE TABLE IF NOT EXISTS site_pages(
     route TEXT PRIMARY KEY,label TEXT NOT NULL,seo_title TEXT NOT NULL DEFAULT '',
@@ -166,7 +194,7 @@ function validateMouldPayload(payload) {
   return [...expected];
 }
 
-async function publishMouldBatch(db, payload) {
+async function publishMouldBatch(db, payload, bucket) {
   const slugs = validateMouldPayload(payload);
   // Draft rows from an earlier reviewed import can be promoted only when
   // this explicitly owner-approved batch opts in. Ordinary reruns still
@@ -175,10 +203,31 @@ async function publishMouldBatch(db, payload) {
   await ensureMouldRouteRegistry(db);
   const guards=[], writes=[], draftPromotions=new Set();
   let postsInserted=0,translationsInserted=0;
+  let mediaRevision=null;const mediaChecks=[],mediaPaths=new Set(),mediaHashes=new Set();
   for (const item of payload.posts) {
-    const post=item.post, content=JSON.stringify(post), slug=item.slug, route=mouldRouteForPost(post);
+    let post=item.post;const slug=item.slug, route=mouldRouteForPost(post);
     if(!route)throw new ReviewedConflict("Mould category has no canonical route");
     const old=await db.prepare(`SELECT status,content_json FROM ${TABLES.blogPosts} WHERE slug=?`).bind(slug).first();
+    const exactHistorical=old?.status==="published"&&old.content_json===JSON.stringify(post)&&!item.mediaReview;
+    if(!exactHistorical)requireNewMouldCategories(post);
+    if(route.startsWith("/news/")){
+      // New reviewed News requires actual visual/legal evidence; an unchanged
+      // historical rerun does not rewrite an owner row or fabricate a review.
+      if(item.mediaReview){
+        if(item.mediaReview.credit?.fit!=="approved"||item.mediaReview.replacement)throw new ReviewedConflict("New News requires an approved final cover review");
+        if(mediaRevision===null){mediaRevision=await readMediaRevision(db);guards.push(guardMediaRevision(db,mediaRevision));}
+        let prior=null;try{prior=old?.status==="published"?JSON.parse(old.content_json).editorial?.evidenceSources?.find(r=>r?.reviewedMedia)?.reviewedMedia:null}catch{}
+        post=mergeReviewedMedia(post,item.mediaReview,prior?.revision??(Number(mediaRevision)+1));
+        const media=item.mediaReview.current;
+        if(mediaPaths.has(media.path)||mediaHashes.has(media.sha256))throw new ReviewedConflict("Duplicate reviewed News image");
+        mediaPaths.add(media.path);mediaHashes.add(media.sha256);
+        const proof=await readReviewedMedia(bucket,media);
+        mediaChecks.push({media,proof});
+      }else if(!old||(old.status==="draft"&&promoteDrafts)){
+        throw new ReviewedConflict("A newly published News article requires a reviewed media attribution and visual-fit record");
+      }
+    }
+    const content=JSON.stringify(post);
     if(!old){
       guards.push(check(db,`NOT EXISTS(SELECT 1 FROM ${TABLES.blogPosts} WHERE slug=?)`,slug));
       writes.push(db.prepare(`INSERT INTO ${TABLES.blogPosts}(slug,status,content_json,published_at) VALUES(?,'published',?,?)`).bind(slug,content,item.publishedAt||new Date().toISOString()));
@@ -231,7 +280,15 @@ async function publishMouldBatch(db, payload) {
   const publishedCount=Number((await db.prepare(`SELECT count(*) AS n FROM ${TABLES.blogPosts} WHERE status='published'`).first()).n);
   const d1PublishedCount=publishedCount+postsInserted;
   guards.push(check(db,`(SELECT count(*) FROM ${TABLES.blogPosts} WHERE status='published')=?`,publishedCount));
+  for(const entry of mediaChecks){
+    if(JSON.stringify(await readReviewedMedia(bucket,entry.media))!==JSON.stringify(entry.proof))
+      throw new ReviewedConflict("Reviewed News media changed before commit");
+  }
   const revision=await finishReview(db,guards,writes);
+  for(const entry of mediaChecks){
+    try{if(JSON.stringify(await readReviewedMedia(bucket,entry.media))!==JSON.stringify(entry.proof))throw Error("R2 changed");}
+    catch{return {success:false,committed:writes.length>0,publishRevision:revision.revision,verified:false,error:"Committed News media readback changed; do not trigger build or replay"};}
+  }
   return {success:true,postsInserted,translationsInserted,indexCardsAdded:0,localizedIndexesReordered:0,publishRevision:revision.revision,publishedSlugs:slugs,indexOrderVerified:["en","es"],d1PublishedCount,mouldRoutesRegistered:slugs.length};
 
 }
@@ -244,10 +301,15 @@ export async function onRequestPost(context) {
   try { payload = await context.request.json(); } catch { return reply({ error: "Invalid JSON" }, 400); }
 
   try {
+    if(payload?.mode==="reviewed-media-fields-v1"){
+      if(context.request.headers.get("x-xuyi-publish-intent")!=="explicit-owner-approval")return reply({error:"Explicit reviewed media owner intent required"},401);
+      const result=await reviewedMediaFields(db,context.env.LEYA_ASSETS,payload);
+      return reply(result,result.success?200:503);
+    }
     if(payload?.mode==="reviewed-legacy24-v1")return reply(await applyReviewedLegacy(db,payload.items,legacyApproval));
     await ensureBlogSchema(db);
     await ensureTranslationSchema(db);
-    if (payload?.mode === "leya-mould") return reply(await publishMouldBatch(db, payload));
+    if (payload?.mode === "leya-mould") {const result=await publishMouldBatch(db,payload,context.env.LEYA_ASSETS);return reply(result,result.success?200:503);}
     const languageConfig = await loadLanguageConfig(db);
     const locales = configuredLocales(languageConfig);
     const slugs = validatePayload(payload, locales);
@@ -263,6 +325,8 @@ export async function onRequestPost(context) {
         return reply({ error: "Existing D1 article was changed; batch preserved the owner edit: " + item.slug }, 409);
       }
       if(existing) guards.push(check(db,`EXISTS(SELECT 1 FROM ${TABLES.blogPosts} WHERE slug=? AND status='published' AND content_json=?)`,item.slug,content));
+      if(!existing&&requireNewMouldCategories(item.post)!=="machine")
+        throw new ReviewedConflict("New LEYA News must use the existing reviewed mould publication mode");
       if (!existing) additional.push({slug:item.slug,stamp:item.publishedAt||now});
       if (!existing) newPostStatements.push(db.prepare(`INSERT INTO ${TABLES.blogPosts}(slug,status,content_json,published_at) VALUES(?,'published',?,?)`).bind(item.slug, content, item.publishedAt || now));
       else if (existing.content_json !== content) return reply({ error: "Existing D1 article was changed; batch preserved the owner edit: " + item.slug }, 409);

@@ -104,6 +104,11 @@ def main():
             localized=article_keywords.get((code,slug),"")
             source=article_keywords.get((source_locale,slug),"")
             assert localized and localized != source, (code,slug,"source-language article metadata inherited")
+    import sys
+    sys.path.insert(0,str(ROOT / "scripts/release"))
+    from reviewed_media_gate import check_build,checked_audit_scope
+    checked_audit_scope(state)
+    check_build(state,DIST,"https://leyamould.com")
     print("XUYI_PHASE2_BLOG_SEO_PASSED",checked,"localized_blog_pages",faq_pages,"FAQPage",breadcrumb_pages,"BreadcrumbList",image_count,"images","localized_keywords",len(article_keywords),"citation_pages",citation_pages,"evidence_pages",evidence_pages)
 
 if __name__=="__main__":

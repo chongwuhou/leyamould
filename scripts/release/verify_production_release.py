@@ -118,6 +118,8 @@ for field in ("sourceRevision", "publishRevision", "fileCount", "modelReferenceC
 references = index.get("references")
 if not isinstance(references, dict):
     raise RuntimeError("R2 reference index is missing references")
+from reviewed_media_gate import check_latest_public
+check_latest_public(json.loads((ROOT / "_local_ops" / "build-snapshot.json").read_text(encoding="utf-8")), ORIGIN)
 print(
     "LEYA_PRODUCTION_RELEASE_VERIFIED",
     "sourceRevision=" + str(meta.get("sourceRevision")),

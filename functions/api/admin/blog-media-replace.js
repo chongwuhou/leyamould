@@ -1,5 +1,7 @@
 // Explicit owner-approved replacement for already-referenced Blog R2 media.
 import { authorizedExplicitPublishRequest } from "../../_shared/build-auth.js";
+import {guardReviewedMediaReplacement} from "../../_shared/reviewed-media-fields.js";
+import {ReviewedConflict} from "../../_shared/reviewed-batch.js";
 
 const reply = (body, status = 200) => Response.json(body, {
   status,
@@ -33,11 +35,15 @@ export async function onRequestPost(context) {
   if (!Array.isArray(payload?.media) || payload.media.length < 1 || payload.media.length > 12) return reply({ error: "A Blog media replacement batch is required" }, 400);
   const seen = new Set();
   try {
-    const replaced = [];
+    const replaced = [],items=[];
     for (const raw of payload.media) {
       const item = decodeMedia(raw);
       if (seen.has(item.path)) throw Error("Duplicate Blog media replacement path: " + item.path);
-      seen.add(item.path);
+      seen.add(item.path);items.push(item);
+      await guardReviewedMediaReplacement(context.env.LEYA_DB,item.path,item.bytes);
+    }
+    for(const item of items){
+      await guardReviewedMediaReplacement(context.env.LEYA_DB,item.path,item.bytes);
       await context.env.LEYA_ASSETS.put(item.key, item.bytes, {
         httpMetadata: { contentType: "image/webp" },
         customMetadata: { source: "xuyi-owner-reviewed-blog-media-replacement" }
@@ -46,6 +52,7 @@ export async function onRequestPost(context) {
     }
     return reply({ success: true, replaced, count: replaced.length });
   } catch (error) {
+    if(error instanceof ReviewedConflict)return reply({error:error.message},409);
     return reply({ error: "Blog media replacement failed: " + String(error?.message || "unknown error").slice(0, 240) }, 500);
   }
 }
