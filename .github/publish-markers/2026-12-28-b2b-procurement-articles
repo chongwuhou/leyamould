@@ -1,3 +1,4 @@
 One-time audited trigger marker for the reviewed 2026-12-28 B2B article batch. Remove this file and restore publish-reviewed-mould-blog.yml after the workflow and canonical source build complete.
 Retry fix: push events do not populate workflow_dispatch inputs; use explicit reviewed batch fallback.
 Payload blob repaired from the clean local batch; trigger again using the same reviewed path.
+Product route corrected to published mould route; rerun same batch.
