@@ -5,13 +5,19 @@ on:
       batch_path:
         description: "Reviewed payload path under content_batches/"
         required: true
-        default: "content_batches/2026-12-01-b2b-mould-articles/payload.json"
+        default: "content_batches/2026-12-28-b2b-procurement-articles/payload.json"
         type: string
       reviewed_media_approval:
         description: "Exact reviewed media plan approval JSON (leave empty for plan or ordinary release)"
         required: false
         default: ""
         type: string
+  # ONE-TIME reviewed-batch marker. Remove this push trigger immediately after the run.
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/publish-markers/2026-12-28-b2b-procurement-articles"
 permissions:
   contents: read
   actions: write
