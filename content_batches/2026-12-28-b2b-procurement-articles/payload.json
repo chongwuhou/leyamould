@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 59643)
-Total output lines: 2420
-
 {
   "promoteDrafts": false,
   "mode": "leya-mould",
@@ -1219,7 +1216,481 @@ Total output lines: 2420
               "url": "https://tkmold.us/sourcing-faq/",
               "label": {
                 "en": "TK MOLD — cap-mould sourcing FAQ",
-     …9643 tokens truncated…e feature or motion it protects. Separate mould spares from press, hot-runner controller, robot and auxiliary-equipment spares so a buyer does not ask the mould maker to own a machine component. Photos can support identification, but they should not replace a drawing, measured interface or controlled part number. If the mould has interchangeable inserts, record the matching condition and cavity assignment; a visually similar insert can still change thread, seal, gate or ejection performance. A revision-controlled BOM lets procurement reorder the right part even after the tool moves to another plant or maintenance team."
+                "es": "TK MOLD — preguntas de compra de moldes de tapas"
+              },
+              "boundary": {
+                "en": "Use it to frame RFQ inputs such as annual demand, cycle, cavity target, press details and approval samples; it is an industry source, not a LEYA capacity promise.",
+                "es": "Úselo para estructurar demanda, ciclo, cavidades, máquina y muestras; es fuente industrial, no promesa de capacidad de LEYA."
+              },
+              "label_en": "TK MOLD — cap-mould sourcing FAQ",
+              "label_es": "TK MOLD — preguntas de compra de moldes de tapas",
+              "boundary_en": "Use it to frame RFQ inputs such as annual demand, cycle, cavity target, press details and approval samples; it is an industry source, not a LEYA capacity promise.",
+              "boundary_es": "Úselo para estructurar demanda, ciclo, cavidades, máquina y muestras; es fuente industrial, no promesa de capacidad de LEYA."
+            },
+            {
+              "url": "https://rostmold.com/cap-closure-mold/",
+              "label": {
+                "en": "ROSTMOLD — cap and closure mould factors",
+                "es": "ROSTMOLD — factores de moldes para tapas y cierres"
+              },
+              "boundary": {
+                "en": "Use it for the project-specific relationship between cap weight, resin, cavities, cooling, runner and machine; do not copy its examples into a quote.",
+                "es": "Úselo para relacionar peso, resina, cavidades, refrigeración, runner y máquina; no copie ejemplos a una oferta."
+              },
+              "label_en": "ROSTMOLD — cap and closure mould factors",
+              "label_es": "ROSTMOLD — factores de moldes para tapas y cierres",
+              "boundary_en": "Use it for the project-specific relationship between cap weight, resin, cavities, cooling, runner and machine; do not copy its examples into a quote.",
+              "boundary_es": "Úselo para relacionar peso, resina, cavidades, refrigeración, runner y máquina; no copie ejemplos a una oferta."
+            },
+            {
+              "url": "https://taiwan-mold-maker.com/2026/12/17/cap-mold-capacity-delivery-check/",
+              "label": {
+                "en": "Taiwan Mold Maker — cap-mould capacity and delivery check",
+                "es": "Taiwan Mold Maker — comprobación de capacidad y entrega"
+              },
+              "boundary": {
+                "en": "Use it as a buyer-question reference for cycle, active cavities, yield and press hours; it is not a LEYA production record or guarantee.",
+                "es": "Úselo como referencia de preguntas sobre ciclo, cavidades activas, rendimiento y horas; no es registro ni garantía de LEYA."
+              },
+              "label_en": "Taiwan Mold Maker — cap-mould capacity and delivery check",
+              "label_es": "Taiwan Mold Maker — comprobación de capacidad y entrega",
+              "boundary_en": "Use it as a buyer-question reference for cycle, active cavities, yield and press hours; it is not a LEYA production record or guarantee.",
+              "boundary_es": "Úselo como referencia de preguntas sobre ciclo, cavidades activas, rendimiento y horas; no es registro ni garantía de LEYA."
+            }
+          ],
+          "canonicalRole": "independent B2B buyer guide",
+          "lastReviewed": "2026-12-28",
+          "cover": "/media/blog/cap-mould-output-capacity-delivery-date-check.webp",
+          "image": "/media/blog/cap-mould-output-capacity-delivery-date-check.webp",
+          "alt": {
+            "en": "Natural photograph of an injection moulding machine used only to illustrate cap-mould output planning; it is not a LEYA production record",
+            "es": "Fotografía natural de una máquina de inyección usada solo para ilustrar planificación de producción; no es un registro de LEYA"
+          },
+          "author": "Amy Hu",
+          "authorRole": "Engineering review, LEYA MOULD",
+          "sections": {
+            "en": [
+              {
+                "heading": "Do not accept a delivery date from cavity count alone",
+                "paragraph": "A cap mould can have a high cavity count and still miss a delivery commitment if the cycle is only an estimate, some cavities are not running, rejects are high, the press is unavailable or the ramp is not planned. Before comparing dates, ask for the accepted-parts calculation: cycle time, active cavities, expected first-pass yield, available press hours, shifts, maintenance allowance and the definition of an accepted cap. Treat a headline cycle as a claim to verify, not as production evidence. The buyer's RFQ should ask the supplier to separate measured trial data from design targets and to state which assumptions the date depends on. This turns a vague promise into a calculation that procurement, engineering and production can challenge together."
+              },
+              {
+                "heading": "Translate the order into accepted parts and available hours",
+                "paragraph": "Start with the buyer's required accepted quantity, not nominal shots. Write the demand window, launch date, safety quantity, working shifts, planned stoppages and the press hours actually reserved for this mould. Then make the supplier show how cycle, active cavities and yield turn those hours into accepted caps. A simple illustration can be useful: required accepted parts divided by accepted parts per hour gives theoretical run hours, but that result still needs allowance for setup, quality holds, maintenance and packaging. Do not publish a universal output number because cap weight, resin, cooling, machine and acceptance criteria change the result. The calculation is a decision aid; the signed project record remains the authority for the actual delivery commitment."
+              },
+              {
+                "heading": "Verify the cycle on the intended press and material",
+                "paragraph": "Ask whether the stated cycle was measured on the intended press with the specified resin, cap weight, cooling arrangement, runner or hot-runner condition and all planned cavities active. A dry cycle, a short demonstration or a design simulation may answer a useful engineering question, but it is not the same as a sustained production run with accepted parts. Request the run length, sample period, cavity status, interruptions, mould temperature and reason for any change from the quoted target. If the project will move to another press, identify the interface review and do not silently carry the first cycle across machines. Procurement can then compare a measured trial, a qualified estimate and an unverified target as three different evidence levels."
+              },
+              {
+                "heading": "Check yield and cavity evidence instead of using one good shot",
+                "paragraph": "Output is only useful when the buyer knows how many parts were accepted and why any parts were rejected. Ask for a cavity map, sample count per cavity, part-weight or dimensional checks where relevant, appearance or seal checks, and the rule used to classify a cap as accepted. Keep reject reasons separate: a short shot, flash, deformation, colour issue, thread or seal problem and a machine interruption do not have the same commercial consequence. One good shot can show that the tool can form a cap; it cannot show stable accepted output across the agreed run. If a cavity is offline, show the scenario and recovery route instead of hiding it inside an average. This evidence lets the buyer test whether the delivery date is robust or depends on perfect conditions."
+              },
+              {
+                "heading": "Connect the capacity evidence to press booking and ramp-up",
+                "paragraph": "A tool can be ready while the delivery plan is not. Put press reservation, operator coverage, setup time, maintenance windows, material availability, packaging, inspection capacity and shipping cut-off beside the mould evidence. Ask who owns each input and what happens if the first trial produces a lower accepted yield or one cavity is held for adjustment. A capacity check should include a ramp scenario rather than assume that the first stable run is immediately the long-term rate. Keep the buyer's date as a conditional plan until the agreed trial and handover evidence are available. This makes the commercial discussion honest: the supplier can state the tooling lead time, while the buyer and production site state the line availability needed to convert a mould into shipped parts."
+              },
+              {
+                "heading": "Ask the supplier to show measured, estimated and excluded scope",
+                "paragraph": "Use the RFQ to force a simple evidence table: measured cycle and where it was measured, active cavity count, accepted yield, press model, material and cap weight, trial duration, open adjustments, maintenance allowance and the parts or services excluded from the date. Ask for a scenario with one cavity offline and a scenario during ramp-up. Do not ask the supplier to promise a shipment date from a mould number alone; ask what input would change the date and who must provide it. This also protects the buyer from comparing one quote that includes line trials and packaging with another that stops at mould completion. A transparent scope is more useful than a precise date built on hidden assumptions."
+              },
+              {
+                "heading": "Release the date only with a bounded output record",
+                "paragraph": "The handover should name the approved mould and cavity revision, press, resin, cap weight, cycle condition, active cavities, accepted-yield rule, measured run, open deviations, maintenance allowance, press booking and delivery owner. A supplier article can help the buyer ask for capacity evidence, but it does not certify LEYA output or guarantee a buyer's line. LEYA can review the mould, trial samples and engineering records within the agreed scope; the buyer's production and quality owners decide whether the capacity plan supports release. If the press, resin, cap, cavity status or acceptance rule changes, reopen the calculation. Final acceptance is governed by the approved drawing, mould trial and project confirmation records."
+              }
+            ],
+            "es": [
+              {
+                "heading": "No acepte una fecha solo por el número de cavidades",
+                "paragraph": "Un molde con muchas cavidades aún puede incumplir si el ciclo es estimado, hay cavidades inactivas, rechazo alto, prensa ocupada o rampa sin plan. Antes de comparar fechas, pida cálculo de piezas aceptadas: ciclo, cavidades activas, rendimiento de primera pasada, horas disponibles, turnos y mantenimiento, además de definir qué es una tapa aceptada. Un ciclo anunciado es una afirmación a verificar, no evidencia. La RFQ debe separar datos medidos de objetivos de diseño y declarar de qué supuestos depende la fecha. Así compras, ingeniería y producción discuten un cálculo y no una promesa vaga. La fecha debe seguir siendo condicional hasta distinguir entradas medidas y supuestos abiertos."
+              },
+              {
+                "heading": "Convierta el pedido en piezas aceptadas y horas disponibles",
+                "paragraph": "Empiece con cantidad aceptada, no con disparos nominales. Escriba ventana de demanda, lanzamiento, seguridad, turnos, paradas y horas de prensa reservadas. Pida mostrar cómo ciclo, cavidades activas y rendimiento convierten horas en tapas aceptadas. Una ilustración puede dividir piezas requeridas entre piezas aceptadas por hora, pero aún debe añadir preparación, bloqueos de calidad, mantenimiento y embalaje. No publique un número universal: peso, resina, refrigeración, máquina y criterio cambian el resultado. El cálculo ayuda a decidir; el registro firmado manda sobre la fecha real. Así el pronóstico de compras no convierte una tasa teórica en promesa al cliente."
+              },
+              {
+                "heading": "Verifique el ciclo en la prensa y material previstos",
+                "paragraph": "Pregunte si el ciclo se midió en la prensa prevista con resina, peso, refrigeración, runner o hot-runner y cavidades activas especificados. Un ciclo en vacío, demostración corta o simulación responde una pregunta, pero no equivale a producción sostenida con piezas aceptadas. Pida duración, muestra, estado de cavidades, interrupciones, temperatura y motivo de cambios frente al objetivo. Si cambia de prensa, marque revisión de interface y no arrastre el primer ciclo en silencio. Compras puede comparar prueba medida, estimación cualificada y objetivo no verificado como niveles de evidencia diferentes. El registro debe decir si es una prueba corta de ingeniería o una corrida útil para planificar entregas."
+              },
+              {
+                "heading": "Compruebe rendimiento y cavidades, no un solo disparo bueno",
+                "paragraph": "La producción solo sirve si se sabe cuántas piezas se aceptaron y por qué se rechazaron. Pida mapa de cavidades, cantidad por cavidad, peso o cotas cuando correspondan, controles de aspecto o sellado y la regla de aceptación. Separe rechazo por falta, rebaba, deformación, color, rosca, sello o parada: no tienen la misma consecuencia. Un disparo bueno demuestra que puede formar; no demuestra salida estable. Si una cavidad está fuera, muestre escenario y recuperación, no lo esconda en un promedio. Así compras comprueba si la fecha es robusta o depende de condiciones perfectas. La vista por cavidad sirve tanto para producción como para decisiones posteriores de servicio."
+              },
+              {
+                "heading": "Conecte la evidencia con reserva de prensa y rampa",
+                "paragraph": "El molde puede estar listo y el plan no. Ponga reserva de prensa, operadores, preparación, mantenimiento, material, embalaje, inspección y corte de envío junto a la evidencia. Pida dueño de cada entrada y qué pasa si la primera prueba tiene menor rendimiento o una cavidad queda ajustada. La capacidad debe incluir rampa, no asumir que la primera corrida estable es la tasa final. Mantenga la fecha como plan condicional hasta contar con prueba y entrega acordadas. Así proveedor declara plazo de molde y planta declara disponibilidad para convertirlo en piezas enviadas. Una rampa realista es manejable cuando cada dependencia tiene responsable y escenario alternativo."
+              },
+              {
+                "heading": "Pida separar medido, estimado y excluido",
+                "paragraph": "Use la RFQ para exigir una tabla: ciclo medido y dónde, cavidades activas, rendimiento aceptado, prensa, material y peso, duración, ajustes abiertos, mantenimiento y exclusiones de la fecha. Pida escenario con una cavidad fuera y otro de rampa. No pida fecha desde un número de molde; pregunte qué entrada la cambia y quién la entrega. También evita comparar una oferta con pruebas y embalaje contra otra que termina al acabar el molde. Un alcance transparente vale más que una fecha exacta basada en supuestos ocultos. Así se comparan ofertas sin premiar la que simplemente oculta más exclusiones. El límite de evidencia debe quedar visible en el registro para revisar cualquier cambio posterior y no darlo por supuesto."
+              },
+              {
+                "heading": "Libere la fecha solo con un registro de producción limitado",
+                "paragraph": "La entrega debe nombrar revisión de molde y cavidades, prensa, resina, peso, ciclo, cavidades activas, regla de rendimiento, corrida medida, desviaciones, mantenimiento, reserva y dueño de entrega. Un artículo ayuda a preguntar, pero no certifica producción de LEYA ni la línea del comprador. LEYA puede revisar molde, muestras y registros dentro del alcance; producción y calidad del comprador deciden liberar el plan. Si cambia prensa, resina, tapa, cavidad o criterio, reabra. La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto. El acta debe decir qué escenario sostiene la fecha y qué cambio obligaría a recalcularla."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Required accepted quantity and launch window",
+              "Press model, station and reserved hours",
+              "Cap weight, resin and conditioning",
+              "Measured cycle and run duration",
+              "Active cavities and cavity map",
+              "Accepted-yield and reject definition",
+              "Shift, setup and maintenance allowance",
+              "Ramp-up and one-cavity-offline scenario",
+              "Packing, inspection and shipping scope",
+              "Date owner, evidence and recalculation rule"
+            ],
+            "es": [
+              "Cantidad aceptada y ventana de lanzamiento",
+              "Modelo de prensa, estación y horas reservadas",
+              "Peso, resina y acondicionamiento",
+              "Ciclo medido y duración de corrida",
+              "Cavidades activas y mapa",
+              "Definición de aceptación y rechazo",
+              "Turnos, preparación y mantenimiento",
+              "Rampa y escenario con una cavidad fuera",
+              "Embalaje, inspección y alcance de envío",
+              "Responsable de fecha y regla de recálculo"
+            ]
+          },
+          "matrix": {
+            "title": {
+              "en": "Cap-mould capacity decision map",
+              "es": "Mapa de decisión de capacidad de moldes de tapas"
+            },
+            "intro": {
+              "en": "Connect the requested date to accepted parts, active cavities and available press time.",
+              "es": "Relacione la fecha con piezas aceptadas, cavidades activas y horas de prensa."
+            },
+            "headers": {
+              "en": [
+                "Area",
+                "Buyer question",
+                "Evidence"
+              ],
+              "es": [
+                "Área",
+                "Pregunta de compras",
+                "Evidencia"
+              ]
+            },
+            "rows": {
+              "en": [
+                [
+                  "Demand",
+                  "How many accepted caps are needed?",
+                  "Quantity, launch window and safety"
+                ],
+                [
+                  "Run",
+                  "What rate was measured?",
+                  "Cycle, cavities, yield and press"
+                ],
+                [
+                  "Ramp",
+                  "What can change the rate?",
+                  "Setup, maintenance and offline scenario"
+                ],
+                [
+                  "Release",
+                  "Who owns the date?",
+                  "Signed capacity record and open inputs"
+                ]
+              ],
+              "es": [
+                [
+                  "Demanda",
+                  "¿Cuántas tapas aceptadas se necesitan?",
+                  "Cantidad, lanzamiento y seguridad"
+                ],
+                [
+                  "Corrida",
+                  "¿Qué tasa se midió?",
+                  "Ciclo, cavidades, rendimiento y prensa"
+                ],
+                [
+                  "Rampa",
+                  "¿Qué puede cambiarla?",
+                  "Preparación, mantenimiento y cavidad fuera"
+                ],
+                [
+                  "Liberación",
+                  "¿Quién es dueño de la fecha?",
+                  "Registro y entradas abiertas"
+                ]
+              ]
+            }
+          },
+          "faqs": {
+            "en": [
+              {
+                "question": "Can cavity count alone prove the delivery date?",
+                "answer": "No. Accepted output also depends on cycle, active cavities, yield, press time, ramp-up and maintenance."
+              },
+              {
+                "question": "Is a dry cycle the same as accepted production output?",
+                "answer": "No. A dry cycle is an engineering observation; accepted output needs the material, press and quality conditions recorded."
+              },
+              {
+                "question": "What if one cavity is held during the trial?",
+                "answer": "Show the active-cavity scenario, its accepted yield and the recovery or adjustment plan instead of hiding it in an average."
+              },
+              {
+                "question": "What should a buyer request before accepting a date?",
+                "answer": "Request measured run data, cavity status, press booking, yield rule, ramp assumptions and the owner of each open input."
+              }
+            ],
+            "es": [
+              {
+                "question": "¿El número de cavidades prueba la fecha?",
+                "answer": "No. También dependen ciclo, cavidades activas, rendimiento, horas, rampa y mantenimiento."
+              },
+              {
+                "question": "¿Un ciclo en vacío equivale a producción aceptada?",
+                "answer": "No. Es una observación de ingeniería; la producción necesita registrar material, prensa y calidad."
+              },
+              {
+                "question": "¿Qué pasa si una cavidad queda fuera?",
+                "answer": "Muestre escenario, rendimiento y plan de recuperación o ajuste; no lo esconda en un promedio."
+              },
+              {
+                "question": "¿Qué debe pedir compras antes de aceptar una fecha?",
+                "answer": "Pida corrida medida, estado de cavidades, reserva, regla de rendimiento, supuestos de rampa y responsables."
+              }
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "For beverage closures where accepted output must be tied to the approved neck, resin and line conditions.",
+                "es": "Para cierres de bebidas donde la producción aceptada debe ligarse a cuello, resina y línea aprobados."
+              }
+            },
+            {
+              "route": "/product/Functional-Cap-Mould",
+              "label": {
+                "en": "Functional cap moulds",
+                "es": "Moldes para tapas funcionales"
+              },
+              "reason": {
+                "en": "For closures where cavity performance and functional checks affect usable output.",
+                "es": "Para cierres donde cavidades y controles funcionales afectan la producción utilizable."
+              }
+            },
+            {
+              "route": "/product/Plastic-Cap-Mould",
+              "label": {
+                "en": "Plastic cap moulds",
+                "es": "Moldes para tapas plásticas"
+              },
+              "reason": {
+                "en": "For general cap projects where cycle, active cavities and yield need to be evidenced before a date is promised.",
+                "es": "Para proyectos generales donde ciclo, cavidades activas y rendimiento deben probarse antes de prometer una fecha."
+              }
+            }
+          ],
+          "related": [
+            {
+              "slug": "bottle-cap-mould-lead-time-planning-for-importers",
+              "title": {
+                "en": "Bottle Cap Mould Lead-Time Planning for Importers",
+                "es": "Planificación de plazos para importar moldes de tapas"
+              },
+              "description": {
+                "en": "Separate shipping and import timing from the tool evidence and production ramp.",
+                "es": "Separe transporte e importación de la evidencia del molde y la rampa."
+              }
+            },
+            {
+              "slug": "choosing-cap-mould-cavity-count",
+              "title": {
+                "en": "How to Choose Cap Mould Cavity Count",
+                "es": "Cómo elegir el número de cavidades de un molde de tapas"
+              },
+              "description": {
+                "en": "Compare demand, press limits, risk and service exposure before selecting cavities.",
+                "es": "Compare demanda, máquina, riesgo y servicio antes de elegir cavidades."
+              }
+            },
+            {
+              "slug": "cap-mould-process-window-validation-rfq",
+              "title": {
+                "en": "Cap Mould Process-Window Validation RFQ",
+                "es": "RFQ de validación de ventana de proceso de moldes de tapas"
+              },
+              "description": {
+                "en": "Ask for a repeatable process window instead of a single headline cycle.",
+                "es": "Pida una ventana repetible, no un único ciclo anunciado."
+              }
+            }
+          ],
+          "cta": {
+            "en": "Send the demand window, press details and acceptance rule for a capacity calculation that can be checked against the mould trial.",
+            "es": "Envíe demanda, datos de prensa y criterio de aceptación para calcular capacidad contra la prueba del molde."
+          },
+          "imageDisclosure": {
+            "en": "External Wikimedia Commons photograph, Injection Molding Machine with a robot arm.jpg, by The robotic engineer1, CC BY-SA 4.0; cropped and compressed to 1200×800 WebP. It is not LEYA production evidence.",
+            "es": "Fotografía externa de Wikimedia Commons, Injection Molding Machine with a robot arm.jpg, de The robotic engineer1, CC BY-SA 4.0; recortada y comprimida a WebP 1200×800. No es evidencia de producción de LEYA."
+          }
+        }
+      },
+      "mediaReview": {
+        "slug": "cap-mould-output-capacity-delivery-date-check",
+        "current": {
+          "path": "/media/blog/cap-mould-output-capacity-delivery-date-check.webp",
+          "sha256": "3ffec405e01987b08089d39017817398769f9e897d671d42a8ded52d57927507"
+        },
+        "credit": {
+          "title": "Injection Molding Machine with a robot arm.jpg",
+          "author": "The robotic engineer1",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Injection_Molding_Machine_with_a_robot_arm.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": {
+            "en": "Cropped and compressed from the original photograph to a 1200×800 WebP; no text or graphic overlay added.",
+            "es": "Recortada y comprimida desde la fotografía original a WebP 1200×800; no se añadió texto ni gráfico."
+          },
+          "boundary": {
+            "en": "External factory photograph used only for capacity-planning context; it is not a LEYA machine, mould or measured cycle.",
+            "es": "Fotografía externa de fábrica usada solo como contexto de capacidad; no es máquina, molde ni ciclo medido de LEYA."
+          },
+          "visualReview": {
+            "en": "Natural photograph reviewed for topic fit; it illustrates procurement context only and is not LEYA product or trial evidence.",
+            "es": "Fotografía natural revisada por adecuación temática; solo ilustra contexto de compras y no es evidencia de producto o prueba de LEYA."
+          },
+          "fit": "approved"
+        },
+        "expectedDisclosure": {
+          "en": "External Wikimedia Commons photograph, Injection Molding Machine with a robot arm.jpg, by The robotic engineer1, CC BY-SA 4.0; cropped and compressed to 1200×800 WebP. It is not LEYA production evidence.",
+          "es": "Fotografía externa de Wikimedia Commons, Injection Molding Machine with a robot arm.jpg, de The robotic engineer1, CC BY-SA 4.0; recortada y comprimida a WebP 1200×800. No es evidencia de producción de LEYA."
+        }
+      }
+    },
+    {
+      "slug": "high-cavity-cap-mould-spare-parts-reorder-plan",
+      "post": {
+        "slug": "high-cavity-cap-mould-spare-parts-reorder-plan",
+        "date": "2026-12-28",
+        "category": "news",
+        "title": "High-Cavity Cap Mould Spare Parts: How Should Buyers Set Reorder Points?",
+        "titleEs": "Repuestos para moldes de tapas multicavidad: ¿cómo fijar el punto de reposición?",
+        "description": "A practical buyer guide to risk-ranking high-cavity cap mould spares, controlling revisions and setting a reviewable reorder point.",
+        "summary": "A practical buyer guide to risk-ranking high-cavity cap mould spares, controlling revisions and setting a reviewable reorder point.",
+        "summaryEs": "Guía práctica para clasificar repuestos de moldes multicavidad, controlar revisiones y fijar un punto de reposición revisable.",
+        "intro": "A spare-parts shelf is not a risk plan. For a high-cavity cap mould, the buyer needs a revision-controlled BOM, a cavity-aware priority list, a replenishment rule and a restart check that protects both output and closure quality. This guide explains how to separate mould parts from machine spares, rank downtime and quality consequences, use an illustrative reorder-point formula, verify compatibility before installation and keep inventory decisions tied to the real tool record.",
+        "introEs": "Un estante de repuestos no es un plan de riesgo. En un molde multicavidad hacen falta BOM revisada, prioridades por cavidad, regla de reposición y control de arranque que protejan producción y calidad. Esta guía separa piezas de molde y máquina, clasifica consecuencias, usa una fórmula ilustrativa, verifica compatibilidad y liga inventario al registro real del molde.",
+        "intent": "high-cavity cap mould spare parts reorder plan",
+        "audience": "packaging procurement, tooling maintenance, production and quality teams",
+        "focus": "spare-parts identity, cavity risk ranking, reorder point and restart evidence",
+        "inputs": "tool ID and revision, cavity map, component BOM, installed quantity, lead times, consumption, storage and approval rules",
+        "decisionBoundary": {
+          "en": "A spare-parts policy applies only to the identified mould revision, component interfaces, service route and production conditions; it is not a universal stock guarantee.",
+          "es": "La política de repuestos solo vale para revisión, interfaces, ruta de servicio y condiciones identificadas; no es garantía universal de stock."
+        },
+        "primaryKeyword": {
+          "en": "high-cavity cap mould spare parts reorder plan",
+          "es": "plan de reposición de repuestos para moldes de tapas multicavidad"
+        },
+        "secondaryKeywords": {
+          "en": [
+            "cap mould spare parts reorder point",
+            "high cavity mould maintenance spares",
+            "injection mould spare parts BOM"
+          ],
+          "es": [
+            "punto de reposición de repuestos de moldes de tapas",
+            "repuestos de mantenimiento de moldes multicavidad",
+            "BOM de repuestos de moldes de inyección"
+          ]
+        },
+        "evidenceSources": [
+          {
+            "url": "https://www.injeform.com/insights/injection-mold-spare-parts-and-maintenance-plan",
+            "label": {
+              "en": "InjeForm — injection mould spare-parts and maintenance plan",
+              "es": "InjeForm — plan de repuestos y mantenimiento de moldes de inyección"
+            },
+            "boundary": {
+              "en": "Use it to frame tool identity, cavity applicability, revision, storage, replenishment and approval fields; it is an industry guide, not a LEYA service promise.",
+              "es": "Úselo para estructurar identidad, cavidad, revisión, almacenamiento, reposición y aprobación; es guía industrial, no promesa de servicio de LEYA."
+            },
+            "label_en": "InjeForm — injection mould spare-parts and maintenance plan",
+            "label_es": "InjeForm — plan de repuestos y mantenimiento de moldes de inyección",
+            "boundary_en": "Use it to frame tool identity, cavity applicability, revision, storage, replenishment and approval fields; it is an industry guide, not a LEYA service promise.",
+            "boundary_es": "Úselo para estructurar identidad, cavidad, revisión, almacenamiento, reposición y aprobación; es guía industrial, no promesa de servicio de LEYA."
+          },
+          {
+            "url": "https://www.moldhy.com/news/bottle-cap-mold-spare-parts-a-critical-spares-checklist/",
+            "label": {
+              "en": "Moldhy — bottle-cap mould critical spares checklist",
+              "es": "Moldhy — lista de repuestos críticos de moldes de tapas"
+            },
+            "boundary": {
+              "en": "Use it to explain why failure consequence and replacement time can outrank unit price; it does not set a universal LEYA stock level.",
+              "es": "Úselo para explicar por qué consecuencia y plazo pueden pesar más que precio; no fija un stock universal de LEYA."
+            },
+            "label_en": "Moldhy — bottle-cap mould critical spares checklist",
+            "label_es": "Moldhy — lista de repuestos críticos de moldes de tapas",
+            "boundary_en": "Use it to explain why failure consequence and replacement time can outrank unit price; it does not set a universal LEYA stock level.",
+            "boundary_es": "Úselo para explicar por qué consecuencia y plazo pueden pesar más que precio; no fija un stock universal de LEYA."
+          },
+          {
+            "url": "https://mincongmould.cn/bottle-cap-mold-maintenance-checklist/",
+            "label": {
+              "en": "Mincong — bottle-cap mould maintenance checklist",
+              "es": "Mincong — lista de mantenimiento de moldes de tapas"
+            },
+            "boundary": {
+              "en": "Use it to keep cleaning, cooling, wear findings and restart checks connected; do not copy generic intervals or settings into the project.",
+              "es": "Úselo para conectar limpieza, refrigeración, desgaste y arranque; no copie intervalos o ajustes genéricos al proyecto."
+            },
+            "label_en": "Mincong — bottle-cap mould maintenance checklist",
+            "label_es": "Mincong — lista de mantenimiento de moldes de tapas",
+            "boundary_en": "Use it to keep cleaning, cooling, wear findings and restart checks connected; do not copy generic intervals or settings into the project.",
+            "boundary_es": "Úselo para conectar limpieza, refrigeración, desgaste y arranque; no copie intervalos o ajustes genéricos al proyecto."
+          },
+          {
+            "url": "https://www.aberymould.com/resources/injection-mold-spare-parts/",
+            "label": {
+              "en": "ABERY — injection-mould spare-parts list",
+              "es": "ABERY — lista de repuestos para moldes de inyección"
+            },
+            "boundary": {
+              "en": "Use it as an industry reference for part number, material, location, risk and reorder fields; the actual list must follow the approved tool record.",
+              "es": "Úselo como referencia para número, material, ubicación, riesgo y reposición; la lista real debe seguir el registro del molde aprobado."
+            },
+            "label_en": "ABERY — injection-mould spare-parts list",
+            "label_es": "ABERY — lista de repuestos para moldes de inyección",
+            "boundary_en": "Use it as an industry reference for part number, material, location, risk and reorder fields; the actual list must follow the approved tool record.",
+            "boundary_es": "Úselo como referencia para número, material, ubicación, riesgo y reposición; la lista real debe seguir el registro del molde aprobado."
+          }
+        ],
+        "canonicalRole": "independent B2B buyer guide",
+        "lastReviewed": "2026-12-28",
+        "cover": "/media/blog/high-cavity-cap-mould-spare-parts-reorder-plan.webp",
+        "image": "/media/blog/high-cavity-cap-mould-spare-parts-reorder-plan.webp",
+        "alt": {
+          "en": "Natural photograph of an injection mould with a visible insert used only to illustrate spare-part identity; it is not a LEYA tool",
+          "es": "Fotografía natural de un molde de inyección con inserto visible usada solo para ilustrar identidad de repuesto; no es molde de LEYA"
+        },
+        "altEs": "Fotografía natural de un molde de inyección con inserto visible usada solo para ilustrar identidad de repuesto; no es molde de LEYA",
+        "sections": {
+          "en": [
+            {
+              "heading": "Do not stock every part in the same quantity",
+              "paragraph": "A high-cavity cap mould does not need an equal shelf quantity for every component. Start with the tool ID, drawing revision, cavity map and maintenance history, then rank each candidate by production-stop risk, quality consequence, replacement lead time, interchangeability and the ability to verify the part before installation. A low-cost seal or guide element can deserve higher priority than an expensive plate if its failure stops the run and no compatible replacement is available. Conversely, a costly insert with little service demand may be better covered by a supplier-held recovery route than by several unverified pieces on the shelf. The reorder plan is therefore a risk and identity record, not a generic accessory catalogue."
+            },
+            {
+              "heading": "Build the spare BOM from the actual tool revision",
+              "paragraph": "Tie every spare to the assembly it serves: cavity or station, part number, drawing and revision, material or treatment, installed quantity, approved substitute rule, storage location and the feature or motion it protects. Separate mould spares from press, hot-runner controller, robot and auxiliary-equipment spares so a buyer does not ask the mould maker to own a machine component. Photos can support identification, but they should not replace a drawing, measured interface or controlled part number. If the mould has interchangeable inserts, record the matching condition and cavity assignment; a visually similar insert can still change thread, seal, gate or ejection performance. A revision-controlled BOM lets procurement reorder the right part even after the tool moves to another plant or maintenance team."
             },
             {
               "heading": "Rank parts by downtime and quality consequence",
