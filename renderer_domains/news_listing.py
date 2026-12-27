@@ -6,6 +6,8 @@ import re
 
 
 from .context_binding import bind_context
+from seo_schema import article_review_date
+
 def localized_item_text(item: dict, locale: str, field: str) -> str:
     """Read an article's translated field without replacing CMS-owned values."""
     if locale == "es":
@@ -104,6 +106,8 @@ def effective_news_items(category: str = "news") -> list[dict]:
             "summaryEs": str(row.get("summaryEs") or row.get("summary_es") or ""),
             "alt": str(raw_alt or title).strip(), "altEs": str(raw_alt_es or title).strip(),
             "editorial": editorial,
+            "lastReviewed": source.get("lastReviewed") or "",
+            "dateModified": source.get("dateModified") or "",
         })
     if reviewed:
         # Keep the full 24-article registry in the archive. A partial D1
@@ -117,6 +121,9 @@ def effective_news_items(category: str = "news") -> list[dict]:
             if base["slug"] in overrides:
                 value.update({key: overrides[base["slug"]][key] for key in ("title", "titleEs", "date", "image", "summary", "summaryEs", "alt", "altEs") if overrides[base["slug"]].get(key)})
                 value["editorial"] = overrides[base["slug"]].get("editorial") or base.get("editorial")
+                for key in ("lastReviewed", "dateModified"):
+                    if overrides[base["slug"]].get(key):
+                        value[key] = overrides[base["slug"]][key]
             merged.append(value)
         known = {row["slug"] for row in merged}
         merged.extend(row for row in mapped if row["slug"] not in known)
@@ -148,9 +155,15 @@ def published_editorial_by_slug() -> dict[str, dict]:
             row = dict(editorial)
             row.setdefault("slug", slug)
             row.setdefault("category", category)
-            for key in ("title", "titleEs", "summary", "summaryEs", "date", "image", "alt", "altEs"):
+            for key in ("title", "titleEs", "summary", "summaryEs", "image", "alt", "altEs"):
                 if item.get(key) and key not in row:
                     row[key] = item[key]
+            # Dates describe the same published row and visible article;
+            # retain its nested review/explicit modification as separate facts.
+            row["date"] = item.get("date") or row.get("date", "")
+            row["lastReviewed"] = article_review_date(item)
+            if item.get("dateModified"):
+                row["dateModified"] = item["dateModified"]
             index[slug] = row
     if index or _domain_state().CONTENT_POLICY.strict_d1:
         return index

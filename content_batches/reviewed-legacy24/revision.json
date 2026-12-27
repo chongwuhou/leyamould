@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "dateModified": "2026-12-09",
+  "approvedBodyBlobs": {
+    "articles-01-08.json": "6a5a0b86ccb6a1dd6dd2c96bffe7de987eed3da0",
+    "articles-09-16.json": "8daeee49f1276b8f1cf0a4356cf433172dacc0d6",
+    "articles-17-24.json": "758fb5e5bc547d14cbfb9fcb3164fb096fd2cba5"
+  },
+  "historicalCommit": "3371cab1fdb14c4ddd200e803b48dc4cfad35c9d",
+  "writer": {
+    "path": "functions/_shared/legacy-editorial-contract.js",
+    "gitBlob": "934e9c555ea306773353596422966060677507ec",
+    "fact": "The approved legacy revision recorded this date only when the actual editorial body or approved sources materially changed."
+  },
+  "d1Readback": {
+    "run": 48231740419,
+    "job": 148057005529,
+    "utc": "2026-12-09T04:52:53.5324657Z",
+    "receipt": "LEYA_LEGACY24_VERIFIED_D1 24 56 24/24; separate deployment and public acceptance required"
+  },
+  "productionReadback": {
+    "run": 48231864219,
+    "job": 148057420299,
+    "utc": "2026-12-09T04:56:17.3011309Z",
+    "receipt": "LEYA_PRODUCTION_RELEASE_VERIFIED sourceRevision=3371cab1fdb14c4ddd200e803b48dc4cfad35c9d publishRevision=56 mediaReferences=371"
+  }
+}

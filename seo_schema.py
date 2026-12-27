@@ -7,7 +7,46 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date
 from typing import Any, Mapping
+
+
+def _article_day(value: object) -> str:
+    """Only emit a valid, explicitly stored editorial date."""
+    text = str(value or "").strip()
+    if not re.fullmatch(r"\d{4}[-/]\d{2}[-/]\d{2}(?:[T ].*)?", text):
+        return ""
+    try:
+        return date.fromisoformat(text[:10].replace("/", "-")).isoformat()
+    except ValueError:
+        return ""
+
+
+def article_dates(item: Mapping[str, Any], *, verified_content_revision: str = "") -> dict[str, str]:
+    """The visible publication date is not a review or database-write time.
+
+    An explicitly recorded modification takes precedence. A previously
+    approved, actually changed body may carry its verified revision date.
+    A review or an arbitrary status/metadata write alone proves neither.
+    """
+    editorial = item.get("editorial")
+    editorial = editorial if isinstance(editorial, dict) else {}
+    published = _article_day(item.get("date"))
+    result = {"datePublished": published} if published else {}
+    explicit = item.get("dateModified") or editorial.get("dateModified")
+    modified = _article_day(explicit)
+    confirmed_revision = _article_day(verified_content_revision)
+    if published and modified and modified >= published:
+        result["dateModified"] = modified
+    elif not explicit and published and confirmed_revision > published:
+        result["dateModified"] = confirmed_revision
+    return result
+
+
+def article_review_date(item: Mapping[str, Any]) -> str:
+    editorial = item.get("editorial")
+    editorial = editorial if isinstance(editorial, dict) else {}
+    return max(_article_day(item.get("lastReviewed")), _article_day(editorial.get("lastReviewed")))
 
 
 def build_json_ld(ctx: Mapping[str, Any]) -> str:
@@ -40,9 +79,9 @@ def build_json_ld(ctx: Mapping[str, Any]) -> str:
     ]
     editorial_by_slug = ctx.get("editorial_by_slug", {})
     detail = re.fullmatch(r"/(?:news|Bottle-Cap-Machine)/([a-z0-9-]+)\.html", route)
-    page_type = "Article" if detail and detail.group(1) in editorial_by_slug else (
-        "CollectionPage" if route in {"/products/", "/Plastic-cap-mold.html", "/news/", "/video/"} else "WebPage"
-    )
+    # The visible body owns the single Article and its actual citations/FAQ.
+    # The shared head describes its WebPage and points at that Article ID.
+    page_type = "CollectionPage" if route in {"/products/", "/Plastic-cap-mold.html", "/news/", "/video/"} else "WebPage"
     page: dict[str, Any] = {
         "@type": page_type, "@id": canonical + "#webpage", "url": canonical,
         "name": title, "description": description, "inLanguage": locale,
@@ -104,12 +143,10 @@ def build_json_ld(ctx: Mapping[str, Any]) -> str:
         graph.append({"@type": "ItemList", "@id": canonical + "#product-list", "itemListElement": item_list})
     elif detail and detail.group(1) in editorial_by_slug:
         editorial = editorial_by_slug[detail.group(1)]
-        page["author"] = {"@type": "Person", "name": "Amy Hu", "worksFor": {"@type": "Organization", "name": brand_legal, "url": origin + "/about/"}}
-        page["datePublished"] = str(editorial.get("date") or "").replace("/", "-")
-        page["dateModified"] = editorial.get("lastReviewed")
-        page["headline"] = title
-        if image_url:
-            page["image"] = [image_url]
+        page["mainEntity"] = {"@id": canonical + "#article"}
+        reviewed = article_review_date(editorial)
+        if reviewed:
+            page["lastReviewed"] = reviewed
     graph.append(page)
     text = ctx["text"]
     route_for = ctx["route_for"]

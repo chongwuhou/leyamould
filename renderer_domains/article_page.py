@@ -9,7 +9,8 @@ from .news_listing import effective_news_items, localized_item_text, published_e
 
 from .context_binding import bind_context
 from i18n.article_fields import source_label
-from i18n.reviewed_editorial import native_words
+from i18n.reviewed_editorial import native_words, verified_revision_date
+from seo_schema import article_dates
 
 
 _SECTION_TAILS = (
@@ -91,6 +92,24 @@ def _source_row(value: object, lang: str) -> dict:
     if lang == "es":
         label = source_label(label)
     return {"label": label, "url": _source_href(url)}
+
+
+def canonical_article_schema(locale: str, item: dict, route: str, title: str,
+                             summary: str, citations: list[str]) -> dict:
+    canonical = _domain_state().ORIGIN + _domain_state().localized_href(locale, route)
+    schema = {
+        "@type": "Article", "@id": canonical + "#article",
+        "headline": title, "description": summary,
+        **article_dates(item, verified_content_revision=verified_revision_date(item.get('slug'), item.get('editorial'))), "inLanguage": "es" if locale == "es" else "en",
+        "mainEntityOfPage": canonical,
+        "author": {"@type": "Person", "name": "Amy Hu", "worksFor": {
+            "@type": "Organization", "name": "LEYA MOULD Co.,Ltd",
+            "url": _domain_state().ORIGIN + "/about/"}},
+        "citation": citations,
+    }
+    if _domain_state().article_visual_status(item)["approved"]:
+        schema["image"] = [_domain_state().ORIGIN + str(item.get("image") or "")]
+    return schema
 
 
 def rich_news_body(locale: str, item: dict, category_label: str) -> str:
@@ -315,16 +334,16 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
         citation_urls.append(url)
         source_items.append('<li><a href="' + _domain_state().esc(url) + '" rel="nofollow noopener" target="_blank">' + _domain_state().esc(label) + '</a></li>')
     source_items = ''.join(source_items)
-    sources_html = '<section id="primary-sources" class="blog-sources"><h2>' + sources_title + '</h2><ul>' + source_items + '</ul><p>' + _domain_state().esc(disclosure) + '</p><p class="blog-sources__note">' + _domain_state().esc("External links are reference material for buyer verification; they do not certify LEYA MOULD or replace the approved project record." if lang == "en" else "Los enlaces externos son material de referencia para la verificación del comprador; no certifican a LEYA MOULD ni sustituyen el registro aprobado del proyecto.") + '</p></section>'
+    sources_html = '<section id="primary-sources" class="blog-sources"><h2>' + sources_title + '</h2><ul>' + source_items + '</ul><p class="blog-image-disclosure">' + _domain_state().esc(disclosure) + '</p><p class="blog-sources__note">' + _domain_state().esc("External links are reference material for buyer verification; they do not certify LEYA MOULD or replace the approved project record." if lang == "en" else "Los enlaces externos son material de referencia para la verificación del comprador; no certifican a LEYA MOULD ni sustituyen el registro aprobado del proyecto.") + '</p></section>'
     byline_title = "Author" if lang == "en" else "Autora"
     byline_value = "Amy Hu · LEYA MOULD engineering review" if lang == "en" else "Amy Hu · revisión de ingeniería de LEYA MOULD"
     byline_html = '<p class="blog-editorial__byline"><strong>' + _domain_state().esc(byline_title) + ':</strong> ' + _domain_state().esc(byline_value) + '</p>'
     boundary = "The final outcome is subject to the approved drawing, mould trial and project confirmation records." if lang == "en" else "El resultado final queda sujeto al plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
     boundary_html = '<p class="blog-editorial__boundary">' + _domain_state().esc(boundary) + '</p>'
     cta = (editorial.get("cta") or {}).get(lang) or ("Send your project brief" if lang == "en" else "Envíe su brief de proyecto")
-    article_schema = {"@type": "Article", "headline": title, "description": summary, "datePublished": item.get("date", "").replace("/", "-"), "dateModified": editorial.get("lastReviewed"), "inLanguage": lang, "mainEntityOfPage": _domain_state().ORIGIN + _domain_state().localized_href(locale, ("/news/" if editorial.get("category") == "news" else "/Bottle-Cap-Machine/") + str(item.get("slug")) + ".html"), "author": {"@type": "Person", "name": "Amy Hu", "worksFor": {"@type": "Organization", "name": "LEYA MOULD Co.,Ltd", "url": _domain_state().ORIGIN + "/about/"}}, "citation": citation_urls if has_localized_citation_boundary(editorial) else [value["url"] for value in external_sources]}
-    if _domain_state().article_visual_status(item)["approved"]:
-        article_schema["image"] = [_domain_state().ORIGIN + str(item.get("image") or "")]
+    detail_route = _editorial_route(str(item.get("slug"))) + str(item.get("slug")) + ".html"
+    article_schema = canonical_article_schema(locale, item, detail_route, title, summary,
+        citation_urls if has_localized_citation_boundary(editorial) else [value["url"] for value in external_sources])
     schema = {"@context": "https://schema.org", "@graph": [article_schema, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": faq.get("question"), "acceptedAnswer": {"@type": "Answer", "text": faq.get("answer")}} for faq in faqs]}]}
     schema_html = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace("</", "<\\/") + '</script>'
     rendered = ('<article class="blog-editorial__body" data-editorial-source="mould-registry">' + byline_html + '<p class="blog-editorial__intro">' + _domain_state().esc(editorial.get("intro", {}).get(lang) or summary) + '</p>' + ''.join(section_html) + checklist_html + matrix_html + faq_html + product_html + related_html + sources_html + boundary_html + '<p class="blog-editorial__cta"><a class="button" href="' + _domain_state().localized_href(locale, "/contact/#inquiry") + '">' + _domain_state().esc(cta) + ' →</a></p>' + schema_html + '</article>')

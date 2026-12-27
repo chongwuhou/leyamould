@@ -5,7 +5,8 @@ sitemap/manifest output remain in their dedicated modules; the thin
 ``release_renderer`` facade keeps historical imports stable.
 """
 from __future__ import annotations
-from i18n.reviewed_editorial import native_words
+from i18n.reviewed_editorial import native_words, verified_revision_date
+from seo_schema import article_dates
 from contextvars import ContextVar
 
 import html
@@ -53,7 +54,8 @@ def generate() -> dict:
         if detail:
             editorial = _domain_state().published_editorial_for_slug(detail.group(1))
             if editorial:
-                return normalized_lastmod(editorial.get("lastReviewed") or editorial.get("date"))
+                dates = article_dates(editorial, verified_content_revision=verified_revision_date(detail.group(1), editorial))
+                return normalized_lastmod(dates.get("dateModified") or dates.get("datePublished"))
         item = _domain_state()._product_item_for_route(route)
         if item:
             return normalized_lastmod(item.get("updatedAt") or item.get("lastReviewed") or item.get("date"))
@@ -307,21 +309,9 @@ def generate() -> dict:
                 article_title = _domain_state().localized_item_text(detail_item, locale, "title")
                 article_summary = _domain_state().localized_item_text(detail_item, locale, "summary")
                 detail_editorial = detail_item.get("editorial") if isinstance(detail_item.get("editorial"), dict) else {}
-                from .article_page import has_localized_citation_boundary, visible_citations
-                article_schema = {
-                    "@context": "https://schema.org",
-                    "@type": "Article",
-                    "headline": article_title,
-                    "description": article_summary,
-                    "datePublished": str(detail_item.get("date") or "").replace("/", "-"),
-                    "dateModified": detail_editorial.get("lastReviewed"),
-                    "inLanguage": "es" if locale == "es" else "en",
-                    "mainEntityOfPage": _domain_state().ORIGIN + _domain_state().localized_href(locale, route),
-                    "author": {"@type": "Person", "name": "Amy Hu", "worksFor": {"@type": "Organization", "name": "LEYA MOULD Co.,Ltd", "url": _domain_state().ORIGIN + "/about/"}},
-                    "citation": visible_citations(final_body) if has_localized_citation_boundary(detail_editorial) else [value["url"] for value in _domain_state().article_source_links(detail_item)],
-                }
-                if _domain_state().article_visual_status(detail_item)["approved"]:
-                    article_schema["image"] = [_domain_state().ORIGIN + str(detail_item.get("image") or "")]
+                from .article_page import canonical_article_schema, has_localized_citation_boundary, visible_citations
+                citations = visible_citations(final_body) if has_localized_citation_boundary(detail_editorial) else [value["url"] for value in _domain_state().article_source_links(detail_item)]
+                article_schema = {"@context": "https://schema.org", **canonical_article_schema(locale, detail_item, route, article_title, article_summary, citations)}
                 final_body += '<script type="application/ld+json">' + json.dumps(article_schema, ensure_ascii=False).replace("</", "<\\/") + "</script>"
                 if visible_faq_pairs:
                     faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": visible_faq_pairs}

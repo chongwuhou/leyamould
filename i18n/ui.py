@@ -71,7 +71,7 @@ class _VisibleCopy(HTMLParser):
         field = "source" if sources and tag == "a" else "heading" if section and tag == "h2" else ""
         # URL-containing legacy list text, publication names and audited editor headings
         # stay opaque to the word glossary. A complete plain label can be reviewed below.
-        protected = protected or bool(field) or (sources and tag == "li")
+        protected = protected or bool(field) or (sources and tag == "li") or (sources and "blog-image-disclosure" in classes)
         self.stack.append((tag, hidden or tag in _OPAQUE, sources, section, protected, field,
                            self.raw_offset() + len(self.get_starttag_text())))
 

@@ -18,8 +18,8 @@ def spanish_editorial_copy(value: Any, native=None) -> Any:
         if isinstance(node, dict):
             result = {}
             for key, item in node.items():
-                if key == "evidenceSources":
-                    result[key] = copy.deepcopy(item)  # opaque citations; format label and URL separately
+                if key in {"evidenceSources", "imageDisclosure"}:
+                    result[key] = copy.deepcopy(item)  # reviewed bilingual citations and legal image provenance are opaque
                 elif key == "heading" and path == ("sections", "es") and isinstance(item, str):
                     result[key] = item if item in native.get("sections", ()) else section_heading(item)
                 else:
