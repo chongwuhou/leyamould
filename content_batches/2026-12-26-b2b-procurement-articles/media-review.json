@@ -1,0 +1,43 @@
+{
+  "reviewed": "2026-12-26",
+  "articles": [
+    "bottle-cap-mould-thread-gauge-fit-approval",
+    "pet-preform-mould-gate-vestige-acceptance-rfq",
+    "blow-bottle-mould-preform-machine-interface-rfq"
+  ],
+  "media": [
+    {
+      "file": "bottle-cap-mould-thread-gauge-fit-approval.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Screw_cap_juice_bottle.jpg",
+      "license": "CC BY-SA/GFDL as shown on source",
+      "download": "https://commons.wikimedia.org/wiki/Special:FilePath/Screw_cap_juice_bottle.jpg?width=1600",
+      "size": "1200x800",
+      "bytes": 16744,
+      "sha256": "1639aab3fecbce2822baadbfed1a3104a49e62df05c78024fc381258dd2794e9",
+      "alt_en": "Natural photograph of screw-cap bottles used only to illustrate a bottle-closure fit discussion",
+      "alt_es": "Fotografía natural de botellas con tapas roscadas usada solo para ilustrar el ajuste de cierre"
+    },
+    {
+      "file": "pet-preform-mould-gate-vestige-acceptance-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:20220807_PET_preform_4.jpg",
+      "license": "CC0 1.0",
+      "download": "https://commons.wikimedia.org/wiki/Special:FilePath/20220807_PET_preform_4.jpg?width=1600",
+      "size": "1200x800",
+      "bytes": 46240,
+      "sha256": "c7c4fd4f445cd799c60eb34bf84c0fb9f70eb5b23983bc6d870c18b28aa05ede",
+      "alt_en": "Natural photograph of PET preforms used to illustrate gate and stretch-blow interface review",
+      "alt_es": "Fotografía natural de preformas PET usada para ilustrar la revisión de compuerta y soplado"
+    },
+    {
+      "file": "blow-bottle-mould-preform-machine-interface-rfq.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Plastic_bottle.jpg",
+      "license": "CC BY 3.0",
+      "download": "https://commons.wikimedia.org/wiki/Special:FilePath/Plastic_bottle.jpg?width=1600",
+      "size": "1200x800",
+      "bytes": 16136,
+      "sha256": "e1b1832b56081a8c3a6c14735a6742995be6e28c83660aeef22041a301208f28",
+      "alt_en": "Natural photograph showing a PET bottle and preform context used only to illustrate blow-mould interface planning",
+      "alt_es": "Fotografía natural de botella y contexto de preforma usada solo para ilustrar la planificación del interface"
+    }
+  ]
+}
