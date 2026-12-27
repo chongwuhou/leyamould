@@ -1,0 +1,38 @@
+{
+  "reviewed": "2026-12-28",
+  "audience": "B2B packaging procurement, engineering, production and maintenance buyers",
+  "method": "Existing sitemap and D1 article slug review; no duplicate title or search intent selected.",
+  "topics": [
+    {
+      "slug": "cap-mould-resin-supplier-change-validation",
+      "query": "cap mould resin supplier change validation",
+      "intent": "validate a new resin grade or supplier after mould approval",
+      "uniqueValue": "material identity, controlled comparison, trial evidence and release ownership"
+    },
+    {
+      "slug": "cap-mould-output-capacity-delivery-date-check",
+      "query": "cap mould output capacity delivery date check",
+      "intent": "verify whether accepted output supports a promised delivery date",
+      "uniqueValue": "accepted-parts calculation, active cavities, yield and press-booking evidence"
+    },
+    {
+      "slug": "high-cavity-cap-mould-spare-parts-reorder-plan",
+      "query": "high-cavity cap mould spare parts reorder plan",
+      "intent": "set a risk-ranked reorder policy after the tooling purchase",
+      "uniqueValue": "revision-controlled BOM, cavity risk, reorder formula and restart evidence"
+    }
+  ],
+  "boundaries": {
+    "en": "Final acceptance is governed by the approved drawing, mould trial and project confirmation records.",
+    "es": "La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+  },
+  "sources": [
+    "DTI material and supplier shift validation",
+    "InjeForm change control and spare-parts planning",
+    "TK MOLD sourcing FAQ",
+    "ROSTMOLD cap-closure factors",
+    "Moldhy critical spares checklist",
+    "Mincong maintenance checklist",
+    "ABERY spare-parts list"
+  ]
+}

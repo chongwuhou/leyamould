@@ -1,0 +1,61 @@
+{
+  "reviewed": "2026-12-28",
+  "articles": [
+    "cap-mould-resin-supplier-change-validation",
+    "cap-mould-output-capacity-delivery-date-check",
+    "high-cavity-cap-mould-spare-parts-reorder-plan"
+  ],
+  "media": [
+    {
+      "file": "cap-mould-resin-supplier-change-validation.webp",
+      "originalTitle": "Plastic Bottle Cap.JPG",
+      "author": "Justin Smith (User:J.smith)",
+      "source": "https://commons.wikimedia.org/wiki/File:Plastic_Bottle_Cap.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "download": "https://commons.wikimedia.org/wiki/Special:FilePath/Plastic_Bottle_Cap.JPG?width=1800",
+      "width": 1200,
+      "height": 800,
+      "mime": "image/webp",
+      "bytes": 30100,
+      "sha256": "b331e277544670526fdba883f4f36368dd8aca1af1329fb309f4fb815f4a1277",
+      "alt_en": "Natural photograph of a plastic bottle cap used only to illustrate resin-change review; it is not a LEYA sample",
+      "alt_es": "Fotografía natural de una tapa plástica usada solo para ilustrar una revisión de resina; no es una muestra de LEYA",
+      "modification": "Cropped and compressed to 1200×800 WebP; no text or graphic overlay."
+    },
+    {
+      "file": "cap-mould-output-capacity-delivery-date-check.webp",
+      "originalTitle": "Injection Molding Machine with a robot arm.jpg",
+      "author": "The robotic engineer1",
+      "source": "https://commons.wikimedia.org/wiki/File:Injection_Molding_Machine_with_a_robot_arm.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "download": "https://commons.wikimedia.org/wiki/Special:FilePath/Injection_Molding_Machine_with_a_robot_arm.jpg?width=1800",
+      "width": 1200,
+      "height": 800,
+      "mime": "image/webp",
+      "bytes": 247714,
+      "sha256": "3ffec405e01987b08089d39017817398769f9e897d671d42a8ded52d57927507",
+      "alt_en": "Natural photograph of an injection moulding machine used only to illustrate cap-mould output planning; it is not a LEYA production record",
+      "alt_es": "Fotografía natural de una máquina de inyección usada solo para ilustrar planificación de producción; no es un registro de LEYA",
+      "modification": "Cropped and compressed to 1200×800 WebP; no text or graphic overlay."
+    },
+    {
+      "file": "high-cavity-cap-mould-spare-parts-reorder-plan.webp",
+      "originalTitle": "Mold for plastic injection with workpiece.jpg",
+      "author": "Bricetofly",
+      "source": "https://commons.wikimedia.org/wiki/File:Mold_for_plastic_injection_with_workpiece.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download": "https://commons.wikimedia.org/wiki/Special:FilePath/Mold_for_plastic_injection_with_workpiece.jpg?width=1800",
+      "width": 1200,
+      "height": 800,
+      "mime": "image/webp",
+      "bytes": 74596,
+      "sha256": "94c62b5ed222351b9794427ab1b474459c5a95f0a2a2b9ff13dce8f89610604a",
+      "alt_en": "Natural photograph of an injection mould with a visible insert used only to illustrate spare-part identity; it is not a LEYA tool",
+      "alt_es": "Fotografía natural de un molde de inyección con inserto visible usada solo para ilustrar identidad de repuesto; no es molde de LEYA",
+      "modification": "Cropped and compressed to 1200×800 WebP; no text or graphic overlay."
+    }
+  ]
+}
