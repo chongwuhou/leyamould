@@ -172,6 +172,16 @@ LEYA D1/CMS + R2
 
 这条规则是 LEYA 的长期默认流程，后续内容发布直接执行，不再重复询问浏览器或手动触发方式。
 
+### 3.1.2 日常批次故障复盘（2026-12-28）
+
+本次三篇 B2B News 批次确认了日常发布的两个固定检查点，今后不得跳过：
+
+- 连接器没有 workflow dispatch 时，按 3.1.1 使用一次性 marker；提交前先做 YAML 结构检查，并核对 job 日志。一次错误的字面换行导致首轮 workflow 在任务前失败；修正后不得把失败 run 当作 D1 失败。
+- 新 News 的 posts[].post.category 与 posts[].post.editorial.category 必须都为精确值 news；缺一项会被 /api/admin/blog-batch 以 409 拒绝。D1 已写入后不得直接改库或用旧 payload 覆盖，先保留现状，修复渲染/门禁并走正式受控流程。
+- 文章编辑字段需在发布前对照上一批成功 payload 的形状：editorial.intro/title/description 使用双语对象，matrix 使用本语结构，来源记录必须有独立的英西标题和边界。扁平编辑字段只允许由只读渲染投影兼容，不能静默回退英文。
+- 每批必须完成：R2/D1 回读 → 两次干净构建 → Pages 版本回读 → 六页（英西逐页）正文、FAQ、内链、来源、图片、canonical/hreflang 实读。Pages 刚部署时 build-meta 可能短暂 404，按只读重试确认传播，不绕过门禁。
+- 批次成功后立即恢复 reviewed workflow 为 workflow_dispatch，删除 marker，并确认仓库无 marker 残留；marker 不是长期自动发布开关。
+
 ## 4. LEYA 内容模块门禁
 
 ### 型号参考库和产品族
