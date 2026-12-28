@@ -4,6 +4,7 @@ name: Leyamould mould-site source build
 # Spanish glossary guard release 2026-12-28.
 # Legacy imperative test contract corrected.
 # Legacy boundary assertion follow-up.
+# Spanish shell preservation test follow-up.
 # Reviewed mould-cover deployment refresh 2026-11-30 Production content is read
 # from an authenticated D1 snapshot; this workflow never seeds or mutates D1.
 
