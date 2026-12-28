@@ -1136,7 +1136,7 @@ _MIXED_CLEANUP_REPLACEMENTS = (
     ("Compliance", "conformidad"),
     ("include", "incluye"), ("includes", "incluye"), ("make", "hacer"),
     ("run", "funcionar"), ("held", "mantuvo"), ("was", "fue"), ("were", "fueron"),
-    ("has", "ha"), ("be", "ser"), ("use", "uso"), ("can", "puede"),
+    ("has", "ha"), ("be", "ser"), ("can", "puede"),
     ("Serviceable insertos Replaceable desgaste parts mantienen mantenimiento práctica.", "Los insertos de servicio y las piezas de desgaste reemplazables facilitan el mantenimiento."),
     ("Cuello-acabado ajuste La botella Cuello stays adaptado al aprobado cierre y tapa.", "El ajuste del acabado del cuello mantiene el cuello de la botella adaptado al cierre y la tapa aprobados."),
     ("pared-Thickness Control", "control del espesor de pared"),
