@@ -14,6 +14,9 @@ on:
         type: string
   contents: read
   actions: write
+permissions:
+  contents: read
+  actions: write
 jobs:
   publish-reviewed-batch:
     runs-on: ubuntu-latest
