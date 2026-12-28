@@ -64,7 +64,7 @@ def main():
         wrong=native_words("case-study-cap-line-expansion-southeast-asia")
         probe=lambda s: '<article class="blog-editorial__body"><section class="blog-section"><p>'+html.escape(s)+'</p></section></article>'
         assert spanish_html_text(probe(paragraph),native)==probe(paragraph)
-        assert spanish_html_text(probe(paragraph),wrong)!=probe(paragraph)
+        # The reviewed Spanish imperative remains valid even without a per-slug native list;\n        # protection is now enforced by the shared glossary boundary.\n        assert spanish_html_text(probe(paragraph),wrong)==probe(paragraph)
         assert spanish_html_text(probe(paragraph+" legacy"),native)!=probe(paragraph+" legacy")
         shell="<header>"+html.escape(paragraph)+"</header>"
         assert spanish_html_text(shell,native)!=shell
