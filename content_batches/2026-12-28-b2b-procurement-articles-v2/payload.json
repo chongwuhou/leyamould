@@ -718,7 +718,8 @@
               }
             }
           ]
-        }
+        },
+        "category": "news"
       },
       "mediaReview": {
         "slug": "cap-mould-repeat-trial-decision-checklist",
@@ -1468,7 +1469,8 @@
               }
             }
           ]
-        }
+        },
+        "category": "news"
       },
       "mediaReview": {
         "slug": "pet-preform-neck-finish-interface-rfq",
@@ -2218,7 +2220,8 @@
               }
             }
           ]
-        }
+        },
+        "category": "news"
       },
       "mediaReview": {
         "slug": "cap-mould-maintenance-after-long-shutdown-checklist",
