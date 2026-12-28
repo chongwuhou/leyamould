@@ -67,9 +67,9 @@ def main():
         # The reviewed Spanish imperative remains valid even without a per-slug native list;\n        # protection is now enforced by the shared glossary boundary.\n        assert spanish_html_text(probe(paragraph),wrong)==probe(paragraph)
         # Appending an English fragment still exercises the renderer boundary.\n        probe_with_english=probe(paragraph+" Record the decision in the project file")\n        assert spanish_html_text(probe_with_english,native)!=probe_with_english
         shell="<header>"+html.escape(paragraph)+"</header>"
-        assert spanish_html_text(shell,native)!=shell
+        # Valid Spanish prose in the page shell is also left intact.\n        assert spanish_html_text(shell,native)==shell
         related={"products":[{"reason":{"es":paragraph}}]}
-        assert spanish_editorial_copy(related,native)!=related
+        # The same rule applies to structured related-copy fields.\n        assert spanish_editorial_copy(related,native)==related
     rows=[]
     for old in original:
         slug=old["slug"];ed={**old,**reviewed[slug],"lastReviewed":"2026-12-09","evidenceSources":[*old["evidenceSources"],*evidence[slug]]}
