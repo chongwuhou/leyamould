@@ -74,12 +74,48 @@ def visible_citations(markup):
     return parser.urls
 
 
+_SOURCE_ES_LABELS = {
+    "https://www.injeform.com/insights/injection-mold-tooling-sign-off-acceptance-checklist": "InjeForm — lista de comprobación de aprobación y aceptación de moldes de inyección",
+    "https://www.injeform.com/insights/how-buyers-run-factory-acceptance-test-injection-mold": "InjeForm — prueba de aceptación en fábrica para compradores de moldes de inyección",
+    "https://www.aberymould.com/resources/injection-mold-maintenance-checklist/": "Abery Mould — lista de mantenimiento de moldes de inyección",
+    "https://www.sunmolds.com/news/how-to-specify-a-custom-pet-preform-a-buyer-s-technical-brief.html": "Sunmolds — resumen técnico para especificar una preforma PET personalizada",
+    "https://www.sunmolds.com/news/what-information-should-you-provide-when-requesting-a-pet-preform-quote.html": "Sunmolds — información para solicitar una cotización de preforma PET",
+    "https://hwamdaglobal.com/en/resources/what-is-a-pet-preform/": "Hwamda — qué es una preforma PET",
+    "https://www.shunyoumould.com/blog/pet-neck-finish-cap-compatibility-before-tooling": "Shunyou Mould — compatibilidad entre acabado de cuello PET y tapa antes del utillaje",
+    "https://mincongmould.cn/bottle-cap-mold-maintenance-checklist/": "Mincong Mould — lista de mantenimiento de moldes de tapas",
+}
+
+
 def _source_row(value: object, lang: str) -> dict:
     if isinstance(value, dict):
         stored_label = value.get("label")
         if isinstance(stored_label, dict):
             boundary = value.get("boundary") or {}
-            return {"label": str(stored_label.get(lang) or "").strip(), "url": _source_href(value.get("url")), "boundary": str(boundary.get(lang) or "").strip() if isinstance(boundary, dict) else ""}
+            label_en = str(stored_label.get("en") or "").strip()
+            label_es = str(stored_label.get("es") or "").strip()
+            boundary_en = str(boundary.get("en") or "").strip()
+            boundary_es = str(boundary.get("es") or "").strip()
+            # Some reviewed batches used a four-column source tuple
+            # (url, English label, English boundary, Spanish boundary) while
+            # serialising it as label/boundary objects. Detect that shape
+            # without touching correctly localised owner rows: the misplaced
+            # Spanish label starts with an English imperative and the Spanish
+            # boundary is empty. The original English boundary is then in
+            # label.es and the Spanish boundary in boundary.en.
+            malformed_tuple = (
+                not boundary_es
+                and (label_es.startswith("Use it") or label_es.startswith("Úselo"))
+            )
+            if malformed_tuple:
+                url = _source_href(value.get("url"))
+                label_es = _SOURCE_ES_LABELS.get(url, label_es)
+                boundary_es = boundary_en
+                boundary_en = str(stored_label.get("es") or "").strip()
+            return {
+                "label": label_es if lang == "es" else label_en,
+                "url": _source_href(value.get("url")),
+                "boundary": boundary_es if lang == "es" else boundary_en,
+            }
         label = str(stored_label or "").strip()
         url = str(value.get("url") or "").strip()
     else:
