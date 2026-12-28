@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 import renderer_state_snapshot_loader as loader
 from content_source_policy import ContentSourcePolicy
+from i18n.ui import spanish_ui_text
 
 
 class Fields(HTMLParser):
@@ -73,6 +74,13 @@ TAILS = ("Record the decision in the project file", "Registre la decisión en el
 
 
 def main():
+    # The Spanish imperative "Use" must not be converted to the noun "uso".
+    # This protects reviewed article copy and FAQ answers at the shared
+    # renderer boundary, while legitimate Spanish nouns remain unchanged.
+    assert spanish_ui_text("Use la RFQ para exigir una tabla.") == "Use la RFQ para exigir una tabla."
+    assert spanish_ui_text("No. Use el consumo, plazo y seguridad.") == "No. Use el consumo, plazo y seguridad."
+    assert spanish_ui_text("El uso de la resina depende del proyecto.") == "El uso de la resina depende del proyecto."
+    assert spanish_ui_text("El uso previsto de la tapa.") == "El uso previsto de la tapa."
     # The seven real historical release packets + the original 24-article registry.
     packet_paths = sorted(p for p in (ROOT / "content_batches").glob("*/payload.json")
                           if "2026-11-30" <= p.parent.name[:10] <= "2026-12-08")
