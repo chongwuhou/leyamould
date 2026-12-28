@@ -12,7 +12,13 @@ on:
         required: false
         default: ""
         type: string
-  # ONE-TIME reviewed-batch marker. Remove this push trigger immediately after the run.\n  push:\n    branches:\n      - main\n    paths:\n      - ".github/publish-markers/2026-12-28-b2b-procurement-articles-v2"\npermissions:
+  # ONE-TIME reviewed-batch marker. Remove this push trigger immediately after the run.
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/publish-markers/2026-12-28-b2b-procurement-articles-v2"
+permissions:
   contents: read
   actions: write
 jobs:
