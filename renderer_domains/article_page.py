@@ -122,6 +122,20 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
         # Spanish-facing branches at render time so English/owner content is
         # preserved only for local preview; production requires translated D1 content.
         editorial = _domain_state().spanish_editorial_copy(editorial, native_words(item.get("slug")))
+    # Reviewed mould News rows created by the formal batch endpoint can carry
+    # the flat bilingual post shape used by the editor (title/titleEs,
+    # intro/introEs, and a matrix keyed by locale).  Older rows use localized
+    # objects.  Normalize only this read-only projection so both approved
+    # shapes render identically; never mutate the D1 owner row here.
+    if isinstance(editorial.get("intro"), str):
+        editorial = {**editorial, "intro": {
+            "en": editorial.get("intro") or item.get("intro") or "",
+            "es": item.get("introEs") or editorial.get("intro") or "",
+        }}
+    if isinstance(editorial.get("matrix"), dict) and "headers" not in editorial["matrix"]:
+        localized_matrix = editorial["matrix"].get(lang)
+        if isinstance(localized_matrix, dict):
+            editorial = {**editorial, "matrix": localized_matrix}
     title = localized_item_text(item, locale, "title")
     summary = localized_item_text(item, locale, "summary")
     cover_alt = item.get("altEs" if lang == "es" else "alt") or title
