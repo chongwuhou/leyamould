@@ -12,13 +12,6 @@ on:
         required: false
         default: ""
         type: string
-  # ONE-TIME reviewed-batch marker. Remove this push trigger immediately after the run.
-  push:
-    branches:
-      - main
-    paths:
-      - ".github/publish-markers/2026-12-28-b2b-procurement-articles-v2"
-permissions:
   contents: read
   actions: write
 jobs:
@@ -28,7 +21,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       LEYA_SITE_ORIGIN: https://leyamould.com
-      BATCH_PATH: ${{ inputs.batch_path || 'content_batches/2026-12-28-b2b-procurement-articles-v2/payload.json' }}
+      BATCH_PATH: ${{ inputs.batch_path }}
       LEYA_REVIEWED_MEDIA_APPROVAL: ${{ inputs.reviewed_media_approval }}
     steps:
       - uses: actions/checkout@v4
