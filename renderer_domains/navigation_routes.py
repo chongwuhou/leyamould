@@ -6,6 +6,18 @@ from i18n.ui import spanish_ui_text
 
 
 from .context_binding import bind_context
+
+# A small set of owner-reviewed historical links can remain in D1 without
+# creating a second public product page.  These are normalized at render time
+# to the already-published catalogue owner.
+PUBLIC_ROUTE_ALIASES = {
+    "/product/Plastic-Cap-Mould": "/products/",
+    "/product/Plastic-Cap-Mould.html": "/products/",
+}
+
+def normalize_public_alias(route: str) -> str:
+    value = str(route or "")
+    return PUBLIC_ROUTE_ALIASES.get(value, value)
 def localized_override(locale: str, route: str) -> dict:
     value = _domain_state().TRANSLATION_OVERRIDES.get(("page:" + route, locale))
     return value if isinstance(value, dict) else {}
@@ -161,7 +173,7 @@ def public_route(route: str) -> str:
     and compatibility, while Cloudflare Clean URLs serve the no-suffix path.
     SEO, internal links and sitemap entries must identify that final URL.
     """
-    value = str(route or "")
+    value = normalize_public_alias(route)
     if value == "/404.html":
         return value
     return value[:-5] if value.endswith(".html") else value
@@ -179,5 +191,6 @@ def bind(context) -> None:
     """Bind one immutable renderer state view for this build."""
     _DOMAIN_STATE.set(bind_context(context))
 
-__all__ = ["localized_override","product_slug_for_route","page_override_for","effective_robots","sitemap_enabled","canonical_route_from_localized","public_route","bind"]
+__all__ = ["localized_override","product_slug_for_route","page_override_for","effective_robots","sitemap_enabled","canonical_route_from_localized","normalize_public_alias","public_route","bind"]
+
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 from contextvars import ContextVar
 import html
 import re
-from .navigation_routes import product_slug_for_route, public_route
+from .navigation_routes import normalize_public_alias, product_slug_for_route, public_route
 from i18n.ui import spanish_ui_text
 
 
@@ -117,6 +117,9 @@ def data(locale: str, key: str):
     return _domain_state().TEXT.get(locale, _domain_state().TEXT["en"]).get(key, _domain_state().TEXT["en"].get(key, []))
 
 def route_for(locale: str, route: str) -> str:
+    # Keep owner-authored historical links usable while exposing only the
+    # published catalogue owner in the final HTML.
+    route = normalize_public_alias(route)
     prefix = next((row["pathPrefix"] for row in _domain_state().LOCALES if row["code"] == locale), "")
     return route if not prefix else "/" + prefix + route
 
@@ -152,4 +155,5 @@ def bind(context) -> None:
     _DOMAIN_STATE.set(bind_context(context))
 
 __all__ = ["navigation_label","product_navigation_items","esc","text","data","route_for","local_link","localized_href","catalog_text","image","bind"]
+
 

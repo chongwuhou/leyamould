@@ -41,6 +41,8 @@ def normalize_article_links(locale: str, html: str) -> str:
     product_aliases = {
         "/product/Flip-top-cap-mould.html": "/product/Flip-top-caps-mould.html",
         "/product/Flip-top-cap-mould": "/product/Flip-top-caps-mould.html",
+        "/product/Plastic-Cap-Mould.html": "/products/",
+        "/product/Plastic-Cap-Mould": "/products/",
     }
     product_pattern = re.compile(
         r'(?P<quote>["\'])/(?:(?:en|es)/)?product/(?P<slug>[A-Za-z0-9_-]+)'
@@ -98,6 +100,7 @@ def bind(context) -> None:
     _DOMAIN_STATE.set(bind_context(context))
 
 __all__ = ["write", "add_alias_page", "normalize_article_links", "bind"]
+
 
 
 

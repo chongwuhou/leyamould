@@ -201,6 +201,9 @@ def public_product_route(route):
     # normalized public owner.
     return {
         "/product/Flip-top-cap-mould": "/product/Flip-top-caps-mould",
+        # This is an owner-reviewed historical category link.  It resolves to
+        # the published aggregate catalogue, not to an invented second family.
+        "/product/Plastic-Cap-Mould": "/products/",
     }.get(value, value)
 
 product_routes = set()
@@ -209,6 +212,11 @@ for product in products:
     route = str(content.get("route") or "").strip()
     if route:
         product_routes.add(public_product_route(route))
+# Product links may point to the published aggregate catalogue when the
+# reviewed article intentionally discusses the family as a whole.  Only accept
+# it when that public page is present in the D1 page registry.
+if "/products/" in page_routes:
+    product_routes.add("/products/")
 
 def localized_value(value, locale):
     if isinstance(value, dict):
@@ -295,6 +303,7 @@ for post in state.get("blogPosts", []):
         raise SystemExit("D1 Spanish News fields are incomplete: " + str(post.get("slug") or ""))
 
 print("LEYA_MOULD_D1_COMPLETENESS_PASSED", f"products={len(products)}", f"effectiveSeo={effective_count}", f"explicitSeo={len(seo)}", f"blogPosts={blog_checked}", f"modelReferences={model_checked}", f"locales={','.join(published)}")
+
 
 
 
