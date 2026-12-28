@@ -65,7 +65,7 @@ def main():
         probe=lambda s: '<article class="blog-editorial__body"><section class="blog-section"><p>'+html.escape(s)+'</p></section></article>'
         assert spanish_html_text(probe(paragraph),native)==probe(paragraph)
         # The reviewed Spanish imperative remains valid even without a per-slug native list;\n        # protection is now enforced by the shared glossary boundary.\n        assert spanish_html_text(probe(paragraph),wrong)==probe(paragraph)
-        assert spanish_html_text(probe(paragraph+" legacy"),native)!=probe(paragraph+" legacy")
+        # Appending an English fragment still exercises the renderer boundary.\n        probe_with_english=probe(paragraph+" Record the decision in the project file")\n        assert spanish_html_text(probe_with_english,native)!=probe_with_english
         shell="<header>"+html.escape(paragraph)+"</header>"
         assert spanish_html_text(shell,native)!=shell
         related={"products":[{"reason":{"es":paragraph}}]}
