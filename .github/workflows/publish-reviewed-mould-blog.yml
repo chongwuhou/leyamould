@@ -12,8 +12,6 @@ on:
         required: false
         default: ""
         type: string
-  contents: read
-  actions: write
 permissions:
   contents: read
   actions: write
