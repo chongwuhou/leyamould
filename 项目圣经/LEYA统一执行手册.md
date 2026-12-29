@@ -1065,3 +1065,10 @@ LEYA 默认使用审核过的第一方或明确许可媒体，压缩为 WebP 后
 - 发布前逐语逐页检查可见归因、可点击来源、封面主题、R2 HEAD/MIME/大小/SHA、Article/OG 图片和列表卡是否指向同一对象。发现当前 D1 行已被负责人改动时，停止旧 payload 重写并按现有 CAS/owner-safe 入口处理；不要改生成 HTML、不要路径盲覆盖、不要临时开启自动发布触发器。
 - 若连接器不能调用现有手动 workflow 且没有安全的受控写入口，只记录具体阻塞和待执行批次，不能把本地通过或 CI 通过当作已上线。
 
+
+### 2026-12-29 已发布文章单字段 CAS 修订
+
+- 已发布 D1 文章的单个已核验字段，不允许用普通新文章批次覆盖，也不允许用静态渲染补丁伪装源数据。使用 `reviewed-editorial-fields-v1`，只接受明确 slug、locale、field、index、expectedQuestion 和 replacementQuestion。
+- 入口仍是 `/api/admin/blog-batch`，必须带 `x-xuyi-publish-intent: explicit-owner-approval`；服务端先读取当前 D1 文章、对应语种 override 和 publish_revision，逐项校验旧值，再用 `check()` + `finishReview()` + `readOverride()/writeOverride()` 在同一事务中更新。任何负责人改动、版本变化或 override 差异都返回冲突并保持不写。
+- 先用 action=plan 取得当前行 SHA、override SHA、发布版本和 approvalDigest；apply 必须提交完全一致的 approval。成功只递增一次 publish_revision，其他正文、日期、slug、媒体和英语字段不得变化。
+- 2026-12-29 的西语 FAQ 修订计划保存在 `content_batches/reviewed-editorial-20261229/cavity-label-faq.json`；正常流程是执行现有 `publish-reviewed-mould-blog.yml`，完成 D1 CAS 后再走两次干净构建和生产逐页复核。不得直接 SQL、改静态 HTML、添加逐文章渲染替换或创建自动触发器。
