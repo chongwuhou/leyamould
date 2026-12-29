@@ -122,6 +122,7 @@ on:
       - "scripts/release/reviewed_media_gate.py"
       - "scripts/tests/test_reviewed_media_fields.mjs"
       - "scripts/tests/test_reviewed_editorial_publisher.py"
+      - "scripts/tests/test_reviewed_editorial_fields.mjs"
       - "functions/**"
       - "admin/**"
       - "scripts/tests/test_admin_module_manifest.py"
@@ -188,6 +189,8 @@ jobs:
           node scripts/tests/test_reviewed_media_fields.mjs
       - name: Verify reviewed editorial plan and apply publisher
         run: python -m unittest scripts.tests.test_reviewed_editorial_publisher -v
+      - name: Verify reviewed editorial fields against SQLite D1
+        run: node scripts/tests/test_reviewed_editorial_fields.mjs
       - name: Verify Spanish article fields and CMS preservation
         run: python -B scripts/tests/test_spanish_article_field_boundary.py
       - name: Verify LEYA architecture entrypoints and ownership map
