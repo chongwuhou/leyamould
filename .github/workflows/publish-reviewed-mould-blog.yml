@@ -12,6 +12,11 @@ on:
         required: false
         default: ""
         type: string
+      reviewed_editorial_approval:
+        description: "Exact reviewed editorial plan receipt JSON (leave empty for plan)"
+        required: false
+        default: ""
+        type: string
 permissions:
   contents: read
   actions: write
@@ -24,6 +29,7 @@ jobs:
       LEYA_SITE_ORIGIN: https://leyamould.com
       BATCH_PATH: ${{ inputs.batch_path }}
       LEYA_REVIEWED_MEDIA_APPROVAL: ${{ inputs.reviewed_media_approval }}
+      LEYA_REVIEWED_EDITORIAL_APPROVAL: ${{ inputs.reviewed_editorial_approval }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
