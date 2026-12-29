@@ -13,23 +13,23 @@ let backendTestSource = backendSource
     "const legacyApproval = {};\nconst applyReviewedLegacy = async () => { throw new Error('legacy path is not used by this test'); };\n"
   )
   .replace(
-    /^import \{ sortLocalizedBlogIndexByD1Order \} from .*?blog-renderer\.js;\r?\n/m,
+    /^import \{ sortLocalizedBlogIndexByD1Order \} from .*?blog-renderer\.js.*?;\r?\n/m,
     "const sortLocalizedBlogIndexByD1Order = () => { throw new Error('blog index path is not used by this test'); };\n"
   )
   .replace(
-    /^import \{ ensureBlogSchema, listBlogPosts \} from .*?blog-repository\.js;\r?\n/m,
+    /^import \{ ensureBlogSchema, listBlogPosts \} from .*?blog-repository\.js.*?;\r?\n/m,
     "const ensureBlogSchema = async () => {}; const listBlogPosts = async () => [];\n"
   )
   .replace(
-    /^import \{ ensureTranslationSchema \} from .*?translation\.js;\r?\n/m,
+    /^import \{ ensureTranslationSchema \} from .*?translation\.js.*?;\r?\n/m,
     "const ensureTranslationSchema = async () => {};\n"
   )
   .replace(
-    /^import \{ loadLanguageConfig, publicLanguages \} from .*?language-settings\.js;\r?\n/m,
+    /^import \{ loadLanguageConfig, publicLanguages \} from .*?language-settings\.js.*?;\r?\n/m,
     "const loadLanguageConfig = async () => ({}); const publicLanguages = () => [];\n"
   )
   .replace(
-    /^import \{ reviewedMediaFields, mergeReviewedMedia, readReviewedMedia, readMediaRevision, guardMediaRevision \} from .*?reviewed-media-fields\.js;\r?\n/m,
+    /^import \{ reviewedMediaFields, mergeReviewedMedia, readReviewedMedia, readMediaRevision, guardMediaRevision \} from .*?reviewed-media-fields\.js.*?;\r?\n/m,
     "const reviewedMediaFields = async () => {}; const mergeReviewedMedia = () => {}; const readReviewedMedia = async () => ({}); const readMediaRevision = async () => 0; const guardMediaRevision = () => {};\n"
   );
 assert.notEqual(backendTestSource, backendSource, "test must only stub the unused legacy imports");
