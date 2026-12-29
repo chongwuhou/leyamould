@@ -353,9 +353,18 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
         # Older published editorials may carry a localized summary but no
         # description object. Use that already-published summary as the
         # card excerpt instead of silently dropping an otherwise valid link.
-        rsummary = related_text("description") or related_text("summary")
-        if lang == "es" and not rsummary:
-            rsummary = related_text("summaryEs")
+        if lang == "es":
+            # Prefer an explicit reviewed Spanish excerpt. Older rows often
+            # carry an English description plus a localized summaryEs; taking
+            # description first reintroduced mixed-language related cards.
+            localized_summary = related.get("descriptionEs") or related.get("summaryEs")
+            if isinstance(localized_summary, dict):
+                localized_summary = localized_summary.get("es") or localized_summary.get("en")
+            rsummary = str(localized_summary or "").strip()
+            if not rsummary:
+                rsummary = related_text("description") or related_text("summary")
+        else:
+            rsummary = related_text("description") or related_text("summary")
         if not rtitle or not rsummary:
             continue
         related_visual = _domain_state().article_visual_status({"slug": str(slug)})
