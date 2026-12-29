@@ -100,16 +100,24 @@ def effective_news_items(category: str = "news") -> list[dict]:
             raw_alt = raw_alt.get("en") or raw_alt.get("es")
         if isinstance(raw_alt_es, dict):
             raw_alt_es = raw_alt_es.get("es") or raw_alt_es.get("en")
+        raw_intro = source.get("intro") or row.get("intro") or editorial_candidate.get("intro")
+        intro = article_text(raw_intro, "")
+        raw_intro_es = (source.get("introEs") or source.get("intro_es")
+                        or row.get("introEs") or row.get("intro_es"))
+        if not raw_intro_es and isinstance(raw_intro, dict):
+            raw_intro_es = raw_intro.get("es")
+        intro_es = article_text(raw_intro_es, "")
         mapped.append({
             "slug": slug, "title": title,
             # The snapshot can flatten the reviewed bilingual fields inside
             # content_json/post. Read the normalized source first; using only
-            # the outer row silently erased titleEs/summaryEs for new articles.
+            # the outer row silently erased titleEs/summaryEs/introEs for new articles.
             "titleEs": str(source.get("titleEs") or source.get("title_es")
                            or row.get("titleEs") or row.get("title_es") or ""),
             "date": date, "image": image_src, "summary": summary,
             "summaryEs": str(source.get("summaryEs") or source.get("summary_es")
                              or row.get("summaryEs") or row.get("summary_es") or ""),
+            "intro": intro, "introEs": intro_es,
             "alt": str(raw_alt or title).strip(), "altEs": str(raw_alt_es or title).strip(),
             "editorial": editorial,
             "lastReviewed": source.get("lastReviewed") or "",
