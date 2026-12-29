@@ -66,6 +66,7 @@ on:
       - "locale_registry.py"
       - "deployment/site.config.json"
       - "scripts/release/build_release.py"
+      - "scripts/release/preflight.py"
       - "scripts/tests/test_architecture_contract.py"
       - "scripts/tests/test_architecture_completion.py"
       - "scripts/release/script_inventory.py"
@@ -155,6 +156,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Run the single daily LEYA preflight
+        run: python scripts/release/preflight.py
       - name: Verify canonical human and AI operating runbook
         run: python scripts/tests/test_operating_runbook.py
       - name: Verify single project Bible and source-of-truth policy
@@ -243,8 +246,6 @@ jobs:
         run: python scripts/tests/test_mould_release_authority.py
       - name: Verify LEYA lightweight state and media pipeline contract
         run: python scripts/tests/test_leya_state_contract.py
-      - name: Validate site isolation
-        run: python scripts/release/preflight.py
       - name: Verify tracked public HTML hygiene
         run: python scripts/tests/test_mould_static_source_hygiene.py
       - name: Verify D1-driven language and publish guards
@@ -323,6 +324,7 @@ jobs:
           echo "::error::CLOUDFLARE_API_TOKEN is not configured; source build passed but production was not deployed."
           exit 1
 # Reviewed D1 batch publish handoff 2026-12-01
+
 
 
 

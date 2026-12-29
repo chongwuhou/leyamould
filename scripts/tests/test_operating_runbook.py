@@ -19,6 +19,8 @@ REQUIRED_SECTIONS = (
     "## 2. 先判定任务边界",
     "## 3. 标准写入顺序",
     "### 3.1 唯一生产发布链（后续严格执行）",
+    "### 3.1.3 日常唯一门禁（防止重复踩坑）",
+    "## 历史设计归因与可安全清理边界（2026-12-29）",
     "## 3.2 工程接手地图（唯一人工指南）",
     "## 4. LEYA 内容模块门禁",
     "## 5. 多语、SEO 与 GEO 审计",
@@ -94,7 +96,12 @@ if "scripts/tests/test_mould_release.py" not in workflow:
 
 if "scripts/tests/test_repository_hygiene.py" not in workflow:
     fail("repository hygiene gate is missing")
+if "scripts/release/preflight.py" not in workflow:
+    fail("daily preflight is missing from the live publisher")
+if workflow.find("python scripts/release/preflight.py") > workflow.find("python scripts/release/fetch_build_snapshot.py"):
+    fail("daily preflight must run before the D1 snapshot fetch")
 
 print("Operating runbook guard passed: one source of truth, human/API modes, authorization boundary, D1-driven locales, one generic publisher, and generic regression tests are documented.")
+
 
 

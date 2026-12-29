@@ -182,6 +182,26 @@ LEYA D1/CMS + R2
 - 每批必须完成：R2/D1 回读 → 两次干净构建 → Pages 版本回读 → 六页（英西逐页）正文、FAQ、内链、来源、图片、canonical/hreflang 实读。Pages 刚部署时 build-meta 可能短暂 404，按只读重试确认传播，不绕过门禁。
 - 批次成功后立即恢复 reviewed workflow 为 workflow_dispatch，删除 marker，并确认仓库无 marker 残留；marker 不是长期自动发布开关。
 
+### 3.1.3 日常唯一门禁（防止重复踩坑）
+
+每天开始内容、媒体或模板工作前，先在项目根目录执行：
+
+```powershell
+python scripts/release/preflight.py
+```
+
+这不是另一套发布流程，而是唯一发布链的只读总门禁。它固定拦截已经反复出现的错误：生产工作流重新出现
+`schedule` 或一次性发布入口、reviewed workflow 被改成 `push` 自动发布、缺少
+`LEYA_REQUIRE_D1_SNAPSHOT=1` 或快照读取、旧 seed/bootstrap/scheduler 文件被重新引入、marker 残留、
+生产本地回退开关、错误的 Pages/D1/R2 目标和失效的兼容边界。门禁通过后仍须按 3.1 的
+D1/R2 回读、双次干净构建和线上逐语验收执行；它不能把草稿或 CI 绿灯冒充为已发布。
+
+高频错误的固定处理顺序只有这一条：先核对当前 D1/R2 真源和人工修改，再媒体先行，随后走受控
+CAS 写入、独立回读、双构建和线上复核；禁止直接改 `dist/`/HTML、用旧 payload 覆盖当前行、
+增加逐文章字符串补丁或临时新建 workflow。若出现语义翻译、图片归因、路由或来源证据不足，
+保留当前线上数据并报告阻塞，不降低门禁。现存经过审核的西语兼容映射只能作为待完成的历史过渡，
+不得继续扩展；只有权威 D1 源已修正、revision 递进并完成线上复核后才可删除。
+
 ## 4. LEYA 内容模块门禁
 
 ### 型号参考库和产品族
@@ -780,6 +800,25 @@ Pages Functions 保留 Admin/API、询盘、媒体、发布状态和明确的动
 
 
 
+## 历史设计归因与可安全清理边界（2026-12-29）
+
+本节根据 `main` 的完整历史和当前生产 `build-meta.json` 复核，目的是让接手者不再从旧提交重新猜测“为什么还留着”。历史迁移从最初的临时内容初始化（2026-10-08）经过 LEYA 独立 D1/R2、结构化内容和渲染拆分，当前生产源为 `0c8d618ff58318f3340c39cf6b16b4e5f90274c7`。下面只把仍有理由的兼容边界保留；已经证明没有理由的入口由机器门禁持续阻断。
+
+| 设计/文件 | 历史原因 | 当前归类 | 处理规则 |
+| --- | --- | --- | --- |
+| D1/R2 快照 → 双次干净构建 → Pages | 解决发布时读取在线内容不一致、静态产物不可复现 | 有意设计 | 必须保留；生产缺少快照立即失败 |
+| `xuyi_*` 物理表名、`TABLES` 适配器 | 数据库迁移后仍需读取既有物理表，直接改名会破坏现有数据 | 有意兼容 | 业务代码只用语义表名；未经独立迁移和线上回读不得删表/改名 |
+| `RendererAPI`、operation registry、`renderer_domains/compat/`、`legacy/renderer_compat/` | 旧后台/导入工具仍有公开导入，主路径已不依赖 | 有意兼容 | 只允许薄转发或归档；新代码禁止引用；连续迁移周期后才可单独评估删除 |
+| 一次性 seed/bootstrap、定时发布器、旧根渲染器 | 初期建站和试运行遗留，已被 D1/CMS 正式写入和快照链替代 | 已废弃 | 正式路径中保持删除；`preflight.py` 拦截重新引入 |
+| `dist/`、生成 HTML、旧本地 JSON fallback | 曾用于快速视觉调试，不能证明生产真源 | 已废弃为来源 | 只能作为输出或显式本地视觉检查；不能提交、不能写回 D1、生产不能回退 |
+| `.html` 旧 URL、兼容路由和双语别名 | 已被搜索引擎/外部链接使用，贸然删除会造成 404 或跳转链 | 有意兼容 | 保留单跳兼容；canonical、hreflang 和 sitemap 以公开最终 URL 为准 |
+| 西语精确兼容映射 | 历史 D1 旧词表曾把已审核 `Use` 改成 `uso`，用于保护线上过渡 | 待清理的唯一残项 | 不得继续扩展；仅在权威 D1 CAS 修正、revision 递进、双构建和线上复核后删除 |
+| 日期 marker、临时 workflow、重复发布脚本 | 连接器不能 dispatch 时的传输手段，曾导致重复摸索和失败运行 | 可安全移除 | 当前均不在正式路径；不得提交新版本，门禁会拒绝 marker、schedule 和 dated workflow |
+
+因此当前不存在“为了看起来干净就可以直接删除”的生产兼容层。可安全移除的历史包袱已经从主线移除，并由
+`scripts/legacy/legacy_boundary_manifest.py` 和每日 `scripts/release/preflight.py` 固定守门；剩余兼容项均有
+明确的旧调用或数据风险。任何新的清理必须先形成迁移计划、只读引用清单、回退点和完整回归，不得在日常内容发布中顺手改名或搬文件。
+
 ## 附录 I：架构闭环状态与兼容边界（2026-12-04）
 
 本节用于接手验收，避免把“生产链路已闭环”和“所有历史兼容代码都删除”混为一谈。验收以线上 `build-meta.json` 的 `sourceRevision`、GitHub `main` 和发布工作流结果为准；不要以旧审计文本或本地生成目录为准。
@@ -1073,3 +1112,4 @@ LEYA 默认使用审核过的第一方或明确许可媒体，压缩为 WebP 后
 - 先用 action=plan 取得当前行 SHA、override SHA、发布版本和 approvalDigest；apply 必须提交完全一致的 approval。成功只递增一次 publish_revision，其他正文、日期、slug、媒体和英语字段不得变化。
 - 2026-12-29 的西语 FAQ 修订计划保存在 `content_batches/reviewed-editorial-20261229/cavity-label-faq.json`；正常流程是执行现有 `publish-reviewed-mould-blog.yml`，完成 D1 CAS 后再走两次干净构建和生产逐页复核。不得直接 SQL、改静态 HTML、添加逐文章渲染替换或创建自动触发器。
 - 编辑修订工作流使用独立的 `reviewed_editorial_approval` 输入，不能复用媒体批准框；先留空执行 `action=plan`，再把计划返回的完整 `{approval, approvalDigest}` 原样传回一次 `action=apply`。Python 请求固定为 `request_json(path, token, payload)`，服务端对 approval 对象做排序键的规范化 SHA-256，避免 JSON 键序造成误拒；无真实 plan 回执和负责人批准不得 Apply。
+
