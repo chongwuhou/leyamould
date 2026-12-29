@@ -969,6 +969,8 @@ _MIXED_CLEANUP_REPLACEMENTS = (
     ("La variabilidad de PCR es a comprador-suministrado dato", "La variabilidad de PCR es un dato proporcionado por el comprador"),
     ("universal processing ajuste es suministrado", "no se proporciona un ajuste de proceso universal"),
     ("No universal processing ajuste es suministrado", "No se proporciona un ajuste de proceso universal"),
+    # Preserve the reviewed procurement meaning: missing cavity labels, not a missing cavity.
+    ("¿Qué ocurre si las muestras anteriores no tienen cavidad?", "¿Qué ocurre si las muestras anteriores no están identificadas por número de cavidad?"),
     ("replaceable bushing diseño para Molde de tapas mantenimiento", "diseño de casquillo reemplazable para el mantenimiento de moldes de tapas"),
     ("integrado liner Molde de tapas specification", "especificación de moldes de tapas con liner integrado"),
     ("acero selection", "selección del acero"),
