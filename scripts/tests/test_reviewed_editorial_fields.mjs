@@ -7,10 +7,31 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const backendPath = fileURLToPath(new URL("../../functions/api/admin/blog-batch.js", import.meta.url));
 const backendSource = await readFile(backendPath, "utf8");
-const backendTestSource = backendSource.replace(
-  /^import legacyApproval from .*?approved-digests\.json.*?\r?\nimport \{applyReviewedLegacy\} .*?reviewed-legacy-editorial\.js.*?\r?\n/m,
-  "const legacyApproval = {};\nconst applyReviewedLegacy = async () => { throw new Error('legacy path is not used by this test'); };\n"
-);
+let backendTestSource = backendSource
+  .replace(
+    /^import legacyApproval from .*?approved-digests\.json.*?\r?\nimport \{applyReviewedLegacy\} .*?reviewed-legacy-editorial\.js.*?\r?\n/m,
+    "const legacyApproval = {};\nconst applyReviewedLegacy = async () => { throw new Error('legacy path is not used by this test'); };\n"
+  )
+  .replace(
+    /^import \{ sortLocalizedBlogIndexByD1Order \} from .*?blog-renderer\.js;\r?\n/m,
+    "const sortLocalizedBlogIndexByD1Order = () => { throw new Error('blog index path is not used by this test'); };\n"
+  )
+  .replace(
+    /^import \{ ensureBlogSchema, listBlogPosts \} from .*?blog-repository\.js;\r?\n/m,
+    "const ensureBlogSchema = async () => {}; const listBlogPosts = async () => [];\n"
+  )
+  .replace(
+    /^import \{ ensureTranslationSchema \} from .*?translation\.js;\r?\n/m,
+    "const ensureTranslationSchema = async () => {};\n"
+  )
+  .replace(
+    /^import \{ loadLanguageConfig, publicLanguages \} from .*?language-settings\.js;\r?\n/m,
+    "const loadLanguageConfig = async () => ({}); const publicLanguages = () => [];\n"
+  )
+  .replace(
+    /^import \{ reviewedMediaFields, mergeReviewedMedia, readReviewedMedia, readMediaRevision, guardMediaRevision \} from .*?reviewed-media-fields\.js;\r?\n/m,
+    "const reviewedMediaFields = async () => {}; const mergeReviewedMedia = () => {}; const readReviewedMedia = async () => ({}); const readMediaRevision = async () => 0; const guardMediaRevision = () => {};\n"
+  );
 assert.notEqual(backendTestSource, backendSource, "test must only stub the unused legacy imports");
 const backendTestPath = join(dirname(backendPath), ".blog-batch-reviewed-editorial-test-" + process.pid + ".mjs");
 await writeFile(backendTestPath, backendTestSource, "utf8");
