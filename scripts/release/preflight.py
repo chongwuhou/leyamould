@@ -69,7 +69,7 @@ checks={
  "Build artifact isolated":(ROOT/"scripts/release/build_release.py").is_file(),
  "Scheduler locale count is D1-driven":"prepared.length!==locales.length" in (ROOT/"functions/_shared/blog-publisher.js").read_text(encoding="utf-8"),
  "Strict D1 snapshot gate":'LEYA_REQUIRE_D1_SNAPSHOT: "1"' in source_text and "scripts/release/fetch_build_snapshot.py" in source_text,
- "Canonical preflight runs before snapshot fetch":before(source_text, "python scripts/release/preflight.py", "python scripts/release/fetch_build_snapshot.py"),
+ "Canonical preflight runs before snapshot fetch":before(source_text, "run: python scripts/release/preflight.py", "run: python scripts/release/fetch_build_snapshot.py"),
  "Source workflow has no scheduler":all(no_schedule(read(path)) for path in workflow_files),
  "Reviewed publisher is manual-only":(
      "workflow_dispatch:" in reviewed_text
