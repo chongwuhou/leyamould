@@ -293,7 +293,15 @@ async function publishMouldBatch(db, payload, bucket) {
 
 }
 
-const digestText = async value => { const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value))); return [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, "0")).join(""); };
+const canonicalJson = value => {
+  if (Array.isArray(value)) return "[" + value.map(canonicalJson).join(",") + "]";
+  if (value && typeof value === "object") return "{" + Object.keys(value).sort().map(key => JSON.stringify(key) + ":" + canonicalJson(value[key])).join(",") + "}";
+  return JSON.stringify(value);
+};
+const digestText = async value => {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonicalJson(value)));
+  return [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+};
 
 async function reviewedEditorialFields(db, payload) {
   const action = String(payload?.action || "");
@@ -361,7 +369,11 @@ async function reviewedEditorialFields(db, payload) {
       approval, approvalDigest
     };
   }
-  if (!payload.approval || JSON.stringify(payload.approval) !== JSON.stringify(approval) ||
+  const approvalKeys = ["mode", "slug", "locale", "field", "index", "expectedPublishRevision",
+    "expectedQuestion", "replacementQuestion", "postSha256", "overrideSha256"];
+  if (!payload.approval || typeof payload.approval !== "object" ||
+      Object.keys(payload.approval).sort().join("|") !== approvalKeys.join("|") ||
+      await digestText(payload.approval) !== approvalDigest ||
       String(payload.approvalDigest || "") !== approvalDigest) {
     throw new ReviewedConflict("Reviewed editorial approval receipt does not match current D1");
   }
