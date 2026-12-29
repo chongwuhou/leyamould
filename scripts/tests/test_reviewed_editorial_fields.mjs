@@ -1,7 +1,26 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
-import { onRequestPost } from "../../functions/api/admin/blog-batch.js";
+import { readFile, unlink, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const backendPath = fileURLToPath(new URL("../../functions/api/admin/blog-batch.js", import.meta.url));
+const backendSource = await readFile(backendPath, "utf8");
+const backendTestSource = backendSource.replace(
+  /^import legacyApproval from .*?approved-digests\.json.*?\r?\nimport \{applyReviewedLegacy\} .*?reviewed-legacy-editorial\.js.*?\r?\n/m,
+  "const legacyApproval = {};\nconst applyReviewedLegacy = async () => { throw new Error('legacy path is not used by this test'); };\n"
+);
+assert.notEqual(backendTestSource, backendSource, "test must only stub the unused legacy imports");
+const backendTestPath = join(dirname(backendPath), ".blog-batch-reviewed-editorial-test-" + process.pid + ".mjs");
+await writeFile(backendTestPath, backendTestSource, "utf8");
+let onRequestPost;
+try {
+  ({ onRequestPost } = await import(pathToFileURL(backendTestPath).href + "?fixture=" + Date.now()));
+} catch (error) {
+  await unlink(backendTestPath).catch(() => {});
+  throw error;
+}
 
 const SLUG = "cap-mould-review-fixture";
 const ROUTE = "/news/" + SLUG + ".html";
@@ -230,5 +249,6 @@ try {
   assert.equal(f.sql.prepare("SELECT value FROM site_state WHERE key='publish_revision'").get().value, "75");
 } finally {
   f.sql.close();
+  await unlink(backendTestPath).catch(() => {});
 }
 console.log("LEYA_REVIEWED_EDITORIAL_FIELDS_D1_ATOMIC_OK plan/apply/CAS/repeat/concurrency/rollback");
