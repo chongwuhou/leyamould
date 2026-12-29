@@ -40,6 +40,8 @@ jobs:
         run: node scripts/tests/test_reviewed_batch_owners.mjs
       - name: Verify reviewed editorial plan and apply publisher
         run: python -m unittest scripts.tests.test_reviewed_editorial_publisher -v
+      - name: Verify reviewed editorial fields against SQLite D1
+        run: node scripts/tests/test_reviewed_editorial_fields.mjs
       - name: Check mould release and shared templates
         run: |
           # This isolated regression workflow has no D1 snapshot credentials;
