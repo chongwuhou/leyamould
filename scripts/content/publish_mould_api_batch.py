@@ -66,7 +66,7 @@ def reviewed_editorial_fields_mode(payload: dict, token: str) -> None:
         raise SystemExit("Unexpected reviewed editorial mode")
     if payload.get("action") not in ("plan", "apply"):
         raise SystemExit("A reviewed editorial plan or approved apply is required")
-    result = request_json("/api/admin/blog-batch", payload | {}, token)
+    result = request_json("/api/admin/blog-batch", payload, token)
     if result.get("success") is not True or result.get("action") != payload.get("action"):
         raise SystemExit("Reviewed editorial operation not confirmed: " + json.dumps(result, ensure_ascii=False))
     print("LEYA_REVIEWED_EDITORIAL_" + str(payload["action"]).upper(),
