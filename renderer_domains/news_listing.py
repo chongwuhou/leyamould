@@ -101,9 +101,15 @@ def effective_news_items(category: str = "news") -> list[dict]:
         if isinstance(raw_alt_es, dict):
             raw_alt_es = raw_alt_es.get("es") or raw_alt_es.get("en")
         mapped.append({
-            "slug": slug, "title": title, "titleEs": str(row.get("titleEs") or row.get("title_es") or ""),
+            "slug": slug, "title": title,
+            # The snapshot can flatten the reviewed bilingual fields inside
+            # content_json/post. Read the normalized source first; using only
+            # the outer row silently erased titleEs/summaryEs for new articles.
+            "titleEs": str(source.get("titleEs") or source.get("title_es")
+                           or row.get("titleEs") or row.get("title_es") or ""),
             "date": date, "image": image_src, "summary": summary,
-            "summaryEs": str(row.get("summaryEs") or row.get("summary_es") or ""),
+            "summaryEs": str(source.get("summaryEs") or source.get("summary_es")
+                             or row.get("summaryEs") or row.get("summary_es") or ""),
             "alt": str(raw_alt or title).strip(), "altEs": str(raw_alt_es or title).strip(),
             "editorial": editorial,
             "lastReviewed": source.get("lastReviewed") or "",
