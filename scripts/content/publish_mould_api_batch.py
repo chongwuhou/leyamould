@@ -87,6 +87,8 @@ def reviewed_editorial_fields_mode(payload: dict, token: str) -> None:
         raise SystemExit("Unexpected reviewed editorial mode")
     if payload.get("action") not in ("plan", "apply"):
         raise SystemExit("A reviewed editorial plan or approved apply is required")
+    if payload.get("action") == "plan" and ("approval" in payload or "approvalDigest" in payload):
+        raise SystemExit("Editorial plan must not contain an approval receipt")
     result = request_json("/api/admin/blog-batch", token, payload)
     if result.get("success") is not True or result.get("action") != payload.get("action"):
         raise SystemExit("Reviewed editorial operation not confirmed: " + json.dumps(result, ensure_ascii=False))
@@ -220,14 +222,16 @@ def main() -> None:
         reviewed_editorial_fields_mode(payload, token)
         return
     if payload.get("mode") == "reviewed-media-fields-v1":
+        if editorial_approval:
+            raise SystemExit("Reviewed editorial approval must target an editorial payload")
         if approval:
             if len(approval) > 50000 or payload.get("action") != "plan" or "approval" in payload:
                 raise SystemExit("Approved apply must target the exact reviewed plan file")
             payload = {**payload, "action": "apply", "approval": json.loads(approval)}
         reviewed_media_mode(payload, token)
         return
-    if approval:
-        raise SystemExit("Reviewed media approval must not target ordinary publication")
+    if approval or editorial_approval:
+        raise SystemExit("Reviewed approval must target its reviewed payload")
     media = resolve_media(payload, batch_path)
     if validate_new_news_media(payload, media):
         if not media:
