@@ -293,6 +293,97 @@ async function publishMouldBatch(db, payload, bucket) {
 
 }
 
+const digestText = async value => { const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value))); return [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, "0")).join(""); };
+
+async function reviewedEditorialFields(db, payload) {
+  const action = String(payload?.action || "");
+  const slug = String(payload?.slug || "");
+  const locale = String(payload?.locale || "").toLowerCase();
+  const field = String(payload?.field || "");
+  const index = Number(payload?.index);
+  const expectedQuestion = String(payload?.expectedQuestion || "");
+  const replacementQuestion = String(payload?.replacementQuestion || "");
+  if (!["plan", "apply"].includes(action) ||
+      !slugPattern.test(slug) || locale !== "es" || field !== "faq.question" ||
+      index !== 2 || !expectedQuestion || !replacementQuestion ||
+      expectedQuestion === replacementQuestion) {
+    throw new ReviewedConflict("Invalid reviewed editorial field patch");
+  }
+  const row = await db.prepare(`SELECT status,content_json FROM ${TABLES.blogPosts} WHERE slug=?`).bind(slug).first();
+  if (!row || row.status !== "published") throw new ReviewedConflict("Published article not found");
+  let post;
+  try { post = JSON.parse(row.content_json); } catch { throw new ReviewedConflict("Published article JSON is invalid"); }
+  const postFaq = post?.faqs?.es;
+  const editorialFaq = post?.editorial?.faqs?.es;
+  if (!Array.isArray(postFaq) || !Array.isArray(editorialFaq) ||
+      !postFaq[index] || !editorialFaq[index] ||
+      postFaq[index].question !== expectedQuestion ||
+      editorialFaq[index].question !== expectedQuestion) {
+    throw new ReviewedConflict("Published FAQ no longer matches the approved old value");
+  }
+  const route = mouldRouteForPost(post);
+  if (!route) throw new ReviewedConflict("Published article has no canonical mould route");
+  const resourceId = "page:" + route;
+  const overrideRow = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id=? AND locale=?`)
+    .bind(resourceId, locale).first();
+  const overrideRaw = overrideRow?.translated_json ?? null;
+  if (!overrideRaw) throw new ReviewedConflict("Spanish page override not found");
+  let override;
+  try { override = JSON.parse(overrideRaw); } catch { throw new ReviewedConflict("Spanish page override JSON is invalid"); }
+  const currentHtml = String(override?.mainHtml || "");
+  if (currentHtml.split(expectedQuestion).length - 1 !== 1) {
+    throw new ReviewedConflict("Spanish page override does not contain exactly one approved old FAQ question");
+  }
+  const currentRevisionRow = await db.prepare("SELECT value FROM site_state WHERE key='publish_revision'").first();
+  const currentRevision = Number(currentRevisionRow?.value);
+  if (!Number.isSafeInteger(currentRevision)) throw new ReviewedConflict("Invalid publication revision");
+  const postBefore = String(row.content_json);
+  const postAfterObject = JSON.parse(postBefore);
+  postAfterObject.faqs.es[index].question = replacementQuestion;
+  postAfterObject.editorial.faqs.es[index].question = replacementQuestion;
+  const postAfter = JSON.stringify(postAfterObject);
+  const overrideAfterObject = {...override, mainHtml: currentHtml.replace(expectedQuestion, replacementQuestion)};
+  const overrideAfter = JSON.stringify(overrideAfterObject);
+  const approval = {
+    mode: "reviewed-editorial-fields-v1",
+    slug, locale, field, index,
+    expectedPublishRevision: currentRevision,
+    expectedQuestion, replacementQuestion,
+    postSha256: await digestText(postBefore),
+    overrideSha256: await digestText(overrideRaw)
+  };
+  const approvalDigest = await digestText(JSON.stringify(approval));
+  if (action === "plan") {
+    return {
+      success: true, action: "plan", changed: 0, publishRevision: currentRevision,
+      slug, resourceId, before: {postSha256: approval.postSha256, overrideSha256: approval.overrideSha256},
+      after: {postSha256: await digestText(postAfter), overrideSha256: await digestText(overrideAfter)},
+      approval, approvalDigest
+    };
+  }
+  if (!payload.approval || JSON.stringify(payload.approval) !== JSON.stringify(approval) ||
+      String(payload.approvalDigest || "") !== approvalDigest) {
+    throw new ReviewedConflict("Reviewed editorial approval receipt does not match current D1");
+  }
+  const guards = [
+    check(db, `EXISTS(SELECT 1 FROM ${TABLES.blogPosts} WHERE slug=? AND status='published' AND content_json=?)`, slug, postBefore),
+    check(db, `(SELECT value FROM site_state WHERE key='publish_revision')=?`, String(currentRevision))
+  ];
+  const confirmedOverride = await readOverride(db, resourceId, locale, guards);
+  if (confirmedOverride !== overrideRaw) throw new ReviewedConflict("Spanish page override changed before commit");
+  const writes = [
+    db.prepare(`UPDATE ${TABLES.blogPosts} SET content_json=?,updated_at=CURRENT_TIMESTAMP WHERE slug=?`)
+      .bind(postAfter, slug),
+    writeOverride(db, resourceId, locale, overrideAfter)
+  ];
+  const revision = await finishReview(db, guards, writes);
+  return {
+    success: true, action: "apply", changed: 1, publishRevision: revision.revision,
+    slug, resourceId, before: {postSha256: approval.postSha256, overrideSha256: approval.overrideSha256},
+    after: {postSha256: await digestText(postAfter), overrideSha256: await digestText(overrideAfter)}
+  };
+}
+
 export async function onRequestPost(context) {
   if (!(await authorizedReviewedBlogBatchRequest(context.request, context.env))) return reply({ error: "Unauthorized reviewed batch request" }, 401);
   const db = context.env.LEYA_DB;
@@ -301,6 +392,10 @@ export async function onRequestPost(context) {
   try { payload = await context.request.json(); } catch { return reply({ error: "Invalid JSON" }, 400); }
 
   try {
+    if(payload?.mode==="reviewed-editorial-fields-v1"){
+      if(context.request.headers.get("x-xuyi-publish-intent")!=="explicit-owner-approval")return reply({error:"Explicit reviewed editorial owner intent required"},401);
+      return reply(await reviewedEditorialFields(db,payload));
+    }
     if(payload?.mode==="reviewed-media-fields-v1"){
       if(context.request.headers.get("x-xuyi-publish-intent")!=="explicit-owner-approval")return reply({error:"Explicit reviewed media owner intent required"},401);
       const result=await reviewedMediaFields(db,context.env.LEYA_ASSETS,payload);
