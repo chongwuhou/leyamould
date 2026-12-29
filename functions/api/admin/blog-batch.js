@@ -372,7 +372,7 @@ async function reviewedEditorialFields(db, payload) {
   const approvalKeys = ["mode", "slug", "locale", "field", "index", "expectedPublishRevision",
     "expectedQuestion", "replacementQuestion", "postSha256", "overrideSha256"];
   if (!payload.approval || typeof payload.approval !== "object" ||
-      Object.keys(payload.approval).sort().join("|") !== approvalKeys.join("|") ||
+      Object.keys(payload.approval).sort().join("|") !== approvalKeys.slice().sort().join("|") ||
       await digestText(payload.approval) !== approvalDigest ||
       String(payload.approvalDigest || "") !== approvalDigest) {
     throw new ReviewedConflict("Reviewed editorial approval receipt does not match current D1");
