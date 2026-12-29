@@ -335,6 +335,16 @@ def rich_news_body(locale: str, item: dict, category_label: str) -> str:
         if lang == "es":
             related = _domain_state().spanish_editorial_copy(related)
         def related_text(field: str) -> str:
+            # A published row may expose the English scalar together with a
+            # sibling titleEs/summaryEs. Prefer that explicit reviewed
+            # translation before the generic glossary; otherwise the card
+            # becomes mechanical English-Spanish word substitution.
+            if lang == "es":
+                localized = related.get(field + "Es")
+                if isinstance(localized, dict):
+                    localized = localized.get("es") or localized.get("en")
+                if str(localized or "").strip():
+                    return str(localized).strip()
             value = related.get(field)
             if isinstance(value, dict):
                 return str(value.get(lang) or ("" if lang == "es" else value.get("en") or "")).strip()
