@@ -62,8 +62,11 @@ function post(slug, oldQuestion = OLD) {
     slug,
     category: "news",
     title: "Reviewed mould fixture",
-    faqs,
-    editorial: { category: "news", faqs: faqs.map(item => ({ ...item })) },
+    faqs: { en: faqs.map(item => ({ ...item })), es: faqs.map(item => ({ ...item })) },
+    editorial: {
+      category: "news",
+      faqs: { en: faqs.map(item => ({ ...item })), es: faqs.map(item => ({ ...item })) }
+    },
     untouched: "owner-value"
   };
 }
