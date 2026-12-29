@@ -1072,3 +1072,4 @@ LEYA 默认使用审核过的第一方或明确许可媒体，压缩为 WebP 后
 - 入口仍是 `/api/admin/blog-batch`，必须带 `x-xuyi-publish-intent: explicit-owner-approval`；服务端先读取当前 D1 文章、对应语种 override 和 publish_revision，逐项校验旧值，再用 `check()` + `finishReview()` + `readOverride()/writeOverride()` 在同一事务中更新。任何负责人改动、版本变化或 override 差异都返回冲突并保持不写。
 - 先用 action=plan 取得当前行 SHA、override SHA、发布版本和 approvalDigest；apply 必须提交完全一致的 approval。成功只递增一次 publish_revision，其他正文、日期、slug、媒体和英语字段不得变化。
 - 2026-12-29 的西语 FAQ 修订计划保存在 `content_batches/reviewed-editorial-20261229/cavity-label-faq.json`；正常流程是执行现有 `publish-reviewed-mould-blog.yml`，完成 D1 CAS 后再走两次干净构建和生产逐页复核。不得直接 SQL、改静态 HTML、添加逐文章渲染替换或创建自动触发器。
+- 编辑修订工作流使用独立的 `reviewed_editorial_approval` 输入，不能复用媒体批准框；先留空执行 `action=plan`，再把计划返回的完整 `{approval, approvalDigest}` 原样传回一次 `action=apply`。Python 请求固定为 `request_json(path, token, payload)`，服务端对 approval 对象做排序键的规范化 SHA-256，避免 JSON 键序造成误拒；无真实 plan 回执和负责人批准不得 Apply。
