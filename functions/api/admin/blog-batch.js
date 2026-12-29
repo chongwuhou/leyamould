@@ -304,8 +304,8 @@ async function reviewedEditorialFields(db, payload) {
   const expectedQuestion = String(payload?.expectedQuestion || "");
   const replacementQuestion = String(payload?.replacementQuestion || "");
   if (!["plan", "apply"].includes(action) ||
-      !slugPattern.test(slug) || locale !== "es" || field !== "faq.question" ||
-      index !== 2 || !expectedQuestion || !replacementQuestion ||
+      !slugPattern.test(slug) || !["en", "es"].includes(locale) || field !== "faq.question" ||
+      !Number.isInteger(index) || index < 0 || index > 3 || !expectedQuestion || !replacementQuestion ||
       expectedQuestion === replacementQuestion) {
     throw new ReviewedConflict("Invalid reviewed editorial field patch");
   }
@@ -313,8 +313,8 @@ async function reviewedEditorialFields(db, payload) {
   if (!row || row.status !== "published") throw new ReviewedConflict("Published article not found");
   let post;
   try { post = JSON.parse(row.content_json); } catch { throw new ReviewedConflict("Published article JSON is invalid"); }
-  const postFaq = post?.faqs?.es;
-  const editorialFaq = post?.editorial?.faqs?.es;
+  const postFaq = post?.faqs?.[locale];
+  const editorialFaq = post?.editorial?.faqs?.[locale];
   if (!Array.isArray(postFaq) || !Array.isArray(editorialFaq) ||
       !postFaq[index] || !editorialFaq[index] ||
       postFaq[index].question !== expectedQuestion ||
@@ -339,8 +339,8 @@ async function reviewedEditorialFields(db, payload) {
   if (!Number.isSafeInteger(currentRevision)) throw new ReviewedConflict("Invalid publication revision");
   const postBefore = String(row.content_json);
   const postAfterObject = JSON.parse(postBefore);
-  postAfterObject.faqs.es[index].question = replacementQuestion;
-  postAfterObject.editorial.faqs.es[index].question = replacementQuestion;
+  postAfterObject.faqs[locale][index].question = replacementQuestion;
+  postAfterObject.editorial.faqs[locale][index].question = replacementQuestion;
   const postAfter = JSON.stringify(postAfterObject);
   const overrideAfterObject = {...override, mainHtml: currentHtml.replace(expectedQuestion, replacementQuestion)};
   const overrideAfter = JSON.stringify(overrideAfterObject);
