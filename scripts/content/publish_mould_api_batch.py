@@ -60,6 +60,24 @@ def report_build(required: bool) -> None:
             stream.write("build_required=" + ("true" if required else "false") + "\n")
 
 
+
+def reviewed_editorial_fields_mode(payload: dict, token: str) -> None:
+    if payload.get("mode") != "reviewed-editorial-fields-v1":
+        raise SystemExit("Unexpected reviewed editorial mode")
+    if payload.get("action") not in ("plan", "apply"):
+        raise SystemExit("A reviewed editorial plan or approved apply is required")
+    result = request_json("/api/admin/blog-batch", payload | {}, token)
+    if result.get("success") is not True or result.get("action") != payload.get("action"):
+        raise SystemExit("Reviewed editorial operation not confirmed: " + json.dumps(result, ensure_ascii=False))
+    print("LEYA_REVIEWED_EDITORIAL_" + str(payload["action"]).upper(),
+          json.dumps(result, ensure_ascii=False, sort_keys=True))
+    if payload.get("action") == "apply":
+        if result.get("changed") != 1 or not isinstance(result.get("publishRevision"), int):
+            raise SystemExit("Reviewed editorial patch was not committed exactly once")
+        report_build(True)
+    else:
+        report_build(False)
+
 def reviewed_media_mode(payload: dict, token: str) -> None:
     # An owner-reviewed apply carries the exact prior preview receipt. Plan
     # never triggers a build; this mode never uploads or replaces R2 bytes.
@@ -175,6 +193,9 @@ def main() -> None:
     batch_path = Path(sys.argv[1]).resolve()
     payload = json.loads(batch_path.read_text(encoding="utf-8"))
     approval = os.environ.get("LEYA_REVIEWED_MEDIA_APPROVAL", "").strip()
+    if payload.get("mode") == "reviewed-editorial-fields-v1":
+        reviewed_editorial_fields_mode(payload, token)
+        return
     if payload.get("mode") == "reviewed-media-fields-v1":
         if approval:
             if len(approval) > 50000 or payload.get("action") != "plan" or "approval" in payload:
