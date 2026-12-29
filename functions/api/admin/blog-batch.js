@@ -360,7 +360,7 @@ async function reviewedEditorialFields(db, payload) {
     postSha256: await digestText(postBefore),
     overrideSha256: await digestText(overrideRaw)
   };
-  const approvalDigest = await digestText(JSON.stringify(approval));
+  const approvalDigest = await digestText(approval);
   if (action === "plan") {
     return {
       success: true, action: "plan", changed: 0, publishRevision: currentRevision,
