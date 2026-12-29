@@ -1,0 +1,10 @@
+{
+  "mode": "reviewed-editorial-fields-v1",
+  "action": "plan",
+  "slug": "cap-mould-repeat-trial-decision-checklist",
+  "locale": "es",
+  "field": "faq.question",
+  "index": 2,
+  "expectedQuestion": "¿Qué ocurre si las muestras anteriores no tienen cavidad?",
+  "replacementQuestion": "¿Qué ocurre si las muestras anteriores no están identificadas por número de cavidad?"
+}
