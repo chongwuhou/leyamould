@@ -1113,3 +1113,10 @@ LEYA 默认使用审核过的第一方或明确许可媒体，压缩为 WebP 后
 - 2026-12-29 的西语 FAQ 修订计划保存在 `content_batches/reviewed-editorial-20261229/cavity-label-faq.json`；正常流程是执行现有 `publish-reviewed-mould-blog.yml`，完成 D1 CAS 后再走两次干净构建和生产逐页复核。不得直接 SQL、改静态 HTML、添加逐文章渲染替换或创建自动触发器。
 - 编辑修订工作流使用独立的 `reviewed_editorial_approval` 输入，不能复用媒体批准框；先留空执行 `action=plan`，再把计划返回的完整 `{approval, approvalDigest}` 原样传回一次 `action=apply`。Python 请求固定为 `request_json(path, token, payload)`，服务端对 approval 对象做排序键的规范化 SHA-256，避免 JSON 键序造成误拒；无真实 plan 回执和负责人批准不得 Apply。
 
+
+
+### 附录 M：2026-12-30 B2B 采购文章批次
+
+- 本批通过正式 reviewed batch 发布链写入 3 篇英文/西班牙语 News：`cap-mould-cooling-water-leak-test-rfq`、`bottle-cap-mould-shipping-checklist-before-dispatch`、`cap-mould-injection-machine-compatibility-rfq`。
+- R2 封面为三张独立 1200×800 WebP，SHA-256 分别为 `a833d33093fa42fd4085b6fd885efc41338b1b9e940d96336a8b8a7da34970c7`、`65e95a88fc9278c2ad3c04c3c3ffb57344f8a6dcab7697a0dd03150bcec104e2`、`aae5f21b17b64048fb02ddf13b9c730a5bd7dd44dc278f25e1018d83a0f77a03`；来源、作者、许可、裁剪说明和适用边界随 D1 字段保存。
+- D1 回执：3 posts、3 translations、3 routes，`publishRevision=75`。这条记录只作发布追踪；最终完成仍须以双次干净构建、Pages 部署和 6 个正式语言 URL 的逐页线上复核为准。
