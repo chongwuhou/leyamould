@@ -61,12 +61,33 @@ def report_build(required: bool) -> None:
 
 
 
+def apply_reviewed_editorial_approval(payload: dict, raw_approval: str) -> dict:
+    """Turn a reviewed editorial plan into apply only from the exact plan receipt."""
+    if not raw_approval:
+        return payload
+    if len(raw_approval) > 50000 or payload.get("mode") != "reviewed-editorial-fields-v1" or payload.get("action") != "plan":
+        raise SystemExit("Editorial approval must target the exact reviewed plan file")
+    if "approval" in payload or "approvalDigest" in payload:
+        raise SystemExit("Editorial plan must not contain an approval receipt")
+    try:
+        receipt = json.loads(raw_approval)
+    except json.JSONDecodeError as exc:
+        raise SystemExit("Editorial approval is not valid JSON") from exc
+    if not isinstance(receipt, dict) or set(receipt) != {"approval", "approvalDigest"}:
+        raise SystemExit("Editorial approval must contain only approval and approvalDigest")
+    approval = receipt["approval"]
+    digest = receipt["approvalDigest"]
+    if not isinstance(approval, dict) or not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise SystemExit("Editorial approval receipt has an invalid shape")
+    return {**payload, "action": "apply", "approval": approval, "approvalDigest": digest}
+
+
 def reviewed_editorial_fields_mode(payload: dict, token: str) -> None:
     if payload.get("mode") != "reviewed-editorial-fields-v1":
         raise SystemExit("Unexpected reviewed editorial mode")
     if payload.get("action") not in ("plan", "apply"):
         raise SystemExit("A reviewed editorial plan or approved apply is required")
-    result = request_json("/api/admin/blog-batch", payload, token)
+    result = request_json("/api/admin/blog-batch", token, payload)
     if result.get("success") is not True or result.get("action") != payload.get("action"):
         raise SystemExit("Reviewed editorial operation not confirmed: " + json.dumps(result, ensure_ascii=False))
     print("LEYA_REVIEWED_EDITORIAL_" + str(payload["action"]).upper(),
@@ -193,7 +214,9 @@ def main() -> None:
     batch_path = Path(sys.argv[1]).resolve()
     payload = json.loads(batch_path.read_text(encoding="utf-8"))
     approval = os.environ.get("LEYA_REVIEWED_MEDIA_APPROVAL", "").strip()
+    editorial_approval = os.environ.get("LEYA_REVIEWED_EDITORIAL_APPROVAL", "").strip()
     if payload.get("mode") == "reviewed-editorial-fields-v1":
+        payload = apply_reviewed_editorial_approval(payload, editorial_approval)
         reviewed_editorial_fields_mode(payload, token)
         return
     if payload.get("mode") == "reviewed-media-fields-v1":
