@@ -1,7 +1,5 @@
 name: Publish reviewed LEYA mould Blog batch
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       batch_path:
@@ -24,13 +22,12 @@ permissions:
   actions: write
 jobs:
   publish-reviewed-batch:
-    if: github.event_name != 'push' || github.event.head_commit.message == '[LEYA_ES_CTA_APPLY_20261230]'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       LEYA_SITE_ORIGIN: https://leyamould.com
-      BATCH_PATH: ${{ inputs.batch_path || 'content_batches/reviewed-editorial-20261230/es-cta-sync.json' }}
+      BATCH_PATH: ${{ inputs.batch_path }}
       LEYA_REVIEWED_MEDIA_APPROVAL: ${{ inputs.reviewed_media_approval }}
       LEYA_REVIEWED_EDITORIAL_APPROVAL: ${{ inputs.reviewed_editorial_approval }}
     steps:
@@ -48,16 +45,6 @@ jobs:
             base="${file%.b64}"
             base64 --decode "$file" > "$base"
           done
-      - name: Load one-time reviewed editorial approval
-        if: github.event_name == 'push'
-        run: |
-          set -euo pipefail
-          test -f content_batches/reviewed-editorial-20261230/approval.json
-          {
-            echo 'LEYA_REVIEWED_EDITORIAL_APPROVAL<<LEYA_APPROVAL'
-            cat content_batches/reviewed-editorial-20261230/approval.json
-            printf '\nLEYA_APPROVAL\n'
-          } >> "$GITHUB_ENV"
       - name: Publish reviewed covers to R2 and content to D1
         id: publish
         run: python scripts/content/publish_mould_api_batch.py "$BATCH_PATH"
