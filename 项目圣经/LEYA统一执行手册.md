@@ -1130,3 +1130,5 @@ LEYA 默认使用审核过的第一方或明确许可媒体，压缩为 WebP 后
 
 
 - 2026-12-30 追加规则：`reviewed-editorial-content-v1` 的 `introEs` 修订必须同步 flat `post.introEs` 与 `post.editorial.intro.es`；若 override 已先写入新值，CAS 允许幂等读回但仍必须证明至少一个 D1 owner 字段持有旧值。这样不会让结构化渲染重新显示旧 lede。
+
+- 2026-12-30 追加回执：机器兼容性稿的西语 `introEs` 已用同一 reviewed CAS 同步 `post.introEs` 与 `post.editorial.intro.es`，计划 revision 76，Apply `changed=1`、revision 77；override 原值 SHA 与 after SHA 相同，说明不再重复写已修正 HTML。后续验收必须同时检查结构化 D1 字段和最终可见 lede。
