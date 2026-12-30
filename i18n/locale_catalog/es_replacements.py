@@ -1047,7 +1047,7 @@ _MIXED_CLEANUP_REPLACEMENTS = (
     # Remaining legacy words found in product cards, FAQs and testimonials.
     # These are deliberately conservative technical/UI translations; model
     # codes, standards and country names stay unchanged.
-    ("stayed", "se mantuvo"), ("stays", "permanece"), ("reduce", "reducen"),
+    ("stayed", "se mantuvo"), ("stays", "permanece"),
     ("operations", "operaciones"), ("engineer", "ingeniero"), ("sizes", "tamaños"),
     ("helped", "ayudó"), ("evaluated", "evaluadas"), ("traceability", "trazabilidad"),
     ("tests", "pruebas"), ("millions", "millones"), ("improved", "mejoró"),
@@ -1104,7 +1104,7 @@ _MIXED_CLEANUP_REPLACEMENTS = (
     ("blowing", "soplado"), ("clarified", "aclarado"), ("developed", "desarrollado"),
     ("develop", "desarrollar"), ("feasibility", "viabilidad"), ("scan", "escaneado"),
     ("prepared", "preparadas"), ("captured", "registradas"), ("testing", "pruebas"),
-    ("improved", "mejoró"), ("reduce", "reducen"), ("reduced", "redujo"),
+    ("improved", "mejoró"), ("reduced", "redujo"),
     ("straightforward", "sencillo"), ("quickly", "rápidamente"), ("smoothly", "suavemente"),
     ("considered", "considerado"), ("maintain", "mantener"), ("secure", "seguro"),
     ("approve", "aprobar"), ("bridge", "puente"), ("compatibility", "compatibilidad"),

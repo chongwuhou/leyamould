@@ -83,6 +83,8 @@ def main():
     assert spanish_ui_text("El uso previsto de la tapa.") == "El uso previsto de la tapa."
     # Spanish already uses the same singular adjective; never pluralize it via an English cleanup rule.
     assert spanish_ui_text("La diferencia visible queda registrada.") == "La diferencia visible queda registrada."
+    assert spanish_ui_text("Una etiqueta clara reduce el riesgo.") == "Una etiqueta clara reduce el riesgo."
+    assert spanish_ui_text("Las etiquetas claras reducen el riesgo.") == "Las etiquetas claras reducen el riesgo."
     # The seven real historical release packets + the original 24-article registry.
     packet_paths = sorted(p for p in (ROOT / "content_batches").glob("*/payload.json")
                           if "2026-11-30" <= p.parent.name[:10] <= "2026-12-08")
