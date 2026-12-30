@@ -1,0 +1,18 @@
+{
+  "mode": "reviewed-editorial-content-v1",
+  "action": "plan",
+  "items": [
+    {
+      "slug": "cap-mould-injection-machine-compatibility-rfq",
+      "locale": "es",
+      "sections": [],
+      "fields": [
+        {
+          "path": "ctaEs",
+          "expected": "Envíe la ficha vigente de la máquina, el plano de tapa aprobado y el envolvente objetivo para revisar primero la compatibilidad.",
+          "replacement": "Envíe la ficha vigente de la máquina, el plano de tapa aprobado y la envolvente objetivo para revisar primero la compatibilidad."
+        }
+      ]
+    }
+  ]
+}
