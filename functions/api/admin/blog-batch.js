@@ -173,6 +173,18 @@ function validateMouldPayload(payload) {
     const sections = editorial.sections || {};
     const checklists = editorial.checklist || {};
     const faqs = editorial.faqs || {};
+    const spanishParagraphs = Array.isArray(sections.es) ? sections.es.map(section => String(section?.paragraph || "")) : [];
+    const repeatedTail = new Map();
+    for (const paragraph of spanishParagraphs) {
+      const sentences = paragraph.split(/(?<=[.!?])\s+/).map(value => value.trim()).filter(Boolean);
+      const tail = sentences.slice(-2).join(" ");
+      if (tail.length >= 45 && !/decisiones finales|resultado final|approved drawing|registros de confirmación/i.test(tail)) {
+        repeatedTail.set(tail, (repeatedTail.get(tail) || 0) + 1);
+      }
+    }
+    if ([...repeatedTail.values()].some(value => value > 1)) {
+      throw Error("Spanish editorial sections contain a repeated mechanical tail: " + slug);
+    }
     if (typeof post.title !== "string" || post.title.length < 12 ||
         typeof post.titleEs !== "string" || post.titleEs.length < 12 ||
         typeof post.summary !== "string" || post.summary.length < 25 ||
@@ -396,6 +408,147 @@ async function reviewedEditorialFields(db, payload) {
   };
 }
 
+// A reviewed content patch is the owner-safe path for a small, already
+// published bilingual correction that spans several paragraphs.  It is
+// deliberately narrower than the normal mould batch: the caller must provide
+// the exact old/new paragraph text, the endpoint re-reads both D1 projections
+// and the Spanish page override, and one CAS transaction updates all items.
+async function reviewedEditorialContent(db, payload) {
+  const action = String(payload?.action || "");
+  const items = Array.isArray(payload?.items) ? payload.items : [];
+  if (!["plan", "apply"].includes(action) || items.length < 1 || items.length > 12) {
+    throw new ReviewedConflict("Invalid reviewed editorial content patch");
+  }
+  const currentRevisionRow = await db.prepare("SELECT value FROM site_state WHERE key='publish_revision'").first();
+  const currentRevision = Number(currentRevisionRow?.value);
+  if (!Number.isSafeInteger(currentRevision)) throw new ReviewedConflict("Invalid publication revision");
+  const seen = new Set();
+  const rows = [];
+  const guards = [];
+  for (const item of items) {
+    const slug = String(item?.slug || "");
+    const locale = String(item?.locale || "").toLowerCase();
+    const patches = Array.isArray(item?.sections) ? item.sections : [];
+    const fields = Array.isArray(item?.fields) ? item.fields : [];
+    if (!slugPattern.test(slug) || locale !== "es" || seen.has(slug) || patches.length < 1 || patches.length > 7 ||
+        patches.some(p => !Number.isInteger(Number(p?.index)) || Number(p.index) < 0 || Number(p.index) > 6 ||
+          typeof p?.expectedParagraph !== "string" || typeof p?.replacementParagraph !== "string" ||
+          !p.expectedParagraph || !p.replacementParagraph || p.expectedParagraph === p.replacementParagraph ||
+          /<[^>]+>|[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(p.expectedParagraph + p.replacementParagraph)) ||
+        fields.some(p => !/^(?:introEs|checklist\.es\.\d+)$/.test(String(p?.path || "")) ||
+          typeof p?.expected !== "string" || typeof p?.replacement !== "string" ||
+          !p.expected || !p.replacement || p.expected === p.replacement ||
+          /<[^>]+>|[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(p.expected + p.replacement))) {
+      throw new ReviewedConflict("Invalid reviewed Spanish section patch: " + slug);
+    }
+    seen.add(slug);
+    const row = await db.prepare(`SELECT status,content_json FROM ${TABLES.blogPosts} WHERE slug=?`).bind(slug).first();
+    if (!row || row.status !== "published") throw new ReviewedConflict("Published article not found: " + slug);
+    let post;
+    try { post = JSON.parse(row.content_json); } catch { throw new ReviewedConflict("Published article JSON is invalid: " + slug); }
+    const route = mouldRouteForPost(post);
+    if (!route) throw new ReviewedConflict("Published article has no canonical mould route: " + slug);
+    const overrideRow = await db.prepare(`SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id=? AND locale=?`)
+      .bind("page:" + route, locale).first();
+    const overrideRaw = overrideRow?.translated_json ?? null;
+    if (!overrideRaw) throw new ReviewedConflict("Spanish page override not found: " + slug);
+    let override;
+    try { override = JSON.parse(overrideRaw); } catch { throw new ReviewedConflict("Spanish page override JSON is invalid: " + slug); }
+    const currentHtml = String(override?.mainHtml || "");
+    const postBefore = String(row.content_json);
+    const postAfterObject = JSON.parse(postBefore);
+    const sections = postAfterObject?.sections?.[locale];
+    const editorialSections = postAfterObject?.editorial?.sections?.[locale];
+    if (!Array.isArray(sections) || !Array.isArray(editorialSections) || sections.length !== 7 || editorialSections.length !== 7) {
+      throw new ReviewedConflict("Published article sections are not bilingual arrays: " + slug);
+    }
+    const normalized = patches.map(p => ({
+      path: `sections.es.${Number(p.index)}.paragraph`, index: Number(p.index), expectedParagraph: p.expectedParagraph, replacementParagraph: p.replacementParagraph
+    }));
+    if (new Set(normalized.map(p => p.index)).size !== normalized.length) throw new ReviewedConflict("Duplicate section index: " + slug);
+    let overrideAfterHtml = currentHtml;
+    for (const patch of normalized) {
+      if (sections[patch.index]?.paragraph !== patch.expectedParagraph || editorialSections[patch.index]?.paragraph !== patch.expectedParagraph) {
+        throw new ReviewedConflict("Published Spanish section no longer matches the approved old value: " + slug + "#" + patch.index);
+      }
+      if (overrideAfterHtml.split(patch.expectedParagraph).length - 1 !== 1) {
+        throw new ReviewedConflict("Spanish page override does not contain exactly one approved paragraph: " + slug + "#" + patch.index);
+      }
+      sections[patch.index].paragraph = patch.replacementParagraph;
+      editorialSections[patch.index].paragraph = patch.replacementParagraph;
+      overrideAfterHtml = overrideAfterHtml.replace(patch.expectedParagraph, patch.replacementParagraph);
+    }
+    const normalizedFields = fields.map(p => ({path: String(p.path), expected: p.expected, replacement: p.replacement}));
+    const fieldPaths = new Set();
+    for (const patch of normalizedFields) {
+      if (fieldPaths.has(patch.path)) throw new ReviewedConflict("Duplicate editorial field path: " + slug + " " + patch.path);
+      fieldPaths.add(patch.path);
+      let current;
+      const intro = patch.path === "introEs" ? true : false;
+      const checklistMatch = /^checklist\.es\.(\d+)$/.exec(patch.path);
+      if (intro) {
+        current = postAfterObject.introEs;
+        if (current !== patch.expected) throw new ReviewedConflict("Published Spanish intro no longer matches the approved old value: " + slug);
+        postAfterObject.introEs = patch.replacement;
+      } else if (checklistMatch) {
+        const index = Number(checklistMatch[1]);
+        if (!Array.isArray(postAfterObject?.checklist?.es) || !Array.isArray(postAfterObject?.editorial?.checklist?.es) ||
+            postAfterObject.checklist.es[index] !== patch.expected || postAfterObject.editorial.checklist.es[index] !== patch.expected) {
+          throw new ReviewedConflict("Published Spanish checklist no longer matches the approved old value: " + slug + "#" + index);
+        }
+        postAfterObject.checklist.es[index] = patch.replacement;
+        postAfterObject.editorial.checklist.es[index] = patch.replacement;
+      }
+      if (overrideAfterHtml.split(patch.expected).length - 1 !== 1) {
+        throw new ReviewedConflict("Spanish page override does not contain exactly one approved field value: " + slug + " " + patch.path);
+      }
+      overrideAfterHtml = overrideAfterHtml.replace(patch.expected, patch.replacement);
+    }
+    const postAfter = JSON.stringify(postAfterObject);
+    const overrideAfter = JSON.stringify({...override, mainHtml: overrideAfterHtml});
+    const patchDigests = [];
+    for (const patch of normalized) {
+      patchDigests.push({path: patch.path, expectedSha256: await digestText(patch.expectedParagraph), replacementSha256: await digestText(patch.replacementParagraph)});
+    }
+    for (const patch of normalizedFields) {
+      patchDigests.push({path: patch.path, expectedSha256: await digestText(patch.expected), replacementSha256: await digestText(patch.replacement)});
+    }
+    rows.push({
+      slug, locale, route, postBefore, postAfter, overrideRaw, overrideAfter,
+      beforePostSha256: await digestText(postBefore), beforeOverrideSha256: await digestText(overrideRaw),
+      afterPostSha256: await digestText(postAfter), afterOverrideSha256: await digestText(overrideAfter),
+      patches: patchDigests
+    });
+  }
+  const approval = {
+    mode: "reviewed-editorial-content-v1", expectedPublishRevision: currentRevision,
+    items: rows.map(row => ({slug: row.slug, locale: row.locale, route: row.route,
+      patches: row.patches, beforePostSha256: row.beforePostSha256, beforeOverrideSha256: row.beforeOverrideSha256,
+      afterPostSha256: row.afterPostSha256, afterOverrideSha256: row.afterOverrideSha256}))
+  };
+  const approvalDigest = await digestText(approval);
+  if (action === "plan") {
+    return {success: true, action: "plan", changed: 0, publishRevision: currentRevision,
+      items: approval.items, approval, approvalDigest};
+  }
+  if (!payload.approval || typeof payload.approval !== "object" || await digestText(payload.approval) !== approvalDigest ||
+      String(payload.approvalDigest || "") !== approvalDigest) {
+    throw new ReviewedConflict("Reviewed editorial content approval receipt does not match current D1");
+  }
+  for (const row of rows) {
+    guards.push(check(db, `EXISTS(SELECT 1 FROM ${TABLES.blogPosts} WHERE slug=? AND status='published' AND content_json=?)`, row.slug, row.postBefore));
+    guards.push(check(db, `(SELECT translated_json FROM ${TABLES.translationOverrides} WHERE resource_id=? AND locale=?)=?`, "page:" + row.route, row.locale, row.overrideRaw));
+  }
+  guards.push(check(db, `(SELECT value FROM site_state WHERE key='publish_revision')=?`, String(currentRevision)));
+  const writes = rows.flatMap(row => [
+    db.prepare(`UPDATE ${TABLES.blogPosts} SET content_json=?,updated_at=CURRENT_TIMESTAMP WHERE slug=?`).bind(row.postAfter, row.slug),
+    writeOverride(db, "page:" + row.route, row.locale, row.overrideAfter)
+  ]);
+  const revision = await finishReview(db, guards, writes);
+  return {success: true, action: "apply", changed: rows.length, publishRevision: revision.revision,
+    items: approval.items};
+}
+
 export async function onRequestPost(context) {
   if (!(await authorizedReviewedBlogBatchRequest(context.request, context.env))) return reply({ error: "Unauthorized reviewed batch request" }, 401);
   const db = context.env.LEYA_DB;
@@ -407,6 +560,10 @@ export async function onRequestPost(context) {
     if(payload?.mode==="reviewed-editorial-fields-v1"){
       if(context.request.headers.get("x-xuyi-publish-intent")!=="explicit-owner-approval")return reply({error:"Explicit reviewed editorial owner intent required"},401);
       return reply(await reviewedEditorialFields(db,payload));
+    }
+    if(payload?.mode==="reviewed-editorial-content-v1"){
+      if(context.request.headers.get("x-xuyi-publish-intent")!=="explicit-owner-approval")return reply({error:"Explicit reviewed editorial owner intent required"},401);
+      return reply(await reviewedEditorialContent(db,payload));
     }
     if(payload?.mode==="reviewed-media-fields-v1"){
       if(context.request.headers.get("x-xuyi-publish-intent")!=="explicit-owner-approval")return reply({error:"Explicit reviewed media owner intent required"},401);
@@ -476,6 +633,7 @@ export async function onRequestPost(context) {
     return reply({ error: "D1 batch operation failed: " + String(error?.message || "unknown error").slice(0, 240) }, 500);
   }
 }
+
 
 
 

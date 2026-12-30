@@ -60,6 +60,14 @@ blog = source("functions/api/admin/blog.js")
 assert "/products/<sku>/" in blog
 assert re.search(r"matchAll\(/.*\\/product.*\\.html", blog)
 
+# New bilingual News batches must have a single, useful Spanish conclusion per
+# section; the reviewed editor patch remains the only owner-safe correction
+# path for already published rows.
+blog_batch = source("functions/api/admin/blog-batch.js")
+assert 'reviewed-editorial-content-v1' in blog_batch
+assert 'repeated mechanical tail' in blog_batch
+assert 'Spanish page override does not contain exactly one approved paragraph' in blog_batch
+
 security = source("functions/_shared/admin-security.js")
 for legacy_path in ('"brands"', '"filter-types"', '"replacement-filters"', '"shipping-logistics"'):
     assert legacy_path not in security, legacy_path
@@ -89,6 +97,7 @@ assert "Published model references require an HTTPS source URL and source image"
 assert "Published model references require an owner review timestamp" not in model_api
 
 print("LEYA_MOULD_BACKEND_CONTRACT_PASSED")
+
 
 
 

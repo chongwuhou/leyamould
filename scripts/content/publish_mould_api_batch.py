@@ -101,6 +101,40 @@ def reviewed_editorial_fields_mode(payload: dict, token: str) -> None:
     else:
         report_build(False)
 
+
+def apply_reviewed_editorial_content_approval(payload: dict, raw_approval: str) -> dict:
+    """Attach the exact owner-reviewed multi-paragraph plan receipt."""
+    if len(raw_approval) > 50000 or payload.get("mode") != "reviewed-editorial-content-v1" or payload.get("action") != "plan":
+        raise SystemExit("Editorial content approval must target the exact reviewed plan file")
+    if "approval" in payload or "approvalDigest" in payload:
+        raise SystemExit("Editorial content plan must not contain an approval receipt")
+    try:
+        receipt = json.loads(raw_approval)
+    except json.JSONDecodeError as exc:
+        raise SystemExit("Editorial content approval is not valid JSON") from exc
+    if not isinstance(receipt, dict) or set(receipt) != {"approval", "approvalDigest"}:
+        raise SystemExit("Editorial content approval must contain only approval and approvalDigest")
+    approval, digest = receipt["approval"], receipt["approvalDigest"]
+    if not isinstance(approval, dict) or not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise SystemExit("Editorial content approval receipt has an invalid shape")
+    return {**payload, "action": "apply", "approval": approval, "approvalDigest": digest}
+
+
+def reviewed_editorial_content_mode(payload: dict, token: str) -> None:
+    if payload.get("mode") != "reviewed-editorial-content-v1" or payload.get("action") not in ("plan", "apply"):
+        raise SystemExit("A reviewed editorial content plan or approved apply is required")
+    result = request_json("/api/admin/blog-batch", token, payload)
+    if result.get("success") is not True or result.get("action") != payload.get("action"):
+        raise SystemExit("Reviewed editorial content operation not confirmed: " + json.dumps(result, ensure_ascii=False))
+    print("LEYA_REVIEWED_EDITORIAL_CONTENT_" + str(payload["action"]).upper(),
+          json.dumps(result, ensure_ascii=False, sort_keys=True))
+    if payload.get("action") == "apply":
+        if result.get("changed") != len(payload.get("items") or []) or not isinstance(result.get("publishRevision"), int):
+            raise SystemExit("Reviewed editorial content patch was not committed exactly once")
+        report_build(True)
+    else:
+        report_build(False)
+
 def reviewed_media_mode(payload: dict, token: str) -> None:
     # An owner-reviewed apply carries the exact prior preview receipt. Plan
     # never triggers a build; this mode never uploads or replaces R2 bytes.
@@ -221,6 +255,13 @@ def main() -> None:
         payload = apply_reviewed_editorial_approval(payload, editorial_approval)
         reviewed_editorial_fields_mode(payload, token)
         return
+    if payload.get("mode") == "reviewed-editorial-content-v1":
+        if approval:
+            raise SystemExit("Reviewed media approval must target a media payload")
+        if editorial_approval:
+            payload = apply_reviewed_editorial_content_approval(payload, editorial_approval)
+        reviewed_editorial_content_mode(payload, token)
+        return
     if payload.get("mode") == "reviewed-media-fields-v1":
         if editorial_approval:
             raise SystemExit("Reviewed editorial approval must target an editorial payload")
@@ -258,5 +299,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
