@@ -156,6 +156,21 @@ async function ensureMouldRouteRegistry(db) {
   )`).run();
 }
 
+function assertNoRepeatedMechanicalSpanishTail(post, slug) {
+  const paragraphs = Array.isArray(post?.editorial?.sections?.es) ? post.editorial.sections.es.map(section => String(section?.paragraph || "")) : [];
+  const repeatedTail = new Map();
+  for (const paragraph of paragraphs) {
+    const sentences = paragraph.split(/(?<=[.!?])\s+/).map(value => value.trim()).filter(Boolean);
+    const tail = sentences.slice(-2).join(" ");
+    if (tail.length >= 45 && !/decisiones finales|resultado final|approved drawing|registros de confirmación/i.test(tail)) {
+      repeatedTail.set(tail, (repeatedTail.get(tail) || 0) + 1);
+    }
+  }
+  if ([...repeatedTail.values()].some(value => value > 1)) {
+    throw new ReviewedConflict("Spanish editorial sections contain a repeated mechanical tail: " + slug);
+  }
+}
+
 function validateMouldPayload(payload) {
   if (!payload || !Array.isArray(payload.posts) || payload.posts.length < 1 || payload.posts.length > 12 ||
       (payload.translations != null && !Array.isArray(payload.translations)) ||
@@ -173,18 +188,6 @@ function validateMouldPayload(payload) {
     const sections = editorial.sections || {};
     const checklists = editorial.checklist || {};
     const faqs = editorial.faqs || {};
-    const spanishParagraphs = Array.isArray(sections.es) ? sections.es.map(section => String(section?.paragraph || "")) : [];
-    const repeatedTail = new Map();
-    for (const paragraph of spanishParagraphs) {
-      const sentences = paragraph.split(/(?<=[.!?])\s+/).map(value => value.trim()).filter(Boolean);
-      const tail = sentences.slice(-2).join(" ");
-      if (tail.length >= 45 && !/decisiones finales|resultado final|approved drawing|registros de confirmación/i.test(tail)) {
-        repeatedTail.set(tail, (repeatedTail.get(tail) || 0) + 1);
-      }
-    }
-    if ([...repeatedTail.values()].some(value => value > 1)) {
-      throw Error("Spanish editorial sections contain a repeated mechanical tail: " + slug);
-    }
     if (typeof post.title !== "string" || post.title.length < 12 ||
         typeof post.titleEs !== "string" || post.titleEs.length < 12 ||
         typeof post.summary !== "string" || post.summary.length < 25 ||
@@ -221,6 +224,7 @@ async function publishMouldBatch(db, payload, bucket) {
     if(!route)throw new ReviewedConflict("Mould category has no canonical route");
     const old=await db.prepare(`SELECT status,content_json FROM ${TABLES.blogPosts} WHERE slug=?`).bind(slug).first();
     const exactHistorical=old?.status==="published"&&old.content_json===JSON.stringify(post)&&!item.mediaReview;
+    if(!old || (old.status==="draft" && promoteDrafts)) assertNoRepeatedMechanicalSpanishTail(post,slug);
     if(!exactHistorical)requireNewMouldCategories(post);
     if(route.startsWith("/news/")){
       // New reviewed News requires actual visual/legal evidence; an unchanged
