@@ -635,7 +635,7 @@ _GENERAL_REPLACEMENTS = (
     ("leak", "fuga"), ("leak-proof", "antifugas"), ("documented", "documentado"),
     ("records", "registros"), ("cosmetic", "cosmético"), ("finish", "acabado"),
     ("intended", "previsto"), ("brief", "documento técnico"), ("easier", "más fácil"),
-    ("staged", "escalonado"), ("visible", "visibles"), ("create", "crean"),
+    ("staged", "escalonado"), ("create", "crean"),
     ("integrated", "integrado"), ("one", "uno"), ("lifetime", "vida útil"),
     ("shipment", "envío"), ("runs", "funciona"), ("milestones", "hitos"),
     ("conversation", "conversación"), ("remains", "permanece"), ("remain", "permanecen"),
