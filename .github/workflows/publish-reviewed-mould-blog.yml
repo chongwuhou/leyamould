@@ -56,7 +56,7 @@ jobs:
           {
             echo 'LEYA_REVIEWED_EDITORIAL_APPROVAL<<LEYA_APPROVAL'
             cat content_batches/reviewed-editorial-20261230/approval.json
-            printf '\\nLEYA_APPROVAL\\n'
+            printf '\nLEYA_APPROVAL\n'
           } >> "$GITHUB_ENV"
       - name: Publish reviewed covers to R2 and content to D1
         id: publish
