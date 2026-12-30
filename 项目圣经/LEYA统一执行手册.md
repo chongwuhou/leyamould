@@ -1120,3 +1120,10 @@ LEYA 默认使用审核过的第一方或明确许可媒体，压缩为 WebP 后
 - 本批通过正式 reviewed batch 发布链写入 3 篇英文/西班牙语 News：`cap-mould-cooling-water-leak-test-rfq`、`bottle-cap-mould-shipping-checklist-before-dispatch`、`cap-mould-injection-machine-compatibility-rfq`。
 - R2 封面为三张独立 1200×800 WebP，SHA-256 分别为 `a833d33093fa42fd4085b6fd885efc41338b1b9e940d96336a8b8a7da34970c7`、`65e95a88fc9278c2ad3c04c3c3ffb57344f8a6dcab7697a0dd03150bcec104e2`、`aae5f21b17b64048fb02ddf13b9c730a5bd7dd44dc278f25e1018d83a0f77a03`；来源、作者、许可、裁剪说明和适用边界随 D1 字段保存。
 - D1 回执：3 posts、3 translations、3 routes，`publishRevision=75`。这条记录只作发布追踪；最终完成仍须以双次干净构建、Pages 部署和 6 个正式语言 URL 的逐页线上复核为准。
+
+
+### 附录 N：2026-12-30 西语采购文章源修订
+
+- 对 `cap-mould-cooling-water-leak-test-rfq`、`bottle-cap-mould-shipping-checklist-before-dispatch`、`cap-mould-injection-machine-compatibility-rfq` 的西语源字段执行了 reviewed-editorial-content-v1 精确 CAS：移除 21 处跨段机械重复尾句，并修正冷却、发运清单和机器兼容性中的四处语法/术语问题；英文、URL、日期、图片归因、FAQ 其余字段保持不变。
+- 计划回执为 `publishRevision=75`，Apply 实际 `changed=3`、`publishRevision=76`；计划/审批摘要和三条 before/after 字段 SHA 保存在 Actions 回执，未写普通 CMS 整行、未改静态 HTML。
+- 新文章门禁已加入通用重复尾句检测（仅新稿/草稿转发布，保留必要最终边界声明和旧已发布文章兼容），并验证西语字段与可见 HTML/FAQPage 同步。后续仍须以双次干净构建、Pages 部署和三篇英西六个正式 URL 的逐页线上复核为准。
