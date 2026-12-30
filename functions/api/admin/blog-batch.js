@@ -434,7 +434,7 @@ async function reviewedEditorialContent(db, payload) {
     const locale = String(item?.locale || "").toLowerCase();
     const patches = Array.isArray(item?.sections) ? item.sections : [];
     const fields = Array.isArray(item?.fields) ? item.fields : [];
-    if (!slugPattern.test(slug) || locale !== "es" || seen.has(slug) || patches.length < 1 || patches.length > 7 ||
+    if (!slugPattern.test(slug) || locale !== "es" || seen.has(slug) || (patches.length < 1 && fields.length < 1) || patches.length > 7 ||
         patches.some(p => !Number.isInteger(Number(p?.index)) || Number(p.index) < 0 || Number(p.index) > 6 ||
           typeof p?.expectedParagraph !== "string" || typeof p?.replacementParagraph !== "string" ||
           !p.expectedParagraph || !p.replacementParagraph || p.expectedParagraph === p.replacementParagraph ||
