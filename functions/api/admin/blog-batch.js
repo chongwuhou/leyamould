@@ -439,7 +439,7 @@ async function reviewedEditorialContent(db, payload) {
           typeof p?.expectedParagraph !== "string" || typeof p?.replacementParagraph !== "string" ||
           !p.expectedParagraph || !p.replacementParagraph || p.expectedParagraph === p.replacementParagraph ||
           /<[^>]+>|[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(p.expectedParagraph + p.replacementParagraph)) ||
-        fields.some(p => !/^(?:introEs|checklist\.es\.\d+)$/.test(String(p?.path || "")) ||
+        fields.some(p => !/^(?:introEs|ctaEs|checklist\.es\.\d+)$/.test(String(p?.path || "")) ||
           typeof p?.expected !== "string" || typeof p?.replacement !== "string" ||
           !p.expected || !p.replacement || p.expected === p.replacement ||
           /<[^>]+>|[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(p.expected + p.replacement))) {
@@ -489,7 +489,8 @@ async function reviewedEditorialContent(db, payload) {
       fieldPaths.add(patch.path);
       let current;
       const intro = patch.path === "introEs" ? true : false;
-      const checklistMatch = /^checklist\.es\.(\d+)$/.exec(patch.path);
+      const cta = patch.path === "ctaEs" ? true : false;
+      const checklistMatch = /^checklist\\.es\\.(\\d+)$/.exec(patch.path);
       if (intro) {
         current = postAfterObject.introEs;
         const editorialIntro = postAfterObject?.editorial?.intro;
@@ -511,6 +512,22 @@ async function reviewedEditorialContent(db, payload) {
         if (editorialIntro && typeof editorialIntro === "object" && Object.prototype.hasOwnProperty.call(editorialIntro, "es")) {
           editorialIntro.es = patch.replacement;
         }
+      } else if (cta) {
+        const flatCta = postAfterObject?.cta;
+        const editorialCta = postAfterObject?.editorial?.cta;
+        const flatEs = flatCta && typeof flatCta === "object" ? flatCta.es : undefined;
+        const editorialEs = editorialCta && typeof editorialCta === "object" ? editorialCta.es : undefined;
+        if (flatEs !== patch.expected && editorialEs !== patch.expected) {
+          throw new ReviewedConflict("Published Spanish CTA no longer matches the approved old value: " + slug);
+        }
+        if (flatEs !== patch.expected && flatEs !== patch.replacement) {
+          throw new ReviewedConflict("Published Spanish flat CTA was edited outside the approved patch: " + slug);
+        }
+        if (editorialEs !== undefined && editorialEs !== patch.expected && editorialEs !== patch.replacement) {
+          throw new ReviewedConflict("Published Spanish editorial CTA was edited outside the approved patch: " + slug);
+        }
+        if (flatCta && typeof flatCta === "object" && Object.prototype.hasOwnProperty.call(flatCta, "es")) flatCta.es = patch.replacement;
+        if (editorialCta && typeof editorialCta === "object" && Object.prototype.hasOwnProperty.call(editorialCta, "es")) editorialCta.es = patch.replacement;
       } else if (checklistMatch) {
         const index = Number(checklistMatch[1]);
         if (!Array.isArray(postAfterObject?.checklist?.es) || !Array.isArray(postAfterObject?.editorial?.checklist?.es) ||
