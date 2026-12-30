@@ -24,7 +24,7 @@ permissions:
   actions: write
 jobs:
   publish-reviewed-batch:
-    if: github.event_name != 'push' || github.event.head_commit.message == '[LEYA_ES_INTRO_PLAN_20261230]'
+    if: github.event_name != 'push' || github.event.head_commit.message == '[LEYA_ES_INTRO_PLAN_RETRY_20261230]'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
