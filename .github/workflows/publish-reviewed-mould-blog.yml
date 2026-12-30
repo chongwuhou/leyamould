@@ -24,7 +24,7 @@ permissions:
   actions: write
 jobs:
   publish-reviewed-batch:
-    if: github.event_name != 'push' || github.event.head_commit.message == '[LEYA_ES_CLEANUP_APPLY_20261230]'
+    if: github.event_name != 'push' || github.event.head_commit.message == '[LEYA_ES_CLEANUP_APPLY_20261230_RETRY]'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -46,7 +46,7 @@ jobs:
           {
             echo 'LEYA_REVIEWED_EDITORIAL_APPROVAL<<LEYA_APPROVAL'
             cat content_batches/reviewed-editorial-20261230/approval.json
-            echo 'LEYA_APPROVAL'
+            printf '\nLEYA_APPROVAL\n'
           } >> "$GITHUB_ENV"
       - name: Restore reviewed WebP covers for the selected batch
         run: |
