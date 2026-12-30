@@ -520,10 +520,12 @@ async function reviewedEditorialContent(db, payload) {
         postAfterObject.checklist.es[index] = patch.replacement;
         postAfterObject.editorial.checklist.es[index] = patch.replacement;
       }
-      if (overrideAfterHtml.split(patch.expected).length - 1 !== 1) {
+      const expectedFieldCount = overrideAfterHtml.split(patch.expected).length - 1;
+      const replacementFieldCount = overrideAfterHtml.split(patch.replacement).length - 1;
+      if (!((expectedFieldCount === 1) || (expectedFieldCount === 0 && replacementFieldCount === 1))) {
         throw new ReviewedConflict("Spanish page override does not contain exactly one approved field value: " + slug + " " + patch.path);
       }
-      overrideAfterHtml = overrideAfterHtml.replace(patch.expected, patch.replacement);
+      if (expectedFieldCount === 1) overrideAfterHtml = overrideAfterHtml.replace(patch.expected, patch.replacement);
     }
     const postAfter = JSON.stringify(postAfterObject);
     const overrideAfter = JSON.stringify({...override, mainHtml: overrideAfterHtml});
