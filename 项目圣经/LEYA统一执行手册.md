@@ -1127,3 +1127,6 @@ LEYA 默认使用审核过的第一方或明确许可媒体，压缩为 WebP 后
 - 对 `cap-mould-cooling-water-leak-test-rfq`、`bottle-cap-mould-shipping-checklist-before-dispatch`、`cap-mould-injection-machine-compatibility-rfq` 的西语源字段执行了 reviewed-editorial-content-v1 精确 CAS：移除 21 处跨段机械重复尾句，并修正冷却、发运清单和机器兼容性中的四处语法/术语问题；英文、URL、日期、图片归因、FAQ 其余字段保持不变。
 - 计划回执为 `publishRevision=75`，Apply 实际 `changed=3`、`publishRevision=76`；计划/审批摘要和三条 before/after 字段 SHA 保存在 Actions 回执，未写普通 CMS 整行、未改静态 HTML。
 - 新文章门禁已加入通用重复尾句检测（仅新稿/草稿转发布，保留必要最终边界声明和旧已发布文章兼容），并验证西语字段与可见 HTML/FAQPage 同步。后续仍须以双次干净构建、Pages 部署和三篇英西六个正式 URL 的逐页线上复核为准。
+
+
+- 2026-12-30 追加规则：`reviewed-editorial-content-v1` 的 `introEs` 修订必须同步 flat `post.introEs` 与 `post.editorial.intro.es`；若 override 已先写入新值，CAS 允许幂等读回但仍必须证明至少一个 D1 owner 字段持有旧值。这样不会让结构化渲染重新显示旧 lede。
