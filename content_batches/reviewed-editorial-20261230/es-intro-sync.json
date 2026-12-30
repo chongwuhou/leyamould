@@ -1,0 +1,18 @@
+{
+  "mode": "reviewed-editorial-content-v1",
+  "action": "plan",
+  "items": [
+    {
+      "slug": "cap-mould-injection-machine-compatibility-rfq",
+      "locale": "es",
+      "sections": [],
+      "fields": [
+        {
+          "path": "introEs",
+          "expected": "Antes de una RFQ de molde de tapas, no pregunte solo si la prensa tiene tonelaje suficiente. Compras debe enviar la ficha de la máquina y comparar distancia entre columnas, platos, altura del molde, carrera de apertura, expulsión, posición de boquilla, capacidad de disparo, interfaces hidráulicas o de núcleos y servicios con el envolvente del molde. Un molde que encaja por fuerza de cierre puede fallar en boquilla, expulsión o luz. Use una tabla de compatibilidad, cierre datos faltantes y confirme interfaces en revisión y prueba. El resultado es una cotización comparable, no una promesa para cualquier prensa.",
+          "replacement": "Antes de una RFQ de molde de tapas, no pregunte solo si la prensa tiene tonelaje suficiente. Compras debe enviar la ficha de la máquina y comparar distancia entre columnas, platos, altura del molde, carrera de apertura, expulsión, posición de boquilla, capacidad de disparo, interfaces hidráulicas o de núcleos y servicios con la envolvente del molde. Un molde que encaja por fuerza de cierre puede fallar en boquilla, expulsión o luz. Use una tabla de compatibilidad, cierre datos faltantes y confirme interfaces en revisión y prueba. El resultado es una cotización comparable, no una promesa para cualquier prensa."
+        }
+      ]
+    }
+  ]
+}
