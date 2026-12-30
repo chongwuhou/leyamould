@@ -66,6 +66,7 @@ assert re.search(r"matchAll\(/.*\\/product.*\\.html", blog)
 blog_batch = source("functions/api/admin/blog-batch.js")
 assert 'reviewed-editorial-content-v1' in blog_batch
 assert 'repeated mechanical tail' in blog_batch
+assert 'editorialIntro' in blog_batch and 'structured renderer cannot resurrect' in blog_batch
 assert 'Spanish page override does not contain exactly one approved paragraph' in blog_batch
 
 security = source("functions/_shared/admin-security.js")

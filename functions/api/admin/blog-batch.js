@@ -492,8 +492,25 @@ async function reviewedEditorialContent(db, payload) {
       const checklistMatch = /^checklist\.es\.(\d+)$/.exec(patch.path);
       if (intro) {
         current = postAfterObject.introEs;
-        if (current !== patch.expected) throw new ReviewedConflict("Published Spanish intro no longer matches the approved old value: " + slug);
+        const editorialIntro = postAfterObject?.editorial?.intro;
+        const editorialEs = editorialIntro && typeof editorialIntro === "object" ? editorialIntro.es : undefined;
+        // Flat and editorial-shaped rows are both live D1 forms. A reviewed
+        // intro patch must prove the old text still exists in at least one
+        // owner field, then synchronize every existing Spanish copy so the
+        // structured renderer cannot resurrect a stale lede.
+        if (current !== patch.expected && editorialEs !== patch.expected) {
+          throw new ReviewedConflict("Published Spanish intro no longer matches the approved old value: " + slug);
+        }
+        if (current !== patch.expected && current !== patch.replacement) {
+          throw new ReviewedConflict("Published Spanish flat intro was edited outside the approved patch: " + slug);
+        }
+        if (editorialEs !== undefined && editorialEs !== patch.expected && editorialEs !== patch.replacement) {
+          throw new ReviewedConflict("Published Spanish editorial intro was edited outside the approved patch: " + slug);
+        }
         postAfterObject.introEs = patch.replacement;
+        if (editorialIntro && typeof editorialIntro === "object" && Object.prototype.hasOwnProperty.call(editorialIntro, "es")) {
+          editorialIntro.es = patch.replacement;
+        }
       } else if (checklistMatch) {
         const index = Number(checklistMatch[1]);
         if (!Array.isArray(postAfterObject?.checklist?.es) || !Array.isArray(postAfterObject?.editorial?.checklist?.es) ||
