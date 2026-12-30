@@ -162,7 +162,7 @@ function assertNoRepeatedMechanicalSpanishTail(post, slug) {
   for (const paragraph of paragraphs) {
     const sentences = paragraph.split(/(?<=[.!?])\s+/).map(value => value.trim()).filter(Boolean);
     const tail = sentences.slice(-2).join(" ");
-    if (tail.length >= 45 && !/decisiones finales|resultado final|approved drawing|registros de confirmación/i.test(tail)) {
+    if (sentences.length >= 2 && tail.length >= 45 && !/decisiones finales|resultado final|approved drawing|registros de confirmación/i.test(tail)) {
       repeatedTail.set(tail, (repeatedTail.get(tail) || 0) + 1);
     }
   }
