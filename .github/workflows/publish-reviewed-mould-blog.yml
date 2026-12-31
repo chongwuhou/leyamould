@@ -45,6 +45,8 @@ jobs:
             base="${file%.b64}"
             base64 --decode "$file" > "$base"
           done
+      - name: Verify B2B metadata and section quality before D1 write
+        run: python scripts/tests/test_b2b_batch_quality.py "$BATCH_PATH"
       - name: Publish reviewed covers to R2 and content to D1
         id: publish
         run: python scripts/content/publish_mould_api_batch.py "$BATCH_PATH"

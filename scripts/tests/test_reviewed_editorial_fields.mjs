@@ -268,6 +268,76 @@ try {
   assert.equal(f.sql.prepare("SELECT content_json FROM xuyi_blog_posts WHERE slug=?").get(third).content_json, thirdBeforePost);
   assert.equal(f.sql.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale=?").get("page:/news/" + third + ".html", "es").translated_json, thirdBeforeOverride);
   assert.equal(f.sql.prepare("SELECT value FROM site_state WHERE key='publish_revision'").get().value, "75");
+
+  // Metadata is edited through the same reviewed CAS transaction as body
+  // fields.  It must update the English post, the structured Spanish source
+  // and the Spanish page override without requiring the values to occur in
+  // rendered HTML.
+  const metaFixture = fixture();
+  try {
+    const metaSlug = "cap-mould-meta-fixture";
+    const oldEn = "An old English description that is too long and not concise.";
+    const oldEs = "Descripción española antigua que debe sustituirse.";
+    const oldOverride = "An old translated description that leaked into Spanish metadata.";
+    const newEn = "Compare cap mould quotations by output, machine fit and trial evidence.";
+    const newEs = "Compare cotizaciones de moldes de tapas por producción, máquina y pruebas.";
+    const sections = Array.from({ length: 7 }, (_, index) => ({ heading: "Sección " + index, paragraph: "Contenido " + index }));
+    const metaPost = {
+      slug: metaSlug, category: "news", title: "Metadata fixture", description: oldEn,
+      sections: { en: sections.map(item => ({ ...item })), es: sections.map(item => ({ ...item })) },
+      editorial: {
+        description: { en: oldEn, es: oldEs },
+        sections: { en: sections.map(item => ({ ...item })), es: sections.map(item => ({ ...item })) }
+      },
+      untouched: "keep-me"
+    };
+    const metaOverride = { description: oldOverride, mainHtml: "<p>Contenido 0</p><p>Contenido 0</p>" };
+    metaFixture.sql.prepare("INSERT INTO xuyi_blog_posts(slug,status,content_json) VALUES(?,?,?)")
+      .run(metaSlug, "published", JSON.stringify(metaPost));
+    metaFixture.sql.prepare("INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json) VALUES(?,?,?)")
+      .run("page:/news/" + metaSlug + ".html", "es", JSON.stringify(metaOverride));
+    const metadataItem = {
+      slug: metaSlug, locale: "es", sections: [
+        { locale: "en", index: 0, expectedParagraph: "Contenido 0", replacementParagraph: "English reviewed section" },
+        { locale: "es", index: 0, expectedParagraph: "Contenido 0", replacementParagraph: "Sección española revisada" }
+      ], fields: [
+        { path: "descriptionEn", expected: oldEn, replacement: newEn },
+        { path: "descriptionEs", expected: oldEs, replacement: newEs },
+        { path: "translation.description", expected: oldOverride, replacement: newEs }
+      ]
+    };
+    const metaPlan = await call(metaFixture, { mode: "reviewed-editorial-content-v1", action: "plan", items: [metadataItem] });
+    assert.equal(metaPlan.status, 200, JSON.stringify(metaPlan.body));
+    assert.equal(metaPlan.body.action, "plan");
+    assert.equal(metaPlan.body.changed, 0);
+    const badApproval = await call(metaFixture, {
+      mode: "reviewed-editorial-content-v1", action: "apply", items: [metadataItem],
+      approval: metaPlan.body.approval, approvalDigest: "0".repeat(64)
+    });
+    assert.equal(badApproval.status, 409, JSON.stringify(badApproval.body));
+    assert.equal(metaFixture.sql.prepare("SELECT value FROM site_state WHERE key='publish_revision'").get().value, "74");
+    const metaApply = await call(metaFixture, {
+      mode: "reviewed-editorial-content-v1", action: "apply", items: [metadataItem],
+      approval: metaPlan.body.approval, approvalDigest: metaPlan.body.approvalDigest
+    });
+    assert.equal(metaApply.status, 200, JSON.stringify(metaApply.body));
+    assert.equal(metaApply.body.changed, 1);
+    assert.equal(metaApply.body.publishRevision, 75);
+    const metaAfter = JSON.parse(metaFixture.sql.prepare("SELECT content_json FROM xuyi_blog_posts WHERE slug=?").get(metaSlug).content_json);
+    const metaOverrideAfter = JSON.parse(metaFixture.sql.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale=?").get("page:/news/" + metaSlug + ".html", "es").translated_json);
+    assert.equal(metaAfter.description, newEn);
+    assert.equal(metaAfter.editorial.description.en, newEn);
+    assert.equal(metaAfter.editorial.description.es, newEs);
+    assert.equal(metaAfter.sections.en[0].paragraph, "English reviewed section");
+    assert.equal(metaAfter.sections.es[0].paragraph, "Sección española revisada");
+    assert.equal(metaAfter.editorial.sections.en[0].paragraph, "English reviewed section");
+    assert.equal(metaAfter.editorial.sections.es[0].paragraph, "Sección española revisada");
+    assert.equal(metaAfter.untouched, "keep-me");
+    assert.equal(metaOverrideAfter.description, newEs);
+    assert.equal(metaOverrideAfter.mainHtml, "<p>Sección española revisada</p><p>Sección española revisada</p>");
+  } finally {
+    metaFixture.sql.close();
+  }
 } finally {
   f.sql.close();
   await unlink(backendTestPath).catch(() => {});

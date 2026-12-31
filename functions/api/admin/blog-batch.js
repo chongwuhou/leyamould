@@ -434,12 +434,13 @@ async function reviewedEditorialContent(db, payload) {
     const locale = String(item?.locale || "").toLowerCase();
     const patches = Array.isArray(item?.sections) ? item.sections : [];
     const fields = Array.isArray(item?.fields) ? item.fields : [];
-    if (!slugPattern.test(slug) || locale !== "es" || seen.has(slug) || (patches.length < 1 && fields.length < 1) || patches.length > 7 ||
+    if (!slugPattern.test(slug) || locale !== "es" || seen.has(slug) || (patches.length < 1 && fields.length < 1) || patches.length > 14 ||
         patches.some(p => !Number.isInteger(Number(p?.index)) || Number(p.index) < 0 || Number(p.index) > 6 ||
+          !["en", "es"].includes(String(p?.locale || locale).toLowerCase()) ||
           typeof p?.expectedParagraph !== "string" || typeof p?.replacementParagraph !== "string" ||
           !p.expectedParagraph || !p.replacementParagraph || p.expectedParagraph === p.replacementParagraph ||
           /<[^>]+>|[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(p.expectedParagraph + p.replacementParagraph)) ||
-        fields.some(p => !/^(?:introEs|ctaEs|checklist\.es\.\d+)$/.test(String(p?.path || "")) ||
+        fields.some(p => !/^(?:introEs|ctaEs|checklist\.es\.\d+|descriptionEn|descriptionEs|translation\.description)$/.test(String(p?.path || "")) ||
           typeof p?.expected !== "string" || typeof p?.replacement !== "string" ||
           !p.expected || !p.replacement || p.expected === p.replacement ||
           /<[^>]+>|[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(p.expected + p.replacement))) {
@@ -461,26 +462,32 @@ async function reviewedEditorialContent(db, payload) {
     const currentHtml = String(override?.mainHtml || "");
     const postBefore = String(row.content_json);
     const postAfterObject = JSON.parse(postBefore);
-    const sections = postAfterObject?.sections?.[locale];
-    const editorialSections = postAfterObject?.editorial?.sections?.[locale];
-    if (!Array.isArray(sections) || !Array.isArray(editorialSections) || sections.length !== 7 || editorialSections.length !== 7) {
+    const sourceSections = postAfterObject?.sections;
+    const editorialSourceSections = postAfterObject?.editorial?.sections;
+    if (!["en", "es"].every(code => Array.isArray(sourceSections?.[code]) && sourceSections[code].length === 7 &&
+        Array.isArray(editorialSourceSections?.[code]) && editorialSourceSections[code].length === 7)) {
       throw new ReviewedConflict("Published article sections are not bilingual arrays: " + slug);
     }
     const normalized = patches.map(p => ({
-      path: `sections.es.${Number(p.index)}.paragraph`, index: Number(p.index), expectedParagraph: p.expectedParagraph, replacementParagraph: p.replacementParagraph
+      locale: String(p.locale || locale).toLowerCase(),
+      path: `sections.${String(p.locale || locale).toLowerCase()}.${Number(p.index)}.paragraph`, index: Number(p.index), expectedParagraph: p.expectedParagraph, replacementParagraph: p.replacementParagraph
     }));
-    if (new Set(normalized.map(p => p.index)).size !== normalized.length) throw new ReviewedConflict("Duplicate section index: " + slug);
+    if (new Set(normalized.map(p => p.locale + ":" + p.index)).size !== normalized.length) throw new ReviewedConflict("Duplicate section index: " + slug);
+    const overrideAfterObject = {...override};
     let overrideAfterHtml = currentHtml;
     for (const patch of normalized) {
+      const sections = sourceSections[patch.locale];
+      const editorialSections = editorialSourceSections[patch.locale];
       if (sections[patch.index]?.paragraph !== patch.expectedParagraph || editorialSections[patch.index]?.paragraph !== patch.expectedParagraph) {
-        throw new ReviewedConflict("Published Spanish section no longer matches the approved old value: " + slug + "#" + patch.index);
+        throw new ReviewedConflict("Published " + patch.locale + " section no longer matches the approved old value: " + slug + "#" + patch.index);
       }
-      if (overrideAfterHtml.split(patch.expectedParagraph).length - 1 !== 1) {
-        throw new ReviewedConflict("Spanish page override does not contain exactly one approved paragraph: " + slug + "#" + patch.index);
+      const expectedHtmlCount = overrideAfterHtml.split(patch.expectedParagraph).length - 1;
+      if (patch.locale === "es" && ![1, 2].includes(expectedHtmlCount)) {
+        throw new ReviewedConflict("Spanish page override does not contain one or two approved paragraphs: " + slug + "#" + patch.index);
       }
       sections[patch.index].paragraph = patch.replacementParagraph;
       editorialSections[patch.index].paragraph = patch.replacementParagraph;
-      overrideAfterHtml = overrideAfterHtml.replace(patch.expectedParagraph, patch.replacementParagraph);
+      if (patch.locale === "es") overrideAfterHtml = overrideAfterHtml.split(patch.expectedParagraph).join(patch.replacementParagraph);
     }
     const normalizedFields = fields.map(p => ({path: String(p.path), expected: p.expected, replacement: p.replacement}));
     const fieldPaths = new Set();
@@ -491,6 +498,9 @@ async function reviewedEditorialContent(db, payload) {
       const intro = patch.path === "introEs" ? true : false;
       const cta = patch.path === "ctaEs" ? true : false;
       const checklistMatch = /^checklist\\.es\\.(\\d+)$/.exec(patch.path);
+      const descriptionEn = patch.path === "descriptionEn";
+      const descriptionEs = patch.path === "descriptionEs";
+      const translationDescription = patch.path === "translation.description";
       if (intro) {
         current = postAfterObject.introEs;
         const editorialIntro = postAfterObject?.editorial?.intro;
@@ -536,7 +546,40 @@ async function reviewedEditorialContent(db, payload) {
         }
         postAfterObject.checklist.es[index] = patch.replacement;
         postAfterObject.editorial.checklist.es[index] = patch.replacement;
+      } else if (descriptionEn) {
+        const flat = postAfterObject.description;
+        const editorialDescription = postAfterObject?.editorial?.description;
+        const editorialEn = editorialDescription && typeof editorialDescription === "object" ? editorialDescription.en : undefined;
+        if (flat !== patch.expected && editorialEn !== patch.expected) {
+          throw new ReviewedConflict("Published English description no longer matches the approved old value: " + slug);
+        }
+        if (flat !== patch.expected && flat !== patch.replacement) {
+          throw new ReviewedConflict("Published flat description was edited outside the approved patch: " + slug);
+        }
+        if (editorialEn !== undefined && editorialEn !== patch.expected && editorialEn !== patch.replacement) {
+          throw new ReviewedConflict("Published editorial English description was edited outside the approved patch: " + slug);
+        }
+        postAfterObject.description = patch.replacement;
+        if (editorialDescription && typeof editorialDescription === "object" && Object.prototype.hasOwnProperty.call(editorialDescription, "en")) {
+          editorialDescription.en = patch.replacement;
+        }
+      } else if (descriptionEs) {
+        const editorialDescription = postAfterObject?.editorial?.description;
+        const editorialEs = editorialDescription && typeof editorialDescription === "object" ? editorialDescription.es : undefined;
+        if (editorialEs !== patch.expected && editorialEs !== patch.replacement) {
+          throw new ReviewedConflict("Published editorial Spanish description no longer matches the approved old value: " + slug);
+        }
+        if (editorialDescription && typeof editorialDescription === "object" && Object.prototype.hasOwnProperty.call(editorialDescription, "es")) {
+          editorialDescription.es = patch.replacement;
+        }
+      } else if (translationDescription) {
+        const currentDescription = overrideAfterObject.description;
+        if (currentDescription !== patch.expected && currentDescription !== patch.replacement) {
+          throw new ReviewedConflict("Spanish translation description no longer matches the approved old value: " + slug);
+        }
+        overrideAfterObject.description = patch.replacement;
       }
+      if (descriptionEn || descriptionEs || translationDescription) continue;
       const expectedFieldCount = overrideAfterHtml.split(patch.expected).length - 1;
       const replacementFieldCount = overrideAfterHtml.split(patch.replacement).length - 1;
       if (!((expectedFieldCount === 1) || (expectedFieldCount === 0 && replacementFieldCount === 1))) {
@@ -545,7 +588,8 @@ async function reviewedEditorialContent(db, payload) {
       if (expectedFieldCount === 1) overrideAfterHtml = overrideAfterHtml.replace(patch.expected, patch.replacement);
     }
     const postAfter = JSON.stringify(postAfterObject);
-    const overrideAfter = JSON.stringify({...override, mainHtml: overrideAfterHtml});
+    overrideAfterObject.mainHtml = overrideAfterHtml;
+    const overrideAfter = JSON.stringify(overrideAfterObject);
     const patchDigests = [];
     for (const patch of normalized) {
       patchDigests.push({path: patch.path, expectedSha256: await digestText(patch.expectedParagraph), replacementSha256: await digestText(patch.replacementParagraph)});

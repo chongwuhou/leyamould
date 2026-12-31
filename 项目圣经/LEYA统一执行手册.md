@@ -1135,3 +1135,13 @@ LEYA 默认使用审核过的第一方或明确许可媒体，压缩为 WebP 后
 
 
 - 2026-12-30 追加回执：机器兼容性稿西语 CTA 通过 reviewed-editorial-content-v1 字段级 CAS 修正 `el envolvente`→`la envolvente`，仅同步 `post.cta.es`、`post.editorial.cta.es` 与相应 override；Plan revision 77（changed=0），Apply changed=1、revision 78。与此同时移除全局 `reduce→reducen` 西语替换并加入单复数正负回归，避免已审核西语再次被英文回退词表污染。最终仍以双次干净构建和线上六页逐语复核为准。
+
+
+### 附录 O：2026-12-31 B2B 采购批次的元数据与内容独立性门禁
+
+- 文章发布前，英文和西班牙语的 `description` 必须分别维护为完整、自然、约 120–160 字符的句子；禁止把英文描述放进西语 translation override，也禁止让 renderer 在 240 字符处截断单词。`post.editorial.description.en/es`、`post.description` 与西语 override 的 description 必须按字段职责一致，不能只检查 HTML 正文。
+- 同一批文章的七个采购章节不得用相同尾句、同义词换字或重复模板凑长度。门禁必须逐篇、逐语拆句统计完全重复段落；仅保留真正必要的最终边界声明，并把每篇的参数、责任、试模或询价动作写在对应章节。
+- 产品/采购意图必须和章节一致：替换镶件 RFQ 讨论已安装件身份、定位基准、磨损证据、互换性和交付，不得把报价比较稿的穴数/产能计算整段复制进去；供应商资格稿讨论同一 RFQ、工程证据、试模责任、所有权和下单门槛。
+- 需要修订已发布元数据或结构化字段时，继续使用 `reviewed-editorial-content-v1` 的 Plan→完整 approval→Apply CAS。该入口支持 `descriptionEn`、`descriptionEs` 和 `translation.description` 字段，只更新相应 D1 owner 字段与语种 override；不得直接 SQL、改生成 HTML、添加逐文章前台字符串替换或覆盖其他人工字段。Apply 后必须读回事务后的独立 D1 行 SHA，再走双次干净构建和每语真实页面复核。
+- 同一文章的正文修订在一个 `locale: es` reviewed item 中用 section patch 的 `locale: en/es` 明确标注：英文段落只更新 D1 英文 owner 字段，西语段落同时更新 D1 西语字段和西语 override；两语与元数据在同一 CAS 事务内读旧值、写新值，不能只改可见语言或只改 schema。
+- 日常入口在 `scripts/tests/test_b2b_batch_quality.py`，由 `publish-reviewed-mould-blog.yml` 在 D1 写入前按 `BATCH_PATH` 执行；它检查中英/西描述长度与语言混合、七段最低实质长度、同篇同语重复句和 translation description 同步。旧已发布批次只记录兼容跳过，新批次不得以“CI 绿”替代实际正文、FAQ、内链、图片归因、canonical/hreflang 和线上回读。
