@@ -261,6 +261,8 @@ jobs:
         run: python scripts/release/fetch_build_snapshot.py
       - name: Verify complete D1 SEO and multilingual content
         run: python scripts/tests/test_mould_d1_completeness.py
+      - name: Verify current B2B article quality
+        run: python scripts/tests/test_b2b_batch_quality.py content_batches/20261231-b2b-procurement-v4/payload.json
       - name: Build mould source release
         # Rebuild static mould routes from the latest reviewed D1 snapshot (including the latest cache-busting photo paths).
         run: python scripts/release/build_release.py
