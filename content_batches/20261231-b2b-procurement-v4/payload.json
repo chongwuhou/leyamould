@@ -1,0 +1,2402 @@
+{
+  "promoteDrafts": false,
+  "mode": "leya-mould",
+  "posts": [
+    {
+      "slug": "cap-mould-quotation-comparison-checklist",
+      "post": {
+        "slug": "cap-mould-quotation-comparison-checklist",
+        "date": "2026-12-31",
+        "category": "news",
+        "title": "How Can Buyers Compare Cap Mould Quotations When Cavity Counts Differ?",
+        "titleEs": "¿Cómo puede comparar compras dos cotizaciones de moldes cuando cambia el número de cavidades?",
+        "description": "A practical buyer method for comparing cap mould quotations by good output, machine fit, scope, trial evidence and spares—not cavity count alone.",
+        "summary": "When cavity counts differ, compare the production result and the evidence package under the same cap drawing, resin and machine limits—not the headline cavity number. Ask every supplier to price the same tooling scope, trial record, spare-part package and delivery boundary. A lower price can be valid, but only when the assumptions and exclusions are visible.",
+        "summaryEs": "Cuando cambia el número de cavidades, compare la producción y la evidencia bajo el mismo plano, resina y límites de máquina, no solo el número anunciado. Pida el mismo alcance, prueba, repuestos y límite de entrega a cada proveedor.",
+        "intro": "When cavity counts differ, compare the production result and the evidence package under the same cap drawing, resin and machine limits—not the headline cavity number. Ask every supplier to price the same tooling scope, trial record, spare-part package and delivery boundary. A lower price can be valid, but only when the assumptions and exclusions are visible.",
+        "introEs": "Cuando cambia el número de cavidades, compare la producción y la evidencia bajo el mismo plano, resina y límites de máquina, no solo el número anunciado. Pida el mismo alcance, prueba, repuestos y límite de entrega a cada proveedor.",
+        "intent": "comparison",
+        "audience": "Procurement managers, packaging engineers and mould buyers comparing suppliers before a PO",
+        "focus": "Quotation comparison for plastic cap moulds with different cavity proposals",
+        "inputs": [
+          "approved cap and mating-neck drawing",
+          "machine datasheet and output target",
+          "trial, spare-parts and delivery scope"
+        ],
+        "decisionBoundary": {
+          "en": "Final acceptance is governed by the approved drawing, mould trial and project confirmation records.",
+          "es": "La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+        },
+        "primaryKeyword": "cap mould quotation comparison checklist",
+        "secondaryKeywords": [
+          "compare plastic cap mould quotations",
+          "cavity count versus good output",
+          "cap mould RFQ scope",
+          "injection mould trial acceptance"
+        ],
+        "evidenceSources": [
+          {
+            "url": "https://mincongmould.cn/choose-cap-mould-manufacturer-rfq-checklist/",
+            "label": {
+              "en": "Mincong — cap mould manufacturer RFQ checklist",
+              "es": "Mincong — lista RFQ para fabricante de moldes de tapas"
+            },
+            "boundary": {
+              "en": "Use it for equal drawings, resin, machine limits, tooling scope, trial criteria and service questions; it is industry guidance, not a LEYA quotation or project record.",
+              "es": "Úselo para igualar planos, resina, límites de máquina, alcance, pruebas y servicio; es guía sectorial, no cotización ni registro de un proyecto de LEYA."
+            },
+            "label_en": "Mincong — cap mould manufacturer RFQ checklist",
+            "label_es": "Mincong — lista RFQ para fabricante de moldes de tapas",
+            "boundary_en": "Use it for equal drawings, resin, machine limits, tooling scope, trial criteria and service questions; it is industry guidance, not a LEYA quotation or project record.",
+            "boundary_es": "Úselo para igualar planos, resina, límites de máquina, alcance, pruebas y servicio; es guía sectorial, no cotización ni registro de un proyecto de LEYA."
+          },
+          {
+            "url": "https://www.shunyoumould.com/blog/packaging-mould-quotation-comparison-checklist",
+            "label": {
+              "en": "Shunyou — packaging mould quotation comparison checklist",
+              "es": "Shunyou — lista para comparar cotizaciones de moldes de envase"
+            },
+            "boundary": {
+              "en": "Use it to compare cavities, steel, runners, hot runner, trials, spares and delivery scope; it does not set this project's acceptance criteria.",
+              "es": "Úselo para comparar cavidades, acero, canales, pruebas, repuestos y entrega; no fija la aceptación de este proyecto."
+            },
+            "label_en": "Shunyou — packaging mould quotation comparison checklist",
+            "label_es": "Shunyou — lista para comparar cotizaciones de moldes de envase",
+            "boundary_en": "Use it to compare cavities, steel, runners, hot runner, trials, spares and delivery scope; it does not set this project's acceptance criteria.",
+            "boundary_es": "Úselo para comparar cavidades, acero, canales, pruebas, repuestos y entrega; no fija la aceptación de este proyecto."
+          },
+          {
+            "url": "https://mincongmould.cn/cap-mould-injection-machine-compatibility/",
+            "label": {
+              "en": "Mincong — cap mould and injection-machine compatibility",
+              "es": "Mincong — compatibilidad entre molde de tapas y máquina"
+            },
+            "boundary": {
+              "en": "Use it for machine-interface questions such as tie bars, mould height, stroke, shot and utilities; actual fit still requires the named machine data.",
+              "es": "Úselo para revisar columnas, altura, carrera, dosis y servicios; la compatibilidad real exige los datos de la máquina concreta."
+            },
+            "label_en": "Mincong — cap mould and injection-machine compatibility",
+            "label_es": "Mincong — compatibilidad entre molde de tapas y máquina",
+            "boundary_en": "Use it for machine-interface questions such as tie bars, mould height, stroke, shot and utilities; actual fit still requires the named machine data.",
+            "boundary_es": "Úselo para revisar columnas, altura, carrera, dosis y servicios; la compatibilidad real exige los datos de la máquina concreta."
+          }
+        ],
+        "canonicalRole": "article",
+        "lastReviewed": "2026-12-31",
+        "cover": "cap-mould-quotation-comparison-checklist.webp",
+        "image": "cap-mould-quotation-comparison-checklist.webp",
+        "alt": "External photograph of a plastic bottle cap used only to illustrate quotation scope; it is not a LEYA product or test sample.",
+        "altEs": "Fotografía externa de una tapa plástica usada solo para ilustrar el alcance de una cotización; no es producto ni muestra de prueba de LEYA.",
+        "sections": {
+          "en": [
+            {
+              "heading": "Start with one identical technical brief",
+              "paragraph": "Give every supplier the same approved cap and neck drawing, revision, resin grade, colour assumptions, machine model and production target. Add the required closing, sealing or downstream operation. If one quotation uses a sample and another uses an old drawing, the prices are not comparable yet. State what is known, what is provisional and who owns each approval. A controlled brief is the first procurement control because it prevents a supplier from solving a different cap while appearing cheaper."
+            },
+            {
+              "heading": "Normalize cavity count against good output",
+              "paragraph": "A cavity count is an input, not a production guarantee. Compare the proposed cycle, active cavities, expected good-output calculation, material assumptions and handling route. Ask what evidence will be collected at trial and how rejected pieces are counted. A 32-cavity proposal is not automatically better than 16 cavities if the machine, cooling, ejection or quality plan cannot support it. Keep the target as a project calculation, not a universal promise."
+            },
+            {
+              "heading": "Separate tooling scope from line scope",
+              "paragraph": "Put mould steel, runner or hot-runner package, cooling, ejection, controller, automation interface, gauges, samples, documents and spares into separate quote lines. Also list what belongs to the injection press, auxiliary equipment, downstream slitting or closing line, installation and commissioning. A quotation that bundles everything under “complete solution” is hard to audit. Ask for explicit inclusions, exclusions and owner for every interface."
+            },
+            {
+              "heading": "Compare technical evidence, not material adjectives",
+              "paragraph": "Ask each supplier to identify the proposed steel or component material, heat-treatment record where included, cavity layout, runner concept, cooling plan, ejection method and maintenance access. Do not award a quote because it says “premium steel” or “high precision” without a drawing, record or defined inspection. Keep evidence tied to the revision being quoted; a generic brochure does not prove this tool's configuration."
+            },
+            {
+              "heading": "Put trial, spares and ownership beside price",
+              "paragraph": "A fair comparison includes the agreed trial material, machine, sample quantity, measurements, functional checks, deviation process, spare-part list, manuals and drawing handover. Clarify whether inserts, gauges, controllers and replacement components are included, optional or excluded. Put warranty conditions and change control in the commercial record. A low tooling price can become expensive when trial travel, missing spares or undocumented interfaces are added later."
+            },
+            {
+              "heading": "Use a weighted decision instead of a cheapest-price rule",
+              "paragraph": "Score the offers against the buyer's real gates: drawing fit, machine fit, good-output method, sealing or functional evidence, cooling and ejection, trial responsibility, documentation, spares and commercial boundary. Give price a place, but do not let it erase an unresolved technical risk. Record the reason for the selected scope and the open items that must close before the PO."
+            },
+            {
+              "heading": "Ask for a controlled quote before the PO",
+              "paragraph": "Send the same RFQ pack, request a marked-up scope and ask the supplier to state assumptions, exclusions and evidence to be delivered. Before issuing the PO, freeze drawing revision, resin and weight assumptions, machine interface, cavity/output basis, trial acceptance, spares, ownership and delivery terms. LEYA can review a controlled brief and help map questions to a cap mould family, but the final acceptance remains project-specific."
+            }
+          ],
+          "es": [
+            {
+              "heading": "Empiece con el mismo brief técnico",
+              "paragraph": "Entregue a cada proveedor el mismo plano aprobado de tapa y cuello, revisión, resina, color, máquina y objetivo de producción. Añada cierre, sellado o proceso posterior. Si una oferta usa una muestra y otra un plano antiguo, aún no son comparables. Separe datos confirmados, provisionales y responsables de aprobación. Un brief controlado evita que cada proveedor resuelva una tapa distinta."
+            },
+            {
+              "heading": "Relacione cavidades con producción buena",
+              "paragraph": "El número de cavidades es una entrada, no una garantía. Compare ciclo propuesto, cavidades activas, cálculo de piezas buenas, material y manipulación. Pida qué evidencia se tomará en la prueba y cómo se contarán rechazos. Una oferta de 32 cavidades no es automáticamente mejor que una de 16 si máquina, refrigeración, expulsión o calidad no la soportan. Trate el objetivo como cálculo del proyecto, no como promesa universal."
+            },
+            {
+              "heading": "Separe alcance del molde y de la línea",
+              "paragraph": "Ponga acero, canales o hot runner, refrigeración, expulsión, controlador, automatización, galgas, muestras, documentos y repuestos en líneas separadas. Diferencie prensa, auxiliares, corte o cierre posterior, instalación y puesta en marcha. “Solución completa” sin inclusiones y exclusiones no se puede auditar. Asigne responsable a cada interfaz."
+            },
+            {
+              "heading": "Compare evidencia técnica, no adjetivos",
+              "paragraph": "Pida material o acero propuesto, tratamiento cuando esté incluido, distribución de cavidades, canales, refrigeración, expulsión y acceso de mantenimiento. No adjudique por “premium” o “alta precisión” sin plano, registro o inspección definida. Vincule la evidencia a la revisión cotizada; un folleto no prueba la configuración."
+            },
+            {
+              "heading": "Ponga prueba, repuestos y propiedad junto al precio",
+              "paragraph": "Compare material y máquina de prueba, cantidad de muestras, medidas, controles funcionales, desviaciones, lista de repuestos, manuales y planos. Aclare si insertos, galgas, controladores y componentes son incluidos, opcionales o excluidos. Registre garantía y cambios. Un precio bajo puede encarecerse con viajes, repuestos ausentes o interfaces sin documentar."
+            },
+            {
+              "heading": "Use una decisión ponderada, no solo el precio menor",
+              "paragraph": "Puntúe ajuste al plano y máquina, cálculo de piezas buenas, sellado o función, refrigeración, expulsión, prueba, documentos, repuestos y límite comercial. El precio cuenta, pero no borra un riesgo técnico abierto. Anote la razón de la oferta elegida y lo que debe cerrarse antes del pedido."
+            },
+            {
+              "heading": "Pida una oferta controlada antes del pedido",
+              "paragraph": "Envíe el mismo paquete RFQ y pida alcance marcado, supuestos, exclusiones y evidencia. Antes del pedido, congele revisión, resina y peso, interfaz de máquina, base de cavidades y producción, aceptación de prueba, repuestos, propiedad y entrega. LEYA puede revisar un brief controlado, pero la aceptación final es específica del proyecto."
+            }
+          ]
+        },
+        "checklist": {
+          "en": [
+            "Approved cap and neck drawing revision",
+            "Resin and colour assumptions",
+            "Cavity count and good-output method",
+            "Machine model and installation limits",
+            "Mould steel, runner and cooling scope",
+            "Ejection, automation and line interfaces",
+            "Trial samples and acceptance checks",
+            "Spare parts and maintenance documents",
+            "Ownership, warranty and change control",
+            "Delivery, packing and commissioning boundary"
+          ],
+          "es": [
+            "Revisión del plano de tapa y cuello",
+            "Supuestos de resina y color",
+            "Método de cavidades y piezas buenas",
+            "Modelo y límites de instalación",
+            "Alcance de acero, canales y refrigeración",
+            "Interfaces de expulsión, automatización y línea",
+            "Muestras y controles de aceptación",
+            "Repuestos y documentos de mantenimiento",
+            "Propiedad, garantía y control de cambios",
+            "Límite de entrega, embalaje y puesta en marcha"
+          ]
+        },
+        "faqs": {
+          "en": [
+            {
+              "question": "Should I choose the quotation with more cavities?",
+              "answer": "Not automatically. Compare good output, cycle assumptions, machine fit, cooling, ejection, trial evidence and total scope before treating cavity count as an advantage."
+            },
+            {
+              "question": "Why can two cap mould quotations differ so much in price?",
+              "answer": "They may include different cavity counts, steel, runners, controllers, automation, trials, documents, spares or delivery responsibilities. Ask for an inclusion and exclusion table."
+            },
+            {
+              "question": "What should be fixed before I issue a PO?",
+              "answer": "Freeze the drawing revision, resin and weight assumptions, machine interface, cavity/output basis, trial criteria, scope, ownership, change control and delivery boundary."
+            },
+            {
+              "question": "Can LEYA select the cheapest supplier for me?",
+              "answer": "LEYA can review a controlled technical brief and evidence checklist. The buyer must make the commercial award and approve the project record."
+            }
+          ],
+          "es": [
+            {
+              "question": "¿Debo elegir la cotización con más cavidades?",
+              "answer": "No automáticamente. Compare producción buena, ciclo, máquina, refrigeración, expulsión, prueba y alcance total antes de considerar ventaja el número de cavidades."
+            },
+            {
+              "question": "¿Por qué dos cotizaciones pueden tener precios tan distintos?",
+              "answer": "Pueden incluir distintas cavidades, acero, canales, controladores, automatización, pruebas, documentos, repuestos o entregas. Pida inclusiones y exclusiones."
+            },
+            {
+              "question": "¿Qué debo fijar antes de emitir el pedido?",
+              "answer": "Congele revisión, resina y peso, interfaz de máquina, base de cavidades y producción, prueba, alcance, propiedad, cambios y límite de entrega."
+            },
+            {
+              "question": "¿LEYA puede elegir el proveedor más barato?",
+              "answer": "LEYA puede revisar un brief técnico controlado y una lista de evidencias. La compra debe adjudicar y aprobar el registro del proyecto."
+            }
+          ]
+        },
+        "matrix": {
+          "title": {
+            "en": "Quotation comparison decision map",
+            "es": "Mapa para comparar cotizaciones"
+          },
+          "intro": {
+            "en": "Compare the technical and commercial gates before treating a lower number as a better quote.",
+            "es": "Compare las puertas técnicas y comerciales antes de tratar un número menor como mejor oferta."
+          },
+          "headers": {
+            "en": [
+              "Gate",
+              "Buyer question",
+              "Evidence"
+            ],
+            "es": [
+              "Etapa",
+              "Pregunta de compras",
+              "Evidencia"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Identity",
+                "Are all suppliers pricing the same part?",
+                "Approved drawing, resin and machine brief"
+              ],
+              [
+                "Output",
+                "What does the cavity count deliver?",
+                "Good-output method, cycle and trial record"
+              ],
+              [
+                "Scope",
+                "What is included or excluded?",
+                "Marked quote, interfaces and spares"
+              ],
+              [
+                "Release",
+                "What must close before the PO?",
+                "Acceptance owner and open-risk list"
+              ]
+            ],
+            "es": [
+              [
+                "Identidad",
+                "¿Todos cotizan la misma pieza?",
+                "Plano, resina y brief de máquina"
+              ],
+              [
+                "Producción",
+                "¿Qué entrega el número de cavidades?",
+                "Método de piezas buenas, ciclo y prueba"
+              ],
+              [
+                "Alcance",
+                "¿Qué está incluido o excluido?",
+                "Oferta marcada, interfaces y repuestos"
+              ],
+              [
+                "Liberación",
+                "¿Qué debe cerrarse antes del pedido?",
+                "Responsable y lista de riesgos"
+              ]
+            ]
+          }
+        },
+        "cta": {
+          "en": "Send the same drawing, resin and machine limits to each supplier before asking for a controlled quotation.",
+          "es": "Envíe el mismo plano, resina y límites de máquina a cada proveedor antes de pedir una cotización controlada."
+        },
+        "products": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+              "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+            }
+          },
+          {
+            "route": "/product/Functional-Cap-Mould",
+            "label": {
+              "en": "Functional cap moulds",
+              "es": "Moldes para tapas funcionales"
+            },
+            "reason": {
+              "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+              "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+            }
+          },
+          {
+            "route": "/product/PET-Preform-Mould",
+            "label": {
+              "en": "PET preform moulds",
+              "es": "Moldes de preformas PET"
+            },
+            "reason": {
+              "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+              "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+            }
+          }
+        ],
+        "product_notes": [
+          {
+            "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+            "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+          },
+          {
+            "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+            "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+          },
+          {
+            "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+            "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+          }
+        ],
+        "related": [
+          {
+            "slug": "cap-mould-quotation-brief-checklist",
+            "title": {
+              "en": "Cap Mould Quotation Brief: 10 Inputs Buyers Should Send",
+              "es": "Brief de cotización de moldes: 10 datos para compras"
+            },
+            "description": {
+              "en": "A controlled input list for a comparable cap mould quote.",
+              "es": "Datos controlados para una cotización comparable."
+            }
+          },
+          {
+            "slug": "bottle-cap-mould-purchase-order-terms",
+            "title": {
+              "en": "Which Cap Mould Terms Should Be Written Into the PO?",
+              "es": "¿Qué condiciones deben constar en el pedido del molde?"
+            },
+            "description": {
+              "en": "Scope, trial and handover terms to freeze before a PO.",
+              "es": "Alcance, prueba y entrega que conviene fijar antes del pedido."
+            }
+          },
+          {
+            "slug": "plastic-cap-mould-supplier-audit-checklist",
+            "title": {
+              "en": "Plastic Cap Mould Supplier Audit Checklist",
+              "es": "Lista para auditar un proveedor de moldes de tapas"
+            },
+            "description": {
+              "en": "Questions for technical scope and evidence review.",
+              "es": "Preguntas para revisar alcance y evidencia."
+            }
+          }
+        ],
+        "author": "Amy Hu",
+        "authorRole": "LEYA MOULD procurement editor",
+        "imageDisclosure": "External photograph of a plastic bottle cap used only to illustrate quotation scope; it is not a LEYA product or test sample.",
+        "publishedAt": "2026-12-31",
+        "editorial": {
+          "category": "news",
+          "slug": "cap-mould-quotation-comparison-checklist",
+          "title": {
+            "en": "How Can Buyers Compare Cap Mould Quotations When Cavity Counts Differ?",
+            "es": "¿Cómo puede comparar compras dos cotizaciones de moldes cuando cambia el número de cavidades?"
+          },
+          "description": {
+            "en": "A practical buyer method for comparing cap mould quotations by good output, machine fit, scope, trial evidence and spares—not cavity count alone.",
+            "es": "Método práctico para comparar cotizaciones de moldes por producción buena, máquina, alcance, pruebas y repuestos, no solo por cavidades."
+          },
+          "intro": {
+            "en": "When cavity counts differ, compare the production result and the evidence package under the same cap drawing, resin and machine limits—not the headline cavity number. Ask every supplier to price the same tooling scope, trial record, spare-part package and delivery boundary. A lower price can be valid, but only when the assumptions and exclusions are visible.",
+            "es": "Cuando cambia el número de cavidades, compare la producción y la evidencia bajo el mismo plano, resina y límites de máquina, no solo el número anunciado. Pida el mismo alcance, prueba, repuestos y límite de entrega a cada proveedor."
+          },
+          "intent": "comparison",
+          "audience": "Procurement managers, packaging engineers and mould buyers comparing suppliers before a PO",
+          "focus": "Quotation comparison for plastic cap moulds with different cavity proposals",
+          "inputs": [
+            "approved cap and mating-neck drawing",
+            "machine datasheet and output target",
+            "trial, spare-parts and delivery scope"
+          ],
+          "decisionBoundary": {
+            "en": "Final acceptance is governed by the approved drawing, mould trial and project confirmation records.",
+            "es": "La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+          },
+          "primaryKeyword": "cap mould quotation comparison checklist",
+          "secondaryKeywords": [
+            "compare plastic cap mould quotations",
+            "cavity count versus good output",
+            "cap mould RFQ scope",
+            "injection mould trial acceptance"
+          ],
+          "evidenceSources": [
+            {
+              "url": "https://mincongmould.cn/choose-cap-mould-manufacturer-rfq-checklist/",
+              "label": {
+                "en": "Mincong — cap mould manufacturer RFQ checklist",
+                "es": "Mincong — lista RFQ para fabricante de moldes de tapas"
+              },
+              "boundary": {
+                "en": "Use it for equal drawings, resin, machine limits, tooling scope, trial criteria and service questions; it is industry guidance, not a LEYA quotation or project record.",
+                "es": "Úselo para igualar planos, resina, límites de máquina, alcance, pruebas y servicio; es guía sectorial, no cotización ni registro de un proyecto de LEYA."
+              },
+              "label_en": "Mincong — cap mould manufacturer RFQ checklist",
+              "label_es": "Mincong — lista RFQ para fabricante de moldes de tapas",
+              "boundary_en": "Use it for equal drawings, resin, machine limits, tooling scope, trial criteria and service questions; it is industry guidance, not a LEYA quotation or project record.",
+              "boundary_es": "Úselo para igualar planos, resina, límites de máquina, alcance, pruebas y servicio; es guía sectorial, no cotización ni registro de un proyecto de LEYA."
+            },
+            {
+              "url": "https://www.shunyoumould.com/blog/packaging-mould-quotation-comparison-checklist",
+              "label": {
+                "en": "Shunyou — packaging mould quotation comparison checklist",
+                "es": "Shunyou — lista para comparar cotizaciones de moldes de envase"
+              },
+              "boundary": {
+                "en": "Use it to compare cavities, steel, runners, hot runner, trials, spares and delivery scope; it does not set this project's acceptance criteria.",
+                "es": "Úselo para comparar cavidades, acero, canales, pruebas, repuestos y entrega; no fija la aceptación de este proyecto."
+              },
+              "label_en": "Shunyou — packaging mould quotation comparison checklist",
+              "label_es": "Shunyou — lista para comparar cotizaciones de moldes de envase",
+              "boundary_en": "Use it to compare cavities, steel, runners, hot runner, trials, spares and delivery scope; it does not set this project's acceptance criteria.",
+              "boundary_es": "Úselo para comparar cavidades, acero, canales, pruebas, repuestos y entrega; no fija la aceptación de este proyecto."
+            },
+            {
+              "url": "https://mincongmould.cn/cap-mould-injection-machine-compatibility/",
+              "label": {
+                "en": "Mincong — cap mould and injection-machine compatibility",
+                "es": "Mincong — compatibilidad entre molde de tapas y máquina"
+              },
+              "boundary": {
+                "en": "Use it for machine-interface questions such as tie bars, mould height, stroke, shot and utilities; actual fit still requires the named machine data.",
+                "es": "Úselo para revisar columnas, altura, carrera, dosis y servicios; la compatibilidad real exige los datos de la máquina concreta."
+              },
+              "label_en": "Mincong — cap mould and injection-machine compatibility",
+              "label_es": "Mincong — compatibilidad entre molde de tapas y máquina",
+              "boundary_en": "Use it for machine-interface questions such as tie bars, mould height, stroke, shot and utilities; actual fit still requires the named machine data.",
+              "boundary_es": "Úselo para revisar columnas, altura, carrera, dosis y servicios; la compatibilidad real exige los datos de la máquina concreta."
+            }
+          ],
+          "canonicalRole": "article",
+          "lastReviewed": "2026-12-31",
+          "cover": "cap-mould-quotation-comparison-checklist.webp",
+          "image": "cap-mould-quotation-comparison-checklist.webp",
+          "alt": {
+            "en": "External photograph of a plastic bottle cap used only to illustrate quotation scope; it is not a LEYA product or test sample.",
+            "es": "Fotografía externa de una tapa plástica usada solo para ilustrar el alcance de una cotización; no es producto ni muestra de prueba de LEYA."
+          },
+          "author": {
+            "en": "Amy Hu",
+            "es": "Amy Hu"
+          },
+          "authorRole": {
+            "en": "LEYA MOULD procurement editor",
+            "es": "Editora de compras de LEYA MOULD"
+          },
+          "sections": {
+            "en": [
+              {
+                "heading": "Start with one identical technical brief",
+                "paragraph": "Give every supplier the same approved cap and neck drawing, revision, resin grade, colour assumptions, machine model and production target. Add the required closing, sealing or downstream operation. If one quotation uses a sample and another uses an old drawing, the prices are not comparable yet. State what is known, what is provisional and who owns each approval. A controlled brief is the first procurement control because it prevents a supplier from solving a different cap while appearing cheaper."
+              },
+              {
+                "heading": "Normalize cavity count against good output",
+                "paragraph": "A cavity count is an input, not a production guarantee. Compare the proposed cycle, active cavities, expected good-output calculation, material assumptions and handling route. Ask what evidence will be collected at trial and how rejected pieces are counted. A 32-cavity proposal is not automatically better than 16 cavities if the machine, cooling, ejection or quality plan cannot support it. Keep the target as a project calculation, not a universal promise."
+              },
+              {
+                "heading": "Separate tooling scope from line scope",
+                "paragraph": "Put mould steel, runner or hot-runner package, cooling, ejection, controller, automation interface, gauges, samples, documents and spares into separate quote lines. Also list what belongs to the injection press, auxiliary equipment, downstream slitting or closing line, installation and commissioning. A quotation that bundles everything under “complete solution” is hard to audit. Ask for explicit inclusions, exclusions and owner for every interface."
+              },
+              {
+                "heading": "Compare technical evidence, not material adjectives",
+                "paragraph": "Ask each supplier to identify the proposed steel or component material, heat-treatment record where included, cavity layout, runner concept, cooling plan, ejection method and maintenance access. Do not award a quote because it says “premium steel” or “high precision” without a drawing, record or defined inspection. Keep evidence tied to the revision being quoted; a generic brochure does not prove this tool's configuration."
+              },
+              {
+                "heading": "Put trial, spares and ownership beside price",
+                "paragraph": "A fair comparison includes the agreed trial material, machine, sample quantity, measurements, functional checks, deviation process, spare-part list, manuals and drawing handover. Clarify whether inserts, gauges, controllers and replacement components are included, optional or excluded. Put warranty conditions and change control in the commercial record. A low tooling price can become expensive when trial travel, missing spares or undocumented interfaces are added later."
+              },
+              {
+                "heading": "Use a weighted decision instead of a cheapest-price rule",
+                "paragraph": "Score the offers against the buyer's real gates: drawing fit, machine fit, good-output method, sealing or functional evidence, cooling and ejection, trial responsibility, documentation, spares and commercial boundary. Give price a place, but do not let it erase an unresolved technical risk. Record the reason for the selected scope and the open items that must close before the PO."
+              },
+              {
+                "heading": "Ask for a controlled quote before the PO",
+                "paragraph": "Send the same RFQ pack, request a marked-up scope and ask the supplier to state assumptions, exclusions and evidence to be delivered. Before issuing the PO, freeze drawing revision, resin and weight assumptions, machine interface, cavity/output basis, trial acceptance, spares, ownership and delivery terms. LEYA can review a controlled brief and help map questions to a cap mould family, but the final acceptance remains project-specific."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Empiece con el mismo brief técnico",
+                "paragraph": "Entregue a cada proveedor el mismo plano aprobado de tapa y cuello, revisión, resina, color, máquina y objetivo de producción. Añada cierre, sellado o proceso posterior. Si una oferta usa una muestra y otra un plano antiguo, aún no son comparables. Separe datos confirmados, provisionales y responsables de aprobación. Un brief controlado evita que cada proveedor resuelva una tapa distinta."
+              },
+              {
+                "heading": "Relacione cavidades con producción buena",
+                "paragraph": "El número de cavidades es una entrada, no una garantía. Compare ciclo propuesto, cavidades activas, cálculo de piezas buenas, material y manipulación. Pida qué evidencia se tomará en la prueba y cómo se contarán rechazos. Una oferta de 32 cavidades no es automáticamente mejor que una de 16 si máquina, refrigeración, expulsión o calidad no la soportan. Trate el objetivo como cálculo del proyecto, no como promesa universal."
+              },
+              {
+                "heading": "Separe alcance del molde y de la línea",
+                "paragraph": "Ponga acero, canales o hot runner, refrigeración, expulsión, controlador, automatización, galgas, muestras, documentos y repuestos en líneas separadas. Diferencie prensa, auxiliares, corte o cierre posterior, instalación y puesta en marcha. “Solución completa” sin inclusiones y exclusiones no se puede auditar. Asigne responsable a cada interfaz."
+              },
+              {
+                "heading": "Compare evidencia técnica, no adjetivos",
+                "paragraph": "Pida material o acero propuesto, tratamiento cuando esté incluido, distribución de cavidades, canales, refrigeración, expulsión y acceso de mantenimiento. No adjudique por “premium” o “alta precisión” sin plano, registro o inspección definida. Vincule la evidencia a la revisión cotizada; un folleto no prueba la configuración."
+              },
+              {
+                "heading": "Ponga prueba, repuestos y propiedad junto al precio",
+                "paragraph": "Compare material y máquina de prueba, cantidad de muestras, medidas, controles funcionales, desviaciones, lista de repuestos, manuales y planos. Aclare si insertos, galgas, controladores y componentes son incluidos, opcionales o excluidos. Registre garantía y cambios. Un precio bajo puede encarecerse con viajes, repuestos ausentes o interfaces sin documentar."
+              },
+              {
+                "heading": "Use una decisión ponderada, no solo el precio menor",
+                "paragraph": "Puntúe ajuste al plano y máquina, cálculo de piezas buenas, sellado o función, refrigeración, expulsión, prueba, documentos, repuestos y límite comercial. El precio cuenta, pero no borra un riesgo técnico abierto. Anote la razón de la oferta elegida y lo que debe cerrarse antes del pedido."
+              },
+              {
+                "heading": "Pida una oferta controlada antes del pedido",
+                "paragraph": "Envíe el mismo paquete RFQ y pida alcance marcado, supuestos, exclusiones y evidencia. Antes del pedido, congele revisión, resina y peso, interfaz de máquina, base de cavidades y producción, aceptación de prueba, repuestos, propiedad y entrega. LEYA puede revisar un brief controlado, pero la aceptación final es específica del proyecto."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Approved cap and neck drawing revision",
+              "Resin and colour assumptions",
+              "Cavity count and good-output method",
+              "Machine model and installation limits",
+              "Mould steel, runner and cooling scope",
+              "Ejection, automation and line interfaces",
+              "Trial samples and acceptance checks",
+              "Spare parts and maintenance documents",
+              "Ownership, warranty and change control",
+              "Delivery, packing and commissioning boundary"
+            ],
+            "es": [
+              "Revisión del plano de tapa y cuello",
+              "Supuestos de resina y color",
+              "Método de cavidades y piezas buenas",
+              "Modelo y límites de instalación",
+              "Alcance de acero, canales y refrigeración",
+              "Interfaces de expulsión, automatización y línea",
+              "Muestras y controles de aceptación",
+              "Repuestos y documentos de mantenimiento",
+              "Propiedad, garantía y control de cambios",
+              "Límite de entrega, embalaje y puesta en marcha"
+            ]
+          },
+          "matrix": {
+            "title": {
+              "en": "Quotation comparison decision map",
+              "es": "Mapa para comparar cotizaciones"
+            },
+            "intro": {
+              "en": "Compare the technical and commercial gates before treating a lower number as a better quote.",
+              "es": "Compare las puertas técnicas y comerciales antes de tratar un número menor como mejor oferta."
+            },
+            "headers": {
+              "en": [
+                "Gate",
+                "Buyer question",
+                "Evidence"
+              ],
+              "es": [
+                "Etapa",
+                "Pregunta de compras",
+                "Evidencia"
+              ]
+            },
+            "rows": {
+              "en": [
+                [
+                  "Identity",
+                  "Are all suppliers pricing the same part?",
+                  "Approved drawing, resin and machine brief"
+                ],
+                [
+                  "Output",
+                  "What does the cavity count deliver?",
+                  "Good-output method, cycle and trial record"
+                ],
+                [
+                  "Scope",
+                  "What is included or excluded?",
+                  "Marked quote, interfaces and spares"
+                ],
+                [
+                  "Release",
+                  "What must close before the PO?",
+                  "Acceptance owner and open-risk list"
+                ]
+              ],
+              "es": [
+                [
+                  "Identidad",
+                  "¿Todos cotizan la misma pieza?",
+                  "Plano, resina y brief de máquina"
+                ],
+                [
+                  "Producción",
+                  "¿Qué entrega el número de cavidades?",
+                  "Método de piezas buenas, ciclo y prueba"
+                ],
+                [
+                  "Alcance",
+                  "¿Qué está incluido o excluido?",
+                  "Oferta marcada, interfaces y repuestos"
+                ],
+                [
+                  "Liberación",
+                  "¿Qué debe cerrarse antes del pedido?",
+                  "Responsable y lista de riesgos"
+                ]
+              ]
+            }
+          },
+          "faqs": {
+            "en": [
+              {
+                "question": "Should I choose the quotation with more cavities?",
+                "answer": "Not automatically. Compare good output, cycle assumptions, machine fit, cooling, ejection, trial evidence and total scope before treating cavity count as an advantage."
+              },
+              {
+                "question": "Why can two cap mould quotations differ so much in price?",
+                "answer": "They may include different cavity counts, steel, runners, controllers, automation, trials, documents, spares or delivery responsibilities. Ask for an inclusion and exclusion table."
+              },
+              {
+                "question": "What should be fixed before I issue a PO?",
+                "answer": "Freeze the drawing revision, resin and weight assumptions, machine interface, cavity/output basis, trial criteria, scope, ownership, change control and delivery boundary."
+              },
+              {
+                "question": "Can LEYA select the cheapest supplier for me?",
+                "answer": "LEYA can review a controlled technical brief and evidence checklist. The buyer must make the commercial award and approve the project record."
+              }
+            ],
+            "es": [
+              {
+                "question": "¿Debo elegir la cotización con más cavidades?",
+                "answer": "No automáticamente. Compare producción buena, ciclo, máquina, refrigeración, expulsión, prueba y alcance total antes de considerar ventaja el número de cavidades."
+              },
+              {
+                "question": "¿Por qué dos cotizaciones pueden tener precios tan distintos?",
+                "answer": "Pueden incluir distintas cavidades, acero, canales, controladores, automatización, pruebas, documentos, repuestos o entregas. Pida inclusiones y exclusiones."
+              },
+              {
+                "question": "¿Qué debo fijar antes de emitir el pedido?",
+                "answer": "Congele revisión, resina y peso, interfaz de máquina, base de cavidades y producción, prueba, alcance, propiedad, cambios y límite de entrega."
+              },
+              {
+                "question": "¿LEYA puede elegir el proveedor más barato?",
+                "answer": "LEYA puede revisar un brief técnico controlado y una lista de evidencias. La compra debe adjudicar y aprobar el registro del proyecto."
+              }
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+                "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+              }
+            },
+            {
+              "route": "/product/Functional-Cap-Mould",
+              "label": {
+                "en": "Functional cap moulds",
+                "es": "Moldes para tapas funcionales"
+              },
+              "reason": {
+                "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+                "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+              }
+            },
+            {
+              "route": "/product/PET-Preform-Mould",
+              "label": {
+                "en": "PET preform moulds",
+                "es": "Moldes de preformas PET"
+              },
+              "reason": {
+                "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+                "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+              }
+            }
+          ],
+          "product_notes": [
+            {
+              "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+              "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+            },
+            {
+              "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+              "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+            },
+            {
+              "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+              "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+            }
+          ],
+          "related": [
+            {
+              "slug": "cap-mould-quotation-brief-checklist",
+              "title": {
+                "en": "Cap Mould Quotation Brief: 10 Inputs Buyers Should Send",
+                "es": "Brief de cotización de moldes: 10 datos para compras"
+              },
+              "description": {
+                "en": "A controlled input list for a comparable cap mould quote.",
+                "es": "Datos controlados para una cotización comparable."
+              }
+            },
+            {
+              "slug": "bottle-cap-mould-purchase-order-terms",
+              "title": {
+                "en": "Which Cap Mould Terms Should Be Written Into the PO?",
+                "es": "¿Qué condiciones deben constar en el pedido del molde?"
+              },
+              "description": {
+                "en": "Scope, trial and handover terms to freeze before a PO.",
+                "es": "Alcance, prueba y entrega que conviene fijar antes del pedido."
+              }
+            },
+            {
+              "slug": "plastic-cap-mould-supplier-audit-checklist",
+              "title": {
+                "en": "Plastic Cap Mould Supplier Audit Checklist",
+                "es": "Lista para auditar un proveedor de moldes de tapas"
+              },
+              "description": {
+                "en": "Questions for technical scope and evidence review.",
+                "es": "Preguntas para revisar alcance y evidencia."
+              }
+            }
+          ],
+          "cta": {
+            "en": "Send the same drawing, resin and machine limits to each supplier before asking for a controlled quotation.",
+            "es": "Envíe el mismo plano, resina y límites de máquina a cada proveedor antes de pedir una cotización controlada."
+          },
+          "imageDisclosure": {
+            "en": "External photograph of a plastic bottle cap used only to illustrate quotation scope; it is not a LEYA product or test sample.",
+            "es": "Fotografía externa de una tapa plástica usada solo para ilustrar el alcance de una cotización; no es producto ni muestra de prueba de LEYA."
+          }
+        }
+      },
+      "mediaReview": {
+        "slug": "cap-mould-quotation-comparison-checklist",
+        "current": {
+          "path": "cap-mould-quotation-comparison-checklist.webp",
+          "sha256": "c5f7d93700d5e8ecdf5d36dfbd3aea823a62880cfc65e4a756eeb05f3b2cbbb9"
+        },
+        "credit": {
+          "title": "Plastic Bottle Cap.JPG",
+          "author": "J.smith",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plastic_Bottle_Cap.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": {
+            "en": "Cropped/resized and compressed to a 1200×800 WebP; no text or graphic overlay added.",
+            "es": "Recortada/redimensionada y comprimida a WebP 1200×800; no se añadió texto ni gráfico."
+          },
+          "boundary": {
+            "en": "External photograph of a plastic bottle cap used only to illustrate quotation scope; it is not a LEYA product or test sample.",
+            "es": "Fotografía externa de una tapa plástica usada solo para ilustrar el alcance de una cotización; no es producto ni muestra de prueba de LEYA."
+          },
+          "visualReview": {
+            "en": "Natural photograph reviewed for topic fit; it illustrates procurement context only and is not LEYA product, factory or trial evidence.",
+            "es": "Fotografía natural revisada por adecuación temática; solo ilustra contexto de compras y no es evidencia de producto, fábrica o prueba de LEYA."
+          },
+          "fit": "approved"
+        },
+        "expectedDisclosure": "External photograph of a plastic bottle cap used only to illustrate quotation scope; it is not a LEYA product or test sample."
+      }
+    },
+    {
+      "slug": "cap-mould-replacement-insert-rfq",
+      "post": {
+        "slug": "cap-mould-replacement-insert-rfq",
+        "date": "2026-12-31",
+        "category": "news",
+        "title": "What Should a Buyer Send for a Cap Mould Replacement-Insert RFQ?",
+        "titleEs": "¿Qué debe enviar compras para cotizar un inserto de repuesto para un molde de tapas?",
+        "description": "A field-ready RFQ checklist for identifying a replacement insert, its locating interfaces, evidence of wear and the approval needed before fitting.",
+        "summary": "A replacement-insert RFQ should identify the installed mould, exact cavity or position, drawing revision, locating and mating surfaces, material history, defect evidence and the inspection or trial needed after replacement. A photo can start the conversation, but it cannot define datum, shut-off, fit or interchangeability. Send the records that let the supplier quote the correct component—not an insert that merely looks similar.",
+        "summaryEs": "Una RFQ de inserto de repuesto debe identificar molde, cavidad o posición, revisión, superficies de asiento y contacto, material, defecto y prueba posterior. Una foto inicia la conversación, pero no define referencias, cierre, ajuste ni intercambiabilidad. Envíe registros que permitan cotizar la pieza correcta.",
+        "intro": "A replacement-insert RFQ should identify the installed mould, exact cavity or position, drawing revision, locating and mating surfaces, material history, defect evidence and the inspection or trial needed after replacement. A photo can start the conversation, but it cannot define datum, shut-off, fit or interchangeability. Send the records that let the supplier quote the correct component—not an insert that merely looks similar.",
+        "introEs": "Una RFQ de inserto de repuesto debe identificar molde, cavidad o posición, revisión, superficies de asiento y contacto, material, defecto y prueba posterior. Una foto inicia la conversación, pero no define referencias, cierre, ajuste ni intercambiabilidad. Envíe registros que permitan cotizar la pieza correcta.",
+        "intent": "replacement RFQ",
+        "audience": "Maintenance buyers, tooling engineers and quality teams ordering a replacement component for an installed cap mould",
+        "focus": "Replacement-insert identification and acceptance before purchase",
+        "inputs": [
+          "installed mould and cavity identity",
+          "controlled drawing and mating interfaces",
+          "defect, inspection and trial evidence"
+        ],
+        "decisionBoundary": {
+          "en": "Final acceptance is governed by the approved drawing, mould trial and project confirmation records.",
+          "es": "La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+        },
+        "primaryKeyword": "cap mould replacement insert RFQ",
+        "secondaryKeywords": [
+          "replacement cavity insert quotation",
+          "cap mould spare parts checklist",
+          "injection mould insert alignment",
+          "bottle cap mould maintenance RFQ"
+        ],
+        "evidenceSources": [
+          {
+            "url": "https://www.senlanmolds.com/Introduction-To-Mold-Making-Mastering-Plastic-Bottle-Caps-Through-Injection-Molding-id47453555.html",
+            "label": {
+              "en": "Senlan — plastic bottle caps through injection moulding",
+              "es": "Senlan — tapas de botella mediante moldeo por inyección"
+            },
+            "boundary": {
+              "en": "Use it for component identity, cavity inserts, sealing surfaces and replacement-part planning; it is background guidance, not evidence of a LEYA tool.",
+              "es": "Úselo para identificar componentes, insertos, sellado y repuestos; es contexto técnico, no evidencia de un molde LEYA."
+            },
+            "label_en": "Senlan — plastic bottle caps through injection moulding",
+            "label_es": "Senlan — tapas de botella mediante moldeo por inyección",
+            "boundary_en": "Use it for component identity, cavity inserts, sealing surfaces and replacement-part planning; it is background guidance, not evidence of a LEYA tool.",
+            "boundary_es": "Úselo para identificar componentes, insertos, sellado y repuestos; es contexto técnico, no evidencia de un molde LEYA."
+          },
+          {
+            "url": "https://mincongmould.cn/replacing-injection-mold-inserts-alignment/",
+            "label": {
+              "en": "Mincong — replacing injection mould inserts without losing alignment",
+              "es": "Mincong — sustituir insertos sin perder la alineación"
+            },
+            "boundary": {
+              "en": "Use it to frame locating seats, shut-off and mating interfaces; it does not prove interchangeability for an installed mould.",
+              "es": "Úselo para revisar asiento, cierre y superficies de contacto; no demuestra intercambiabilidad en un molde instalado."
+            },
+            "label_en": "Mincong — replacing injection mould inserts without losing alignment",
+            "label_es": "Mincong — sustituir insertos sin perder la alineación",
+            "boundary_en": "Use it to frame locating seats, shut-off and mating interfaces; it does not prove interchangeability for an installed mould.",
+            "boundary_es": "Úselo para revisar asiento, cierre y superficies de contacto; no demuestra intercambiabilidad en un molde instalado."
+          },
+          {
+            "url": "https://mincongmould.cn/injection-molding-terminology-cap-tool-rfq/",
+            "label": {
+              "en": "Mincong — injection mould terminology for cap-tool RFQs",
+              "es": "Mincong — terminología de moldeo para RFQ de herramientas de tapas"
+            },
+            "boundary": {
+              "en": "Use it to distinguish a replaceable forming insert from insert moulding and to name cavity scope; it is terminology guidance, not a supply commitment.",
+              "es": "Úselo para distinguir un inserto de repuesto del sobremoldeo y definir cavidades; es terminología, no compromiso de suministro."
+            },
+            "label_en": "Mincong — injection mould terminology for cap-tool RFQs",
+            "label_es": "Mincong — terminología de moldeo para RFQ de herramientas de tapas",
+            "boundary_en": "Use it to distinguish a replaceable forming insert from insert moulding and to name cavity scope; it is terminology guidance, not a supply commitment.",
+            "boundary_es": "Úselo para distinguir un inserto de repuesto del sobremoldeo y definir cavidades; es terminología, no compromiso de suministro."
+          }
+        ],
+        "canonicalRole": "article",
+        "lastReviewed": "2026-12-31",
+        "cover": "cap-mould-replacement-insert-rfq.webp",
+        "image": "cap-mould-replacement-insert-rfq.webp",
+        "alt": "External photograph of injection mould tooling used only to illustrate an insert-RFQ context; it is not a LEYA component or replacement record.",
+        "altEs": "Fotografía externa de utillaje de inyección usada solo como contexto de una RFQ de insertos; no es componente ni registro de repuesto de LEYA.",
+        "sections": {
+          "en": [
+            {
+              "heading": "Name the part before asking for a price",
+              "paragraph": "Use the installed mould number, assembly, cavity or position, component name and drawing revision. Say whether the request is for a replaceable forming insert, a complete cavity position, a core, a seal or a component moulded into the cap. These terms are not interchangeable. Add a marked photo or cavity map only as a reference to the controlled identity, not as a substitute for the drawing."
+            },
+            {
+              "heading": "Send the drawing, datum and mating references",
+              "paragraph": "Attach the controlled 2D drawing and, where available, the 3D model, datum scheme, locating diameter, shut-off faces, screws, keys, cooling seals and mating components. State which dimensions are inspection-critical and which are reference only. If the drawing is unavailable, list the missing information as an RFQ risk instead of inviting the supplier to guess from an old sample."
+            },
+            {
+              "heading": "Record material and treatment history carefully",
+              "paragraph": "Send the last approved material, heat treatment, coating or surface condition only when it is documented. Do not assume that a new insert should copy an unknown steel grade or hardness. If the record is incomplete, ask the supplier to propose a confirmation step and mark the material as pending approval. The quote should separate material, treatment and inspection assumptions."
+            },
+            {
+              "heading": "Identify cavity, wear and defect evidence",
+              "paragraph": "Map the affected cavity or position and attach measured symptoms, defect photos, sample labels, production date and any maintenance notes. Distinguish flash, leakage, torque, sticking, short shot, surface damage or dimensional drift; each may point to a different interface or process cause. A replacement part may not cure a damaged seat, mating insert or setting."
+            },
+            {
+              "heading": "Define inspection and interchangeability",
+              "paragraph": "State the inspection method, datum, critical dimensions, surface or seal checks and how the replacement will be compared with the approved component. “Fits the mould” is not enough when alignment, shut-off, cooling, venting or thread geometry matters. If a trial is required, name the machine, resin, samples, checks and decision owner before the supplier prices the work."
+            },
+            {
+              "heading": "Quote quantity, spares and delivery as separate lines",
+              "paragraph": "Ask for one installed replacement, spare quantity, identification marks, packing, preservation, drawings, inspection report and delivery assumptions as separate lines. Clarify whether removal tools, gaskets, fasteners, fitting seals or adjustment support are included. A spare-part price without a position map and document package is difficult to use later."
+            },
+            {
+              "heading": "Close the RFQ with a controlled handover",
+              "paragraph": "Before approval, compare the supplier's marked-up drawing, material and treatment record, measurement report, fit evidence, trial disposition and change history with the installed mould record. LEYA can help structure a replacement-insert brief when the controlled data is available; final fit and release remain project-specific and must be recorded after the approved trial or inspection."
+            }
+          ],
+          "es": [
+            {
+              "heading": "Identifique la pieza antes de pedir precio",
+              "paragraph": "Use número de molde, conjunto, cavidad o posición, nombre de componente y revisión. Indique si pide un inserto formador reemplazable, una posición completa, núcleo, sello o componente que queda dentro de la tapa. No son lo mismo. Una foto marcada ayuda, pero no sustituye la identidad controlada."
+            },
+            {
+              "heading": "Envíe plano, referencias y piezas de contacto",
+              "paragraph": "Adjunte plano 2D controlado y, si existe, modelo 3D, datums, diámetros de asiento, caras de cierre, tornillos, llaves, sellos de refrigeración y piezas de contacto. Marque cotas críticas y de referencia. Si falta el plano, registre el riesgo en la RFQ, no invite a adivinar desde una muestra antigua."
+            },
+            {
+              "heading": "Registre con cuidado material y tratamiento",
+              "paragraph": "Envíe material, tratamiento térmico, recubrimiento o estado superficial solo si constan en registros aprobados. No suponga que el nuevo inserto copia un acero o dureza desconocidos. Si falta el dato, pida una confirmación y marque material pendiente. Separe material, tratamiento e inspección en la oferta."
+            },
+            {
+              "heading": "Una cavidad, desgaste y evidencia del defecto",
+              "paragraph": "Mapee cavidad o posición y adjunte síntomas medidos, fotos, etiquetas, fecha y mantenimiento. Distinga rebaba, fuga, par, pegado, falta de llenado, daño superficial o deriva dimensional. Un inserto nuevo no corrige necesariamente un asiento o pieza de contacto dañada."
+            },
+            {
+              "heading": "Defina inspección e intercambiabilidad",
+              "paragraph": "Indique método, datum, cotas críticas, sellado y comparación con componente aprobado. “Encaja” no basta si importan alineación, cierre, refrigeración, venteo o rosca. Si exige prueba, nombre máquina, resina, muestras, controles y responsable antes de cotizar."
+            },
+            {
+              "heading": "Separe cantidad, repuestos y entrega",
+              "paragraph": "Pida instalado, repuestos, marcas, embalaje, protección, planos, informe de inspección y entrega como líneas distintas. Aclare herramientas de desmontaje, juntas, tornillería, sellos o apoyo de ajuste. Un repuesto sin mapa de posición y documentos es difícil de usar."
+            },
+            {
+              "heading": "Cierre la RFQ con una entrega controlada",
+              "paragraph": "Antes de aprobar, compare plano marcado, material, tratamiento, medición, ajuste, prueba y cambio con el registro del molde. LEYA puede estructurar un brief cuando hay datos controlados; el ajuste y la liberación siguen siendo específicos y deben registrarse."
+            }
+          ]
+        },
+        "checklist": {
+          "en": [
+            "Installed mould and cavity identity",
+            "Controlled drawing and mating interfaces",
+            "Known material and treatment record",
+            "Defect photos and measured symptoms",
+            "Inspection and interchangeability method",
+            "Cooling, seal and movement interfaces",
+            "Trial machine, resin and sample plan",
+            "Replacement quantity and spare scope",
+            "Drawings, reports and change history",
+            "Owner approval and release boundary"
+          ],
+          "es": [
+            "Identidad de molde y cavidad",
+            "Plano controlado e interfaces",
+            "Registro de material y tratamiento",
+            "Fotos y síntomas medidos",
+            "Método de inspección e intercambiabilidad",
+            "Interfaces de refrigeración, sellado y movimiento",
+            "Plan de máquina, resina y muestras",
+            "Cantidad y alcance de repuestos",
+            "Planos, informes e historial de cambios",
+            "Aprobación y límite de liberación"
+          ]
+        },
+        "faqs": {
+          "en": [
+            {
+              "question": "Can a supplier quote from photos alone?",
+              "answer": "Photos can start the review, but they do not define datums, tolerances, shut-off or mating interfaces. Send the controlled drawing and cavity identity, or mark missing data as a quotation risk."
+            },
+            {
+              "question": "Should a replacement insert use the same steel as the old one?",
+              "answer": "Only when the approved material and treatment record supports that choice. Do not copy an unknown grade or hardness; record it as pending confirmation."
+            },
+            {
+              "question": "Why does the cavity or position number matter?",
+              "answer": "A replacement must match the installed position and its mating parts. The cavity map prevents a visually similar insert from being quoted or installed in the wrong location."
+            },
+            {
+              "question": "Is an inspection report enough to release the spare?",
+              "answer": "Not always. Fit, sealing, movement or sample performance may require a controlled trial after inspection. The project owner should define the release evidence."
+            }
+          ],
+          "es": [
+            {
+              "question": "¿Puede un proveedor cotizar solo con fotos?",
+              "answer": "Las fotos inician la revisión, pero no definen datums, tolerancias, cierre ni contacto. Envíe el plano controlado y la cavidad, o marque el dato faltante como riesgo."
+            },
+            {
+              "question": "¿El repuesto debe usar el mismo acero?",
+              "answer": "Solo si lo respalda el registro aprobado de material y tratamiento. No copie un grado o dureza desconocidos; déjelo pendiente de confirmación."
+            },
+            {
+              "question": "¿Por qué importa el número de cavidad o posición?",
+              "answer": "El repuesto debe coincidir con la posición instalada y sus piezas de contacto. El mapa evita cotizar o montar un inserto parecido en otro lugar."
+            },
+            {
+              "question": "¿Basta un informe de inspección para liberar el repuesto?",
+              "answer": "No siempre. Ajuste, sellado, movimiento o muestra pueden exigir una prueba controlada. El responsable del proyecto define la evidencia de liberación."
+            }
+          ]
+        },
+        "matrix": {
+          "title": {
+            "en": "Replacement-insert RFQ decision map",
+            "es": "Mapa de decisión para cotizar un inserto"
+          },
+          "intro": {
+            "en": "Identify the installed position and evidence before comparing a replacement quote.",
+            "es": "Identifique la posición instalada y la evidencia antes de comparar un repuesto."
+          },
+          "headers": {
+            "en": [
+              "Gate",
+              "Buyer question",
+              "Record"
+            ],
+            "es": [
+              "Etapa",
+              "Pregunta de compras",
+              "Registro"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Identity",
+                "Which installed part is being replaced?",
+                "Mould, cavity, drawing and position map"
+              ],
+              [
+                "Fit",
+                "What locates and mates with it?",
+                "Datum, seat, shut-off and interface record"
+              ],
+              [
+                "Evidence",
+                "What defect or wear is documented?",
+                "Measured symptom, sample and maintenance record"
+              ],
+              [
+                "Release",
+                "What proves the replacement is acceptable?",
+                "Inspection, trial and owner disposition"
+              ]
+            ],
+            "es": [
+              [
+                "Identidad",
+                "¿Qué pieza instalada se cambia?",
+                "Molde, cavidad, plano y mapa"
+              ],
+              [
+                "Ajuste",
+                "¿Qué la posiciona y contacta?",
+                "Datum, asiento, cierre e interfaz"
+              ],
+              [
+                "Evidencia",
+                "¿Qué desgaste o defecto consta?",
+                "Síntoma medido, muestra y mantenimiento"
+              ],
+              [
+                "Liberación",
+                "¿Qué prueba la aceptación?",
+                "Inspección, prueba y decisión"
+              ]
+            ]
+          }
+        },
+        "cta": {
+          "en": "Send the mould number, cavity map, controlled drawing and defect evidence before asking for a replacement-insert quote.",
+          "es": "Envíe número de molde, mapa de cavidades, plano controlado y evidencia del defecto antes de pedir el precio de un inserto."
+        },
+        "products": [
+          {
+            "route": "/product/Functional-Cap-Mould",
+            "label": {
+              "en": "Functional cap moulds",
+              "es": "Moldes para tapas funcionales"
+            },
+            "reason": {
+              "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+              "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+            }
+          },
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+              "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+            }
+          },
+          {
+            "route": "/product/PET-Preform-Mould",
+            "label": {
+              "en": "PET preform moulds",
+              "es": "Moldes de preformas PET"
+            },
+            "reason": {
+              "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+              "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+            }
+          }
+        ],
+        "product_notes": [
+          {
+            "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+            "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+          },
+          {
+            "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+            "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+          },
+          {
+            "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+            "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+          }
+        ],
+        "related": [
+          {
+            "slug": "bottle-cap-mould-spares-bom-before-po",
+            "title": {
+              "en": "What Should a Cap Mould Spare-Parts BOM Include Before a PO?",
+              "es": "¿Qué debe incluir la lista de repuestos del molde antes del pedido?"
+            },
+            "description": {
+              "en": "A controlled spare-parts handover for cap mould maintenance.",
+              "es": "Entrega controlada de repuestos para mantenimiento de moldes de tapas."
+            }
+          },
+          {
+            "slug": "snap-in-bushing-replacement-design",
+            "title": {
+              "en": "Can Snap-In Bushings Shorten Cap Mould Maintenance Changeovers?",
+              "es": "¿Pueden los casquillos snap-in reducir cambios de mantenimiento?"
+            },
+            "description": {
+              "en": "Check access, location and requalification before assuming a service benefit.",
+              "es": "Revise acceso, posición y recalificación antes de asumir un beneficio."
+            }
+          },
+          {
+            "slug": "plastic-cap-mould-spares-service-plan",
+            "title": {
+              "en": "What Maintenance Evidence Protects a High-Cavity Cap Mould?",
+              "es": "¿Qué evidencia protege el mantenimiento de un molde multicavidad?"
+            },
+            "description": {
+              "en": "A traceable service plan for wear surfaces and replacement decisions.",
+              "es": "Plan trazable para superficies de desgaste y decisiones de repuesto."
+            }
+          }
+        ],
+        "author": "Amy Hu",
+        "authorRole": "LEYA MOULD procurement editor",
+        "imageDisclosure": "External photograph of injection mould tooling used only to illustrate an insert-RFQ context; it is not a LEYA component or replacement record.",
+        "publishedAt": "2026-12-31",
+        "editorial": {
+          "category": "news",
+          "slug": "cap-mould-replacement-insert-rfq",
+          "title": {
+            "en": "What Should a Buyer Send for a Cap Mould Replacement-Insert RFQ?",
+            "es": "¿Qué debe enviar compras para cotizar un inserto de repuesto para un molde de tapas?"
+          },
+          "description": {
+            "en": "A field-ready RFQ checklist for identifying a replacement insert, its locating interfaces, evidence of wear and the approval needed before fitting.",
+            "es": "Lista práctica para identificar un inserto de repuesto, sus interfaces, desgaste y aprobación antes del montaje."
+          },
+          "intro": {
+            "en": "A replacement-insert RFQ should identify the installed mould, exact cavity or position, drawing revision, locating and mating surfaces, material history, defect evidence and the inspection or trial needed after replacement. A photo can start the conversation, but it cannot define datum, shut-off, fit or interchangeability. Send the records that let the supplier quote the correct component—not an insert that merely looks similar.",
+            "es": "Una RFQ de inserto de repuesto debe identificar molde, cavidad o posición, revisión, superficies de asiento y contacto, material, defecto y prueba posterior. Una foto inicia la conversación, pero no define referencias, cierre, ajuste ni intercambiabilidad. Envíe registros que permitan cotizar la pieza correcta."
+          },
+          "intent": "replacement RFQ",
+          "audience": "Maintenance buyers, tooling engineers and quality teams ordering a replacement component for an installed cap mould",
+          "focus": "Replacement-insert identification and acceptance before purchase",
+          "inputs": [
+            "installed mould and cavity identity",
+            "controlled drawing and mating interfaces",
+            "defect, inspection and trial evidence"
+          ],
+          "decisionBoundary": {
+            "en": "Final acceptance is governed by the approved drawing, mould trial and project confirmation records.",
+            "es": "La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+          },
+          "primaryKeyword": "cap mould replacement insert RFQ",
+          "secondaryKeywords": [
+            "replacement cavity insert quotation",
+            "cap mould spare parts checklist",
+            "injection mould insert alignment",
+            "bottle cap mould maintenance RFQ"
+          ],
+          "evidenceSources": [
+            {
+              "url": "https://www.senlanmolds.com/Introduction-To-Mold-Making-Mastering-Plastic-Bottle-Caps-Through-Injection-Molding-id47453555.html",
+              "label": {
+                "en": "Senlan — plastic bottle caps through injection moulding",
+                "es": "Senlan — tapas de botella mediante moldeo por inyección"
+              },
+              "boundary": {
+                "en": "Use it for component identity, cavity inserts, sealing surfaces and replacement-part planning; it is background guidance, not evidence of a LEYA tool.",
+                "es": "Úselo para identificar componentes, insertos, sellado y repuestos; es contexto técnico, no evidencia de un molde LEYA."
+              },
+              "label_en": "Senlan — plastic bottle caps through injection moulding",
+              "label_es": "Senlan — tapas de botella mediante moldeo por inyección",
+              "boundary_en": "Use it for component identity, cavity inserts, sealing surfaces and replacement-part planning; it is background guidance, not evidence of a LEYA tool.",
+              "boundary_es": "Úselo para identificar componentes, insertos, sellado y repuestos; es contexto técnico, no evidencia de un molde LEYA."
+            },
+            {
+              "url": "https://mincongmould.cn/replacing-injection-mold-inserts-alignment/",
+              "label": {
+                "en": "Mincong — replacing injection mould inserts without losing alignment",
+                "es": "Mincong — sustituir insertos sin perder la alineación"
+              },
+              "boundary": {
+                "en": "Use it to frame locating seats, shut-off and mating interfaces; it does not prove interchangeability for an installed mould.",
+                "es": "Úselo para revisar asiento, cierre y superficies de contacto; no demuestra intercambiabilidad en un molde instalado."
+              },
+              "label_en": "Mincong — replacing injection mould inserts without losing alignment",
+              "label_es": "Mincong — sustituir insertos sin perder la alineación",
+              "boundary_en": "Use it to frame locating seats, shut-off and mating interfaces; it does not prove interchangeability for an installed mould.",
+              "boundary_es": "Úselo para revisar asiento, cierre y superficies de contacto; no demuestra intercambiabilidad en un molde instalado."
+            },
+            {
+              "url": "https://mincongmould.cn/injection-molding-terminology-cap-tool-rfq/",
+              "label": {
+                "en": "Mincong — injection mould terminology for cap-tool RFQs",
+                "es": "Mincong — terminología de moldeo para RFQ de herramientas de tapas"
+              },
+              "boundary": {
+                "en": "Use it to distinguish a replaceable forming insert from insert moulding and to name cavity scope; it is terminology guidance, not a supply commitment.",
+                "es": "Úselo para distinguir un inserto de repuesto del sobremoldeo y definir cavidades; es terminología, no compromiso de suministro."
+              },
+              "label_en": "Mincong — injection mould terminology for cap-tool RFQs",
+              "label_es": "Mincong — terminología de moldeo para RFQ de herramientas de tapas",
+              "boundary_en": "Use it to distinguish a replaceable forming insert from insert moulding and to name cavity scope; it is terminology guidance, not a supply commitment.",
+              "boundary_es": "Úselo para distinguir un inserto de repuesto del sobremoldeo y definir cavidades; es terminología, no compromiso de suministro."
+            }
+          ],
+          "canonicalRole": "article",
+          "lastReviewed": "2026-12-31",
+          "cover": "cap-mould-replacement-insert-rfq.webp",
+          "image": "cap-mould-replacement-insert-rfq.webp",
+          "alt": {
+            "en": "External photograph of injection mould tooling used only to illustrate an insert-RFQ context; it is not a LEYA component or replacement record.",
+            "es": "Fotografía externa de utillaje de inyección usada solo como contexto de una RFQ de insertos; no es componente ni registro de repuesto de LEYA."
+          },
+          "author": {
+            "en": "Amy Hu",
+            "es": "Amy Hu"
+          },
+          "authorRole": {
+            "en": "LEYA MOULD procurement editor",
+            "es": "Editora de compras de LEYA MOULD"
+          },
+          "sections": {
+            "en": [
+              {
+                "heading": "Name the part before asking for a price",
+                "paragraph": "Use the installed mould number, assembly, cavity or position, component name and drawing revision. Say whether the request is for a replaceable forming insert, a complete cavity position, a core, a seal or a component moulded into the cap. These terms are not interchangeable. Add a marked photo or cavity map only as a reference to the controlled identity, not as a substitute for the drawing."
+              },
+              {
+                "heading": "Send the drawing, datum and mating references",
+                "paragraph": "Attach the controlled 2D drawing and, where available, the 3D model, datum scheme, locating diameter, shut-off faces, screws, keys, cooling seals and mating components. State which dimensions are inspection-critical and which are reference only. If the drawing is unavailable, list the missing information as an RFQ risk instead of inviting the supplier to guess from an old sample."
+              },
+              {
+                "heading": "Record material and treatment history carefully",
+                "paragraph": "Send the last approved material, heat treatment, coating or surface condition only when it is documented. Do not assume that a new insert should copy an unknown steel grade or hardness. If the record is incomplete, ask the supplier to propose a confirmation step and mark the material as pending approval. The quote should separate material, treatment and inspection assumptions."
+              },
+              {
+                "heading": "Identify cavity, wear and defect evidence",
+                "paragraph": "Map the affected cavity or position and attach measured symptoms, defect photos, sample labels, production date and any maintenance notes. Distinguish flash, leakage, torque, sticking, short shot, surface damage or dimensional drift; each may point to a different interface or process cause. A replacement part may not cure a damaged seat, mating insert or setting."
+              },
+              {
+                "heading": "Define inspection and interchangeability",
+                "paragraph": "State the inspection method, datum, critical dimensions, surface or seal checks and how the replacement will be compared with the approved component. “Fits the mould” is not enough when alignment, shut-off, cooling, venting or thread geometry matters. If a trial is required, name the machine, resin, samples, checks and decision owner before the supplier prices the work."
+              },
+              {
+                "heading": "Quote quantity, spares and delivery as separate lines",
+                "paragraph": "Ask for one installed replacement, spare quantity, identification marks, packing, preservation, drawings, inspection report and delivery assumptions as separate lines. Clarify whether removal tools, gaskets, fasteners, fitting seals or adjustment support are included. A spare-part price without a position map and document package is difficult to use later."
+              },
+              {
+                "heading": "Close the RFQ with a controlled handover",
+                "paragraph": "Before approval, compare the supplier's marked-up drawing, material and treatment record, measurement report, fit evidence, trial disposition and change history with the installed mould record. LEYA can help structure a replacement-insert brief when the controlled data is available; final fit and release remain project-specific and must be recorded after the approved trial or inspection."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Identifique la pieza antes de pedir precio",
+                "paragraph": "Use número de molde, conjunto, cavidad o posición, nombre de componente y revisión. Indique si pide un inserto formador reemplazable, una posición completa, núcleo, sello o componente que queda dentro de la tapa. No son lo mismo. Una foto marcada ayuda, pero no sustituye la identidad controlada."
+              },
+              {
+                "heading": "Envíe plano, referencias y piezas de contacto",
+                "paragraph": "Adjunte plano 2D controlado y, si existe, modelo 3D, datums, diámetros de asiento, caras de cierre, tornillos, llaves, sellos de refrigeración y piezas de contacto. Marque cotas críticas y de referencia. Si falta el plano, registre el riesgo en la RFQ, no invite a adivinar desde una muestra antigua."
+              },
+              {
+                "heading": "Registre con cuidado material y tratamiento",
+                "paragraph": "Envíe material, tratamiento térmico, recubrimiento o estado superficial solo si constan en registros aprobados. No suponga que el nuevo inserto copia un acero o dureza desconocidos. Si falta el dato, pida una confirmación y marque material pendiente. Separe material, tratamiento e inspección en la oferta."
+              },
+              {
+                "heading": "Una cavidad, desgaste y evidencia del defecto",
+                "paragraph": "Mapee cavidad o posición y adjunte síntomas medidos, fotos, etiquetas, fecha y mantenimiento. Distinga rebaba, fuga, par, pegado, falta de llenado, daño superficial o deriva dimensional. Un inserto nuevo no corrige necesariamente un asiento o pieza de contacto dañada."
+              },
+              {
+                "heading": "Defina inspección e intercambiabilidad",
+                "paragraph": "Indique método, datum, cotas críticas, sellado y comparación con componente aprobado. “Encaja” no basta si importan alineación, cierre, refrigeración, venteo o rosca. Si exige prueba, nombre máquina, resina, muestras, controles y responsable antes de cotizar."
+              },
+              {
+                "heading": "Separe cantidad, repuestos y entrega",
+                "paragraph": "Pida instalado, repuestos, marcas, embalaje, protección, planos, informe de inspección y entrega como líneas distintas. Aclare herramientas de desmontaje, juntas, tornillería, sellos o apoyo de ajuste. Un repuesto sin mapa de posición y documentos es difícil de usar."
+              },
+              {
+                "heading": "Cierre la RFQ con una entrega controlada",
+                "paragraph": "Antes de aprobar, compare plano marcado, material, tratamiento, medición, ajuste, prueba y cambio con el registro del molde. LEYA puede estructurar un brief cuando hay datos controlados; el ajuste y la liberación siguen siendo específicos y deben registrarse."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Installed mould and cavity identity",
+              "Controlled drawing and mating interfaces",
+              "Known material and treatment record",
+              "Defect photos and measured symptoms",
+              "Inspection and interchangeability method",
+              "Cooling, seal and movement interfaces",
+              "Trial machine, resin and sample plan",
+              "Replacement quantity and spare scope",
+              "Drawings, reports and change history",
+              "Owner approval and release boundary"
+            ],
+            "es": [
+              "Identidad de molde y cavidad",
+              "Plano controlado e interfaces",
+              "Registro de material y tratamiento",
+              "Fotos y síntomas medidos",
+              "Método de inspección e intercambiabilidad",
+              "Interfaces de refrigeración, sellado y movimiento",
+              "Plan de máquina, resina y muestras",
+              "Cantidad y alcance de repuestos",
+              "Planos, informes e historial de cambios",
+              "Aprobación y límite de liberación"
+            ]
+          },
+          "matrix": {
+            "title": {
+              "en": "Replacement-insert RFQ decision map",
+              "es": "Mapa de decisión para cotizar un inserto"
+            },
+            "intro": {
+              "en": "Identify the installed position and evidence before comparing a replacement quote.",
+              "es": "Identifique la posición instalada y la evidencia antes de comparar un repuesto."
+            },
+            "headers": {
+              "en": [
+                "Gate",
+                "Buyer question",
+                "Record"
+              ],
+              "es": [
+                "Etapa",
+                "Pregunta de compras",
+                "Registro"
+              ]
+            },
+            "rows": {
+              "en": [
+                [
+                  "Identity",
+                  "Which installed part is being replaced?",
+                  "Mould, cavity, drawing and position map"
+                ],
+                [
+                  "Fit",
+                  "What locates and mates with it?",
+                  "Datum, seat, shut-off and interface record"
+                ],
+                [
+                  "Evidence",
+                  "What defect or wear is documented?",
+                  "Measured symptom, sample and maintenance record"
+                ],
+                [
+                  "Release",
+                  "What proves the replacement is acceptable?",
+                  "Inspection, trial and owner disposition"
+                ]
+              ],
+              "es": [
+                [
+                  "Identidad",
+                  "¿Qué pieza instalada se cambia?",
+                  "Molde, cavidad, plano y mapa"
+                ],
+                [
+                  "Ajuste",
+                  "¿Qué la posiciona y contacta?",
+                  "Datum, asiento, cierre e interfaz"
+                ],
+                [
+                  "Evidencia",
+                  "¿Qué desgaste o defecto consta?",
+                  "Síntoma medido, muestra y mantenimiento"
+                ],
+                [
+                  "Liberación",
+                  "¿Qué prueba la aceptación?",
+                  "Inspección, prueba y decisión"
+                ]
+              ]
+            }
+          },
+          "faqs": {
+            "en": [
+              {
+                "question": "Can a supplier quote from photos alone?",
+                "answer": "Photos can start the review, but they do not define datums, tolerances, shut-off or mating interfaces. Send the controlled drawing and cavity identity, or mark missing data as a quotation risk."
+              },
+              {
+                "question": "Should a replacement insert use the same steel as the old one?",
+                "answer": "Only when the approved material and treatment record supports that choice. Do not copy an unknown grade or hardness; record it as pending confirmation."
+              },
+              {
+                "question": "Why does the cavity or position number matter?",
+                "answer": "A replacement must match the installed position and its mating parts. The cavity map prevents a visually similar insert from being quoted or installed in the wrong location."
+              },
+              {
+                "question": "Is an inspection report enough to release the spare?",
+                "answer": "Not always. Fit, sealing, movement or sample performance may require a controlled trial after inspection. The project owner should define the release evidence."
+              }
+            ],
+            "es": [
+              {
+                "question": "¿Puede un proveedor cotizar solo con fotos?",
+                "answer": "Las fotos inician la revisión, pero no definen datums, tolerancias, cierre ni contacto. Envíe el plano controlado y la cavidad, o marque el dato faltante como riesgo."
+              },
+              {
+                "question": "¿El repuesto debe usar el mismo acero?",
+                "answer": "Solo si lo respalda el registro aprobado de material y tratamiento. No copie un grado o dureza desconocidos; déjelo pendiente de confirmación."
+              },
+              {
+                "question": "¿Por qué importa el número de cavidad o posición?",
+                "answer": "El repuesto debe coincidir con la posición instalada y sus piezas de contacto. El mapa evita cotizar o montar un inserto parecido en otro lugar."
+              },
+              {
+                "question": "¿Basta un informe de inspección para liberar el repuesto?",
+                "answer": "No siempre. Ajuste, sellado, movimiento o muestra pueden exigir una prueba controlada. El responsable del proyecto define la evidencia de liberación."
+              }
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Functional-Cap-Mould",
+              "label": {
+                "en": "Functional cap moulds",
+                "es": "Moldes para tapas funcionales"
+              },
+              "reason": {
+                "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+                "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+              }
+            },
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+                "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+              }
+            },
+            {
+              "route": "/product/PET-Preform-Mould",
+              "label": {
+                "en": "PET preform moulds",
+                "es": "Moldes de preformas PET"
+              },
+              "reason": {
+                "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+                "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+              }
+            }
+          ],
+          "product_notes": [
+            {
+              "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+              "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+            },
+            {
+              "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+              "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+            },
+            {
+              "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+              "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+            }
+          ],
+          "related": [
+            {
+              "slug": "bottle-cap-mould-spares-bom-before-po",
+              "title": {
+                "en": "What Should a Cap Mould Spare-Parts BOM Include Before a PO?",
+                "es": "¿Qué debe incluir la lista de repuestos del molde antes del pedido?"
+              },
+              "description": {
+                "en": "A controlled spare-parts handover for cap mould maintenance.",
+                "es": "Entrega controlada de repuestos para mantenimiento de moldes de tapas."
+              }
+            },
+            {
+              "slug": "snap-in-bushing-replacement-design",
+              "title": {
+                "en": "Can Snap-In Bushings Shorten Cap Mould Maintenance Changeovers?",
+                "es": "¿Pueden los casquillos snap-in reducir cambios de mantenimiento?"
+              },
+              "description": {
+                "en": "Check access, location and requalification before assuming a service benefit.",
+                "es": "Revise acceso, posición y recalificación antes de asumir un beneficio."
+              }
+            },
+            {
+              "slug": "plastic-cap-mould-spares-service-plan",
+              "title": {
+                "en": "What Maintenance Evidence Protects a High-Cavity Cap Mould?",
+                "es": "¿Qué evidencia protege el mantenimiento de un molde multicavidad?"
+              },
+              "description": {
+                "en": "A traceable service plan for wear surfaces and replacement decisions.",
+                "es": "Plan trazable para superficies de desgaste y decisiones de repuesto."
+              }
+            }
+          ],
+          "cta": {
+            "en": "Send the mould number, cavity map, controlled drawing and defect evidence before asking for a replacement-insert quote.",
+            "es": "Envíe número de molde, mapa de cavidades, plano controlado y evidencia del defecto antes de pedir el precio de un inserto."
+          },
+          "imageDisclosure": {
+            "en": "External photograph of injection mould tooling used only to illustrate an insert-RFQ context; it is not a LEYA component or replacement record.",
+            "es": "Fotografía externa de utillaje de inyección usada solo como contexto de una RFQ de insertos; no es componente ni registro de repuesto de LEYA."
+          }
+        }
+      },
+      "mediaReview": {
+        "slug": "cap-mould-replacement-insert-rfq",
+        "current": {
+          "path": "cap-mould-replacement-insert-rfq.webp",
+          "sha256": "2a78806c5262ff3e0b2317471a689202f23cbc347fe73b00f5e4e17e3dce312f"
+        },
+        "credit": {
+          "title": "Injection Mold Tooling.jpg",
+          "author": "Timford99",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Injection_Mold_Tooling.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": {
+            "en": "Cropped/resized and compressed to a 1200×800 WebP; no text or graphic overlay added.",
+            "es": "Recortada/redimensionada y comprimida a WebP 1200×800; no se añadió texto ni gráfico."
+          },
+          "boundary": {
+            "en": "External photograph of injection mould tooling used only to illustrate an insert-RFQ context; it is not a LEYA component or replacement record.",
+            "es": "Fotografía externa de utillaje de inyección usada solo como contexto de una RFQ de insertos; no es componente ni registro de repuesto de LEYA."
+          },
+          "visualReview": {
+            "en": "Natural photograph reviewed for topic fit; it illustrates procurement context only and is not LEYA product, factory or trial evidence.",
+            "es": "Fotografía natural revisada por adecuación temática; solo ilustra contexto de compras y no es evidencia de producto, fábrica o prueba de LEYA."
+          },
+          "fit": "approved"
+        },
+        "expectedDisclosure": "External photograph of injection mould tooling used only to illustrate an insert-RFQ context; it is not a LEYA component or replacement record."
+      }
+    },
+    {
+      "slug": "cap-mould-supplier-qualification-before-po",
+      "post": {
+        "slug": "cap-mould-supplier-qualification-before-po",
+        "date": "2026-12-31",
+        "category": "news",
+        "title": "How Do You Qualify a Cap Mould Supplier Before Issuing the PO?",
+        "titleEs": "¿Cómo califica compras a un proveedor de moldes de tapas antes de emitir el pedido?",
+        "description": "A buyer-led qualification gate that tests equal RFQ inputs, engineering evidence, trials, ownership and service before a cap mould PO.",
+        "summary": "Qualify a cap mould supplier by testing whether it can answer the same controlled RFQ with traceable engineering evidence—not by counting machines or accepting a polished promise. Before a PO, ask for a proposal tied to the cap drawing, resin, machine limits, cavity and output basis, trial responsibilities, handover documents, spares and open risks. Qualification is a go/no-go decision for this project, not a universal award of capability.",
+        "summaryEs": "Califique al proveedor comprobando si responde al mismo RFQ controlado con evidencia de ingeniería trazable, no contando máquinas ni aceptando promesas. Antes del pedido, vincule la oferta a plano, resina, máquina, cavidades, producción, prueba, documentos, repuestos y riesgos. Es decisión de este proyecto, no premio universal de capacidad.",
+        "intro": "Qualify a cap mould supplier by testing whether it can answer the same controlled RFQ with traceable engineering evidence—not by counting machines or accepting a polished promise. Before a PO, ask for a proposal tied to the cap drawing, resin, machine limits, cavity and output basis, trial responsibilities, handover documents, spares and open risks. Qualification is a go/no-go decision for this project, not a universal award of capability.",
+        "introEs": "Califique al proveedor comprobando si responde al mismo RFQ controlado con evidencia de ingeniería trazable, no contando máquinas ni aceptando promesas. Antes del pedido, vincule la oferta a plano, resina, máquina, cavidades, producción, prueba, documentos, repuestos y riesgos. Es decisión de este proyecto, no premio universal de capacidad.",
+        "intent": "supplier qualification",
+        "audience": "Procurement leaders, packaging engineers and quality managers qualifying a cap mould supplier before a PO",
+        "focus": "Supplier qualification for a project-specific cap mould purchase",
+        "inputs": [
+          "controlled RFQ and machine-fit evidence",
+          "trial responsibility and acceptance record",
+          "handover, spares and open-risk ownership"
+        ],
+        "decisionBoundary": {
+          "en": "Final acceptance is governed by the approved drawing, mould trial and project confirmation records.",
+          "es": "La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+        },
+        "primaryKeyword": "cap mould supplier qualification before PO",
+        "secondaryKeywords": [
+          "how to qualify a cap mould supplier",
+          "cap mould supplier audit checklist",
+          "cap mould RFQ before purchase order",
+          "mould trial acceptance responsibility"
+        ],
+        "evidenceSources": [
+          {
+            "url": "https://mincongmould.cn/choose-cap-mould-manufacturer-rfq-checklist/",
+            "label": {
+              "en": "Mincong — cap mould manufacturer RFQ checklist",
+              "es": "Mincong — lista RFQ para fabricante de moldes de tapas"
+            },
+            "boundary": {
+              "en": "Use it for equal drawings, resin, machine limits, tooling scope, trial criteria and service questions; it is industry guidance, not a LEYA quotation or project record.",
+              "es": "Úselo para igualar planos, resina, límites de máquina, alcance, pruebas y servicio; es guía sectorial, no cotización ni registro de un proyecto de LEYA."
+            },
+            "label_en": "Mincong — cap mould manufacturer RFQ checklist",
+            "label_es": "Mincong — lista RFQ para fabricante de moldes de tapas",
+            "boundary_en": "Use it for equal drawings, resin, machine limits, tooling scope, trial criteria and service questions; it is industry guidance, not a LEYA quotation or project record.",
+            "boundary_es": "Úselo para igualar planos, resina, límites de máquina, alcance, pruebas y servicio; es guía sectorial, no cotización ni registro de un proyecto de LEYA."
+          },
+          {
+            "url": "https://www.shunyoumould.com/blog/packaging-mould-quotation-comparison-checklist",
+            "label": {
+              "en": "Shunyou — packaging mould quotation comparison checklist",
+              "es": "Shunyou — lista para comparar cotizaciones de moldes de envase"
+            },
+            "boundary": {
+              "en": "Use it to compare cavities, steel, runners, hot runner, trials, spares and delivery scope; it does not set this project's acceptance criteria.",
+              "es": "Úselo para comparar cavidades, acero, canales, pruebas, repuestos y entrega; no fija la aceptación de este proyecto."
+            },
+            "label_en": "Shunyou — packaging mould quotation comparison checklist",
+            "label_es": "Shunyou — lista para comparar cotizaciones de moldes de envase",
+            "boundary_en": "Use it to compare cavities, steel, runners, hot runner, trials, spares and delivery scope; it does not set this project's acceptance criteria.",
+            "boundary_es": "Úselo para comparar cavidades, acero, canales, pruebas, repuestos y entrega; no fija la aceptación de este proyecto."
+          },
+          {
+            "url": "https://mincongmould.cn/cap-mould-injection-machine-compatibility/",
+            "label": {
+              "en": "Mincong — cap mould and injection-machine compatibility",
+              "es": "Mincong — compatibilidad entre molde de tapas y máquina"
+            },
+            "boundary": {
+              "en": "Use it for machine-interface questions such as tie bars, mould height, stroke, shot and utilities; actual fit still requires the named machine data.",
+              "es": "Úselo para revisar columnas, altura, carrera, dosis y servicios; la compatibilidad real exige los datos de la máquina concreta."
+            },
+            "label_en": "Mincong — cap mould and injection-machine compatibility",
+            "label_es": "Mincong — compatibilidad entre molde de tapas y máquina",
+            "boundary_en": "Use it for machine-interface questions such as tie bars, mould height, stroke, shot and utilities; actual fit still requires the named machine data.",
+            "boundary_es": "Úselo para revisar columnas, altura, carrera, dosis y servicios; la compatibilidad real exige los datos de la máquina concreta."
+          }
+        ],
+        "canonicalRole": "article",
+        "lastReviewed": "2026-12-31",
+        "cover": "cap-mould-supplier-qualification-before-po.webp",
+        "image": "cap-mould-supplier-qualification-before-po.webp",
+        "alt": "External photograph of an injection moulding machine with robot handling used only for supplier-qualification context; it is not a LEYA factory, machine or capability proof.",
+        "altEs": "Fotografía externa de una máquina de inyección con robot usada solo como contexto de calificación; no es fábrica, máquina ni prueba de capacidad de LEYA.",
+        "sections": {
+          "en": [
+            {
+              "heading": "Define what qualification must prove",
+              "paragraph": "Write the go/no-go question first: can this supplier propose and hand over a cap mould that fits the approved part, machine and acceptance record? Separate capability evidence from a promise about a future project. The evidence should match the product family, cavity concept, resin, machine interface and trial responsibilities under review. If a claim cannot be linked to a record or a named condition, mark it open rather than treating it as proof."
+            },
+            {
+              "heading": "Send every supplier the same RFQ pack",
+              "paragraph": "Use one controlled drawing revision, neck details, resin and colour assumptions, target good output, machine datasheet, required functions, trial checks, documentation and service scope. Equal inputs make replies comparable. Keep an issue log for clarifications so one supplier does not receive a hidden advantage through a private assumption."
+            },
+            {
+              "heading": "Test engineering evidence before sales promises",
+              "paragraph": "Ask for a proposed cavity and runner concept, cooling and ejection interfaces, machine-fit checks, material or treatment assumptions, inspection method and maintenance access. A factory tour, equipment list or brand statement can provide context, but it does not prove this cap tool's design. Require the supplier to state what remains to be confirmed by drawing, analysis or trial."
+            },
+            {
+              "heading": "Make the trial responsibility explicit",
+              "paragraph": "Define who supplies the machine, resin, colour, samples, measurement method, functional checks and report. Name the decision owner for deviations and the evidence needed for conditional release. A video of a mould moving is useful context, but it does not replace labelled samples, dimensions or agreed acceptance records."
+            },
+            {
+              "heading": "Review ownership, service and spares",
+              "paragraph": "Before the PO, list final drawings, controller data, mould number and cavity map, manuals, spare parts, maintenance access, warranty conditions, training and change-control route. Clarify which documents and components remain with the buyer and which service is optional. Do not assume that a supplier's general service page transfers ownership or guarantees support for this tool."
+            },
+            {
+              "heading": "Separate evidence from commercial terms",
+              "paragraph": "Keep technical status, open risks and commercial price, payment, packing, delivery and support terms in linked but distinct sections. A low price does not close a machine-fit or trial risk. A high price does not prove a better result. Make each acceptance gate and responsible party visible before award."
+            },
+            {
+              "heading": "Use a documented go/no-go gate",
+              "paragraph": "Record approved, conditional, open and rejected items with an owner and due evidence. Pause the PO when drawing revision, machine fit, cavity/output basis, trial criteria, spares or ownership is still ambiguous. LEYA can review a controlled qualification pack and help map questions to a cap mould family; the buyer's named team owns the award and final acceptance."
+            }
+          ],
+          "es": [
+            {
+              "heading": "Defina qué debe demostrar la calificación",
+              "paragraph": "Escriba la pregunta de decisión: ¿puede este proveedor proponer y entregar un molde que encaje con pieza, máquina y registro de aceptación? Separe capacidad de promesa futura. La evidencia debe corresponder a familia, cavidades, resina, máquina y prueba. Si no hay registro ni condición, queda abierta."
+            },
+            {
+              "heading": "Envíe el mismo paquete RFQ a todos",
+              "paragraph": "Use una revisión de plano, detalles de cuello, resina, color, piezas buenas, ficha de máquina, funciones, prueba, documentos y servicio. Así las respuestas son comparables. Lleve un registro de aclaraciones para que ninguna oferta tenga supuestos ocultos."
+            },
+            {
+              "heading": "Pruebe la evidencia antes de creer ventas",
+              "paragraph": "Pida concepto de cavidades y canales, interfaces de refrigeración y expulsión, ajuste de máquina, material o tratamiento, inspección y mantenimiento. Una visita o lista de equipos es contexto, no prueba de este molde. Exija qué falta confirmar por plano, análisis o prueba."
+            },
+            {
+              "heading": "Haga explícita la responsabilidad de la prueba",
+              "paragraph": "Defina quién aporta máquina, resina, color, muestras, medición, controles y reporte. Nombre responsable de desviaciones y evidencia para liberar condicionalmente. Un vídeo de movimiento no sustituye muestras identificadas, cotas y aceptación."
+            },
+            {
+              "heading": "Revise propiedad, servicio y repuestos",
+              "paragraph": "Antes del pedido, liste planos finales, datos del controlador, número de molde y mapa de cavidades, manuales, repuestos, acceso, garantía, formación y cambios. Aclare qué documentos y piezas son del comprador y qué servicio es opcional. Una página general no transfiere propiedad ni garantiza soporte."
+            },
+            {
+              "heading": "Separe evidencia y condiciones comerciales",
+              "paragraph": "Mantenga estado técnico, riesgos y precio, pago, embalaje, entrega y servicio en secciones vinculadas pero distintas. Un precio bajo no cierra un riesgo de máquina o prueba, y uno alto no demuestra mejor resultado. Haga visible cada etapa y responsable."
+            },
+            {
+              "heading": "Use una puerta documentada de sí o no",
+              "paragraph": "Registre aprobado, condicionado, abierto o rechazado con responsable y evidencia pendiente. Pause el pedido si revisión, máquina, cavidades, prueba, repuestos o propiedad son ambiguos. LEYA puede revisar el paquete; el equipo comprador adjudica y acepta."
+            }
+          ]
+        },
+        "checklist": {
+          "en": [
+            "Equal RFQ pack and drawing revision",
+            "Cap, neck, resin and output brief",
+            "Machine model and installation limits",
+            "Cavity, runner, cooling and ejection proposal",
+            "Named engineering contact and change route",
+            "Trial inputs, measurements and decision owner",
+            "Cavity/sample records and deviation log",
+            "Ownership, drawings and controller handover",
+            "Spares, service and warranty boundaries",
+            "Open-risk list with go/no-go status"
+          ],
+          "es": [
+            "Paquete RFQ y revisión iguales",
+            "Brief de tapa, cuello, resina y producción",
+            "Modelo y límites de máquina",
+            "Propuesta de cavidades, canales, refrigeración y expulsión",
+            "Contacto de ingeniería y ruta de cambios",
+            "Entradas de prueba, medidas y responsable",
+            "Registro de cavidades, muestras y desviaciones",
+            "Propiedad, planos y entrega del controlador",
+            "Límites de repuestos, servicio y garantía",
+            "Riesgos abiertos con estado sí o no"
+          ]
+        },
+        "faqs": {
+          "en": [
+            {
+              "question": "Do I need a factory visit to qualify a cap mould supplier?",
+              "answer": "Not always. A visit can add context, but it does not replace a controlled RFQ, machine-fit evidence, trial records, documents and named responsibilities."
+            },
+            {
+              "question": "What should pause the PO?",
+              "answer": "Pause when the drawing revision, machine interface, cavity/output basis, trial criteria, spare scope, ownership or open-risk owner is still ambiguous."
+            },
+            {
+              "question": "Does an existing cap mould prove supplier capability?",
+              "answer": "It can be relevant experience, but it does not prove fit for your cap, resin, machine, cavity plan or acceptance record. Ask for evidence tied to the current project."
+            },
+            {
+              "question": "Who should sign the qualification decision?",
+              "answer": "Name a buyer owner and include engineering and quality input where relevant. The decision record should state approved, conditional, open or rejected items and the evidence required."
+            }
+          ],
+          "es": [
+            {
+              "question": "¿Necesito visitar la fábrica para calificar al proveedor?",
+              "answer": "No siempre. La visita aporta contexto, pero no sustituye RFQ controlada, ajuste de máquina, pruebas, documentos y responsabilidades."
+            },
+            {
+              "question": "¿Qué debe pausar el pedido?",
+              "answer": "Párelo si revisión, interfaz de máquina, base de cavidades, prueba, repuestos, propiedad o responsable del riesgo siguen ambiguos."
+            },
+            {
+              "question": "¿Un molde existente demuestra capacidad?",
+              "answer": "Puede ser experiencia relevante, pero no prueba ajuste a su tapa, resina, máquina, cavidades ni aceptación. Pida evidencia del proyecto actual."
+            },
+            {
+              "question": "¿Quién firma la calificación?",
+              "answer": "Nombre responsable de compras e incluya ingeniería y calidad cuando corresponda. El registro debe marcar aprobado, condicionado, abierto o rechazado y la evidencia pendiente."
+            }
+          ]
+        },
+        "matrix": {
+          "title": {
+            "en": "Supplier qualification gate",
+            "es": "Puerta de calificación del proveedor"
+          },
+          "intro": {
+            "en": "Keep engineering, trial, handover and award decisions visible before the PO.",
+            "es": "Mantenga visibles las decisiones de ingeniería, prueba, entrega y adjudicación antes del pedido."
+          },
+          "headers": {
+            "en": [
+              "Gate",
+              "Buyer question",
+              "Evidence"
+            ],
+            "es": [
+              "Etapa",
+              "Pregunta de compras",
+              "Evidencia"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Engineering",
+                "Does the proposal fit the approved part and machine?",
+                "Drawing revision, interface review and open assumptions"
+              ],
+              [
+                "Trial",
+                "Who proves what, with which samples?",
+                "Machine, resin, measurements and acceptance owner"
+              ],
+              [
+                "Handover",
+                "What belongs to the buyer?",
+                "Drawings, controller data, spares and service terms"
+              ],
+              [
+                "Award",
+                "What remains open before the PO?",
+                "Named risks, owners and go/no-go decision"
+              ]
+            ],
+            "es": [
+              [
+                "Ingeniería",
+                "¿La oferta encaja con pieza y máquina?",
+                "Revisión de plano, interfaz y supuestos"
+              ],
+              [
+                "Prueba",
+                "¿Quién demuestra qué con qué muestras?",
+                "Máquina, resina, medidas y responsable"
+              ],
+              [
+                "Entrega",
+                "¿Qué pertenece al comprador?",
+                "Planos, datos, repuestos y servicio"
+              ],
+              [
+                "Adjudicación",
+                "¿Qué queda abierto antes del pedido?",
+                "Riesgos, responsables y decisión"
+              ]
+            ]
+          }
+        },
+        "cta": {
+          "en": "Send the same RFQ pack and ask each supplier to show the evidence and owner for every go/no-go gate before the PO.",
+          "es": "Envíe el mismo paquete RFQ y pida a cada proveedor la evidencia y el responsable de cada puerta antes del pedido."
+        },
+        "products": [
+          {
+            "route": "/product/Mineral-Water-Closure-cap-Molds",
+            "label": {
+              "en": "Mineral water closure cap moulds",
+              "es": "Moldes para tapas de agua mineral"
+            },
+            "reason": {
+              "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+              "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+            }
+          },
+          {
+            "route": "/product/PET-Preform-Mould",
+            "label": {
+              "en": "PET preform moulds",
+              "es": "Moldes de preformas PET"
+            },
+            "reason": {
+              "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+              "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+            }
+          },
+          {
+            "route": "/product/Functional-Cap-Mould",
+            "label": {
+              "en": "Functional cap moulds",
+              "es": "Moldes para tapas funcionales"
+            },
+            "reason": {
+              "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+              "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+            }
+          }
+        ],
+        "product_notes": [
+          {
+            "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+            "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+          },
+          {
+            "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+            "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+          },
+          {
+            "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+            "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+          }
+        ],
+        "related": [
+          {
+            "slug": "plastic-cap-mould-supplier-audit-checklist",
+            "title": {
+              "en": "Plastic Cap Mould Supplier Audit Checklist",
+              "es": "Lista para auditar un proveedor de moldes de tapas"
+            },
+            "description": {
+              "en": "Questions for technical scope and evidence review.",
+              "es": "Preguntas para revisar alcance y evidencia."
+            }
+          },
+          {
+            "slug": "cap-mould-factory-acceptance-test-checklist-overseas-buyers",
+            "title": {
+              "en": "Cap Mould Factory Acceptance Test Checklist for Overseas Buyers",
+              "es": "Lista FAT de moldes para compradores internacionales"
+            },
+            "description": {
+              "en": "Checks to align samples, measurements and release responsibility.",
+              "es": "Controles para alinear muestras, medidas y liberación."
+            }
+          },
+          {
+            "slug": "bottle-cap-mould-purchase-order-terms",
+            "title": {
+              "en": "Which Cap Mould Terms Should Be Written Into the PO?",
+              "es": "¿Qué condiciones deben constar en el pedido del molde?"
+            },
+            "description": {
+              "en": "Scope, trial and handover terms to freeze before a PO.",
+              "es": "Alcance, prueba y entrega que conviene fijar antes del pedido."
+            }
+          }
+        ],
+        "author": "Amy Hu",
+        "authorRole": "LEYA MOULD procurement editor",
+        "imageDisclosure": "External photograph of an injection moulding machine with robot handling used only for supplier-qualification context; it is not a LEYA factory, machine or capability proof.",
+        "publishedAt": "2026-12-31",
+        "editorial": {
+          "category": "news",
+          "slug": "cap-mould-supplier-qualification-before-po",
+          "title": {
+            "en": "How Do You Qualify a Cap Mould Supplier Before Issuing the PO?",
+            "es": "¿Cómo califica compras a un proveedor de moldes de tapas antes de emitir el pedido?"
+          },
+          "description": {
+            "en": "A buyer-led qualification gate that tests equal RFQ inputs, engineering evidence, trials, ownership and service before a cap mould PO.",
+            "es": "Puerta de calificación para compras que revisa RFQ, evidencia, pruebas, propiedad y servicio antes del pedido."
+          },
+          "intro": {
+            "en": "Qualify a cap mould supplier by testing whether it can answer the same controlled RFQ with traceable engineering evidence—not by counting machines or accepting a polished promise. Before a PO, ask for a proposal tied to the cap drawing, resin, machine limits, cavity and output basis, trial responsibilities, handover documents, spares and open risks. Qualification is a go/no-go decision for this project, not a universal award of capability.",
+            "es": "Califique al proveedor comprobando si responde al mismo RFQ controlado con evidencia de ingeniería trazable, no contando máquinas ni aceptando promesas. Antes del pedido, vincule la oferta a plano, resina, máquina, cavidades, producción, prueba, documentos, repuestos y riesgos. Es decisión de este proyecto, no premio universal de capacidad."
+          },
+          "intent": "supplier qualification",
+          "audience": "Procurement leaders, packaging engineers and quality managers qualifying a cap mould supplier before a PO",
+          "focus": "Supplier qualification for a project-specific cap mould purchase",
+          "inputs": [
+            "controlled RFQ and machine-fit evidence",
+            "trial responsibility and acceptance record",
+            "handover, spares and open-risk ownership"
+          ],
+          "decisionBoundary": {
+            "en": "Final acceptance is governed by the approved drawing, mould trial and project confirmation records.",
+            "es": "La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto."
+          },
+          "primaryKeyword": "cap mould supplier qualification before PO",
+          "secondaryKeywords": [
+            "how to qualify a cap mould supplier",
+            "cap mould supplier audit checklist",
+            "cap mould RFQ before purchase order",
+            "mould trial acceptance responsibility"
+          ],
+          "evidenceSources": [
+            {
+              "url": "https://mincongmould.cn/choose-cap-mould-manufacturer-rfq-checklist/",
+              "label": {
+                "en": "Mincong — cap mould manufacturer RFQ checklist",
+                "es": "Mincong — lista RFQ para fabricante de moldes de tapas"
+              },
+              "boundary": {
+                "en": "Use it for equal drawings, resin, machine limits, tooling scope, trial criteria and service questions; it is industry guidance, not a LEYA quotation or project record.",
+                "es": "Úselo para igualar planos, resina, límites de máquina, alcance, pruebas y servicio; es guía sectorial, no cotización ni registro de un proyecto de LEYA."
+              },
+              "label_en": "Mincong — cap mould manufacturer RFQ checklist",
+              "label_es": "Mincong — lista RFQ para fabricante de moldes de tapas",
+              "boundary_en": "Use it for equal drawings, resin, machine limits, tooling scope, trial criteria and service questions; it is industry guidance, not a LEYA quotation or project record.",
+              "boundary_es": "Úselo para igualar planos, resina, límites de máquina, alcance, pruebas y servicio; es guía sectorial, no cotización ni registro de un proyecto de LEYA."
+            },
+            {
+              "url": "https://www.shunyoumould.com/blog/packaging-mould-quotation-comparison-checklist",
+              "label": {
+                "en": "Shunyou — packaging mould quotation comparison checklist",
+                "es": "Shunyou — lista para comparar cotizaciones de moldes de envase"
+              },
+              "boundary": {
+                "en": "Use it to compare cavities, steel, runners, hot runner, trials, spares and delivery scope; it does not set this project's acceptance criteria.",
+                "es": "Úselo para comparar cavidades, acero, canales, pruebas, repuestos y entrega; no fija la aceptación de este proyecto."
+              },
+              "label_en": "Shunyou — packaging mould quotation comparison checklist",
+              "label_es": "Shunyou — lista para comparar cotizaciones de moldes de envase",
+              "boundary_en": "Use it to compare cavities, steel, runners, hot runner, trials, spares and delivery scope; it does not set this project's acceptance criteria.",
+              "boundary_es": "Úselo para comparar cavidades, acero, canales, pruebas, repuestos y entrega; no fija la aceptación de este proyecto."
+            },
+            {
+              "url": "https://mincongmould.cn/cap-mould-injection-machine-compatibility/",
+              "label": {
+                "en": "Mincong — cap mould and injection-machine compatibility",
+                "es": "Mincong — compatibilidad entre molde de tapas y máquina"
+              },
+              "boundary": {
+                "en": "Use it for machine-interface questions such as tie bars, mould height, stroke, shot and utilities; actual fit still requires the named machine data.",
+                "es": "Úselo para revisar columnas, altura, carrera, dosis y servicios; la compatibilidad real exige los datos de la máquina concreta."
+              },
+              "label_en": "Mincong — cap mould and injection-machine compatibility",
+              "label_es": "Mincong — compatibilidad entre molde de tapas y máquina",
+              "boundary_en": "Use it for machine-interface questions such as tie bars, mould height, stroke, shot and utilities; actual fit still requires the named machine data.",
+              "boundary_es": "Úselo para revisar columnas, altura, carrera, dosis y servicios; la compatibilidad real exige los datos de la máquina concreta."
+            }
+          ],
+          "canonicalRole": "article",
+          "lastReviewed": "2026-12-31",
+          "cover": "cap-mould-supplier-qualification-before-po.webp",
+          "image": "cap-mould-supplier-qualification-before-po.webp",
+          "alt": {
+            "en": "External photograph of an injection moulding machine with robot handling used only for supplier-qualification context; it is not a LEYA factory, machine or capability proof.",
+            "es": "Fotografía externa de una máquina de inyección con robot usada solo como contexto de calificación; no es fábrica, máquina ni prueba de capacidad de LEYA."
+          },
+          "author": {
+            "en": "Amy Hu",
+            "es": "Amy Hu"
+          },
+          "authorRole": {
+            "en": "LEYA MOULD procurement editor",
+            "es": "Editora de compras de LEYA MOULD"
+          },
+          "sections": {
+            "en": [
+              {
+                "heading": "Define what qualification must prove",
+                "paragraph": "Write the go/no-go question first: can this supplier propose and hand over a cap mould that fits the approved part, machine and acceptance record? Separate capability evidence from a promise about a future project. The evidence should match the product family, cavity concept, resin, machine interface and trial responsibilities under review. If a claim cannot be linked to a record or a named condition, mark it open rather than treating it as proof."
+              },
+              {
+                "heading": "Send every supplier the same RFQ pack",
+                "paragraph": "Use one controlled drawing revision, neck details, resin and colour assumptions, target good output, machine datasheet, required functions, trial checks, documentation and service scope. Equal inputs make replies comparable. Keep an issue log for clarifications so one supplier does not receive a hidden advantage through a private assumption."
+              },
+              {
+                "heading": "Test engineering evidence before sales promises",
+                "paragraph": "Ask for a proposed cavity and runner concept, cooling and ejection interfaces, machine-fit checks, material or treatment assumptions, inspection method and maintenance access. A factory tour, equipment list or brand statement can provide context, but it does not prove this cap tool's design. Require the supplier to state what remains to be confirmed by drawing, analysis or trial."
+              },
+              {
+                "heading": "Make the trial responsibility explicit",
+                "paragraph": "Define who supplies the machine, resin, colour, samples, measurement method, functional checks and report. Name the decision owner for deviations and the evidence needed for conditional release. A video of a mould moving is useful context, but it does not replace labelled samples, dimensions or agreed acceptance records."
+              },
+              {
+                "heading": "Review ownership, service and spares",
+                "paragraph": "Before the PO, list final drawings, controller data, mould number and cavity map, manuals, spare parts, maintenance access, warranty conditions, training and change-control route. Clarify which documents and components remain with the buyer and which service is optional. Do not assume that a supplier's general service page transfers ownership or guarantees support for this tool."
+              },
+              {
+                "heading": "Separate evidence from commercial terms",
+                "paragraph": "Keep technical status, open risks and commercial price, payment, packing, delivery and support terms in linked but distinct sections. A low price does not close a machine-fit or trial risk. A high price does not prove a better result. Make each acceptance gate and responsible party visible before award."
+              },
+              {
+                "heading": "Use a documented go/no-go gate",
+                "paragraph": "Record approved, conditional, open and rejected items with an owner and due evidence. Pause the PO when drawing revision, machine fit, cavity/output basis, trial criteria, spares or ownership is still ambiguous. LEYA can review a controlled qualification pack and help map questions to a cap mould family; the buyer's named team owns the award and final acceptance."
+              }
+            ],
+            "es": [
+              {
+                "heading": "Defina qué debe demostrar la calificación",
+                "paragraph": "Escriba la pregunta de decisión: ¿puede este proveedor proponer y entregar un molde que encaje con pieza, máquina y registro de aceptación? Separe capacidad de promesa futura. La evidencia debe corresponder a familia, cavidades, resina, máquina y prueba. Si no hay registro ni condición, queda abierta."
+              },
+              {
+                "heading": "Envíe el mismo paquete RFQ a todos",
+                "paragraph": "Use una revisión de plano, detalles de cuello, resina, color, piezas buenas, ficha de máquina, funciones, prueba, documentos y servicio. Así las respuestas son comparables. Lleve un registro de aclaraciones para que ninguna oferta tenga supuestos ocultos."
+              },
+              {
+                "heading": "Pruebe la evidencia antes de creer ventas",
+                "paragraph": "Pida concepto de cavidades y canales, interfaces de refrigeración y expulsión, ajuste de máquina, material o tratamiento, inspección y mantenimiento. Una visita o lista de equipos es contexto, no prueba de este molde. Exija qué falta confirmar por plano, análisis o prueba."
+              },
+              {
+                "heading": "Haga explícita la responsabilidad de la prueba",
+                "paragraph": "Defina quién aporta máquina, resina, color, muestras, medición, controles y reporte. Nombre responsable de desviaciones y evidencia para liberar condicionalmente. Un vídeo de movimiento no sustituye muestras identificadas, cotas y aceptación."
+              },
+              {
+                "heading": "Revise propiedad, servicio y repuestos",
+                "paragraph": "Antes del pedido, liste planos finales, datos del controlador, número de molde y mapa de cavidades, manuales, repuestos, acceso, garantía, formación y cambios. Aclare qué documentos y piezas son del comprador y qué servicio es opcional. Una página general no transfiere propiedad ni garantiza soporte."
+              },
+              {
+                "heading": "Separe evidencia y condiciones comerciales",
+                "paragraph": "Mantenga estado técnico, riesgos y precio, pago, embalaje, entrega y servicio en secciones vinculadas pero distintas. Un precio bajo no cierra un riesgo de máquina o prueba, y uno alto no demuestra mejor resultado. Haga visible cada etapa y responsable."
+              },
+              {
+                "heading": "Use una puerta documentada de sí o no",
+                "paragraph": "Registre aprobado, condicionado, abierto o rechazado con responsable y evidencia pendiente. Pause el pedido si revisión, máquina, cavidades, prueba, repuestos o propiedad son ambiguos. LEYA puede revisar el paquete; el equipo comprador adjudica y acepta."
+              }
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Equal RFQ pack and drawing revision",
+              "Cap, neck, resin and output brief",
+              "Machine model and installation limits",
+              "Cavity, runner, cooling and ejection proposal",
+              "Named engineering contact and change route",
+              "Trial inputs, measurements and decision owner",
+              "Cavity/sample records and deviation log",
+              "Ownership, drawings and controller handover",
+              "Spares, service and warranty boundaries",
+              "Open-risk list with go/no-go status"
+            ],
+            "es": [
+              "Paquete RFQ y revisión iguales",
+              "Brief de tapa, cuello, resina y producción",
+              "Modelo y límites de máquina",
+              "Propuesta de cavidades, canales, refrigeración y expulsión",
+              "Contacto de ingeniería y ruta de cambios",
+              "Entradas de prueba, medidas y responsable",
+              "Registro de cavidades, muestras y desviaciones",
+              "Propiedad, planos y entrega del controlador",
+              "Límites de repuestos, servicio y garantía",
+              "Riesgos abiertos con estado sí o no"
+            ]
+          },
+          "matrix": {
+            "title": {
+              "en": "Supplier qualification gate",
+              "es": "Puerta de calificación del proveedor"
+            },
+            "intro": {
+              "en": "Keep engineering, trial, handover and award decisions visible before the PO.",
+              "es": "Mantenga visibles las decisiones de ingeniería, prueba, entrega y adjudicación antes del pedido."
+            },
+            "headers": {
+              "en": [
+                "Gate",
+                "Buyer question",
+                "Evidence"
+              ],
+              "es": [
+                "Etapa",
+                "Pregunta de compras",
+                "Evidencia"
+              ]
+            },
+            "rows": {
+              "en": [
+                [
+                  "Engineering",
+                  "Does the proposal fit the approved part and machine?",
+                  "Drawing revision, interface review and open assumptions"
+                ],
+                [
+                  "Trial",
+                  "Who proves what, with which samples?",
+                  "Machine, resin, measurements and acceptance owner"
+                ],
+                [
+                  "Handover",
+                  "What belongs to the buyer?",
+                  "Drawings, controller data, spares and service terms"
+                ],
+                [
+                  "Award",
+                  "What remains open before the PO?",
+                  "Named risks, owners and go/no-go decision"
+                ]
+              ],
+              "es": [
+                [
+                  "Ingeniería",
+                  "¿La oferta encaja con pieza y máquina?",
+                  "Revisión de plano, interfaz y supuestos"
+                ],
+                [
+                  "Prueba",
+                  "¿Quién demuestra qué con qué muestras?",
+                  "Máquina, resina, medidas y responsable"
+                ],
+                [
+                  "Entrega",
+                  "¿Qué pertenece al comprador?",
+                  "Planos, datos, repuestos y servicio"
+                ],
+                [
+                  "Adjudicación",
+                  "¿Qué queda abierto antes del pedido?",
+                  "Riesgos, responsables y decisión"
+                ]
+              ]
+            }
+          },
+          "faqs": {
+            "en": [
+              {
+                "question": "Do I need a factory visit to qualify a cap mould supplier?",
+                "answer": "Not always. A visit can add context, but it does not replace a controlled RFQ, machine-fit evidence, trial records, documents and named responsibilities."
+              },
+              {
+                "question": "What should pause the PO?",
+                "answer": "Pause when the drawing revision, machine interface, cavity/output basis, trial criteria, spare scope, ownership or open-risk owner is still ambiguous."
+              },
+              {
+                "question": "Does an existing cap mould prove supplier capability?",
+                "answer": "It can be relevant experience, but it does not prove fit for your cap, resin, machine, cavity plan or acceptance record. Ask for evidence tied to the current project."
+              },
+              {
+                "question": "Who should sign the qualification decision?",
+                "answer": "Name a buyer owner and include engineering and quality input where relevant. The decision record should state approved, conditional, open or rejected items and the evidence required."
+              }
+            ],
+            "es": [
+              {
+                "question": "¿Necesito visitar la fábrica para calificar al proveedor?",
+                "answer": "No siempre. La visita aporta contexto, pero no sustituye RFQ controlada, ajuste de máquina, pruebas, documentos y responsabilidades."
+              },
+              {
+                "question": "¿Qué debe pausar el pedido?",
+                "answer": "Párelo si revisión, interfaz de máquina, base de cavidades, prueba, repuestos, propiedad o responsable del riesgo siguen ambiguos."
+              },
+              {
+                "question": "¿Un molde existente demuestra capacidad?",
+                "answer": "Puede ser experiencia relevante, pero no prueba ajuste a su tapa, resina, máquina, cavidades ni aceptación. Pida evidencia del proyecto actual."
+              },
+              {
+                "question": "¿Quién firma la calificación?",
+                "answer": "Nombre responsable de compras e incluya ingeniería y calidad cuando corresponda. El registro debe marcar aprobado, condicionado, abierto o rechazado y la evidencia pendiente."
+              }
+            ]
+          },
+          "products": [
+            {
+              "route": "/product/Mineral-Water-Closure-cap-Molds",
+              "label": {
+                "en": "Mineral water closure cap moulds",
+                "es": "Moldes para tapas de agua mineral"
+              },
+              "reason": {
+                "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+                "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+              }
+            },
+            {
+              "route": "/product/PET-Preform-Mould",
+              "label": {
+                "en": "PET preform moulds",
+                "es": "Moldes de preformas PET"
+              },
+              "reason": {
+                "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+                "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+              }
+            },
+            {
+              "route": "/product/Functional-Cap-Mould",
+              "label": {
+                "en": "Functional cap moulds",
+                "es": "Moldes para tapas funcionales"
+              },
+              "reason": {
+                "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+                "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+              }
+            }
+          ],
+          "product_notes": [
+            {
+              "en": "For threaded beverage closures where neck fit, sealing and cavity evidence must agree.",
+              "es": "Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad."
+            },
+            {
+              "en": "Relevant when a packaging programme shares cavity, cooling or machine planning with preforms.",
+              "es": "Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas."
+            },
+            {
+              "en": "For dispensing or moving features that add ejection, hinge and trial checks.",
+              "es": "Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba."
+            }
+          ],
+          "related": [
+            {
+              "slug": "plastic-cap-mould-supplier-audit-checklist",
+              "title": {
+                "en": "Plastic Cap Mould Supplier Audit Checklist",
+                "es": "Lista para auditar un proveedor de moldes de tapas"
+              },
+              "description": {
+                "en": "Questions for technical scope and evidence review.",
+                "es": "Preguntas para revisar alcance y evidencia."
+              }
+            },
+            {
+              "slug": "cap-mould-factory-acceptance-test-checklist-overseas-buyers",
+              "title": {
+                "en": "Cap Mould Factory Acceptance Test Checklist for Overseas Buyers",
+                "es": "Lista FAT de moldes para compradores internacionales"
+              },
+              "description": {
+                "en": "Checks to align samples, measurements and release responsibility.",
+                "es": "Controles para alinear muestras, medidas y liberación."
+              }
+            },
+            {
+              "slug": "bottle-cap-mould-purchase-order-terms",
+              "title": {
+                "en": "Which Cap Mould Terms Should Be Written Into the PO?",
+                "es": "¿Qué condiciones deben constar en el pedido del molde?"
+              },
+              "description": {
+                "en": "Scope, trial and handover terms to freeze before a PO.",
+                "es": "Alcance, prueba y entrega que conviene fijar antes del pedido."
+              }
+            }
+          ],
+          "cta": {
+            "en": "Send the same RFQ pack and ask each supplier to show the evidence and owner for every go/no-go gate before the PO.",
+            "es": "Envíe el mismo paquete RFQ y pida a cada proveedor la evidencia y el responsable de cada puerta antes del pedido."
+          },
+          "imageDisclosure": {
+            "en": "External photograph of an injection moulding machine with robot handling used only for supplier-qualification context; it is not a LEYA factory, machine or capability proof.",
+            "es": "Fotografía externa de una máquina de inyección con robot usada solo como contexto de calificación; no es fábrica, máquina ni prueba de capacidad de LEYA."
+          }
+        }
+      },
+      "mediaReview": {
+        "slug": "cap-mould-supplier-qualification-before-po",
+        "current": {
+          "path": "cap-mould-supplier-qualification-before-po.webp",
+          "sha256": "9a840297596a8f3b682064ade94a091c68fb9b4ab417efa422cf6f7e4bc1f769"
+        },
+        "credit": {
+          "title": "Injection Molding Machine with a robot arm.jpg",
+          "author": "The robotic engineer1",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Injection_Molding_Machine_with_a_robot_arm.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": {
+            "en": "Cropped/resized and compressed to a 1200×800 WebP; no text or graphic overlay added.",
+            "es": "Recortada/redimensionada y comprimida a WebP 1200×800; no se añadió texto ni gráfico."
+          },
+          "boundary": {
+            "en": "External photograph of an injection moulding machine with robot handling used only for supplier-qualification context; it is not a LEYA factory, machine or capability proof.",
+            "es": "Fotografía externa de una máquina de inyección con robot usada solo como contexto de calificación; no es fábrica, máquina ni prueba de capacidad de LEYA."
+          },
+          "visualReview": {
+            "en": "Natural photograph reviewed for topic fit; it illustrates procurement context only and is not LEYA product, factory or trial evidence.",
+            "es": "Fotografía natural revisada por adecuación temática; solo ilustra contexto de compras y no es evidencia de producto, fábrica o prueba de LEYA."
+          },
+          "fit": "approved"
+        },
+        "expectedDisclosure": "External photograph of an injection moulding machine with robot handling used only for supplier-qualification context; it is not a LEYA factory, machine or capability proof."
+      }
+    }
+  ],
+  "translations": [
+    {
+      "route": "/blog/cap-mould-quotation-comparison-checklist/",
+      "locale": "es",
+      "title": "¿Cómo puede comparar compras dos cotizaciones de moldes cuando cambia el número de cavidades?",
+      "description": "A practical buyer method for comparing cap mould quotations by good output, machine fit, scope, trial evidence and spares—not cavity count alone.",
+      "mainHtml": "<article class=\"article-page\"><header><p class=\"eyebrow\">LEYA MOULD · PROCUREMENT GUIDE</p><h1>¿Cómo puede comparar compras dos cotizaciones de moldes cuando cambia el número de cavidades?</h1><p class=\"article-intro\">Entregue a cada proveedor el mismo plano aprobado de tapa y cuello, revisión, resina, color, máquina y objetivo de producción. Añada cierre, sellado o proceso posterior. Si una oferta usa una muestra y otra un plano antiguo, aún no son comparables. Separe datos confirmados, provisionales y responsables de aprobación. Un brief controlado evita que cada proveedor resuelva una tapa distinta.</p><p class=\"byline\">Amy Hu · LEYA MOULD procurement editor · 2026-12-31</p></header><figure><img src=\"cap-mould-quotation-comparison-checklist.webp\" alt=\"Fotografía externa de una tapa plástica usada solo para ilustrar el alcance de una cotización; no es producto ni muestra de prueba de LEYA.\" width=\"1200\" height=\"800\" loading=\"eager\"><figcaption>Fotografía externa de una tapa plástica usada solo para ilustrar el alcance de una cotización; no es producto ni muestra de prueba de LEYA.</figcaption></figure><section id=\"section-1\"><h2>Empiece con el mismo brief técnico</h2><p>Entregue a cada proveedor el mismo plano aprobado de tapa y cuello, revisión, resina, color, máquina y objetivo de producción. Añada cierre, sellado o proceso posterior. Si una oferta usa una muestra y otra un plano antiguo, aún no son comparables. Separe datos confirmados, provisionales y responsables de aprobación. Un brief controlado evita que cada proveedor resuelva una tapa distinta.</p></section><section id=\"section-2\"><h2>Relacione cavidades con producción buena</h2><p>El número de cavidades es una entrada, no una garantía. Compare ciclo propuesto, cavidades activas, cálculo de piezas buenas, material y manipulación. Pida qué evidencia se tomará en la prueba y cómo se contarán rechazos. Una oferta de 32 cavidades no es automáticamente mejor que una de 16 si máquina, refrigeración, expulsión o calidad no la soportan. Trate el objetivo como cálculo del proyecto, no como promesa universal.</p></section><section id=\"section-3\"><h2>Separe alcance del molde y de la línea</h2><p>Ponga acero, canales o hot runner, refrigeración, expulsión, controlador, automatización, galgas, muestras, documentos y repuestos en líneas separadas. Diferencie prensa, auxiliares, corte o cierre posterior, instalación y puesta en marcha. “Solución completa” sin inclusiones y exclusiones no se puede auditar. Asigne responsable a cada interfaz.</p></section><section id=\"section-4\"><h2>Compare evidencia técnica, no adjetivos</h2><p>Pida material o acero propuesto, tratamiento cuando esté incluido, distribución de cavidades, canales, refrigeración, expulsión y acceso de mantenimiento. No adjudique por “premium” o “alta precisión” sin plano, registro o inspección definida. Vincule la evidencia a la revisión cotizada; un folleto no prueba la configuración.</p></section><section id=\"section-5\"><h2>Ponga prueba, repuestos y propiedad junto al precio</h2><p>Compare material y máquina de prueba, cantidad de muestras, medidas, controles funcionales, desviaciones, lista de repuestos, manuales y planos. Aclare si insertos, galgas, controladores y componentes son incluidos, opcionales o excluidos. Registre garantía y cambios. Un precio bajo puede encarecerse con viajes, repuestos ausentes o interfaces sin documentar.</p></section><section id=\"section-6\"><h2>Use una decisión ponderada, no solo el precio menor</h2><p>Puntúe ajuste al plano y máquina, cálculo de piezas buenas, sellado o función, refrigeración, expulsión, prueba, documentos, repuestos y límite comercial. El precio cuenta, pero no borra un riesgo técnico abierto. Anote la razón de la oferta elegida y lo que debe cerrarse antes del pedido.</p></section><section id=\"section-7\"><h2>Pida una oferta controlada antes del pedido</h2><p>Envíe el mismo paquete RFQ y pida alcance marcado, supuestos, exclusiones y evidencia. Antes del pedido, congele revisión, resina y peso, interfaz de máquina, base de cavidades y producción, aceptación de prueba, repuestos, propiedad y entrega. LEYA puede revisar un brief controlado, pero la aceptación final es específica del proyecto.</p></section><section><h2>Mapa para comparar cotizaciones</h2><p>Compare las puertas técnicas y comerciales antes de tratar un número menor como mejor oferta.</p><table><thead><tr><th>Etapa</th><th>Pregunta de compras</th><th>Evidencia</th></tr></thead><tbody><tr><td>Identidad</td><td>¿Todos cotizan la misma pieza?</td><td>Plano, resina y brief de máquina</td></tr><tr><td>Producción</td><td>¿Qué entrega el número de cavidades?</td><td>Método de piezas buenas, ciclo y prueba</td></tr><tr><td>Alcance</td><td>¿Qué está incluido o excluido?</td><td>Oferta marcada, interfaces y repuestos</td></tr><tr><td>Liberación</td><td>¿Qué debe cerrarse antes del pedido?</td><td>Responsable y lista de riesgos</td></tr></tbody></table></section><section><h2>Lista para compras</h2><ul><li>Revisión del plano de tapa y cuello</li><li>Supuestos de resina y color</li><li>Método de cavidades y piezas buenas</li><li>Modelo y límites de instalación</li><li>Alcance de acero, canales y refrigeración</li><li>Interfaces de expulsión, automatización y línea</li><li>Muestras y controles de aceptación</li><li>Repuestos y documentos de mantenimiento</li><li>Propiedad, garantía y control de cambios</li><li>Límite de entrega, embalaje y puesta en marcha</li></ul></section><section class=\"sources\"><h2>Fuentes y límites</h2><ul><li><a href=\"https://mincongmould.cn/choose-cap-mould-manufacturer-rfq-checklist/\">Mincong — lista RFQ para fabricante de moldes de tapas</a> — Úselo para igualar planos, resina, límites de máquina, alcance, pruebas y servicio; es guía sectorial, no cotización ni registro de un proyecto de LEYA.</li><li><a href=\"https://www.shunyoumould.com/blog/packaging-mould-quotation-comparison-checklist\">Shunyou — lista para comparar cotizaciones de moldes de envase</a> — Úselo para comparar cavidades, acero, canales, pruebas, repuestos y entrega; no fija la aceptación de este proyecto.</li><li><a href=\"https://mincongmould.cn/cap-mould-injection-machine-compatibility/\">Mincong — compatibilidad entre molde de tapas y máquina</a> — Úselo para revisar columnas, altura, carrera, dosis y servicios; la compatibilidad real exige los datos de la máquina concreta.</li></ul></section><section class=\"faq\"><h2>FAQ</h2><details><summary>¿Debo elegir la cotización con más cavidades?</summary><p>No automáticamente. Compare producción buena, ciclo, máquina, refrigeración, expulsión, prueba y alcance total antes de considerar ventaja el número de cavidades.</p></details><details><summary>¿Por qué dos cotizaciones pueden tener precios tan distintos?</summary><p>Pueden incluir distintas cavidades, acero, canales, controladores, automatización, pruebas, documentos, repuestos o entregas. Pida inclusiones y exclusiones.</p></details><details><summary>¿Qué debo fijar antes de emitir el pedido?</summary><p>Congele revisión, resina y peso, interfaz de máquina, base de cavidades y producción, prueba, alcance, propiedad, cambios y límite de entrega.</p></details><details><summary>¿LEYA puede elegir el proveedor más barato?</summary><p>LEYA puede revisar un brief técnico controlado y una lista de evidencias. La compra debe adjudicar y aprobar el registro del proyecto.</p></details></section><section><h2>Productos relacionados</h2><ul><li><a href=\"/product/Mineral-Water-Closure-cap-Molds\">Moldes para tapas de agua mineral</a> — Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad.</li><li><a href=\"/product/Functional-Cap-Mould\">Moldes para tapas funcionales</a> — Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba.</li><li><a href=\"/product/PET-Preform-Mould\">Moldes de preformas PET</a> — Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas.</li></ul></section><section><h2>Más lecturas para compras</h2><ul><li><a href=\"/news/cap-mould-quotation-brief-checklist\">Brief de cotización de moldes: 10 datos para compras</a> — Datos controlados para una cotización comparable.</li><li><a href=\"/news/bottle-cap-mould-purchase-order-terms\">¿Qué condiciones deben constar en el pedido del molde?</a> — Alcance, prueba y entrega que conviene fijar antes del pedido.</li><li><a href=\"/news/plastic-cap-mould-supplier-audit-checklist\">Lista para auditar un proveedor de moldes de tapas</a> — Preguntas para revisar alcance y evidencia.</li></ul></section><p class=\"decision-boundary\">La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p><p class=\"cta\">Envíe el mismo plano, resina y límites de máquina a cada proveedor antes de pedir una cotización controlada.</p></article>"
+    },
+    {
+      "route": "/blog/cap-mould-replacement-insert-rfq/",
+      "locale": "es",
+      "title": "¿Qué debe enviar compras para cotizar un inserto de repuesto para un molde de tapas?",
+      "description": "A field-ready RFQ checklist for identifying a replacement insert, its locating interfaces, evidence of wear and the approval needed before fitting.",
+      "mainHtml": "<article class=\"article-page\"><header><p class=\"eyebrow\">LEYA MOULD · PROCUREMENT GUIDE</p><h1>¿Qué debe enviar compras para cotizar un inserto de repuesto para un molde de tapas?</h1><p class=\"article-intro\">Use número de molde, conjunto, cavidad o posición, nombre de componente y revisión. Indique si pide un inserto formador reemplazable, una posición completa, núcleo, sello o componente que queda dentro de la tapa. No son lo mismo. Una foto marcada ayuda, pero no sustituye la identidad controlada.</p><p class=\"byline\">Amy Hu · LEYA MOULD procurement editor · 2026-12-31</p></header><figure><img src=\"cap-mould-replacement-insert-rfq.webp\" alt=\"Fotografía externa de utillaje de inyección usada solo como contexto de una RFQ de insertos; no es componente ni registro de repuesto de LEYA.\" width=\"1200\" height=\"800\" loading=\"eager\"><figcaption>Fotografía externa de utillaje de inyección usada solo como contexto de una RFQ de insertos; no es componente ni registro de repuesto de LEYA.</figcaption></figure><section id=\"section-1\"><h2>Identifique la pieza antes de pedir precio</h2><p>Use número de molde, conjunto, cavidad o posición, nombre de componente y revisión. Indique si pide un inserto formador reemplazable, una posición completa, núcleo, sello o componente que queda dentro de la tapa. No son lo mismo. Una foto marcada ayuda, pero no sustituye la identidad controlada.</p></section><section id=\"section-2\"><h2>Envíe plano, referencias y piezas de contacto</h2><p>Adjunte plano 2D controlado y, si existe, modelo 3D, datums, diámetros de asiento, caras de cierre, tornillos, llaves, sellos de refrigeración y piezas de contacto. Marque cotas críticas y de referencia. Si falta el plano, registre el riesgo en la RFQ, no invite a adivinar desde una muestra antigua.</p></section><section id=\"section-3\"><h2>Registre con cuidado material y tratamiento</h2><p>Envíe material, tratamiento térmico, recubrimiento o estado superficial solo si constan en registros aprobados. No suponga que el nuevo inserto copia un acero o dureza desconocidos. Si falta el dato, pida una confirmación y marque material pendiente. Separe material, tratamiento e inspección en la oferta.</p></section><section id=\"section-4\"><h2>Una cavidad, desgaste y evidencia del defecto</h2><p>Mapee cavidad o posición y adjunte síntomas medidos, fotos, etiquetas, fecha y mantenimiento. Distinga rebaba, fuga, par, pegado, falta de llenado, daño superficial o deriva dimensional. Un inserto nuevo no corrige necesariamente un asiento o pieza de contacto dañada.</p></section><section id=\"section-5\"><h2>Defina inspección e intercambiabilidad</h2><p>Indique método, datum, cotas críticas, sellado y comparación con componente aprobado. “Encaja” no basta si importan alineación, cierre, refrigeración, venteo o rosca. Si exige prueba, nombre máquina, resina, muestras, controles y responsable antes de cotizar.</p></section><section id=\"section-6\"><h2>Separe cantidad, repuestos y entrega</h2><p>Pida instalado, repuestos, marcas, embalaje, protección, planos, informe de inspección y entrega como líneas distintas. Aclare herramientas de desmontaje, juntas, tornillería, sellos o apoyo de ajuste. Un repuesto sin mapa de posición y documentos es difícil de usar.</p></section><section id=\"section-7\"><h2>Cierre la RFQ con una entrega controlada</h2><p>Antes de aprobar, compare plano marcado, material, tratamiento, medición, ajuste, prueba y cambio con el registro del molde. LEYA puede estructurar un brief cuando hay datos controlados; el ajuste y la liberación siguen siendo específicos y deben registrarse.</p></section><section><h2>Mapa de decisión para cotizar un inserto</h2><p>Identifique la posición instalada y la evidencia antes de comparar un repuesto.</p><table><thead><tr><th>Etapa</th><th>Pregunta de compras</th><th>Registro</th></tr></thead><tbody><tr><td>Identidad</td><td>¿Qué pieza instalada se cambia?</td><td>Molde, cavidad, plano y mapa</td></tr><tr><td>Ajuste</td><td>¿Qué la posiciona y contacta?</td><td>Datum, asiento, cierre e interfaz</td></tr><tr><td>Evidencia</td><td>¿Qué desgaste o defecto consta?</td><td>Síntoma medido, muestra y mantenimiento</td></tr><tr><td>Liberación</td><td>¿Qué prueba la aceptación?</td><td>Inspección, prueba y decisión</td></tr></tbody></table></section><section><h2>Lista para compras</h2><ul><li>Identidad de molde y cavidad</li><li>Plano controlado e interfaces</li><li>Registro de material y tratamiento</li><li>Fotos y síntomas medidos</li><li>Método de inspección e intercambiabilidad</li><li>Interfaces de refrigeración, sellado y movimiento</li><li>Plan de máquina, resina y muestras</li><li>Cantidad y alcance de repuestos</li><li>Planos, informes e historial de cambios</li><li>Aprobación y límite de liberación</li></ul></section><section class=\"sources\"><h2>Fuentes y límites</h2><ul><li><a href=\"https://www.senlanmolds.com/Introduction-To-Mold-Making-Mastering-Plastic-Bottle-Caps-Through-Injection-Molding-id47453555.html\">Senlan — tapas de botella mediante moldeo por inyección</a> — Úselo para identificar componentes, insertos, sellado y repuestos; es contexto técnico, no evidencia de un molde LEYA.</li><li><a href=\"https://mincongmould.cn/replacing-injection-mold-inserts-alignment/\">Mincong — sustituir insertos sin perder la alineación</a> — Úselo para revisar asiento, cierre y superficies de contacto; no demuestra intercambiabilidad en un molde instalado.</li><li><a href=\"https://mincongmould.cn/injection-molding-terminology-cap-tool-rfq/\">Mincong — terminología de moldeo para RFQ de herramientas de tapas</a> — Úselo para distinguir un inserto de repuesto del sobremoldeo y definir cavidades; es terminología, no compromiso de suministro.</li></ul></section><section class=\"faq\"><h2>FAQ</h2><details><summary>¿Puede un proveedor cotizar solo con fotos?</summary><p>Las fotos inician la revisión, pero no definen datums, tolerancias, cierre ni contacto. Envíe el plano controlado y la cavidad, o marque el dato faltante como riesgo.</p></details><details><summary>¿El repuesto debe usar el mismo acero?</summary><p>Solo si lo respalda el registro aprobado de material y tratamiento. No copie un grado o dureza desconocidos; déjelo pendiente de confirmación.</p></details><details><summary>¿Por qué importa el número de cavidad o posición?</summary><p>El repuesto debe coincidir con la posición instalada y sus piezas de contacto. El mapa evita cotizar o montar un inserto parecido en otro lugar.</p></details><details><summary>¿Basta un informe de inspección para liberar el repuesto?</summary><p>No siempre. Ajuste, sellado, movimiento o muestra pueden exigir una prueba controlada. El responsable del proyecto define la evidencia de liberación.</p></details></section><section><h2>Productos relacionados</h2><ul><li><a href=\"/product/Functional-Cap-Mould\">Moldes para tapas funcionales</a> — Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba.</li><li><a href=\"/product/Mineral-Water-Closure-cap-Molds\">Moldes para tapas de agua mineral</a> — Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad.</li><li><a href=\"/product/PET-Preform-Mould\">Moldes de preformas PET</a> — Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas.</li></ul></section><section><h2>Más lecturas para compras</h2><ul><li><a href=\"/news/bottle-cap-mould-spares-bom-before-po\">¿Qué debe incluir la lista de repuestos del molde antes del pedido?</a> — Entrega controlada de repuestos para mantenimiento de moldes de tapas.</li><li><a href=\"/news/snap-in-bushing-replacement-design\">¿Pueden los casquillos snap-in reducir cambios de mantenimiento?</a> — Revise acceso, posición y recalificación antes de asumir un beneficio.</li><li><a href=\"/news/plastic-cap-mould-spares-service-plan\">¿Qué evidencia protege el mantenimiento de un molde multicavidad?</a> — Plan trazable para superficies de desgaste y decisiones de repuesto.</li></ul></section><p class=\"decision-boundary\">La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p><p class=\"cta\">Envíe número de molde, mapa de cavidades, plano controlado y evidencia del defecto antes de pedir el precio de un inserto.</p></article>"
+    },
+    {
+      "route": "/blog/cap-mould-supplier-qualification-before-po/",
+      "locale": "es",
+      "title": "¿Cómo califica compras a un proveedor de moldes de tapas antes de emitir el pedido?",
+      "description": "A buyer-led qualification gate that tests equal RFQ inputs, engineering evidence, trials, ownership and service before a cap mould PO.",
+      "mainHtml": "<article class=\"article-page\"><header><p class=\"eyebrow\">LEYA MOULD · PROCUREMENT GUIDE</p><h1>¿Cómo califica compras a un proveedor de moldes de tapas antes de emitir el pedido?</h1><p class=\"article-intro\">Escriba la pregunta de decisión: ¿puede este proveedor proponer y entregar un molde que encaje con pieza, máquina y registro de aceptación? Separe capacidad de promesa futura. La evidencia debe corresponder a familia, cavidades, resina, máquina y prueba. Si no hay registro ni condición, queda abierta.</p><p class=\"byline\">Amy Hu · LEYA MOULD procurement editor · 2026-12-31</p></header><figure><img src=\"cap-mould-supplier-qualification-before-po.webp\" alt=\"Fotografía externa de una máquina de inyección con robot usada solo como contexto de calificación; no es fábrica, máquina ni prueba de capacidad de LEYA.\" width=\"1200\" height=\"800\" loading=\"eager\"><figcaption>Fotografía externa de una máquina de inyección con robot usada solo como contexto de calificación; no es fábrica, máquina ni prueba de capacidad de LEYA.</figcaption></figure><section id=\"section-1\"><h2>Defina qué debe demostrar la calificación</h2><p>Escriba la pregunta de decisión: ¿puede este proveedor proponer y entregar un molde que encaje con pieza, máquina y registro de aceptación? Separe capacidad de promesa futura. La evidencia debe corresponder a familia, cavidades, resina, máquina y prueba. Si no hay registro ni condición, queda abierta.</p></section><section id=\"section-2\"><h2>Envíe el mismo paquete RFQ a todos</h2><p>Use una revisión de plano, detalles de cuello, resina, color, piezas buenas, ficha de máquina, funciones, prueba, documentos y servicio. Así las respuestas son comparables. Lleve un registro de aclaraciones para que ninguna oferta tenga supuestos ocultos.</p></section><section id=\"section-3\"><h2>Pruebe la evidencia antes de creer ventas</h2><p>Pida concepto de cavidades y canales, interfaces de refrigeración y expulsión, ajuste de máquina, material o tratamiento, inspección y mantenimiento. Una visita o lista de equipos es contexto, no prueba de este molde. Exija qué falta confirmar por plano, análisis o prueba.</p></section><section id=\"section-4\"><h2>Haga explícita la responsabilidad de la prueba</h2><p>Defina quién aporta máquina, resina, color, muestras, medición, controles y reporte. Nombre responsable de desviaciones y evidencia para liberar condicionalmente. Un vídeo de movimiento no sustituye muestras identificadas, cotas y aceptación.</p></section><section id=\"section-5\"><h2>Revise propiedad, servicio y repuestos</h2><p>Antes del pedido, liste planos finales, datos del controlador, número de molde y mapa de cavidades, manuales, repuestos, acceso, garantía, formación y cambios. Aclare qué documentos y piezas son del comprador y qué servicio es opcional. Una página general no transfiere propiedad ni garantiza soporte.</p></section><section id=\"section-6\"><h2>Separe evidencia y condiciones comerciales</h2><p>Mantenga estado técnico, riesgos y precio, pago, embalaje, entrega y servicio en secciones vinculadas pero distintas. Un precio bajo no cierra un riesgo de máquina o prueba, y uno alto no demuestra mejor resultado. Haga visible cada etapa y responsable.</p></section><section id=\"section-7\"><h2>Use una puerta documentada de sí o no</h2><p>Registre aprobado, condicionado, abierto o rechazado con responsable y evidencia pendiente. Pause el pedido si revisión, máquina, cavidades, prueba, repuestos o propiedad son ambiguos. LEYA puede revisar el paquete; el equipo comprador adjudica y acepta.</p></section><section><h2>Puerta de calificación del proveedor</h2><p>Mantenga visibles las decisiones de ingeniería, prueba, entrega y adjudicación antes del pedido.</p><table><thead><tr><th>Etapa</th><th>Pregunta de compras</th><th>Evidencia</th></tr></thead><tbody><tr><td>Ingeniería</td><td>¿La oferta encaja con pieza y máquina?</td><td>Revisión de plano, interfaz y supuestos</td></tr><tr><td>Prueba</td><td>¿Quién demuestra qué con qué muestras?</td><td>Máquina, resina, medidas y responsable</td></tr><tr><td>Entrega</td><td>¿Qué pertenece al comprador?</td><td>Planos, datos, repuestos y servicio</td></tr><tr><td>Adjudicación</td><td>¿Qué queda abierto antes del pedido?</td><td>Riesgos, responsables y decisión</td></tr></tbody></table></section><section><h2>Lista para compras</h2><ul><li>Paquete RFQ y revisión iguales</li><li>Brief de tapa, cuello, resina y producción</li><li>Modelo y límites de máquina</li><li>Propuesta de cavidades, canales, refrigeración y expulsión</li><li>Contacto de ingeniería y ruta de cambios</li><li>Entradas de prueba, medidas y responsable</li><li>Registro de cavidades, muestras y desviaciones</li><li>Propiedad, planos y entrega del controlador</li><li>Límites de repuestos, servicio y garantía</li><li>Riesgos abiertos con estado sí o no</li></ul></section><section class=\"sources\"><h2>Fuentes y límites</h2><ul><li><a href=\"https://mincongmould.cn/choose-cap-mould-manufacturer-rfq-checklist/\">Mincong — lista RFQ para fabricante de moldes de tapas</a> — Úselo para igualar planos, resina, límites de máquina, alcance, pruebas y servicio; es guía sectorial, no cotización ni registro de un proyecto de LEYA.</li><li><a href=\"https://www.shunyoumould.com/blog/packaging-mould-quotation-comparison-checklist\">Shunyou — lista para comparar cotizaciones de moldes de envase</a> — Úselo para comparar cavidades, acero, canales, pruebas, repuestos y entrega; no fija la aceptación de este proyecto.</li><li><a href=\"https://mincongmould.cn/cap-mould-injection-machine-compatibility/\">Mincong — compatibilidad entre molde de tapas y máquina</a> — Úselo para revisar columnas, altura, carrera, dosis y servicios; la compatibilidad real exige los datos de la máquina concreta.</li></ul></section><section class=\"faq\"><h2>FAQ</h2><details><summary>¿Necesito visitar la fábrica para calificar al proveedor?</summary><p>No siempre. La visita aporta contexto, pero no sustituye RFQ controlada, ajuste de máquina, pruebas, documentos y responsabilidades.</p></details><details><summary>¿Qué debe pausar el pedido?</summary><p>Párelo si revisión, interfaz de máquina, base de cavidades, prueba, repuestos, propiedad o responsable del riesgo siguen ambiguos.</p></details><details><summary>¿Un molde existente demuestra capacidad?</summary><p>Puede ser experiencia relevante, pero no prueba ajuste a su tapa, resina, máquina, cavidades ni aceptación. Pida evidencia del proyecto actual.</p></details><details><summary>¿Quién firma la calificación?</summary><p>Nombre responsable de compras e incluya ingeniería y calidad cuando corresponda. El registro debe marcar aprobado, condicionado, abierto o rechazado y la evidencia pendiente.</p></details></section><section><h2>Productos relacionados</h2><ul><li><a href=\"/product/Mineral-Water-Closure-cap-Molds\">Moldes para tapas de agua mineral</a> — Para cierres roscados donde deben coincidir cuello, sellado y evidencia por cavidad.</li><li><a href=\"/product/PET-Preform-Mould\">Moldes de preformas PET</a> — Relevante cuando el programa comparte planificación de cavidades, refrigeración o máquina con preformas.</li><li><a href=\"/product/Functional-Cap-Mould\">Moldes para tapas funcionales</a> — Para funciones de dispensación o movimiento que añaden controles de expulsión, bisagra y prueba.</li></ul></section><section><h2>Más lecturas para compras</h2><ul><li><a href=\"/news/plastic-cap-mould-supplier-audit-checklist\">Lista para auditar un proveedor de moldes de tapas</a> — Preguntas para revisar alcance y evidencia.</li><li><a href=\"/news/cap-mould-factory-acceptance-test-checklist-overseas-buyers\">Lista FAT de moldes para compradores internacionales</a> — Controles para alinear muestras, medidas y liberación.</li><li><a href=\"/news/bottle-cap-mould-purchase-order-terms\">¿Qué condiciones deben constar en el pedido del molde?</a> — Alcance, prueba y entrega que conviene fijar antes del pedido.</li></ul></section><p class=\"decision-boundary\">La aceptación definitiva se rige por el plano aprobado, la prueba del molde y los registros de confirmación del proyecto.</p><p class=\"cta\">Envíe el mismo paquete RFQ y pida a cada proveedor la evidencia y el responsable de cada puerta antes del pedido.</p></article>"
+    }
+  ],
+  "indexCards": [],
+  "media": [
+    {
+      "path": "cap-mould-quotation-comparison-checklist.webp",
+      "contentType": "image/webp",
+      "sourcePath": "cap-mould-quotation-comparison-checklist.webp"
+    },
+    {
+      "path": "cap-mould-replacement-insert-rfq.webp",
+      "contentType": "image/webp",
+      "sourcePath": "cap-mould-replacement-insert-rfq.webp"
+    },
+    {
+      "path": "cap-mould-supplier-qualification-before-po.webp",
+      "contentType": "image/webp",
+      "sourcePath": "cap-mould-supplier-qualification-before-po.webp"
+    }
+  ]
+}
