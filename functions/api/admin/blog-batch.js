@@ -483,7 +483,7 @@ async function reviewedEditorialContent(db, payload) {
       }
       const expectedHtmlCount = overrideAfterHtml.split(patch.expectedParagraph).length - 1;
       if (patch.locale === "es" && ![1, 2].includes(expectedHtmlCount)) {
-        throw new ReviewedConflict("Spanish page override does not contain one or two approved paragraphs: " + slug + "#" + patch.index);
+        throw new ReviewedConflict("Spanish page override does not contain exactly one approved paragraph (expected one or two): " + slug + "#" + patch.index);
       }
       sections[patch.index].paragraph = patch.replacementParagraph;
       editorialSections[patch.index].paragraph = patch.replacementParagraph;
