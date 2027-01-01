@@ -1,0 +1,29 @@
+{
+  "batch": "20270101-b2b-procurement-articles-v1",
+  "purpose": "Three distinct B2B cap-mould procurement questions selected from real query wording and first-party industry guidance; no fabricated search-volume claim.",
+  "research": [
+    {
+      "slug": "plastic-cap-visual-defect-acceptance-checklist",
+      "queryPhrase": "plastic cap visual defect acceptance criteria",
+      "source": "https://www.peksanplastik.com/en/guide/plastic-cap-visual-defect-catalogue/",
+      "observedIntent": "Buyers need zones, limit samples, viewing conditions, sampling and a recorded decision; visual checks must remain separate from function and regulatory checks.",
+      "differentiation": "This article covers the inspection record and sampling decision, not the existing surface-finish limit-sample article."
+    },
+    {
+      "slug": "cap-mould-maintenance-record-handover-checklist",
+      "queryPhrase": "bottle cap mold maintenance checklist",
+      "source": "https://mincongmould.cn/bottle-cap-mold-maintenance-checklist/",
+      "observedIntent": "Buyers need a traceable handover record connecting tool identity, condition, approved work and restart evidence; no universal service interval is assumed.",
+      "differentiation": "This article is about handover evidence and ownership, not the existing spare-parts/service planning article."
+    },
+    {
+      "slug": "automatic-flip-top-cap-mould-trial-checklist",
+      "queryPhrase": "automatic closing flip top mould trial checks",
+      "source": "https://mincongmould.cn/automatic-closing-flip-top-mould-trial-checks/",
+      "observedIntent": "Buyers need to verify the closing route, hinge, ejection, alignment, snap engagement, cavity consistency and repeated cycles.",
+      "differentiation": "This article is a complete automatic-closing trial sequence, not the existing changeover or living-hinge sample-approval article."
+    }
+  ],
+  "qualityBoundary": "Sources are used for bounded guidance only. They do not establish LEYA specifications, customer results, price, MOQ, delivery time or universal acceptance limits. Final decisions remain subject to the approved drawing, mould trial and project confirmation records."
+}
+

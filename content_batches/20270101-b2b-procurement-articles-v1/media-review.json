@@ -1,0 +1,30 @@
+{
+  "batch": "20270101-b2b-procurement-articles-v1",
+  "media": [
+    {
+      "path": "/media/blog/cap-mould-surface-finish-limit-sample-approval.webp",
+      "source": "https://leyamould.com/assets/news/controlling-cap-sink-marks.webp",
+      "sourceUse": "owner-approved existing R2 asset",
+      "sha256": "ed2ec6165c4ac0c482500005c71767f2cb7812f01b3cbd59177b265fafbeb366",
+      "dimensions": "1200x800",
+      "disclosure": "Illustrative subject only; not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/plastic-cap-mould-spares-service-plan.webp",
+      "source": "https://www.cap-molds.com/",
+      "sourceUse": "owner-approved existing R2 asset",
+      "sha256": "6dc1141a7a73a8da05440916a9a6502ab06bc9f8d99a2c4880dadd8a36c896b3",
+      "dimensions": "1200x800",
+      "disclosure": "Authorized first-party photograph from the owner-controlled cap-molds.com source site, showing moulds arranged for inspection. It illustrates service planning and is not a customer maintenance record or a performance guarantee."
+    },
+    {
+      "path": "/media/blog/cap-mould-buyer-functional-closure-photo.webp",
+      "source": "https://www.cap-molds.com/",
+      "sourceUse": "owner-approved existing R2 asset",
+      "sha256": "379e768f645aecabfaab60be9fdb89bbfef113b30dcff254fbedb9003e5c61f4",
+      "dimensions": "1200x800",
+      "disclosure": "Authorized first-party photograph from cap-molds.com showing flip-top closure samples. It illustrates hinge and fit questions and is not a customer trial result or line approval."
+    }
+  ]
+}
+
