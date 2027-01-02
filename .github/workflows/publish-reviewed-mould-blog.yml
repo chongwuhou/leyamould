@@ -19,6 +19,7 @@ on:
         type: string
   # ONE-TIME MARKER: use existing reviewed workflow without browser dispatch; remove after run.
   # MEDIA EVIDENCE COMMIT: rerun after reviewed cover evidence was added.
+  # BILINGUAL ALT FIX COMMIT: rerun the same reviewed batch.
   push:
     branches: [main]
     paths:
