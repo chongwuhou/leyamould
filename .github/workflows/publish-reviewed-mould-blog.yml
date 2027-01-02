@@ -18,6 +18,7 @@ on:
         default: ""
         type: string
   # ONE-TIME MARKER: use existing reviewed workflow without browser dispatch; remove after run.
+  # MEDIA EVIDENCE COMMIT: rerun after reviewed cover evidence was added.
   push:
     branches: [main]
     paths:
