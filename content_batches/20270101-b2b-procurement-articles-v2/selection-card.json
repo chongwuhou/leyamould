@@ -1,0 +1,29 @@
+{
+  "batch": "20270101-b2b-procurement-articles-v2",
+  "purpose": "Three additional distinct B2B procurement questions selected from real query wording and first-party industry guidance.",
+  "research": [
+    {
+      "slug": "plastic-cap-mould-colour-change-purging-control",
+      "queryPhrase": "plastic cap mould colour change and purging buyer control",
+      "source": "https://www.shunyoumould.com/blog/plastic-cap-mould-colour-change-purging-guide",
+      "observedIntent": "Buyers need a controlled purge, cavity-level first-off release, scrap disposition and restart record.",
+      "differentiation": "Operational colour-change release, not the existing colour-change RFQ."
+    },
+    {
+      "slug": "plastic-cap-mould-ejection-demoulding-validation",
+      "queryPhrase": "plastic cap mould ejection and demoulding validation",
+      "source": "https://www.shunyoumould.com/blog/plastic-cap-mould-ejection-demoulding-validation-guide",
+      "observedIntent": "Buyers need take-out path, cavity traceability, repeated cycles and matching-container evidence.",
+      "differentiation": "Full take-out/FAT evidence, not only draft-angle or ejection design questions."
+    },
+    {
+      "slug": "tamper-evident-cap-mould-validation-checklist",
+      "queryPhrase": "tamper evident cap mould validation",
+      "source": "https://www.shunyoumould.com/blog/tamper-evident-cap-mould-validation-guide",
+      "observedIntent": "Buyers need band, bridges, thread, seal, bottle application and cavity evidence.",
+      "differentiation": "Complete feature validation, not only first-opening sample review."
+    }
+  ],
+  "qualityBoundary": "Sources provide bounded industry guidance only; they do not establish LEYA specifications, price, MOQ, delivery, customer results or universal acceptance limits."
+}
+

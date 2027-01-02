@@ -1,0 +1,30 @@
+{
+  "batch": "20270101-b2b-procurement-articles-v2",
+  "media": [
+    {
+      "path": "/media/blog/bottle-cap-mould-sample-quantity-rfq.webp",
+      "source": "https://leyamould.com/assets/news/zero-defect-cap-production-quality-system.webp",
+      "sourceUse": "owner-approved existing R2 asset",
+      "sha256": "9febb5ebe9552c53a1e6a95fc2ee16b8e5654d6bdc750dd6049d079ddd574d76",
+      "dimensions": "1200x800",
+      "disclosure": "Illustrative subject only; not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-ownership-record-index.webp",
+      "source": "https://leyamould.com/assets/news/cooling-water-quality-cap-mold-performance.webp",
+      "sourceUse": "owner-approved existing R2 asset",
+      "sha256": "2caa7e790479e66ae0ebfb57c64d905ddf7004ff2e7eecd95c31e4e1f29d2829",
+      "dimensions": "1200x800",
+      "disclosure": "Illustrative subject only; not customer evidence or a quantified factory result."
+    },
+    {
+      "path": "/media/blog/cap-mould-buyer-closure-family-photo.webp",
+      "source": "https://www.cap-molds.com/",
+      "sourceUse": "owner-approved existing R2 asset",
+      "sha256": "05bc71935856da5b4eac3f609cb74ba9bffc95af75e13e2a0919eea217b7c667",
+      "dimensions": "1200x800",
+      "disclosure": "Authorized first-party photograph from the owner-controlled cap-molds.com source site showing bottle closure samples. It illustrates the procurement topic and is not a customer delivery record or a promise of lead time."
+    }
+  ]
+}
+
