@@ -770,7 +770,7 @@
           "title": "LEYA MOULD (owner-approved first-party asset)",
           "author": "LEYA MOULD (owner-approved first-party asset)",
           "sourceUrl": "https://leyamould.com/assets/news/zero-defect-cap-production-quality-system.webp",
-          "license": "Owner-approved first-party asset",
+          "license": "Owner-authorized",
           "licenseUrl": null,
           "changes": {
             "en": "Existing approved 1200×800 WebP reused without alteration; no text or graphic overlay added.",
@@ -1560,7 +1560,7 @@
           "title": "LEYA MOULD (owner-approved first-party asset)",
           "author": "LEYA MOULD (owner-approved first-party asset)",
           "sourceUrl": "https://leyamould.com/assets/news/cooling-water-quality-cap-mold-performance.webp",
-          "license": "Owner-approved first-party asset",
+          "license": "Owner-authorized",
           "licenseUrl": null,
           "changes": {
             "en": "Existing approved 1200×800 WebP reused without alteration; no text or graphic overlay added.",
@@ -2350,7 +2350,7 @@
           "title": "cap-molds.com (owner-controlled source; creator not separately identified)",
           "author": "cap-molds.com (owner-controlled source; creator not separately identified)",
           "sourceUrl": "https://www.cap-molds.com/",
-          "license": "Owner-approved first-party asset",
+          "license": "Owner-authorized",
           "licenseUrl": null,
           "changes": {
             "en": "Existing approved 1200×800 WebP reused without alteration; no text or graphic overlay added.",
@@ -2397,6 +2397,21 @@
     }
   ],
   "indexCards": [],
-  "media": []
+  "media": [
+    {
+      "path": "/media/blog/bottle-cap-mould-sample-quantity-rfq.webp",
+      "contentType": "image/webp",
+      "sourcePath": "bottle-cap-mould-sample-quantity-rfq.webp"
+    },
+    {
+      "path": "/media/blog/bottle-cap-mould-ownership-record-index.webp",
+      "contentType": "image/webp",
+      "sourcePath": "bottle-cap-mould-ownership-record-index.webp"
+    },
+    {
+      "path": "/media/blog/cap-mould-buyer-closure-family-photo.webp",
+      "contentType": "image/webp",
+      "sourcePath": "cap-mould-buyer-closure-family-photo.webp"
+    }
+  ]
 }
-
